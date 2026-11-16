@@ -12,6 +12,25 @@ mixin {
     val refmap = add(sourceSets.main.get(), "open_computers_rebooted.refmap.json")
     tasks.named<Jar>("slimJar") { from(refmap) }
     config("open_computers_rebooted.mixins.json")
+
+    // The mixin annotation processor only writes the refmap and its "<refmap>.mappings.tsrg" when there is at
+    // least one @Mixin class, but the reobf tasks always read the .tsrg. Write empty placeholders when they're
+    // missing so the build works with no mixins (or none yet).
+    tasks.named<JavaCompile>("compileJava") {
+        val refmapFile = refmap.map { it.asFile }
+        doLast {
+            val refmapJson = refmapFile.get()
+            val mappings = File("${refmapJson.path}.mappings.tsrg")
+            if (!refmapJson.exists()) {
+                refmapJson.parentFile.mkdirs()
+                refmapJson.writeText("{\n  \"mappings\": {},\n  \"data\": {}\n}\n")
+            }
+            if (!mappings.exists()) {
+                mappings.parentFile.mkdirs()
+                mappings.writeText("")
+            }
+        }
+    }
 }
 
 legacyForge {

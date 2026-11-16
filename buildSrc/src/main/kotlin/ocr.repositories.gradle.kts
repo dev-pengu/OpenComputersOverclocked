@@ -20,6 +20,15 @@ repositories {
         url = uri("https://modmaven.dev")
     }
 
+    maven { // LDLib, Shimmer
+        name = "FirstDarkDev Maven"
+        url = uri("https://maven.firstdarkdev.xyz/snapshots")
+    }
+
+    exclusiveContent { // FTB mods
+        forRepository { maven { url = uri("https://maven.ftb.dev/releases") } }
+        filter { includeGroup("dev.ftb.mods") }
+    }
     exclusiveContent { // TOP
         forRepository { maven { url = uri("https://maven.k-4u.nl") } }
         filter { includeGroup("mcjty.theoneprobe") }
