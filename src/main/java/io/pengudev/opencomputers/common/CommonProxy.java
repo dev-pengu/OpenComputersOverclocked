@@ -18,6 +18,7 @@ public class CommonProxy {
     public CommonProxy() {
         var eventBus = FMLJavaModLoadingContext.get().getModEventBus();
         eventBus.register(this);
+        OCRegistries.init();
         NetworkService.init();
         OCCreativeModeTabs.init();
         OCItems.init();

@@ -17,7 +17,7 @@ spotless {
         endWithNewline()
     }
     java {
-        target("src/main/java/**/*.java", "src/test/java/**/*.java")
+        target("src/api/java/**/*.java", "src/main/java/**/*.java", "src/test/java/**/*.java")
 
         val orderFile = file("$rootDir/spotless/spotless.importorder")
         val formatFile = file("$rootDir/spotless/spotless.eclipseformat.xml")

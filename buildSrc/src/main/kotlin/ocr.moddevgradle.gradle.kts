@@ -47,12 +47,14 @@ legacyForge {
 
 //    setInterfaceInjectionData(project.files("injected_interfaces/interfaces.json"))
 
+    addModdingDependenciesTo(sourceSets["api"])
     addModdingDependenciesTo(sourceSets["test"])
     addModdingDependenciesTo(sourceSets["clean"])
 
     mods {
         // define mod <-> source bindings
         create(modId) {
+            sourceSet(sourceSets["api"])
             sourceSet(sourceSets["main"])
             sourceSet(sourceSets["extra"])
         }
@@ -60,6 +62,7 @@ legacyForge {
         // The same mod with the test sources added, so that test recipes, portals and the like only load under
         // gameTestServer. The name only groups the folders for FML, the mod id still comes from main's mods.toml.
         create("${modId}_gametest") {
+            sourceSet(sourceSets["api"])
             sourceSet(sourceSets["main"])
             sourceSet(sourceSets["test"])
             sourceSet(sourceSets["extra"])

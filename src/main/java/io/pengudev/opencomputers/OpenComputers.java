@@ -2,6 +2,7 @@ package io.pengudev.opencomputers;
 
 import io.pengudev.opencomputers.client.ClientProxy;
 import io.pengudev.opencomputers.common.CommonProxy;
+import io.pengudev.opencomputers.common.api.OpenComputersAPIImpl;
 import io.pengudev.opencomputers.config.ConfigModules;
 
 import net.minecraft.client.Minecraft;
@@ -26,6 +27,7 @@ public class OpenComputers {
 
     public OpenComputers() {
         log().info("{} is initializing...", Constants.MOD_NAME);
+        OpenComputersAPIImpl.install();
         ConfigModules.registerAll();
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         bus.register(this);

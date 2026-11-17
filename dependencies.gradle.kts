@@ -5,6 +5,7 @@ val forge = the<org.gradle.accessors.dm.LibrariesForForge>()
 
 dependencies {
     "compileOnly"(libs.jetbrains.annotations)
+    "apiCompileOnly"(libs.jetbrains.annotations)
 
     // Registrate
     "jarJar"("modApi"(forge.registrate.get())!!)
