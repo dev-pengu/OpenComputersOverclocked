@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.api.fs;
 import io.pengudev.opencomputers.api.Persistable;
 
 import java.io.FileNotFoundException;
+import javax.annotation.Nullable;
 
 /**
  * Interface for file system driver compatible file systems.
@@ -91,23 +92,85 @@ public interface FileSystem extends Persistable {
     // ----------------------------------------------------------------------- //
 
     /**
-     * Deletes a file or folder
-     * @param path
-     * @return
+     * Deletes a file or folder.
+     * <br>
+     * Only has to support deleting single files and empty folders. If a
+     * directory is non-empty this may return <tt>false</tt>. If the target
+     * object does not exist it should return <tt>false</tt>.
+     * @param path the path to the object to delete
+     * @return <tt>true</tt> if the object was successfully deleted; <tt>false</tt> otherwise.
      */
     boolean delete(String path);
 
-    boolean makeDirectory(String path);
+  /**
+   * Create the specified directory
+   * <br>
+   * This should always only create a single directory. If the parent directory
+   * does not exist it should return <tt>false</tt>. If the object already exists,
+   * it should also return <tt>false</tt>.
+   * @param path the path to the directory to create
+   * @return <tt>true</tt> if the directory was create; <tt>false</tt> otherwise
+   */
+  boolean makeDirectory(String path);
 
-    boolean rename(String from, String to) throws FileNotFoundException;
+  /**
+   * Moves / Renames a file or folder
+   * @param from the source file or folder
+   * @param to the target file or folder
+   * @return <tt>true</tt> if the object was renamed; <tt>false</tt> otherwise.
+   * @throws FileNotFoundException if the source is not a file or folder.
+   */
+  boolean rename(String from, String to) throws FileNotFoundException;
 
-    boolean setLastModified(String path, long time);
+  /**
+   * Sets the time a file or folder was supposedly last modified.
+   * <br>
+   * This is not available to the user side via the file system driver. It is
+   * intended to be used when initializing a file system to a set of known modification times.
+   * @param path the path of the object for which to set the modification time
+   * @param time the time the object was supposedly last modified
+   * @return <tt>true</tt> if the modification time was adjusted; <tt>false</tt> otherwise
+   */
+  boolean setLastModified(String path, long time);
 
-    // ----------------------------------------------------------------------- //
+  // ----------------------------------------------------------------------- //
 
-    int open(String path, Mode mode) throws FileNotFoundException;
+  /**
+   * Opens a file for reading or writing
+   * <br>
+   * Internally, should create a {@link Handle} to the file, based on the {@link Mode} specified.
+   * A unique ID corresponding to that handle should be returned. This ID can then be used in
+   * {@link #getHandle(int)} to gt an abstract wrapper for the handle, and to allow interaction
+   * with the file.
+   * <br>
+   * The FileSystem owns the responsibility of restoring all handles to their previous state when
+   * it is reloaded.
+   * <em>Important</em>: you should return a random value as the handle, to reduce the chance for
+   * conflicts
+   * @param path the path to the file to open
+   * @param mode the mode in which to open the file
+   * @return the handle to the opened file
+   * @throws FileNotFoundException if the object is not a file, or the file cannot be opened in the
+   *                               specified mode
+   */
+  int open(String path, Mode mode) throws FileNotFoundException;
 
-    Handle getHandle(int handle);
+  /**
+   * Gets a wrapper for a file previously opened using {@link #open(String, Mode)}
+   * <br>
+   * The wrapper allows interaction with the underlying file (stream) based on the mode it was
+   * opened in. See {@link Handle} for more details.
+   * @param handle the ID of the handle to get the wrapper for
+   * @return the wrapper for that handle ID; <tt>null</tt> if there is no handle with the specified
+   *  ID.
+   */
+  @Nullable Handle getHandle(int handle);
 
-    void close();
+  /**
+   * Called when the file system is destroyed.
+   * <br>
+   * This should close any open real file handles and save any needed internal state that may have
+   * to be persisted
+   */
+  void close();
 }
