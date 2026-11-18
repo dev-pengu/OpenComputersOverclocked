@@ -1,3 +1,6 @@
 package io.pengudev.opencomputers.api.network;
 
-public interface ComponentConnector {}
+/**
+ * Nodes that are both a component and a connector
+ */
+public interface ComponentConnector extends Component, Connector {}
