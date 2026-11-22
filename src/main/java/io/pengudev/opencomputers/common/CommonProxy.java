@@ -10,12 +10,14 @@ import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
 import io.pengudev.opencomputers.server.machine.MachineExecutor;
+import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -45,6 +47,12 @@ public class CommonProxy {
             SaveHandler.INSTANCE.awaitPendingSaves();
             Callbacks.clear();
         });
+    }
+
+    @SubscribeEvent
+    public void commonSetup(FMLCommonSetupEvent e) {
+        // Loads the native Lua libraries, which takes a moment, so not in the mod constructor.
+        e.enqueueWork(LuaArchitectures::register);
     }
 
     @SubscribeEvent

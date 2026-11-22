@@ -79,13 +79,14 @@ class TestMachine extends MachineImpl {
         return location;
     }
 
-    /** Runs the queued worker tasks, including ones queued while doing so. Returns how many ran. */
+    /**
+     * Runs the worker tasks queued so far. Tasks they queue in turn wait for the next call, like the real executor's
+     * delay: e.g. a kernel waiting for game time to pass yields right away until a tick advances it.
+     */
     int runScheduled() {
-        int count = 0;
-        Runnable task;
-        while ((task = scheduled.poll()) != null) {
-            task.run();
-            count++;
+        int count = scheduled.size();
+        for (int i = 0; i < count; i++) {
+            scheduled.poll().run();
         }
         return count;
     }

@@ -3,6 +3,11 @@
 val libs = the<org.gradle.accessors.dm.LibrariesForLibs>()
 val forge = the<org.gradle.accessors.dm.LibrariesForForge>()
 
+val luaNatives = configurations.create("luaNatives") {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+
 dependencies {
     "compileOnly"(libs.jetbrains.annotations)
     "apiCompileOnly"(libs.jetbrains.annotations)
@@ -50,6 +55,16 @@ dependencies {
 
     "testImplementation"("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 
+    // Lua: LuaJ and JNLua, repackaged by OpenComputers. Compiled against, merged into the mod jars (shade), on the
+    // run and test classpaths. The natives are extracted into the mod's assets by extractLuaNatives.
+    for (library in listOf(libs.oc.luaj, libs.oc.jnlua)) {
+        "compileOnly"(library)
+        "shade"(library)
+        "additionalRuntimeClasspath"(library)
+        "testImplementation"(library)
+    }
+    "luaNatives"(libs.oc.jnlua.natives)
+
     // Unit tests (JUnit 5), run with `gradlew test`. Game tests share the source set but run via gameTestServer.
     "testImplementation"(platform(libs.junit.bom))
     "testImplementation"(libs.junit.jupiter)
@@ -63,3 +78,48 @@ tasks.named<Test>("test") {
     workingDir = testRunDir
     doFirst { testRunDir.mkdirs() }
 }
+
+// ---- Lua libraries --------------------------------------------------------------------------------------------
+// The mirror serving these isn't under our control, so the files are pinned: a changed file fails the build.
+val luaLibraryChecksums = mapOf(
+    "OC-LuaJ-20220907.1.jar" to "d80ce740d71953c917b168b822932c33aafef8ab737b193623f9c87254c1149f",
+    "OC-JNLua-20230530.0.jar" to "41abce30160a8014abd34e885f0f073fb35c8d9e2f78d230b7b9e64a79ccedbb",
+    "OC-JNLua-Natives-20220928.1.jar" to "43979d288fe06a8323fdf89e05bfec0448c64f026762b43ea1fa65bda3768a17",
+)
+
+val verifyLuaLibraries = tasks.register("verifyLuaLibraries") {
+    description = "Verifies the SHA-256 checksums of the downloaded Lua libraries."
+    val files = configurations.named("shade").get().incoming.artifactView { }.files + luaNatives
+    inputs.files(files)
+    doLast {
+        val seen = mutableSetOf<String>()
+        for (file in files) {
+            val expected = luaLibraryChecksums[file.name] ?: continue
+            val digest = java.security.MessageDigest.getInstance("SHA-256").digest(file.readBytes())
+            val actual = digest.joinToString("") { "%02x".format(it) }
+            if (actual != expected) {
+                throw GradleException("Checksum mismatch for ${file.name}: expected $expected, got $actual")
+            }
+            seen += file.name
+        }
+        val missing = luaLibraryChecksums.keys - seen
+        if (missing.isNotEmpty()) {
+            throw GradleException("Lua libraries not resolved: $missing")
+        }
+    }
+}
+
+// Natives go into our own assets (assets/<mod id>/lib), where the native architecture looks for them.
+val modId = project.property("mod_id") as String
+val extractLuaNatives = tasks.register<Sync>("extractLuaNatives") {
+    dependsOn(verifyLuaLibraries)
+    from(luaNatives.elements.map { files -> files.map { zipTree(it.asFile) } }) {
+        include("assets/opencomputers/lib/**")
+        eachFile { path = path.replace("assets/opencomputers/lib/", "assets/$modId/lib/") }
+        includeEmptyDirs = false
+    }
+    into(layout.buildDirectory.dir("generated/luaNatives"))
+}
+the<SourceSetContainer>()["main"].resources.srcDir(extractLuaNatives)
+
+tasks.named("compileJava") { dependsOn(verifyLuaLibraries) }

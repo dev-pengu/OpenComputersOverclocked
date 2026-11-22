@@ -195,8 +195,39 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         return SaveHandler.Location.of(host);
     }
 
-    private @Nullable String tmpStateName() {
-        return node == null || node.address() == null ? null : node.address() + "_tmp";
+    // Names of the external state files written by the last save, and by the save in progress.
+    private List<String> externalStateNames = List.of();
+    private @Nullable List<String> savingExternalStateNames;
+
+    private @Nullable String externalStateName(String suffix) {
+        return node == null || node.address() == null ? null : node.address() + "_" + suffix;
+    }
+
+    /**
+     * Saves state that's too big for the machine's NBT (e.g. /tmp, or a persisted Lua kernel) to a file of its own,
+     * named after the machine's address and the suffix. Call while the machine saves, i.e. from
+     * {@link Architecture#save}. Machines not in a level keep the data in their NBT instead.
+     */
+    public void saveExternalState(CompoundTag nbt, String suffix, CompoundTag data) {
+        String name = externalStateName(suffix);
+        SaveHandler.Location location = stateLocation();
+        if (name == null || location == null) {
+            nbt.put("external." + suffix, data);
+            return;
+        }
+        saveHandler().scheduleSave(location, nbt, name, data);
+        if (savingExternalStateNames != null) {
+            savingExternalStateNames.add(name);
+        }
+    }
+
+    /** Loads state saved with {@link #saveExternalState}; an empty tag if there is none. */
+    public CompoundTag loadExternalState(CompoundTag nbt, String suffix) {
+        if (nbt.contains("external." + suffix, Tag.TAG_COMPOUND)) {
+            return nbt.getCompound("external." + suffix);
+        }
+        String name = externalStateName(suffix);
+        return name == null ? new CompoundTag() : saveHandler().load(nbt, name);
     }
 
     // ----------------------------------------------------------------------- //
@@ -1024,9 +1055,8 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
                 // /tmp is stored in a file of its own, keeping the chunk's NBT small. Loaded after the node, whose
                 // address names the file.
-                String tmpName = tmpStateName();
-                if (tmp != null && tmpName != null) {
-                    tmp.load(saveHandler().load(nbt, tmpName));
+                if (tmp != null) {
+                    tmp.load(loadExternalState(nbt, "tmp"));
                 }
 
                 if (isRunning() && init()) {
@@ -1064,12 +1094,14 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 if (isExecuting()) {
                     // Keep the external state, so it isn't cleaned up as orphaned after the chunk saved.
                     SaveHandler.Location location = stateLocation();
-                    String tmpName = tmpStateName();
-                    if (tmp != null && location != null && tmpName != null) {
-                        saveHandler().retain(location, tmpName);
+                    if (location != null) {
+                        for (String name : externalStateNames) {
+                            saveHandler().retain(location, name);
+                        }
                     }
                     return;
                 }
+                savingExternalStateNames = new ArrayList<>();
 
                 // Make sure we don't continue running until everything has saved.
                 pause(0.05);
@@ -1098,13 +1130,10 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 }
                 nbt.put("components", componentsNbt);
 
-                // Like the original, /tmp is only kept for machines in a server level; it's temporary after all.
-                SaveHandler.Location location = stateLocation();
-                String tmpName = tmpStateName();
-                if (tmp != null && location != null && tmpName != null) {
+                if (tmp != null) {
                     CompoundTag tmpNbt = new CompoundTag();
                     tmp.save(tmpNbt);
-                    saveHandler().scheduleSave(location, nbt, tmpName, tmpNbt);
+                    saveExternalState(nbt, "tmp", tmpNbt);
                 }
 
                 if (state.peek() != MachineState.Stopped && architecture != null) {
@@ -1119,7 +1148,16 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                                 host.machinePosition(), state.peek(), t);
                     }
                 }
+                externalStateNames = List.copyOf(savingExternalStateNames);
+                savingExternalStateNames = null;
             }
+        }
+    }
+
+    /** Whether the state stack contains the state, e.g. whether a synchronized call is pending. */
+    public boolean stateContains(MachineState value) {
+        synchronized (state) {
+            return state.contains(value);
         }
     }
 

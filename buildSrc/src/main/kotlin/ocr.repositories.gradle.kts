@@ -56,4 +56,16 @@ repositories {
         forRepository { maven { url = uri("https://thedarkcolour.github.io/KotlinForForge/") } }
         filter { includeGroup("thedarkcolour") }
     }
+    exclusiveContent { // OpenComputers' repackaged Lua libraries (LuaJ, JNLua + natives), mirrored by an OC maintainer
+        // since maven.cil.li went away. Pinned by SHA-256 in dependencies.gradle.kts (verifyLuaLibraries).
+        forRepository {
+            ivy {
+                name = "OpenComputers Lua libraries"
+                url = uri("https://asie.pl/javadeps/")
+                patternLayout { artifact("[module]-[revision](-[classifier]).[ext]") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup("li.cil.oc.lua") }
+    }
 }

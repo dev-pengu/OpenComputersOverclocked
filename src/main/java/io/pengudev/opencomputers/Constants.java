@@ -14,7 +14,7 @@ public class Constants {
   @NoArgsConstructor(access = AccessLevel.PRIVATE)
   public static final class DeviceInfo {
 
-    public static final String DEFAULT_VENDOR = "Pengu Industries";
+    public static final String DEFAULT_VENDOR = "MightyPirates GmbH & Co. KG";
   }
 
   @NoArgsConstructor(access = AccessLevel.PRIVATE)

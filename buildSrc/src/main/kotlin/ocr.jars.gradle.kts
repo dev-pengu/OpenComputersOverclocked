@@ -6,16 +6,32 @@ plugins {
 val apiSourceSet = sourceSets["api"]
 val apiVersion = project.property("api_version") as String
 
+// Plain libraries merged into the mod jars (like the original did with its Lua libraries), so they live in the
+// mod's module and class loader. Dependencies are added in dependencies.gradle.kts.
+val shade = configurations.maybeCreate("shade").apply {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+
+fun Jar.shadeLibraries() {
+    dependsOn(shade)
+    from(shade.elements.map { files -> files.map { zipTree(it.asFile) } }) {
+        exclude("META-INF", "META-INF/**")
+    }
+}
+
 // The mod jars bundle the API classes, so players only ever install one jar.
 tasks.jar {
     archiveClassifier = "dev"
     from(apiSourceSet.output)
+    shadeLibraries()
 }
 
 val slimJar = tasks.register<Jar>("slimJar") {
     archiveClassifier = "dev-slim"
     from(sourceSets.main.get().output)
     from(apiSourceSet.output)
+    shadeLibraries()
 }
 
 val reobfSlimJar = obfuscation.reobfuscate(slimJar, sourceSets.main.get()) {
