@@ -1,27 +1,1572 @@
 {
   "variants": {
-    "facing=down": {
-      "model": "open_computers_rebooted:block/screen_2",
-      "x": 90
+    "facing=down,horizontal=first,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 270,
+      "y": 270
     },
-    "facing=east": {
-      "model": "open_computers_rebooted:block/screen_2",
-      "y": 90
-    },
-    "facing=north": {
-      "model": "open_computers_rebooted:block/screen_2"
-    },
-    "facing=south": {
-      "model": "open_computers_rebooted:block/screen_2",
+    "facing=down,horizontal=first,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 270,
       "y": 180
     },
-    "facing=up": {
-      "model": "open_computers_rebooted:block/screen_2",
+    "facing=down,horizontal=first,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_first",
       "x": 270
     },
-    "facing=west": {
-      "model": "open_computers_rebooted:block/screen_2",
+    "facing=down,horizontal=first,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=first,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 270,
       "y": 270
+    },
+    "facing=down,horizontal=first,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=first,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 270
+    },
+    "facing=down,horizontal=first,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=first,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=first,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=first,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 270
+    },
+    "facing=down,horizontal=first,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=first,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=first,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=first,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 270
+    },
+    "facing=down,horizontal=first,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=last,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=last,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=last,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 270
+    },
+    "facing=down,horizontal=last,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=last,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=last,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=last,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 270
+    },
+    "facing=down,horizontal=last,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=last,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=last,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=last,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 270
+    },
+    "facing=down,horizontal=last,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=last,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=last,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=last,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 270
+    },
+    "facing=down,horizontal=last,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=middle,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=middle,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=middle,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 270
+    },
+    "facing=down,horizontal=middle,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=middle,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=middle,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=middle,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 270
+    },
+    "facing=down,horizontal=middle,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=middle,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=middle,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=middle,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 270
+    },
+    "facing=down,horizontal=middle,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=middle,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=middle,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=middle,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 270
+    },
+    "facing=down,horizontal=middle,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=single,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=single,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=single,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 270
+    },
+    "facing=down,horizontal=single,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=single,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=single,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=single,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 270
+    },
+    "facing=down,horizontal=single,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=single,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=single,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=single,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 270
+    },
+    "facing=down,horizontal=single,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 270,
+      "y": 90
+    },
+    "facing=down,horizontal=single,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 270,
+      "y": 270
+    },
+    "facing=down,horizontal=single,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 270,
+      "y": 180
+    },
+    "facing=down,horizontal=single,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 270
+    },
+    "facing=down,horizontal=single,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,horizontal=first,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 270
+    },
+    "facing=east,horizontal=first,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 270
+    },
+    "facing=east,horizontal=last,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 270
+    },
+    "facing=east,horizontal=middle,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 270
+    },
+    "facing=east,horizontal=single,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 270
+    },
+    "facing=north,horizontal=first,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 180
+    },
+    "facing=north,horizontal=first,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 180
+    },
+    "facing=north,horizontal=last,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 180
+    },
+    "facing=north,horizontal=middle,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 180
+    },
+    "facing=north,horizontal=single,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 180
+    },
+    "facing=south,horizontal=first,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_first"
+    },
+    "facing=south,horizontal=first,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_first"
+    },
+    "facing=south,horizontal=first,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_first"
+    },
+    "facing=south,horizontal=first,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_first"
+    },
+    "facing=south,horizontal=first,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_last"
+    },
+    "facing=south,horizontal=first,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_last"
+    },
+    "facing=south,horizontal=first,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_last"
+    },
+    "facing=south,horizontal=first,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_last"
+    },
+    "facing=south,horizontal=first,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_middle"
+    },
+    "facing=south,horizontal=first,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_middle"
+    },
+    "facing=south,horizontal=first,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_middle"
+    },
+    "facing=south,horizontal=first,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_middle"
+    },
+    "facing=south,horizontal=first,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_single"
+    },
+    "facing=south,horizontal=first,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_single"
+    },
+    "facing=south,horizontal=first,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_single"
+    },
+    "facing=south,horizontal=first,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_single"
+    },
+    "facing=south,horizontal=last,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_first"
+    },
+    "facing=south,horizontal=last,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_first"
+    },
+    "facing=south,horizontal=last,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_first"
+    },
+    "facing=south,horizontal=last,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_first"
+    },
+    "facing=south,horizontal=last,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_last"
+    },
+    "facing=south,horizontal=last,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_last"
+    },
+    "facing=south,horizontal=last,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_last"
+    },
+    "facing=south,horizontal=last,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_last"
+    },
+    "facing=south,horizontal=last,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_middle"
+    },
+    "facing=south,horizontal=last,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_middle"
+    },
+    "facing=south,horizontal=last,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_middle"
+    },
+    "facing=south,horizontal=last,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_middle"
+    },
+    "facing=south,horizontal=last,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_single"
+    },
+    "facing=south,horizontal=last,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_single"
+    },
+    "facing=south,horizontal=last,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_single"
+    },
+    "facing=south,horizontal=last,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_single"
+    },
+    "facing=south,horizontal=middle,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_first"
+    },
+    "facing=south,horizontal=middle,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_first"
+    },
+    "facing=south,horizontal=middle,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_first"
+    },
+    "facing=south,horizontal=middle,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_first"
+    },
+    "facing=south,horizontal=middle,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_last"
+    },
+    "facing=south,horizontal=middle,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_last"
+    },
+    "facing=south,horizontal=middle,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_last"
+    },
+    "facing=south,horizontal=middle,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_last"
+    },
+    "facing=south,horizontal=middle,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_middle"
+    },
+    "facing=south,horizontal=middle,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_middle"
+    },
+    "facing=south,horizontal=middle,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_middle"
+    },
+    "facing=south,horizontal=middle,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_middle"
+    },
+    "facing=south,horizontal=middle,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_single"
+    },
+    "facing=south,horizontal=middle,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_single"
+    },
+    "facing=south,horizontal=middle,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_single"
+    },
+    "facing=south,horizontal=middle,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_single"
+    },
+    "facing=south,horizontal=single,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_first"
+    },
+    "facing=south,horizontal=single,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_first"
+    },
+    "facing=south,horizontal=single,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_first"
+    },
+    "facing=south,horizontal=single,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_first"
+    },
+    "facing=south,horizontal=single,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_last"
+    },
+    "facing=south,horizontal=single,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_last"
+    },
+    "facing=south,horizontal=single,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_last"
+    },
+    "facing=south,horizontal=single,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_last"
+    },
+    "facing=south,horizontal=single,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_middle"
+    },
+    "facing=south,horizontal=single,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_middle"
+    },
+    "facing=south,horizontal=single,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_middle"
+    },
+    "facing=south,horizontal=single,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_middle"
+    },
+    "facing=south,horizontal=single,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_single"
+    },
+    "facing=south,horizontal=single,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_single"
+    },
+    "facing=south,horizontal=single,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_single"
+    },
+    "facing=south,horizontal=single,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_single"
+    },
+    "facing=up,horizontal=first,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=first,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 90
+    },
+    "facing=up,horizontal=first,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=first,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=first,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=first,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 90
+    },
+    "facing=up,horizontal=first,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=first,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=first,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=first,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 90
+    },
+    "facing=up,horizontal=first,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=first,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=first,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=first,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 90
+    },
+    "facing=up,horizontal=first,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=first,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=last,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=last,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 90
+    },
+    "facing=up,horizontal=last,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=last,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=last,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=last,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 90
+    },
+    "facing=up,horizontal=last,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=last,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=last,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=last,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 90
+    },
+    "facing=up,horizontal=last,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=last,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=last,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=last,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 90
+    },
+    "facing=up,horizontal=last,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=last,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=middle,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=middle,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 90
+    },
+    "facing=up,horizontal=middle,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=middle,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=middle,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=middle,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 90
+    },
+    "facing=up,horizontal=middle,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=middle,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=middle,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=middle,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 90
+    },
+    "facing=up,horizontal=middle,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=middle,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=middle,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=middle,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 90
+    },
+    "facing=up,horizontal=middle,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=middle,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=single,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=single,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 90
+    },
+    "facing=up,horizontal=single,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=single,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=single,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=single,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 90
+    },
+    "facing=up,horizontal=single,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=single,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=single,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=single,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 90
+    },
+    "facing=up,horizontal=single,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=single,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,horizontal=single,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 90,
+      "y": 90
+    },
+    "facing=up,horizontal=single,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 90
+    },
+    "facing=up,horizontal=single,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up,horizontal=single,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,horizontal=first,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_first",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_last",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 90
+    },
+    "facing=west,horizontal=first,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_first_single",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_first",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_last",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 90
+    },
+    "facing=west,horizontal=last,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_last_single",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_first",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_last",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 90
+    },
+    "facing=west,horizontal=middle,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_middle_single",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=first,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=first,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=first,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=first,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_first",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=last,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=last,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=last,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=last,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_last",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=middle,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=middle,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=middle,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=middle,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_middle",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=single,yaw=east": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=single,yaw=north": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=single,yaw=south": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 90
+    },
+    "facing=west,horizontal=single,vertical=single,yaw=west": {
+      "model": "open_computers_rebooted:block/screen_single_single",
+      "y": 90
     }
   }
 }

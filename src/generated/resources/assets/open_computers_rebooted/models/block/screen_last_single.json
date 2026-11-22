@@ -47,12 +47,12 @@
     }
   ],
   "textures": {
-    "down": "open_computers_rebooted:block/screen/b",
+    "down": "open_computers_rebooted:block/screen/bhb",
     "east": "open_computers_rebooted:block/screen/b2",
-    "north": "open_computers_rebooted:block/screen/f2",
+    "north": "open_computers_rebooted:block/screen/bht2",
     "particle": "open_computers_rebooted:block/screen/b2",
-    "south": "open_computers_rebooted:block/screen/b2",
-    "up": "open_computers_rebooted:block/screen/b",
+    "south": "open_computers_rebooted:block/screen/fhb2",
+    "up": "open_computers_rebooted:block/screen/bhb",
     "west": "open_computers_rebooted:block/screen/b2"
   }
 }

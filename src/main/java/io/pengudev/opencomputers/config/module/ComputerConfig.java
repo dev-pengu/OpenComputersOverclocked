@@ -83,6 +83,20 @@ public class ComputerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The maximum width of multi-block screens, in blocks."
+    })
+    @Configurable.Range(min = 1, max = 32)
+    public int maxScreenWidth = 8;
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum height of multi-block screens, in blocks."
+    })
+    @Configurable.Range(min = 1, max = 32)
+    public int maxScreenHeight = 6;
+
+    @Configurable
+    @Configurable.Comment({
             "The maximum size of the byte array that can be stored on EEPROMs as executable data."
     })
     @Configurable.Range(min = 0, max = Integer.MAX_VALUE)

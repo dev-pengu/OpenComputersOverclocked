@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
+import io.pengudev.opencomputers.common.block.ScreenPart;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -16,7 +17,10 @@ import net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder;
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 public final class BlockModels {
@@ -77,22 +81,130 @@ public final class BlockModels {
                 .build());
     }
 
+    /**
+     * Screens: one model per position in a multi-block screen, shared by all tiers (they're tinted). The models
+     * face south, with the top up, like the original's unrotated screens, whose textures they use; the block state
+     * turns them.
+     */
     public static void screen(DataGenContext<Block, ScreenBlock> ctx, RegistrateBlockstateProvider prov) {
-        // TODO The original used different textures for screens facing up or down, and for multi-block screens.
-        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
-            case NORTH -> "screen/f2";
-            case UP, DOWN -> "screen/b";
-            default -> "screen/b2";
-        });
+        Map<String, ModelFile> models = new HashMap<>();
+        for (ScreenPart horizontal : ScreenPart.values()) {
+            for (ScreenPart vertical : ScreenPart.values()) {
+                String name = "screen_" + horizontal.getSerializedName() + "_" + vertical.getSerializedName();
+                // Generated with the first tier's block state, referenced by the others.
+                models.put(name, GENERATED_SCREEN_MODELS.add(name) ?
+                        screenModel(prov, name, horizontal, vertical) :
+                        new ModelFile.UncheckedModelFile(prov.modLoc("block/" + name)));
+            }
+        }
+        // For the items: a single screen with its front to the north, the side items show.
+        if (GENERATED_SCREEN_MODELS.add("screen_item")) {
+            cube(prov, "screen_item", side -> "screen/" + switch (side) {
+                case NORTH -> "f2";
+                case UP, DOWN -> "b";
+                default -> "b2";
+            });
+        }
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
             Direction facing = state.getValue(ScreenBlock.FACING);
+            Direction yaw = state.getValue(ScreenBlock.YAW);
+            ModelFile model = models.get("screen_" + state.getValue(ScreenBlock.HORIZONTAL).getSerializedName() +
+                    "_" + state.getValue(ScreenBlock.VERTICAL).getSerializedName());
             ConfiguredModel.Builder<?> builder = ConfiguredModel.builder().modelFile(model);
             return switch (facing) {
-                case UP -> builder.rotationX(270).build();
-                case DOWN -> builder.rotationX(90).build();
-                default -> builder.rotationY(yRotation(facing)).build();
+                // The model's front (south) up, its top towards the yaw.
+                case UP -> builder.rotationX(90).rotationY(((int) yaw.toYRot() + 180) % 360).build();
+                // The model's front down, its top towards the yaw.
+                case DOWN -> builder.rotationX(270).rotationY((int) yaw.toYRot()).build();
+                default -> builder.rotationY((int) facing.toYRot()).build();
             };
         });
+    }
+
+    private static final Set<String> GENERATED_SCREEN_MODELS = new HashSet<>();
+
+    private static ModelFile screenModel(RegistrateBlockstateProvider prov, String name, ScreenPart horizontal,
+                                         ScreenPart vertical) {
+        return cube(prov, name, side -> "screen/" + switch (side) {
+            case SOUTH -> screenFront(horizontal, vertical);
+            case NORTH -> screenBack(horizontal, vertical);
+            case EAST, WEST -> switch (vertical) {
+                case SINGLE -> "b2";
+                case FIRST -> "bvb2";
+                case MIDDLE -> "bvm";
+                case LAST -> "bvt";
+            };
+            case UP, DOWN -> switch (horizontal) {
+                case SINGLE -> "b";
+                case FIRST -> "bht";
+                case MIDDLE -> "bhm";
+                case LAST -> "bhb";
+            };
+        });
+    }
+
+    /** The front's texture: horizontal is left (first) to right, vertical bottom (first) to top. */
+    private static String screenFront(ScreenPart horizontal, ScreenPart vertical) {
+        if (horizontal == ScreenPart.SINGLE && vertical == ScreenPart.SINGLE) {
+            return "f2";
+        }
+        if (vertical == ScreenPart.SINGLE) {
+            return switch (horizontal) {
+                case FIRST -> "fht2";
+                case LAST -> "fhb2";
+                default -> "fhm2";
+            };
+        }
+        if (horizontal == ScreenPart.SINGLE) {
+            return switch (vertical) {
+                case FIRST -> "fvb2";
+                case LAST -> "fvt";
+                default -> "fvm";
+            };
+        }
+        String row = switch (vertical) {
+            case FIRST -> "b";
+            case LAST -> "t";
+            default -> "m";
+        };
+        String column = switch (horizontal) {
+            case FIRST -> "l";
+            case LAST -> "r";
+            default -> "m";
+        };
+        return "f" + row + column + (vertical == ScreenPart.FIRST ? "2" : "");
+    }
+
+    /** The back's texture. Seen from behind, left and right are swapped. */
+    private static String screenBack(ScreenPart horizontal, ScreenPart vertical) {
+        if (horizontal == ScreenPart.SINGLE && vertical == ScreenPart.SINGLE) {
+            return "b2";
+        }
+        if (vertical == ScreenPart.SINGLE) {
+            return switch (horizontal) {
+                case FIRST -> "bhb2";
+                case LAST -> "bht2";
+                default -> "bhm2";
+            };
+        }
+        if (horizontal == ScreenPart.SINGLE) {
+            return switch (vertical) {
+                case FIRST -> "bvb2";
+                case LAST -> "bvt";
+                default -> "bvm";
+            };
+        }
+        String row = switch (vertical) {
+            case FIRST -> "b";
+            case LAST -> "t";
+            default -> "m";
+        };
+        String column = switch (horizontal) {
+            case FIRST -> "r";
+            case LAST -> "l";
+            default -> "m";
+        };
+        return "b" + row + column + (vertical == ScreenPart.FIRST ? "2" : "");
     }
 
     // ----------------------------------------------------------------------- //

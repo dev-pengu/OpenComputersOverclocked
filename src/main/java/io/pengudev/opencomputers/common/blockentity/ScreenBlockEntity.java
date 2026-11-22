@@ -1,11 +1,15 @@
 package io.pengudev.opencomputers.common.blockentity;
 
+import io.pengudev.opencomputers.api.network.Component;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.SidedEnvironment;
+import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.BlockEntityEnvironment;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
+import io.pengudev.opencomputers.common.block.ScreenFrame;
+import io.pengudev.opencomputers.common.block.ScreenMultiBlock;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
@@ -20,8 +24,12 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEnvironment, EnvironmentHost {
 
@@ -29,12 +37,14 @@ public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEn
 
     private final ScreenTextBuffer buffer;
     private final ChangeTracker changes = new ChangeTracker(this);
+    private boolean rolesApplied;
 
     public ScreenBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.SCREEN.get(), pos, state);
         int tier = state.getBlock() instanceof ScreenBlock block ? block.tier() : 0;
         buffer = new ScreenTextBuffer(this, tier);
         node = buffer.node();
+        buffer.setInputNodes(this::layoutNodes);
     }
 
     public ScreenTextBuffer buffer() {
@@ -49,16 +59,83 @@ public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEn
         return Rotation.facing(getBlockState());
     }
 
+    // ----------------------------------------------------------------------- //
+    // Multi-block screens: the origin's buffer is the screen's, the others' are unused.
+
+    /** The screen this block is part of, from the block states. */
+    public ScreenMultiBlock.Layout layout() {
+        ScreenMultiBlock.Layout layout = level == null ? null : ScreenMultiBlock.layout(level, worldPosition);
+        return layout != null ? layout :
+                new ScreenMultiBlock.Layout(worldPosition, 1, 1, ScreenFrame.of(getBlockState()));
+    }
+
+    public boolean isOrigin() {
+        return layout().isOrigin(worldPosition);
+    }
+
+    /** The block entity of the screen's origin, whose buffer the screen shows. */
+    public ScreenBlockEntity origin() {
+        BlockPos origin = layout().origin();
+        return level != null && level.getBlockEntity(origin) instanceof ScreenBlockEntity screen ? screen : this;
+    }
+
+    private List<Node> layoutNodes() {
+        List<Node> nodes = new ArrayList<>();
+        for (BlockPos pos : layout().blocks()) {
+            if (level != null && level.getBlockEntity(pos) instanceof ScreenBlockEntity screen &&
+                    screen.node() != null) {
+                nodes.add(screen.node());
+            }
+        }
+        return nodes;
+    }
+
+    /**
+     * Called on the server when the layout changed: only the origin's buffer is visible to computers, and it's
+     * told the screen's size. Other blocks' buffers are cleared.
+     */
+    public void onLayoutChanged(ScreenMultiBlock.Layout layout) {
+        rolesApplied = true;
+        if (!(buffer.node() instanceof Component component)) {
+            return;
+        }
+        if (layout.isOrigin(worldPosition)) {
+            component.setVisibility(Visibility.Network);
+            buffer.setAspectRatio(layout.width(), layout.height());
+        } else {
+            component.setVisibility(Visibility.None);
+            synchronized (buffer) {
+                buffer.setAspectRatio(1, 1);
+                buffer.setForegroundColor(0xFFFFFF, false);
+                buffer.setBackgroundColor(0x000000, false);
+                buffer.fill(0, 0, buffer.getWidth(), buffer.getHeight(), ' ');
+            }
+        }
+    }
+
+    /** Whether a keyboard is next to any block of the screen, so players can type on it. */
     public boolean hasKeyboard() {
         if (level == null) {
             return false;
         }
-        for (Direction side : Direction.values()) {
-            if (level.getBlockState(worldPosition.relative(side)).getBlock() instanceof KeyboardBlock) {
-                return true;
+        for (BlockPos pos : layout().blocks()) {
+            for (Direction side : Direction.values()) {
+                if (level.getBlockState(pos.relative(side)).getBlock() instanceof KeyboardBlock) {
+                    return true;
+                }
             }
         }
         return false;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox() {
+        ScreenMultiBlock.Layout layout = layout();
+        if (!layout.isOrigin(worldPosition) || (layout.width() == 1 && layout.height() == 1)) {
+            return super.getRenderBoundingBox();
+        }
+        BlockPos corner = layout.frame().offset(worldPosition, layout.width() - 1, layout.height() - 1);
+        return new AABB(worldPosition).minmax(new AABB(corner));
     }
 
     private boolean isKeyboard(Direction side) {
@@ -81,6 +158,9 @@ public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEn
     public void serverTick() {
         super.serverTick();
         changes.apply();
+        if (!rolesApplied && node != null && node.network() != null) {
+            onLayoutChanged(layout());
+        }
         byte[] operations = buffer.takePendingOperations();
         if (operations != null && level != null) {
             setChanged();

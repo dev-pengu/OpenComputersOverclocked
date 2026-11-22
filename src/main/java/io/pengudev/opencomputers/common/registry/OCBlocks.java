@@ -81,6 +81,7 @@ public class OCBlocks {
                 .blockstate(BlockModels::screen)
                 .item()
                 .properties(p -> p.rarity(RARITIES[tier]))
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/screen_item")))
                 .build()
                 .register();
     }

@@ -12,7 +12,7 @@ public final class ClientScreens {
     public static void openScreen(BlockPos pos) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level != null && minecraft.level.getBlockEntity(pos) instanceof ScreenBlockEntity screen) {
-            minecraft.setScreen(new ScreenGui(screen));
+            minecraft.setScreen(new ScreenGui(screen.origin()));
         }
     }
 }

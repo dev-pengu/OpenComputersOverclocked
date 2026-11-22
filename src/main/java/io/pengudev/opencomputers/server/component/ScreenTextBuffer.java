@@ -25,11 +25,13 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 
 import io.netty.buffer.Unpooled;
+import lombok.Setter;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 /**
  * The {@code screen} component: the text buffer of a screen, which graphics cards draw to.
@@ -79,6 +81,14 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     private boolean renderingEnabled = true;
 
     private @Nullable FriendlyByteBuf pending;
+
+    /**
+     * The nodes keyboards are attached to: the screen's own, or those of all blocks of a multi-block screen.
+     * -- SETTER --
+     * Sets the nodes keyboards are attached to, for multi-block screens.
+     */
+    @Setter
+    private Supplier<Iterable<Node>> inputNodes = () -> node() == null ? List.of() : List.of(node());
 
     private Map<String, String> deviceInfo;
 
@@ -390,9 +400,10 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     public Object[] getKeyboards(Context context, Arguments args) {
         context.pause(0.25);
         List<String> keyboards = new ArrayList<>();
-        if (node() != null) {
-            for (Node neighbor : node().neighbors()) {
-                if (neighbor.host() instanceof io.pengudev.opencomputers.api.internal.Keyboard) {
+        for (Node input : inputNodes.get()) {
+            for (Node neighbor : input.neighbors()) {
+                if (neighbor.host() instanceof io.pengudev.opencomputers.api.internal.Keyboard &&
+                        !keyboards.contains(neighbor.address())) {
                     keyboards.add(neighbor.address());
                 }
             }
@@ -604,8 +615,8 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     }
 
     private void sendToKeyboards(String name, Object... values) {
-        if (node() != null) {
-            node().sendToNeighbors(name, values);
+        for (Node input : inputNodes.get()) {
+            input.sendToNeighbors(name, values);
         }
     }
 
