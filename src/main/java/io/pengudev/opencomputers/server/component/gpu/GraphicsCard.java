@@ -243,14 +243,8 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         return new Object[] { buffer.id() };
     }
 
-    /** Tells the screen the buffer is gone, and falls back to the screen if it was the active one. */
+    /** Falls back to the screen if the removed buffer was the active one. */
     private void onBufferRamDestroy(int id) {
-        if (id != VideoRam.RESERVED_SCREEN_INDEX && screenInstance instanceof VideoRamRasterizer screen &&
-                node() != null && node().address() != null) {
-            synchronized (screen) {
-                screen.removeBuffer(node().address(), id);
-            }
-        }
         if (id == bufferIndex) {
             bufferIndex = VideoRam.RESERVED_SCREEN_INDEX;
         }
@@ -363,9 +357,6 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         return buffer(VideoRam.RESERVED_SCREEN_INDEX, s -> {
             if (reset) {
                 resetScreen(s);
-                if (s instanceof VideoRamRasterizer rasterizer) {
-                    rasterizer.removeAllBuffers();
-                }
             } else {
                 // To discourage outputting "in realtime" to multiple screens using one GPU.
                 context.pause(0);

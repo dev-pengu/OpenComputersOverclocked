@@ -128,8 +128,7 @@ public final class GpuTextBuffer implements TextBufferProxy {
         } else if (src instanceof GpuTextBuffer ram) {
             if (dst.data().rawCopy(dstX + 1, dstY + 1, width, height, ram.data, srcX + 1, srcY + 1) &&
                     dst instanceof VideoRamRasterizer screen) {
-                screen.addBuffer(ram);
-                screen.onBufferBitBlt(dstX + 1, dstY + 1, width, height, ram, srcX + 1, srcY + 1);
+                screen.onVideoRamCopied(dstX, dstY, width, height);
             }
         } else {
             throw new UnsupportedOperationException("Source buffer does not support bitblt operations to a screen");

@@ -14,7 +14,6 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.SaveHandler;
-import io.pengudev.opencomputers.server.component.gpu.GpuTextBuffer;
 import io.pengudev.opencomputers.server.component.gpu.TextBufferProxy;
 import io.pengudev.opencomputers.server.component.gpu.VideoRamRasterizer;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
@@ -359,29 +358,8 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     // Video memory: clients get the result of copies, not the buffers themselves.
 
     @Override
-    public boolean addBuffer(GpuTextBuffer buffer) {
-        return false;
-    }
-
-    @Override
-    public boolean removeBuffer(String owner, int id) {
-        return false;
-    }
-
-    @Override
-    public int removeAllBuffers() {
-        return 0;
-    }
-
-    @Override
-    public boolean loadBuffer(String owner, int id, CompoundTag nbt) {
-        return false;
-    }
-
-    @Override
-    public synchronized void onBufferBitBlt(int col, int row, int w, int h, GpuTextBuffer buffer, int fromCol,
-                                            int fromRow) {
-        recordRegion(col - 1, row - 1, w, h);
+    public synchronized void onVideoRamCopied(int col, int row, int w, int h) {
+        recordRegion(col, row, w, h);
     }
 
     // ----------------------------------------------------------------------- //
