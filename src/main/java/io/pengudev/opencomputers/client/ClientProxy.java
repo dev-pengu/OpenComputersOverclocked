@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.client;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
 import io.pengudev.opencomputers.common.CommonProxy;
+import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
@@ -19,8 +20,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 public class ClientProxy extends CommonProxy {
 
-    private static final int CABLE_COLOR = 0xABABAB;
-
     public ClientProxy() {
         super();
         MinecraftForge.EVENT_BUS.register(ClientEvents.class);
@@ -32,17 +31,27 @@ public class ClientProxy extends CommonProxy {
         GlyphAtlas.preload();
     }
 
-    /** Cases and screens are tinted by tier, cables light gray, like in the original. */
+    /** Cases and screens are tinted by tier, cables by their color, like in the original. */
     @SubscribeEvent
     public void registerBlockColors(RegisterColorHandlersEvent.Block e) {
-        e.register((state, level, pos, tintIndex) -> tintIndex == 0 ? color(state.getBlock()) : -1,
-                blocksWithColor());
+        e.register((state, level, pos, tintIndex) -> {
+            if (tintIndex != 0) {
+                return -1;
+            }
+            return state.hasProperty(CableBlock.COLOR) ? CableBlock.tint(state.getValue(CableBlock.COLOR)) :
+                    color(state.getBlock());
+        }, blocksWithColor());
     }
 
     @SubscribeEvent
     public void registerItemColors(RegisterColorHandlersEvent.Item e) {
-        e.register((stack, tintIndex) -> tintIndex == 0 && stack.getItem() instanceof BlockItem item ?
-                color(item.getBlock()) : -1, blocksWithColor());
+        e.register((stack, tintIndex) -> {
+            if (tintIndex != 0 || !(stack.getItem() instanceof BlockItem item)) {
+                return -1;
+            }
+            return item.getBlock() instanceof CableBlock ? CableBlock.tint(CableBlock.color(stack)) :
+                    color(item.getBlock());
+        }, blocksWithColor());
     }
 
     private static Block[] blocksWithColor() {
@@ -58,7 +67,7 @@ public class ClientProxy extends CommonProxy {
         if (block instanceof ScreenBlock screen) {
             return CaseBlock.tierColor(screen.tier());
         }
-        return CABLE_COLOR;
+        return -1;
     }
 
     /** Item properties that item models use to pick textures. */

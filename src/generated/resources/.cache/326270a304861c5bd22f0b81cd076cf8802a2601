@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-22T14:24:55.107649	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-22T15:13:06.421594	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
 ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blockstates/case_0.json
 80ac0e73d0d75be815fc4621522d6081ee20aa01 assets/open_computers_rebooted/blockstates/case_1.json
@@ -144,7 +144,7 @@ c2ec1a506583789545f0b22796af46a69d3a33dc assets/open_computers_rebooted/models/i
 abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/item/world_sensor_card.json
 56dfafcc0a9a0e58a1df23da4f89f7d6b9928f8f assets/open_computers_rebooted/models/item/wrench.json
 dab8ad13f9475d6b8d720e01cf966bb83d5e6e5b data/minecraft/tags/blocks/mineable/pickaxe.json
-df79aa40b07e03b9d11d6cd882dcc1e784e2a3cf data/open_computers_rebooted/loot_tables/blocks/cable.json
+ee3b127cf4202239e925c86c83c9fadea8d79465 data/open_computers_rebooted/loot_tables/blocks/cable.json
 980b8156f8f24842926f233cd7a968fbf93fd52a data/open_computers_rebooted/loot_tables/blocks/case_0.json
 eb05ad5a2bf4b164c4b13be0fd062c84db7a928a data/open_computers_rebooted/loot_tables/blocks/case_1.json
 b7bb14dc5449708d1e764b4c0e18a7fddc9c64f3 data/open_computers_rebooted/loot_tables/blocks/case_2.json

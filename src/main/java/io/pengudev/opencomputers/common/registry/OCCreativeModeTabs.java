@@ -40,6 +40,10 @@ public class OCCreativeModeTabs {
                 Item item = entry.get().asItem();
                 if (item == Items.AIR)
                     continue;
+                if (entry.get() instanceof CreativeTabVariants variants) {
+                    variants.creativeTabStacks().forEach(output::accept);
+                    continue;
+                }
                 output.accept(item);
             }
             for (var entry : registrate.getAll(Registries.ITEM)) {

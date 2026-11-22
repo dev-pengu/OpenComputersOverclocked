@@ -5,12 +5,19 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
+import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
 
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
 
@@ -34,7 +41,14 @@ public class OCBlocks {
             .lang("Cable")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::cable)
-            .simpleItem()
+            // Broken cables keep their color.
+            .loot((loot, block) -> loot.add(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .add(LootItem.lootTableItem(block)
+                            .apply(CopyBlockState.copyState(block).copy(CableBlock.COLOR)))
+                    .when(ExplosionCondition.survivesExplosion()))))
+            .item(CableItem::new)
+            .build()
             .register();
 
     public static final BlockEntry<DiskDriveBlock> DISK_DRIVE = OCRegistration.REGISTRATE
