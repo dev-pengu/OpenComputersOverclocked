@@ -14,6 +14,7 @@ public final class ItemDrivers {
         drivers.add(DriverEEPROM.INSTANCE);
         drivers.add(DriverFileSystem.INSTANCE);
         drivers.add(DriverGraphicsCard.INSTANCE);
+        drivers.add(DriverInternetCard.INSTANCE);
         drivers.add(DriverLinkedCard.INSTANCE);
         drivers.add(DriverMemory.INSTANCE);
         drivers.add(DriverNetworkCard.INSTANCE);
@@ -25,6 +26,7 @@ public final class ItemDrivers {
         drivers.add(DriverEEPROM.PROVIDER);
         drivers.add(DriverFileSystem.PROVIDER);
         drivers.add(DriverGraphicsCard.PROVIDER);
+        drivers.add(DriverInternetCard.PROVIDER);
         drivers.add(DriverLinkedCard.PROVIDER);
         drivers.add(DriverMemory.PROVIDER);
         drivers.add(DriverNetworkCard.PROVIDER);

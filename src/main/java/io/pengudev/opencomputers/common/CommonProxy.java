@@ -10,12 +10,14 @@ import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
+import io.pengudev.opencomputers.server.internet.InternetFilter;
 import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.machine.MachineExecutor;
 import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -43,6 +45,8 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
+        MinecraftForge.EVENT_BUS.addListener(
+                (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             // Hard drives and external state save in the background; make sure everything is on disk before the server

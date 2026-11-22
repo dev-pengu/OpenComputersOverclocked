@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
 import io.pengudev.opencomputers.config.module.GraphicsCardConfig;
+import io.pengudev.opencomputers.config.module.InternetConfig;
 import io.pengudev.opencomputers.config.module.LuaConfig;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
@@ -32,7 +33,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class ServerSideExtension implements BeforeEachCallback, InvocationInterceptor {
 
     private static final Class<?>[] CONFIG_MODULES = { PowerConfig.class, NetworkConfig.class, FileSystemConfig.class,
-            ComputerConfig.class, LuaConfig.class, GraphicsCardConfig.class };
+            ComputerConfig.class, LuaConfig.class, GraphicsCardConfig.class, InternetConfig.class };
 
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {
