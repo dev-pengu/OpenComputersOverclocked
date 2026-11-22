@@ -6,7 +6,11 @@ import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
+import io.pengudev.opencomputers.server.machine.Callbacks;
+import io.pengudev.opencomputers.server.network.WirelessNetwork;
 
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -26,6 +30,10 @@ public class CommonProxy {
         OCBlockEntities.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
+
+        MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
+        // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> Callbacks.clear());
     }
 
     @SubscribeEvent

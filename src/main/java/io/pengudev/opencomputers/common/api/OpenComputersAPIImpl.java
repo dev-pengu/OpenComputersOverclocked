@@ -3,9 +3,10 @@ package io.pengudev.opencomputers.common.api;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.OpenComputersAPI;
 import io.pengudev.opencomputers.api.internal.OpenComputersAPIHolder;
-
 import io.pengudev.opencomputers.api.module.*;
 import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+
 import net.minecraftforge.fml.ModList;
 
 import java.util.Map;
@@ -15,7 +16,10 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     private OpenComputersAPIImpl() {}
 
-    /** Installs the API so addons can reach it through {@link OpenComputersAPI#get()}. Call once, from the mod constructor. */
+    /**
+     * Installs the API so addons can reach it through {@link OpenComputersAPI#get()}. Call once, from the mod
+     * constructor.
+     */
     public static void install() {
         OpenComputersAPIHolder.install(new OpenComputersAPIImpl());
     }
@@ -69,6 +73,6 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     @Override
     public NetworkAPI network() {
-        return null;
+        return NetworkAPIImpl.INSTANCE;
     }
 }

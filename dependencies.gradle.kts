@@ -49,4 +49,17 @@ dependencies {
     "modCleanLocalRuntime"(forge.emi)
 
     "testImplementation"("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+
+    // Unit tests (JUnit 5), run with `gradlew test`. Game tests share the source set but run via gameTestServer.
+    "testImplementation"(platform(libs.junit.bom))
+    "testImplementation"(libs.junit.jupiter)
+    "testRuntimeOnly"(libs.junit.platform.launcher)
+}
+
+tasks.named<Test>("test") {
+    useJUnitPlatform()
+    // Minecraft's logging writes a logs/ folder into the working directory; keep it out of the project root.
+    val testRunDir = layout.buildDirectory.dir("test-run").get().asFile
+    workingDir = testRunDir
+    doFirst { testRunDir.mkdirs() }
 }
