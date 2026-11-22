@@ -20,6 +20,36 @@ public class PowerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The number of ticks between applying passive energy costs, such as the one of running computers. Costs",
+            "are scaled accordingly, so this only trades accuracy for performance."
+    })
+    @Configurable.DecimalRange(min = 1, max = 200)
+    public double tickFrequency = 10;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy a computer can store, so it can be started without a capacitor."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double computerBuffer = 500;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy a computer consumes per tick while running."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double computerCost = 0.5;
+
+    @Configurable
+    @Configurable.Comment({
+            "The factor applied to the energy cost of computers while they are sleeping (waiting for a signal or a",
+            "timeout)."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double sleepCostFactor = 0.1;
+
+    @Configurable
+    @Configurable.Comment({
             "Energy it takes to read one kilobyte from a file system. Applied per byte internally; specified per",
             "kilobyte to be more intuitive."
     })

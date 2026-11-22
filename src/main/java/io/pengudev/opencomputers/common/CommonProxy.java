@@ -6,7 +6,10 @@ import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
+import io.pengudev.opencomputers.server.SaveHandler;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
+import io.pengudev.opencomputers.server.machine.MachineExecutor;
 import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 
@@ -33,10 +36,13 @@ public class CommonProxy {
         OCRegistration.REGISTRATE.registerRegistrate();
 
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
+        MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
+        MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
-            // Hard drives save in the background; make sure everything is on disk before the server is gone.
+            // Hard drives and external state save in the background; make sure everything is on disk before the server is gone.
             BufferedFileSystem.awaitPendingSaves();
+            SaveHandler.INSTANCE.awaitPendingSaves();
             Callbacks.clear();
         });
     }
@@ -45,6 +51,7 @@ public class CommonProxy {
     public void loadComplete(FMLLoadCompleteEvent e) {
         // Like the original locking its driver registry in postInit: no registration after loading is done.
         OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
+        DriverRegistry.INSTANCE.lock();
         e.enqueueWork(() -> {
             if (Constants.Integrations.isModLoaded(Constants.Integrations.TOP)) {
                 OpenComputers.log().info("TheOneProbe found. Enabling integration...");

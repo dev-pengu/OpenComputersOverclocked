@@ -5,7 +5,9 @@ import io.pengudev.opencomputers.api.OpenComputersAPI;
 import io.pengudev.opencomputers.api.internal.OpenComputersAPIHolder;
 import io.pengudev.opencomputers.api.module.*;
 import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.fs.FileSystemAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraftforge.fml.ModList;
@@ -44,7 +46,7 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     @Override
     public DriverAPI driver() {
-        return null;
+        return DriverRegistry.INSTANCE;
     }
 
     @Override
@@ -59,7 +61,7 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     @Override
     public MachineAPI machine() {
-        return null;
+        return MachineAPIImpl.INSTANCE;
     }
 
     @Override

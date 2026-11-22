@@ -8,9 +8,11 @@ import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
 import io.pengudev.opencomputers.api.network.FilteredEnvironment;
 import io.pengudev.opencomputers.api.network.ManagedPeripheral;
+import io.pengudev.opencomputers.server.driver.CompoundBlockEnvironment;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -38,10 +40,34 @@ public final class Callbacks {
 
     /** All callbacks of the specified host, keyed by the name they are exposed under. */
     public static Map<String, CallbackHandle> of(Object host) {
+        if (host instanceof CompoundBlockEnvironment compound) {
+            return analyze(compound.environments());
+        }
         if (host instanceof ManagedPeripheral || host instanceof FilteredEnvironment) {
             return analyze(List.of(host));
         }
         return CACHE.computeIfAbsent(host.getClass(), c -> analyze(List.of(host)));
+    }
+
+    /**
+     * The object a callback of the host has to be invoked on. That's the host itself, except for compound block
+     * environments, where it's the wrapped environment declaring the method. Null if there is none.
+     */
+    public static @Nullable Object targetFor(Object host, CallbackHandle callback) {
+        if (!(host instanceof CompoundBlockEnvironment compound)) {
+            return host;
+        }
+        for (Object environment : compound.environments()) {
+            if (callback instanceof ComponentCallback component &&
+                    component.method().getDeclaringClass().isInstance(environment)) {
+                return environment;
+            }
+            if (callback instanceof PeripheralCallback peripheral && environment instanceof ManagedPeripheral managed &&
+                    managed.methods() != null && List.of(managed.methods()).contains(peripheral.name)) {
+                return environment;
+            }
+        }
+        return null;
     }
 
     /**

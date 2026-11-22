@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.api.network.Component;
 import io.pengudev.opencomputers.api.network.Environment;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.machine.ArgumentsImpl;
 import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.machine.Callbacks.CallbackHandle;
@@ -139,15 +140,15 @@ public class ComponentImpl extends NodeImpl implements Component {
         return callback == null ? null : callback.annotation();
     }
 
-    // TODO Convert results through the driver registry's converters once that exists (the original did
-    // `Registry.convert(...)` here), and resolve the environment per method for compound block drivers.
+    /** Invokes the method, converting its results with the driver registry's converters. */
     @Override
     public Object[] invoke(String method, Context context, Object... arguments) throws Exception {
         CallbackHandle callback = callbacks().get(method);
-        if (callback == null) {
+        Object target = callback == null ? null : Callbacks.targetFor(host(), callback);
+        if (target == null) {
             throw new NoSuchMethodException(method);
         }
-        return callback.apply(host(), context, new ArgumentsImpl(arguments));
+        return DriverRegistry.INSTANCE.convert(callback.apply(target, context, new ArgumentsImpl(arguments)));
     }
 
     // ----------------------------------------------------------------------- //

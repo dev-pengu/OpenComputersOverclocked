@@ -48,13 +48,13 @@ public interface Machine extends ManagedEnvironment, Context {
   /**
    * Gets the amount of energy this machine consumes per tick when it is running
    */
-  long getCostPerTick();
+  double getCostPerTick();
 
   /**
    * Sets the amount of energy this machine consumes per tick when it is running
    * @param value the energy consumed per tick by the machine
    */
-  void setCostPerTick(long value);
+  void setCostPerTick(double value);
 
   /**
    * The address of the file system that holds the machine's temporary files (tmpfs). This may

@@ -29,6 +29,14 @@ public class FileSystemConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The size of the /tmp file system that each computer gets for free, in kilobytes. If set to zero, no tmp",
+            "file system is created."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int tmpSize = 64;
+
+    @Configurable
+    @Configurable.Comment({
             "The maximum number of file handles any single computer may have open at a time. This is per file system,",
             "and only enforced by the file system component."
     })
