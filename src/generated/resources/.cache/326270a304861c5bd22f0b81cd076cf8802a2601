@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-22T15:13:06.421594	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-22T15:39:29.064134	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
 ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blockstates/case_0.json
 80ac0e73d0d75be815fc4621522d6081ee20aa01 assets/open_computers_rebooted/blockstates/case_1.json
@@ -9,8 +9,8 @@ e5b55271238f8310e62ba9c7be1be21a558d635f assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_0.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_1.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
-f5b6825548593fcfbd49f70b2fb252eb500271f6 assets/open_computers_rebooted/lang/en_ud.json
-129dcd40f0ff1885faedfd34fa456269f2400d56 assets/open_computers_rebooted/lang/en_us.json
+f511f7b80d50f919ff827f519786b758538670c8 assets/open_computers_rebooted/lang/en_ud.json
+2ee49f2c178ee72d97d4890efeccd3286d0e1adc assets/open_computers_rebooted/lang/en_us.json
 9e03f3672816cd8b1d036b5fb9501e91cec12feb assets/open_computers_rebooted/models/block/cable.json
 585c97b7d4c37152e3688d2a3bfaa0a967ba1f6a assets/open_computers_rebooted/models/block/cable_arm.json
 c95bb5bd97d02bfc4f95232e0084ebc926ea1d47 assets/open_computers_rebooted/models/block/cable_core.json

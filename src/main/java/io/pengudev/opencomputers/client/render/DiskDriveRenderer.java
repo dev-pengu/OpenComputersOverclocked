@@ -37,10 +37,8 @@ public class DiskDriveRenderer implements BlockEntityRenderer<DiskDriveBlockEnti
             pose.pushPose();
             pose.translate(0.5, 0.5, 0.5);
             pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-            // Lying flat in the slot, a bit above the middle, poking out of the front, like in the original.
             pose.translate(0, 3.5 / 16, 9 / 16.0);
             pose.mulPose(Axis.XP.rotationDegrees(-90));
-            // Lit like the block in front of the drive, since the drive itself is solid.
             int diskLight = LevelRenderer.getLightColor(drive.getLevel(), drive.getBlockPos().relative(facing));
             itemRenderer.renderStatic(disk, ItemDisplayContext.FIXED, diskLight, overlay, pose, buffers,
                     drive.getLevel(), (int) drive.getBlockPos().asLong());

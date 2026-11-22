@@ -1,0 +1,125 @@
+package io.pengudev.opencomputers.common.item;
+
+import io.pengudev.opencomputers.Constants;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public final class ItemDescriptions {
+
+    private static final Map<String, String> ENGLISH = new LinkedHashMap<>();
+
+    static {
+        // Crafting materials.
+        add("Adds numbers so you don't have to. It might be better this way.", "alu");
+        add("As the name indicates, this is the basic building block for all expansion cards.", "card_base");
+        add("Now we're getting somewhere. Can be etched to obtain a printed circuit board.", "circuit_board");
+        add("This is the unit that... controls... stuff. You need it to build a CPU. So yeah, totally important.",
+                "control_unit");
+        add("Primitive medium that can be used to build persistent storage devices.", "disk");
+        add("Congratulations, you win one (1) interweb. You can connect to it using an Internet Card. Beware: " +
+                "don't feed the trolls.", "interweb");
+        add("The chip formerly known as Integrated Circuit. I have no idea why this works with redstone, but it " +
+                "does.", "microchip_0", "microchip_1", "microchip_2");
+        add("The basic building block for expansion cards and memory and such.", "printed_circuit_board");
+        add("Can be hardened in any furnace compatible oven.", "raw_circuit_board");
+        add("A basic element in most other computer parts. It's a bit twisted, but it does the job.", "transistor");
+
+        // Tools.
+        add("Used to display information about blocks, such as their §faddress§7 and §fcomponent name§7.\n" +
+                "Also displays the error that caused a computer to crash if it did not shut down normally.",
+                "analyzer");
+        add("Can be used to output debug information on OC's internal network grid. Only use if so instructed by " +
+                "a dev.", "debugger");
+        add("A hybrid of Screwdriver and Wrench, this tool is easy to learn, but hard to master.", "wrench");
+
+        // Processors and memory.
+        add("An essential component of all computers. The clock rate is a bit unreliable, but what do you expect " +
+                "when it runs on a pocket sundial?", "cpu0", "cpu1", "cpu2");
+        add("This is a CPU with an integrated GPU (or IGP), when you just need that extra card slot.",
+                "apu0", "apu1", "apu2");
+        add("This expansion allows servers to communicate with more components at the same time, similar to how " +
+                "CPUs do.", "component_bus_0", "component_bus_1", "component_bus_2", "component_bus_3");
+        add("Required to get computers to run. The more you have, the more complex the programs you can run.",
+                "memory_0", "memory_1", "memory_2", "memory_3", "memory_4", "memory_5");
+        add("Small, programmable storage that contains the BIOS computers use to boot.", "eeprom");
+
+        // Cards.
+        add("Provides a couple of advanced algorithms such as hashing and deflate/inflate.", "data_card_0");
+        add("Provides a couple of advanced algorithms such as hashing, AES encryption and deflate/inflate.",
+                "data_card_1");
+        add("Provides a couple of advanced algorithms such as hashing, AES encryption, elliptic curve " +
+                "cryptography and deflate/inflate.", "data_card_2");
+        add("Creative mode item, allows manipulating the world to make testing easier. Use at your own peril.",
+                "debug_card");
+        add("Used to change what's displayed on screens.", "graphics_card_0", "graphics_card_1", "graphics_card_2");
+        add("This card allows making HTTP requests and using real TCP sockets.", "internet_card");
+        add("These are crafted in pairs, and can only communicate with their partner card. However, they can " +
+                "communicate across any distance, and even across dimensions. The energy required to send a " +
+                "message is fairly high, though.", "linked_card");
+        add("Allows distant computers connected by other blocks (such as cable) to communicate by sending " +
+                "messages to each other.", "network_card");
+        add("Allows reading and emitting redstone signals around the computer or robot.",
+                "redstone_card_0", "redstone_card_1");
+        add("Allows wireless sending of network messages in addition to normal ones. You can adjust the " +
+                "§fsignal strength§7 to control how far messages are sent. Higher signal strength results in " +
+                "higher energy consumption.", "wireless_network_card_0", "wireless_network_card_1");
+        add("Allows reading out information about the world, such as its gravity and whether it has a " +
+                "breathable atmosphere. Use results at own risk. The manufacturer takes no responsibility for " +
+                "bodily or material harm caused by decisions made upon the cards' outputs. We have lawyers. And " +
+                "money. Don't even try.", "world_sensor_card");
+
+        // Cases, servers and devices.
+        add("This casing is used to build Drones in the assembler. It has room for a small amount of components " +
+                "and provides endstone-powered levitation.", "drone_case_0", "drone_case_1", "drone_case_2");
+        add("Base component for building microcontrollers. Place it into an assembler to add further components " +
+                "and assemble a microcontroller.",
+                "microcontroller_case_0", "microcontroller_case_1", "microcontroller_case_3");
+        add("Basic case for tablets. Place it into the assembler to add in components and create a tablet " +
+                "computer.", "tablet_case_0", "tablet_case_1", "tablet_case_3");
+        add("This is a server, there are many like it, but this one can be upgraded with components much like a " +
+                "computer case can be. It can be run by inserting it into a server rack.",
+                "server_0", "server_1", "server_2", "server_3");
+        add("Provides the same functionality as a normal disk drive, but must be installed in a rack.",
+                "disk_drive_mountable");
+        add("A tablet computer, for fresh Lua on the go. Can be forced to shut down by sneak-activating it.",
+                "tablet");
+        add("Allows controlling a server remotely, as long as you are in range of it. Acts like a portable screen " +
+                "and keyboard. Shift-right-click a server in a server rack to bind the terminal to it.", "terminal");
+        add("Backend to which Remote Terminals can be connected to provide remote control. Houses a virtual " +
+                "screen and keyboard.", "terminal_server");
+        add("Control unit and a bunch of nanomachines for ingestion, if you dare.", "nanomachines");
+
+        // Printing.
+        add("Used to refill ink in 3D printers. For mysterious reasons it does not have to remain in the printer.",
+                "ink_cartridge");
+        add("This ink cartridge has been sucked dry. Refill it using dyes. Or throw it away. See if I care.",
+                "ink_cartridge_empty");
+
+        // Blocks.
+        add("The Computer Case is the basic building block for computers and houses the computer's §fextension " +
+                "cards§7, §fRAM§7 and §fhard disks§7.", "case_0", "case_1", "case_2", "case_3");
+        add("Display text, controlled by a Graphics Card in a Case.", "screen_0", "screen_1", "screen_2");
+        add("A cheap way of connecting blocks.", "cable");
+        add("Allows reading and writing floppies. Can be installed in robots to allow inserting floppies later on.",
+                "disk_drive");
+        add("Can be attached to screens to allow typing on them.", "keyboard");
+    }
+
+    private ItemDescriptions() {}
+
+    private static void add(String english, String... names) {
+        for (String name : names) {
+            ENGLISH.put(key(name), english);
+        }
+    }
+
+    public static String key(String name) {
+        return "tooltip." + Constants.MOD_ID + ".description." + name;
+    }
+
+    public static Map<String, String> english() {
+        return Collections.unmodifiableMap(ENGLISH);
+    }
+}

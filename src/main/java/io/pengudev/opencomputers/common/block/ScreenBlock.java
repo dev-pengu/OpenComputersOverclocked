@@ -43,10 +43,16 @@ import org.jetbrains.annotations.Nullable;
 public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
-    /** For screens facing up or down: where the top of their text points. Always north for other screens. */
+
+    /**
+     * For screens facing up or down: where the top of their text points. Always north for other
+     * screens.
+     */
     public static final DirectionProperty YAW = DirectionProperty.create("yaw", Direction.Plane.HORIZONTAL);
+
     /** Where the block is in its multi-block screen, see {@link ScreenMultiBlock}. */
     public static final EnumProperty<ScreenPart> HORIZONTAL = EnumProperty.create("horizontal", ScreenPart.class);
+
     public static final EnumProperty<ScreenPart> VERTICAL = EnumProperty.create("vertical", ScreenPart.class);
 
     private final int tier;
@@ -54,11 +60,13 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
     public ScreenBlock(Properties properties, int tier) {
         super(properties);
         this.tier = tier;
-        registerDefaultState(stateDefinition.any()
-                .setValue(FACING, Direction.NORTH)
-                .setValue(YAW, Direction.NORTH)
-                .setValue(HORIZONTAL, ScreenPart.SINGLE)
-                .setValue(VERTICAL, ScreenPart.SINGLE));
+        registerDefaultState(
+                stateDefinition
+                        .any()
+                        .setValue(FACING, Direction.NORTH)
+                        .setValue(YAW, Direction.NORTH)
+                        .setValue(HORIZONTAL, ScreenPart.SINGLE)
+                        .setValue(VERTICAL, ScreenPart.SINGLE));
     }
 
     public int tier() {
@@ -81,8 +89,7 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         Direction facing = state.getValue(FACING);
-        return facing.getAxis().isVertical() ?
-                state.setValue(YAW, rotation.rotate(state.getValue(YAW))) :
+        return facing.getAxis().isVertical() ? state.setValue(YAW, rotation.rotate(state.getValue(YAW))) :
                 state.setValue(FACING, rotation.rotate(facing));
     }
 
@@ -90,7 +97,8 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
     // Multi-block screens: rebuilt on the server when screens are placed or removed.
 
     @Override
-    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+    public void onPlace(
+                        BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, level, pos, oldState, isMoving);
         // Layout changes change the state too; only new screens matter.
         if (!level.isClientSide() && !oldState.is(this)) {
@@ -99,13 +107,18 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+    public void onRemove(
+                         BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         boolean removed = !state.is(newState.getBlock());
         super.onRemove(state, level, pos, newState, isMoving);
         if (removed && !level.isClientSide()) {
             ScreenFrame frame = ScreenFrame.of(state);
-            for (BlockPos neighbor : new BlockPos[] { frame.offset(pos, -1, 0), frame.offset(pos, 1, 0),
-                    frame.offset(pos, 0, -1), frame.offset(pos, 0, 1) }) {
+            for (BlockPos neighbor : new BlockPos[] {
+                    frame.offset(pos, -1, 0),
+                    frame.offset(pos, 1, 0),
+                    frame.offset(pos, 0, -1),
+                    frame.offset(pos, 0, 1)
+            }) {
                 if (level.getBlockState(neighbor).getBlock() == this) {
                     rebuild(level, neighbor);
                 }
@@ -144,22 +157,27 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
     }
 
     @Override
-    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state,
+    public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(
+                                                                            Level level, BlockState state,
                                                                             BlockEntityType<T> type) {
-        return level.isClientSide() ? null : createTickerHelper(type, OCBlockEntities.SCREEN.get(),
+        return level.isClientSide() ? null : createTickerHelper(
+                type,
+                OCBlockEntities.SCREEN.get(),
                 (l, pos, s, blockEntity) -> blockEntity.serverTick());
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
+    public InteractionResult use(
+                                 BlockState state,
+                                 Level level,
+                                 BlockPos pos,
+                                 Player player,
+                                 InteractionHand hand,
                                  BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof ScreenBlockEntity screen)) {
             return InteractionResult.PASS;
         }
         ScreenBlockEntity origin = screen.origin();
-        // Like the original: with a keyboard, using the screen opens it (or using it while sneaking, if the touch
-        // mode is inverted); otherwise screens of tier 2 and up are touched. Tier 1 screens, which can't be
-        // touched, open without a keyboard too, to look at them.
         boolean sneaking = player.isShiftKeyDown();
         boolean opens = screen.hasKeyboard() ? sneaking == origin.buffer().isTouchModeInverted() :
                 tier == 0 && !sneaking;
@@ -178,21 +196,33 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
         return InteractionResult.PASS;
     }
 
-    /** Sends a touch at the point of the screen's face that was hit, if that's on its text. On the client. */
+    /**
+     * Sends a touch at the point of the screen's face that was hit, if that's on its text. On the
+     * client.
+     */
     private static void touch(ScreenBlockEntity screen, BlockHitResult hit) {
         double[] position = touchPosition(screen, hit.getLocation());
         if (position != null) {
-            NetworkService.sendToServer(ScreenInputPacket.mouse(screen.layout().origin(),
-                    ScreenInputPacket.Type.MOUSE_DOWN, position[0], position[1], 0));
+            NetworkService.sendToServer(
+                    ScreenInputPacket.mouse(
+                            screen.layout().origin(),
+                            ScreenInputPacket.Type.MOUSE_DOWN,
+                            position[0],
+                            position[1],
+                            0));
         }
     }
 
-    /** The position in the buffer, in characters, of a point on the screen's face, or null if not on its text. */
+    /**
+     * The position in the buffer, in characters, of a point on the screen's face, or null if not on
+     * its text.
+     */
     private static double @Nullable [] touchPosition(ScreenBlockEntity screen, Vec3 point) {
         ScreenMultiBlock.Layout layout = screen.layout();
         ScreenTextBuffer buffer = screen.origin().buffer();
         ScreenFrame frame = layout.frame();
-        // The point relative to the origin's center, in the screen's frame: x from the left, y from the bottom.
+        // The point relative to the origin's center, in the screen's frame: x from the left, y from the
+        // bottom.
         BlockPos originPos = layout.origin();
         double dx = point.x - (originPos.getX() + 0.5);
         double dy = point.y - (originPos.getY() + 0.5);
@@ -200,17 +230,18 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
         double fromLeft = dot(frame.right(), dx, dy, dz) + 0.5;
         double fromTop = layout.height() - (dot(frame.up(), dx, dy, dz) + 0.5);
         synchronized (buffer) {
-            return ScreenGeometry.of(layout.width(), layout.height(), buffer.getViewportWidth(),
-                    buffer.getViewportHeight()).toBuffer(fromLeft, fromTop);
+            return ScreenGeometry.of(
+                    layout.width(),
+                    layout.height(),
+                    buffer.getViewportWidth(),
+                    buffer.getViewportHeight())
+                    .toBuffer(fromLeft, fromTop);
         }
     }
 
-    /**
-     * Arrows shot by players at the front of screens of tier 2 and up touch them, like in the original. On the
-     * server, which knows the hit and the shooter.
-     */
     @Override
-    public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+    public void onProjectileHit(
+                                Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
         super.onProjectileHit(level, state, hit, projectile);
         if (level.isClientSide() || tier == 0 || !(projectile instanceof AbstractArrow) ||
                 !(projectile.getOwner() instanceof Player player) || hit.getDirection() != state.getValue(FACING) ||
@@ -227,7 +258,6 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
         return direction.getStepX() * x + direction.getStepY() * y + direction.getStepZ() * z;
     }
 
-    /** Players and mobs walking on screens of tier 2 and up facing up signal where they are, like the original. */
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         super.stepOn(level, pos, state, entity);
@@ -245,7 +275,8 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
         }
         // Columns from the left, rows from the top, starting at one.
         if (entity instanceof Player player && ConfigModules.get(ComputerConfig.class).inputUsername) {
-            node.sendToReachable("computer.signal", "walk", x + 1, layout.height() - y, player.getName().getString());
+            node.sendToReachable(
+                    "computer.signal", "walk", x + 1, layout.height() - y, player.getName().getString());
         } else {
             node.sendToReachable("computer.signal", "walk", x + 1, layout.height() - y);
         }

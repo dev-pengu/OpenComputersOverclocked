@@ -167,7 +167,7 @@ public final class ScreenMultiBlock {
 
     /**
      * Merges the screens at the positions, all in the frame's plane, into rectangles: greedily, in the order of the
-     * positions, like the original.
+     * positions.
      */
     static List<Layout> merge(List<BlockPos> screens, ScreenFrame frame) {
         Map<BlockPos, Group> groups = new HashMap<>();

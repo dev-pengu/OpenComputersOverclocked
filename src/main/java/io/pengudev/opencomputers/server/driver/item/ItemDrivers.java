@@ -10,6 +10,7 @@ public final class ItemDrivers {
     public static void register(DriverAPI drivers) {
         drivers.add(DriverAPU.INSTANCE);
         drivers.add(DriverCPU.INSTANCE);
+        drivers.add(DriverDataCard.INSTANCE);
         drivers.add(DriverEEPROM.INSTANCE);
         drivers.add(DriverFileSystem.INSTANCE);
         drivers.add(DriverGraphicsCard.INSTANCE);
@@ -17,6 +18,7 @@ public final class ItemDrivers {
 
         drivers.add(DriverAPU.PROVIDER);
         drivers.add(DriverCPU.PROVIDER);
+        drivers.add(DriverDataCard.PROVIDER);
         drivers.add(DriverEEPROM.PROVIDER);
         drivers.add(DriverFileSystem.PROVIDER);
         drivers.add(DriverGraphicsCard.PROVIDER);

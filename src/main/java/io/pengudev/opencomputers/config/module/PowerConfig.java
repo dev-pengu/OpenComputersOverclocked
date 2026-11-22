@@ -111,4 +111,37 @@ public class PowerConfig {
     })
     @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
     public double screenCost = 0.05;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy data card operations cost: a base cost per call, plus a cost per byte of data. Trivial operations",
+            "are base64 and CRC-32; simple ones MD5 and AES; complex ones SHA-256, deflate/inflate and secure random",
+            "data; asymmetric ones ECDH and ECDSA (whose per byte cost is the complex one, since they hash the data)."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardTrivial = 0.2;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardTrivialByte = 0.005;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardSimple = 1.0;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardSimpleByte = 0.01;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardComplex = 6.0;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardComplexByte = 0.1;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double dataCardAsymmetric = 10.0;
 }

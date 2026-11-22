@@ -81,11 +81,6 @@ public final class BlockModels {
                 .build());
     }
 
-    /**
-     * Screens: one model per position in a multi-block screen, shared by all tiers (they're tinted). The models
-     * face south, with the top up, like the original's unrotated screens, whose textures they use; the block state
-     * turns them.
-     */
     public static void screen(DataGenContext<Block, ScreenBlock> ctx, RegistrateBlockstateProvider prov) {
         Map<String, ModelFile> models = new HashMap<>();
         for (ScreenPart horizontal : ScreenPart.values()) {

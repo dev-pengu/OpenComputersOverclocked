@@ -31,7 +31,6 @@ public class ClientProxy extends CommonProxy {
         GlyphAtlas.preload();
     }
 
-    /** Cases and screens are tinted by tier, cables by their color, like in the original. */
     @SubscribeEvent
     public void registerBlockColors(RegisterColorHandlersEvent.Block e) {
         e.register((state, level, pos, tintIndex) -> {

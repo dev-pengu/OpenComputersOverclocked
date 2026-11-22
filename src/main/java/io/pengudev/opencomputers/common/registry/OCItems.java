@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.item.APUItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
+import io.pengudev.opencomputers.common.item.CardItem;
 import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
@@ -120,9 +121,15 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Cards
 
-    public static final ItemEntry<Item> DATA_CARD_0 = item("data_card_0", "Data Card (Tier 1)", Rarity.COMMON);
-    public static final ItemEntry<Item> DATA_CARD_1 = item("data_card_1", "Data Card (Tier 2)", Rarity.UNCOMMON);
-    public static final ItemEntry<Item> DATA_CARD_2 = item("data_card_2", "Data Card (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<CardItem> DATA_CARD_0 = item("data_card_0",
+            p -> new CardItem(p, 0),
+            "Data Card (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<CardItem> DATA_CARD_1 = item("data_card_1",
+            p -> new CardItem(p, 1),
+            "Data Card (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<CardItem> DATA_CARD_2 = item("data_card_2",
+            p -> new CardItem(p, 2),
+            "Data Card (Tier 3)", Rarity.RARE);
     public static final ItemEntry<Item> DEBUG_CARD = item("debug_card", "Debug Card");
     public static final ItemEntry<GraphicsCardItem> GRAPHICS_CARD_0 = item("graphics_card_0",
             p -> new GraphicsCardItem(p, 0), "Graphics Card (Tier 1)", Rarity.COMMON);

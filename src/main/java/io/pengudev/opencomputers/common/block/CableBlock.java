@@ -53,7 +53,6 @@ public class CableBlock extends BaseEntityBlock implements NetworkBlock, Creativ
      */
     public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
 
-    /** The original's tints for the dye colors, by {@link DyeColor#getId()}. */
     private static final int[] TINTS = {
             0xF0F0F0, // White
             0xEB8844, // Orange

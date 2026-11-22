@@ -97,6 +97,28 @@ public class ComputerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The size of data passed to data card callbacks above which the calling computer is paused for",
+            "dataCardTimeout seconds, in bytes."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int dataCardSoftLimit = 8192;
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum size of data passed to data card callbacks, in bytes. Calls with more data fail."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int dataCardHardLimit = 1048576;
+
+    @Configurable
+    @Configurable.Comment({
+            "The time in seconds to pause a computer passing more than dataCardSoftLimit bytes to a data card."
+    })
+    @Configurable.DecimalRange(min = 0, max = 60)
+    public double dataCardTimeout = 1.0;
+
+    @Configurable
+    @Configurable.Comment({
             "The maximum size of the byte array that can be stored on EEPROMs as executable data."
     })
     @Configurable.Range(min = 0, max = Integer.MAX_VALUE)

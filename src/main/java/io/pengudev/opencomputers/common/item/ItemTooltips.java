@@ -5,12 +5,14 @@ import io.pengudev.opencomputers.util.PackedColor;
 import io.pengudev.opencomputers.util.ScreenTiers;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class ItemTooltips {
@@ -21,6 +23,7 @@ public final class ItemTooltips {
     public static final String GPU_DEPTH = key("gpu.depth");
     public static final String GPU_OPERATIONS = key("gpu.operations");
     public static final String DISK_USAGE = key("disk.usage");
+    public static final String CASE_SLOTS = key("case.slots");
     public static final String DISK_LOCKED = key("disk.locked");
     public static final String DISK_MODE_MANAGED = key("disk.mode_managed");
     public static final String DISK_MODE_UNMANAGED = key("disk.mode_unmanaged");
@@ -33,6 +36,7 @@ public final class ItemTooltips {
             new String[] { GPU_DEPTH, "Maximum color depth: %s" },
             new String[] { GPU_OPERATIONS, "Operations/tick: %s" },
             new String[] { DISK_USAGE, "Disk usage: %s/%s Byte" },
+            new String[] { CASE_SLOTS, "Slots: %s" },
             new String[] { DISK_LOCKED, "Locked by: %s" },
             new String[] { DISK_MODE_MANAGED, "Mode: Managed" },
             new String[] { DISK_MODE_UNMANAGED, "Mode: Unmanaged" });
@@ -69,6 +73,29 @@ public final class ItemTooltips {
             default -> "4/8/16/8/8";
         };
         tooltip.add(line(GPU_OPERATIONS, operations));
+    }
+
+    private static final int DESCRIPTION_WIDTH = 40;
+
+    public static List<Component> description(String key) {
+        List<Component> lines = new ArrayList<>();
+        for (String paragraph : Language.getInstance().getOrDefault(key).split("\n")) {
+            StringBuilder line = new StringBuilder();
+            for (String word : paragraph.trim().split(" ")) {
+                if (!line.isEmpty() && line.length() + 1 + word.length() > DESCRIPTION_WIDTH) {
+                    lines.add(Component.literal(line.toString()).withStyle(ChatFormatting.GRAY));
+                    line.setLength(0);
+                }
+                if (!line.isEmpty()) {
+                    line.append(' ');
+                }
+                line.append(word);
+            }
+            if (!line.isEmpty()) {
+                lines.add(Component.literal(line.toString()).withStyle(ChatFormatting.GRAY));
+            }
+        }
+        return lines;
     }
 
     public static void address(ItemStack stack, List<Component> tooltip) {

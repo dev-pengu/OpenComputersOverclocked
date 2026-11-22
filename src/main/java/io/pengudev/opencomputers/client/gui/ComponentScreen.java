@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
-/** An inventory with component slots: the original's background, slot frames and icons for empty slots. */
 public abstract class ComponentScreen<T extends ComponentMenu> extends AbstractContainerScreen<T> {
 
     private static final ResourceLocation BACKGROUND = Constants.resource("textures/gui/background.png");
