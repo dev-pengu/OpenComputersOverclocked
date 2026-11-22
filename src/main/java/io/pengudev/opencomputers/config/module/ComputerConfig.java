@@ -162,6 +162,22 @@ public class ComputerConfig {
         return cpuComponentCount[Math.max(0, Math.min(cpuComponentCount.length - 1, tier))];
     }
 
+    public enum DebugCardAccess {
+        ALLOW,
+        DENY,
+        WHITELIST
+    }
+
+    @Configurable
+    @Configurable.Comment({
+            "Enable debug card functionality. This may also be of use for custom maps, so it is enabled by default.",
+            "If you run a server where people may cheat in items but should not have op/admin-like rights, you may",
+            "want to set this to DENY. Set this to WHITELIST if you want to enable whitelisting of debug card users",
+            "(managed by the command /oc_debugWhitelist). This will *not* remove the card, it will just make all",
+            "functions it provides error out."
+    })
+    public DebugCardAccess debugCardAccess = DebugCardAccess.ALLOW;
+
     /** The call budget for the tier, clamped to the configured tiers. */
     public double callBudget(int tier) {
         return callBudgets[Math.max(0, Math.min(callBudgets.length - 1, tier))];

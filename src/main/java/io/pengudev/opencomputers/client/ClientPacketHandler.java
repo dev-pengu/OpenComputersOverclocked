@@ -15,6 +15,10 @@ import net.minecraftforge.common.MinecraftForge;
  */
 public class ClientPacketHandler {
 
+    public static void onClipboard(io.pengudev.opencomputers.common.network.packet.ClipboardPacket packet) {
+        Minecraft.getInstance().keyboardHandler.setClipboard(packet.text());
+    }
+
     /** Posts the client side access event, which plays the sound (see {@link ClientEvents}). */
     public static void onFileSystemActivity(FileSystemActivityPacket packet) {
         Level level = Minecraft.getInstance().level;

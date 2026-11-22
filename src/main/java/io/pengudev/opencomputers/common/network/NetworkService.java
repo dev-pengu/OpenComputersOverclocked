@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.network;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
@@ -82,5 +83,6 @@ public class NetworkService {
         register(TextBufferPacket.class, TextBufferPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(ScreenInputPacket.class, ScreenInputPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ComputerPowerPacket.class, ComputerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(ClipboardPacket.class, ClipboardPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

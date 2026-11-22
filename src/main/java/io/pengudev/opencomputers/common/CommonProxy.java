@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.server.SaveHandler;
+import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
@@ -45,6 +46,8 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> DebugWhitelistCommand
+                .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(
                 (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
