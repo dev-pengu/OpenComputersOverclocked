@@ -25,8 +25,8 @@ public final class ComponentNetwork implements Network {
     private final List<PowerNode> connectors = new ArrayList<>();
 
     // Running total of all connector buffers in this network, updated by PowerBuffer as well.
-    long globalBuffer;
-    long globalBufferSize;
+    double globalBuffer;
+    double globalBufferSize;
 
     /** Creates a new network holding only the specified node. */
     ComponentNetwork(NodeImpl node) {
@@ -569,20 +569,20 @@ public final class ComponentNetwork implements Network {
      *
      * @return the part of the delta that could not be applied
      */
-    synchronized long changeBuffer(long delta) {
+    synchronized double changeBuffer(double delta) {
         if (delta == 0) {
             return 0;
         }
         if (ignorePower()) {
             return delta < 0 ? 0 : delta;
         }
-        long oldBuffer = globalBuffer;
+        double oldBuffer = globalBuffer;
         globalBuffer = Math.min(Math.max(globalBuffer + delta, 0), globalBufferSize);
         if (globalBuffer == oldBuffer) {
             return delta;
         }
         if (delta < 0) {
-            long remaining = -delta;
+            double remaining = -delta;
             for (PowerNode connector : connectors) {
                 if (remaining <= 0) break;
                 PowerBuffer power = connector.power();
@@ -598,12 +598,12 @@ public final class ComponentNetwork implements Network {
             }
             return -remaining;
         } else {
-            long remaining = delta;
+            double remaining = delta;
             for (PowerNode connector : connectors) {
                 if (remaining <= 0) break;
                 PowerBuffer power = connector.power();
                 if (power.localBuffer < power.localBufferSize) {
-                    long space = power.localBufferSize - power.localBuffer;
+                    double space = power.localBufferSize - power.localBuffer;
                     if (space < remaining) {
                         remaining -= space;
                         power.localBuffer = power.localBufferSize;

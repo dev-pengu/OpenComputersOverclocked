@@ -20,7 +20,7 @@ class PowerDistributionTest {
 
     private Connector c1, c2;
 
-    private Connector connector(String label, long bufferSize) {
+    private Connector connector(String label, double bufferSize) {
         TestHost host = new TestHost(label);
         host.node = api.newNode(host, Visibility.Network).withConnector(bufferSize).create();
         return (Connector) host.node;
@@ -82,7 +82,7 @@ class PowerDistributionTest {
     void removingConnectorUpdatesTotals() {
         connectBoth();
         c1.changeBuffer(150);
-        long c2Buffer = c2.localBuffer();
+        double c2Buffer = c2.localBuffer();
 
         c2.remove();
 

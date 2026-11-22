@@ -13,7 +13,7 @@ public class ComponentConnectorImpl extends ComponentImpl implements ComponentCo
     private final PowerBuffer power;
 
     ComponentConnectorImpl(Environment host, Visibility reachability, String name, Visibility visibility,
-                           long bufferSize) {
+                           double bufferSize) {
         super(host, reachability, name, visibility);
         this.power = new PowerBuffer(this, bufferSize);
     }
@@ -24,37 +24,37 @@ public class ComponentConnectorImpl extends ComponentImpl implements ComponentCo
     }
 
     @Override
-    public long localBuffer() {
+    public double localBuffer() {
         return power.localBuffer;
     }
 
     @Override
-    public long localBufferSize() {
+    public double localBufferSize() {
         return power.localBufferSize;
     }
 
     @Override
-    public long globalBuffer() {
+    public double globalBuffer() {
         return power.globalBuffer();
     }
 
     @Override
-    public long globalBufferSize() {
+    public double globalBufferSize() {
         return power.globalBufferSize();
     }
 
     @Override
-    public long changeBuffer(long delta) {
+    public double changeBuffer(double delta) {
         return power.changeBuffer(delta);
     }
 
     @Override
-    public boolean tryChangeBuffer(long delta) {
+    public boolean tryChangeBuffer(double delta) {
         return power.tryChangeBuffer(delta);
     }
 
     @Override
-    public void setLocalBufferSize(long size) {
+    public void setLocalBufferSize(double size) {
         power.setLocalBufferSize(size);
     }
 

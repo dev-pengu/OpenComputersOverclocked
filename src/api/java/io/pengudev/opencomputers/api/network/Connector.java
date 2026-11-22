@@ -18,22 +18,22 @@ public interface Connector extends Node {
   /**
    * The energy stored in the local buffer
    */
-  long localBuffer();
+  double localBuffer();
 
   /**
    * The size of the local buffer
    */
-  long localBufferSize();
+  double localBufferSize();
 
   /**
    * The accumulative energy stored across all buffers in the node's network
    */
-  long globalBuffer();
+  double globalBuffer();
 
   /**
    * The accumulative size of all buffers in the node's network
    */
-  long globalBufferSize();
+  double globalBufferSize();
 
   /**
    * Try to apply the specified delta to the <em>global</em> buffer. Can be used to apply reactionary
@@ -43,15 +43,15 @@ public interface Connector extends Node {
    * @param delta the amount of energy to consume or store
    * @return the remainder of the delta that could not be applied
    */
-  long changeBuffer(long delta);
+  double changeBuffer(double delta);
 
   /**
-   * Similar to {@link #changeBuffer(long)}, but will only store/consume if the entirety of the
+   * Similar to {@link #changeBuffer(double)}, but will only store/consume if the entirety of the
    * amount would be applied
    * @param delta the amount of energy to consume or store
    * @return <tt>true</tt> if the energy was successfully consumed/stored; <tt>false</tt> otherwise
    */
-  boolean tryChangeBuffer(long delta);
+  boolean tryChangeBuffer(double delta);
 
   /**
    * Change the size of the connectors local buffer
@@ -60,5 +60,5 @@ public interface Connector extends Node {
    * Any remaining excess will be lost.
    * @param size the new size of the local buffer
    */
-  void setLocalBufferSize(long size);
+  void setLocalBufferSize(double size);
 }

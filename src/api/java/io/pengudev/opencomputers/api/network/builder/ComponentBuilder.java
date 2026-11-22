@@ -20,12 +20,12 @@ public interface ComponentBuilder extends Builder<Component> {
      * @return a builder for a node that is also a connector.
      * @see io.pengudev.opencomputers.api.network.Connector
      */
-    ComponentConnectorBuilder withConnector(long bufferSize);
+    ComponentConnectorBuilder withConnector(double bufferSize);
 
     /**
      * Makes the node a connector.
      * <br>
-     * Like {@link #withConnector(long)}, but with a default buffer size
+     * Like {@link #withConnector(double)}, but with a default buffer size
      * of zero.
      *
      * @return a builder for a node that is also a connector.

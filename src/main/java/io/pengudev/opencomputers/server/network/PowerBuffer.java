@@ -15,27 +15,27 @@ public final class PowerBuffer {
 
     private final NodeImpl owner;
 
-    long localBufferSize;
-    long localBuffer;
+    double localBufferSize;
+    double localBuffer;
     ComponentNetwork distributor;
 
-    PowerBuffer(NodeImpl owner, long localBufferSize) {
+    PowerBuffer(NodeImpl owner, double localBufferSize) {
         this.owner = owner;
         this.localBufferSize = Math.max(localBufferSize, 0);
     }
 
-    long globalBuffer() {
+    double globalBuffer() {
         ComponentNetwork d = distributor;
         return d == null ? localBuffer : d.globalBuffer;
     }
 
-    long globalBufferSize() {
+    double globalBufferSize() {
         ComponentNetwork d = distributor;
         return d == null ? localBufferSize : d.globalBufferSize;
     }
 
     /** Applies the delta to the network's buffers and returns what could not be applied. */
-    long changeBuffer(long delta) {
+    double changeBuffer(double delta) {
         if (delta == 0) {
             return 0;
         }
@@ -54,13 +54,13 @@ public final class PowerBuffer {
     }
 
     /** Applies the delta to the local buffer only, keeping the distributor's total in sync. */
-    private long change(long delta) {
+    private double change(double delta) {
         if (localBufferSize <= 0) {
             return delta;
         }
-        long oldBuffer = localBuffer;
+        double oldBuffer = localBuffer;
         localBuffer += delta;
-        long remaining;
+        double remaining;
         if (localBuffer < 0) {
             remaining = localBuffer;
             localBuffer = 0;
@@ -78,7 +78,7 @@ public final class PowerBuffer {
     }
 
     /** Applies the delta only if it can be applied completely. */
-    boolean tryChangeBuffer(long delta) {
+    boolean tryChangeBuffer(double delta) {
         if (delta == 0) {
             return true;
         }
@@ -88,7 +88,7 @@ public final class PowerBuffer {
         synchronized (this) {
             ComponentNetwork d = distributor;
             if (d == null) {
-                long newLocalBuffer = localBuffer + delta;
+                double newLocalBuffer = localBuffer + delta;
                 if ((delta < 0 && newLocalBuffer < 0) || (delta > 0 && newLocalBuffer > localBufferSize)) {
                     return false;
                 }
@@ -100,7 +100,7 @@ public final class PowerBuffer {
                     d.changeBuffer(localBuffer - localBufferSize);
                     localBuffer = localBufferSize;
                 }
-                long newGlobalBuffer = globalBuffer() + delta;
+                double newGlobalBuffer = globalBuffer() + delta;
                 return (delta > 0 || newGlobalBuffer >= 0) &&
                         (delta < 0 || newGlobalBuffer <= globalBufferSize()) &&
                         d.changeBuffer(delta) == 0;
@@ -108,8 +108,8 @@ public final class PowerBuffer {
         }
     }
 
-    void setLocalBufferSize(long size) {
-        long clampedSize = Math.max(size, 0);
+    void setLocalBufferSize(double size) {
+        double clampedSize = Math.max(size, 0);
         synchronized (this) {
             ComponentNetwork d = distributor;
             if (d == null) {
@@ -118,7 +118,7 @@ public final class PowerBuffer {
                 return;
             }
             synchronized (d) {
-                long oldSize = localBufferSize;
+                double oldSize = localBufferSize;
                 // Apply the new size before (un)registering with the distributor, which ignores empty buffers.
                 localBufferSize = clampedSize;
                 if (owner.network != null) {
@@ -130,7 +130,7 @@ public final class PowerBuffer {
                         d.globalBufferSize = Math.max(d.globalBufferSize - oldSize + clampedSize, 0);
                     }
                 }
-                long surplus = Math.max(localBuffer - clampedSize, 0);
+                double surplus = Math.max(localBuffer - clampedSize, 0);
                 changeBuffer(-surplus);
                 d.changeBuffer(surplus);
             }
@@ -143,10 +143,10 @@ public final class PowerBuffer {
     }
 
     void load(CompoundTag nbt) {
-        localBuffer = nbt.getLong(TAG_BUFFER);
+        localBuffer = nbt.getDouble(TAG_BUFFER);
     }
 
     void save(CompoundTag nbt) {
-        nbt.putLong(TAG_BUFFER, Math.min(localBuffer, localBufferSize));
+        nbt.putDouble(TAG_BUFFER, Math.min(localBuffer, localBufferSize));
     }
 }

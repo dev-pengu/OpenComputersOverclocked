@@ -17,4 +17,20 @@ public class PowerConfig {
             "is no failure case anymore. The converter will however not accept power from other mods."
     })
     public boolean ignorePower = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it takes to read one kilobyte from a file system. Applied per byte internally; specified per",
+            "kilobyte to be more intuitive."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double hddReadCost = 0.1;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it takes to write one kilobyte to a file system. Applied per byte internally; specified per",
+            "kilobyte to be more intuitive."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double hddWriteCost = 0.25;
 }

@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
+import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
 import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 
@@ -33,7 +34,11 @@ public class CommonProxy {
 
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> Callbacks.clear());
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
+            // Hard drives save in the background; make sure everything is on disk before the server is gone.
+            BufferedFileSystem.awaitPendingSaves();
+            Callbacks.clear();
+        });
     }
 
     @SubscribeEvent

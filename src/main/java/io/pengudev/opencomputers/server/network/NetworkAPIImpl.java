@@ -164,7 +164,7 @@ public final class NetworkAPIImpl implements NetworkAPI {
         }
 
         @Override
-        public ConnectorBuilder withConnector(long bufferSize) {
+        public ConnectorBuilder withConnector(double bufferSize) {
             return new ConnectorBuilderImpl(host, reachability, bufferSize);
         }
 
@@ -184,7 +184,7 @@ public final class NetworkAPIImpl implements NetworkAPI {
             implements ComponentBuilder {
 
         @Override
-        public ComponentConnectorBuilder withConnector(long bufferSize) {
+        public ComponentConnectorBuilder withConnector(double bufferSize) {
             return new ComponentConnectorBuilderImpl(host, reachability, name, visibility, bufferSize);
         }
 
@@ -199,7 +199,7 @@ public final class NetworkAPIImpl implements NetworkAPI {
         }
     }
 
-    private record ConnectorBuilderImpl(Environment host, Visibility reachability, long bufferSize)
+    private record ConnectorBuilderImpl(Environment host, Visibility reachability, double bufferSize)
             implements ConnectorBuilder {
 
         @Override
@@ -219,7 +219,7 @@ public final class NetworkAPIImpl implements NetworkAPI {
     }
 
     private record ComponentConnectorBuilderImpl(Environment host, Visibility reachability, String name,
-                                                 Visibility visibility, long bufferSize)
+                                                 Visibility visibility, double bufferSize)
             implements ComponentConnectorBuilder {
 
         @Override

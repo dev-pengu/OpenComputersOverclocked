@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.api.OpenComputersAPI;
 import io.pengudev.opencomputers.api.internal.OpenComputersAPIHolder;
 import io.pengudev.opencomputers.api.module.*;
 import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.server.fs.FileSystemAPIImpl;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraftforge.fml.ModList;
@@ -48,7 +49,7 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     @Override
     public FileSystemAPI fileSystem() {
-        return null;
+        return FileSystemAPIImpl.INSTANCE;
     }
 
     @Override
