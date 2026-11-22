@@ -56,11 +56,13 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     private static final int OP_SET = 7;
     private static final int OP_REGION = 8;
     private static final int OP_POWER = 9;
+    private static final int OP_TOUCH_MODE = 10;
 
     private static final String TAG_IS_ON = "oc:isOn";
     private static final String TAG_MAX_WIDTH = "oc:maxWidth";
     private static final String TAG_MAX_HEIGHT = "oc:maxHeight";
     private static final String TAG_PRECISE = "oc:precise";
+    private static final String TAG_INVERT_TOUCH_MODE = "oc:invertTouchMode";
     private static final String TAG_VIEWPORT_WIDTH = "oc:viewportWidth";
     private static final String TAG_VIEWPORT_HEIGHT = "oc:viewportHeight";
     private static final String TAG_BUFFER = "buffer";
@@ -77,6 +79,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     private double aspectHeight = 1;
     private boolean isDisplaying = true;
     private boolean precisionMode;
+    private boolean invertTouchMode;
     private long energyCostPerTick;
     private boolean renderingEnabled = true;
 
@@ -196,6 +199,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
                         buffer.readBoolean());
                 case OP_REGION -> readRegion(buffer);
                 case OP_POWER -> isDisplaying = buffer.readBoolean();
+                case OP_TOUCH_MODE -> invertTouchMode = buffer.readBoolean();
                 default -> throw new IllegalStateException("unknown text buffer operation");
             }
         }
@@ -409,6 +413,33 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
             }
         }
         return new Object[] { keyboards.toArray(new String[0]) };
+    }
+
+    /**
+     * Whether using the screen in the world while sneaking opens its interface, and using it normally touches it,
+     * instead of the other way around.
+     */
+    public synchronized boolean isTouchModeInverted() {
+        return invertTouchMode;
+    }
+
+    @Callback(direct = true,
+              doc = "function():boolean -- Whether touch mode is inverted (sneak-activate opens GUI, instead of normal activate).")
+    public Object[] isTouchModeInverted(Context context, Arguments args) {
+        return new Object[] { isTouchModeInverted() };
+    }
+
+    @Callback(doc = "function(value:boolean):boolean -- Sets whether to invert touch mode (sneak-activate opens GUI, instead of normal activate).")
+    public synchronized Object[] setTouchModeInverted(Context context, Arguments args) {
+        boolean old = invertTouchMode;
+        invertTouchMode = args.checkBoolean(0);
+        if (invertTouchMode != old) {
+            FriendlyByteBuf buffer = record(OP_TOUCH_MODE);
+            if (buffer != null) {
+                buffer.writeBoolean(invertTouchMode);
+            }
+        }
+        return new Object[] { old };
     }
 
     @Callback(direct = true,
@@ -648,6 +679,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
         nbt.putInt(TAG_MAX_WIDTH, maxWidth);
         nbt.putInt(TAG_MAX_HEIGHT, maxHeight);
         nbt.putBoolean(TAG_PRECISE, precisionMode);
+        nbt.putBoolean(TAG_INVERT_TOUCH_MODE, invertTouchMode);
         nbt.putInt(TAG_VIEWPORT_WIDTH, viewportWidth);
         nbt.putInt(TAG_VIEWPORT_HEIGHT, viewportHeight);
         return nbt;
@@ -662,6 +694,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
             maxHeight = Math.max(1, nbt.getInt(TAG_MAX_HEIGHT));
         }
         precisionMode = nbt.getBoolean(TAG_PRECISE);
+        invertTouchMode = nbt.getBoolean(TAG_INVERT_TOUCH_MODE);
         if (nbt.contains(TAG_VIEWPORT_WIDTH)) {
             viewportWidth = Math.max(1, Math.min(data.width(), nbt.getInt(TAG_VIEWPORT_WIDTH)));
             viewportHeight = Math.max(1, Math.min(data.height(), nbt.getInt(TAG_VIEWPORT_HEIGHT)));

@@ -175,6 +175,20 @@ class ScreenTextBufferTest {
     }
 
     @Test
+    void touchModeIsSentToClients() throws Exception {
+        Component screen = (Component) server.node();
+
+        assertEquals(false, screen.invoke("setTouchModeInverted", computer, true)[0]);
+        sync();
+
+        assertTrue(client.isTouchModeInverted());
+        assertEquals(true, screen.invoke("isTouchModeInverted", computer)[0]);
+        ScreenTextBuffer fresh = new ScreenTextBuffer(HOST, 2);
+        fresh.loadClientState(server.saveClientState());
+        assertTrue(fresh.isTouchModeInverted());
+    }
+
+    @Test
     void screensKnowTheirKeyboards() throws Exception {
         Keyboard keyboard = new Keyboard(HOST);
         server.node().connect(keyboard.node());

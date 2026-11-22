@@ -1,14 +1,23 @@
 package io.pengudev.opencomputers.common.block;
 
+import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.client.gui.ClientScreens;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
+import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.ComputerConfig;
+import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -25,12 +34,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
-// TODO Touching screens in the world (tier 2 and up), like the original.
 public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
@@ -144,12 +153,101 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                  BlockHitResult hit) {
-        if (player.isShiftKeyDown()) {
+        if (!(level.getBlockEntity(pos) instanceof ScreenBlockEntity screen)) {
             return InteractionResult.PASS;
         }
-        if (level.isClientSide()) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.openScreen(pos));
+        ScreenBlockEntity origin = screen.origin();
+        // Like the original: with a keyboard, using the screen opens it (or using it while sneaking, if the touch
+        // mode is inverted); otherwise screens of tier 2 and up are touched. Tier 1 screens, which can't be
+        // touched, open without a keyboard too, to look at them.
+        boolean sneaking = player.isShiftKeyDown();
+        boolean opens = screen.hasKeyboard() ? sneaking == origin.buffer().isTouchModeInverted() :
+                tier == 0 && !sneaking;
+        if (opens) {
+            if (level.isClientSide()) {
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.openScreen(pos));
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide());
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        if (tier > 0 && hit.getDirection() == state.getValue(FACING)) {
+            if (level.isClientSide()) {
+                touch(screen, hit);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
+        return InteractionResult.PASS;
+    }
+
+    /** Sends a touch at the point of the screen's face that was hit, if that's on its text. On the client. */
+    private static void touch(ScreenBlockEntity screen, BlockHitResult hit) {
+        double[] position = touchPosition(screen, hit.getLocation());
+        if (position != null) {
+            NetworkService.sendToServer(ScreenInputPacket.mouse(screen.layout().origin(),
+                    ScreenInputPacket.Type.MOUSE_DOWN, position[0], position[1], 0));
+        }
+    }
+
+    /** The position in the buffer, in characters, of a point on the screen's face, or null if not on its text. */
+    private static double @Nullable [] touchPosition(ScreenBlockEntity screen, Vec3 point) {
+        ScreenMultiBlock.Layout layout = screen.layout();
+        ScreenTextBuffer buffer = screen.origin().buffer();
+        ScreenFrame frame = layout.frame();
+        // The point relative to the origin's center, in the screen's frame: x from the left, y from the bottom.
+        BlockPos originPos = layout.origin();
+        double dx = point.x - (originPos.getX() + 0.5);
+        double dy = point.y - (originPos.getY() + 0.5);
+        double dz = point.z - (originPos.getZ() + 0.5);
+        double fromLeft = dot(frame.right(), dx, dy, dz) + 0.5;
+        double fromTop = layout.height() - (dot(frame.up(), dx, dy, dz) + 0.5);
+        synchronized (buffer) {
+            return ScreenGeometry.of(layout.width(), layout.height(), buffer.getViewportWidth(),
+                    buffer.getViewportHeight()).toBuffer(fromLeft, fromTop);
+        }
+    }
+
+    /**
+     * Arrows shot by players at the front of screens of tier 2 and up touch them, like in the original. On the
+     * server, which knows the hit and the shooter.
+     */
+    @Override
+    public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        super.onProjectileHit(level, state, hit, projectile);
+        if (level.isClientSide() || tier == 0 || !(projectile instanceof AbstractArrow) ||
+                !(projectile.getOwner() instanceof Player player) || hit.getDirection() != state.getValue(FACING) ||
+                !(level.getBlockEntity(hit.getBlockPos()) instanceof ScreenBlockEntity screen)) {
+            return;
+        }
+        double[] position = touchPosition(screen, hit.getLocation());
+        if (position != null) {
+            screen.origin().buffer().mouseDown(position[0], position[1], 0, player);
+        }
+    }
+
+    private static double dot(Direction direction, double x, double y, double z) {
+        return direction.getStepX() * x + direction.getStepY() * y + direction.getStepZ() * z;
+    }
+
+    /** Players and mobs walking on screens of tier 2 and up facing up signal where they are, like the original. */
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        super.stepOn(level, pos, state, entity);
+        if (level.isClientSide() || tier == 0 || state.getValue(FACING) != Direction.UP ||
+                !(level.getBlockEntity(pos) instanceof ScreenBlockEntity screen)) {
+            return;
+        }
+        ScreenMultiBlock.Layout layout = screen.layout();
+        ScreenFrame frame = layout.frame();
+        int x = frame.x(pos) - frame.x(layout.origin());
+        int y = frame.y(pos) - frame.y(layout.origin());
+        Node node = screen.origin().node();
+        if (node == null) {
+            return;
+        }
+        // Columns from the left, rows from the top, starting at one.
+        if (entity instanceof Player player && ConfigModules.get(ComputerConfig.class).inputUsername) {
+            node.sendToReachable("computer.signal", "walk", x + 1, layout.height() - y, player.getName().getString());
+        } else {
+            node.sendToReachable("computer.signal", "walk", x + 1, layout.height() - y);
+        }
     }
 }

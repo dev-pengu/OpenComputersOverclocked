@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.client.render;
 
 import io.pengudev.opencomputers.common.block.ScreenFrame;
+import io.pengudev.opencomputers.common.block.ScreenGeometry;
 import io.pengudev.opencomputers.common.block.ScreenMultiBlock;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
@@ -19,9 +20,6 @@ import org.joml.Matrix4f;
  * their origin, across all their blocks.
  */
 public class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
-
-    /** The width of the screen's border on its front, in blocks. */
-    private static final float BORDER = 2.25f / 16;
 
     /** How far in front of the face the text is drawn, in blocks. */
     private static final float OFFSET = 0.002f;
@@ -52,14 +50,9 @@ public class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
         synchronized (buffer) {
             int columns = buffer.getViewportWidth();
             int rows = buffer.getViewportHeight();
-            float width = columns * TextBufferRenderer.CHAR_WIDTH;
-            float height = rows * TextBufferRenderer.CHAR_HEIGHT;
-            float innerWidth = layout.width() - 2 * BORDER;
-            float innerHeight = layout.height() - 2 * BORDER;
-            float scale = Math.min(innerWidth / width, innerHeight / height);
-            pose.translate(BORDER + (innerWidth - width * scale) / 2, -(BORDER + (innerHeight - height * scale) / 2),
-                    0);
-            pose.scale(scale, -scale, scale);
+            ScreenGeometry geometry = ScreenGeometry.of(layout.width(), layout.height(), columns, rows);
+            pose.translate(geometry.left(), -geometry.top(), 0);
+            pose.scale(geometry.scale(), -geometry.scale(), geometry.scale());
             TextBufferRenderer.render(pose, buffers, buffer.data(), columns, rows, LightTexture.FULL_BRIGHT);
         }
         pose.popPose();
