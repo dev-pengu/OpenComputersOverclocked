@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.client.render.CaseRenderer;
+import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
@@ -14,6 +16,7 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<CaseBlockEntity> CASE = OCRegistration.REGISTRATE
             .<CaseBlockEntity>blockEntity("case", (type, pos, state) -> new CaseBlockEntity(pos, state))
             .validBlocks(OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2, OCBlocks.CASE_3)
+            .renderer(() -> CaseRenderer::new)
             .register();
 
     public static final BlockEntityEntry<ScreenBlockEntity> SCREEN = OCRegistration.REGISTRATE
@@ -30,6 +33,7 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE
             .<DiskDriveBlockEntity>blockEntity("disk_drive", (type, pos, state) -> new DiskDriveBlockEntity(pos, state))
             .validBlocks(OCBlocks.DISK_DRIVE)
+            .renderer(() -> DiskDriveRenderer::new)
             .register();
 
     public static final BlockEntityEntry<KeyboardBlockEntity> KEYBOARD = OCRegistration.REGISTRATE

@@ -44,31 +44,11 @@
         16,
         16
       ]
-    },
-    {
-      "faces": {
-        "north": {
-          "cullface": "north",
-          "texture": "#lights"
-        }
-      },
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        16,
-        16
-      ]
     }
   ],
-  "render_type": "minecraft:cutout",
   "textures": {
     "down": "open_computers_rebooted:block/case_top",
     "east": "open_computers_rebooted:block/case_side_on",
-    "lights": "open_computers_rebooted:block/case_front_on",
     "north": "open_computers_rebooted:block/case_front",
     "particle": "open_computers_rebooted:block/case_side_on",
     "south": "open_computers_rebooted:block/case_back_on",

@@ -1,32 +1,62 @@
 {
   "variants": {
-    "facing=east,running=false": {
+    "error=false,facing=east,running=false": {
       "model": "open_computers_rebooted:block/case_2",
       "y": 90
     },
-    "facing=east,running=true": {
+    "error=false,facing=east,running=true": {
       "model": "open_computers_rebooted:block/case_2_on",
       "y": 90
     },
-    "facing=north,running=false": {
+    "error=false,facing=north,running=false": {
       "model": "open_computers_rebooted:block/case_2"
     },
-    "facing=north,running=true": {
+    "error=false,facing=north,running=true": {
       "model": "open_computers_rebooted:block/case_2_on"
     },
-    "facing=south,running=false": {
+    "error=false,facing=south,running=false": {
       "model": "open_computers_rebooted:block/case_2",
       "y": 180
     },
-    "facing=south,running=true": {
+    "error=false,facing=south,running=true": {
       "model": "open_computers_rebooted:block/case_2_on",
       "y": 180
     },
-    "facing=west,running=false": {
+    "error=false,facing=west,running=false": {
       "model": "open_computers_rebooted:block/case_2",
       "y": 270
     },
-    "facing=west,running=true": {
+    "error=false,facing=west,running=true": {
+      "model": "open_computers_rebooted:block/case_2_on",
+      "y": 270
+    },
+    "error=true,facing=east,running=false": {
+      "model": "open_computers_rebooted:block/case_2",
+      "y": 90
+    },
+    "error=true,facing=east,running=true": {
+      "model": "open_computers_rebooted:block/case_2_on",
+      "y": 90
+    },
+    "error=true,facing=north,running=false": {
+      "model": "open_computers_rebooted:block/case_2"
+    },
+    "error=true,facing=north,running=true": {
+      "model": "open_computers_rebooted:block/case_2_on"
+    },
+    "error=true,facing=south,running=false": {
+      "model": "open_computers_rebooted:block/case_2",
+      "y": 180
+    },
+    "error=true,facing=south,running=true": {
+      "model": "open_computers_rebooted:block/case_2_on",
+      "y": 180
+    },
+    "error=true,facing=west,running=false": {
+      "model": "open_computers_rebooted:block/case_2",
+      "y": 270
+    },
+    "error=true,facing=west,running=true": {
       "model": "open_computers_rebooted:block/case_2_on",
       "y": 270
     }

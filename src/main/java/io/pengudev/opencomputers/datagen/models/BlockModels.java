@@ -52,16 +52,13 @@ public final class BlockModels {
             case SOUTH -> "case_back";
             default -> "case_side";
         });
-        BlockModelBuilder on = cube(prov, name + "_on", side -> switch (side) {
+        ModelFile on = cube(prov, name + "_on", side -> switch (side) {
             case UP, DOWN -> "case_top";
             case NORTH -> "case_front";
             case SOUTH -> "case_back_on";
             default -> "case_side_on";
         });
-        // The status lights, untinted, over the front.
-        on.texture("lights", prov.modLoc("block/case_front_on"))
-                .element().face(Direction.NORTH).texture("#lights").cullface(Direction.NORTH).end().end()
-                .renderType("cutout");
+        // The status lights on the front are drawn by the case's renderer, unaffected by light.
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(state.getValue(CaseBlock.RUNNING) ? on : off)
                 .rotationY(yRotation(state.getValue(CaseBlock.FACING)))

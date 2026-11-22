@@ -77,6 +77,14 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
         return machine == null ? null : machine.node();
     }
 
+    /** When a file system in the case was last accessed, on the client, for the activity light. */
+    public volatile long lastFileSystemAccess;
+
+    /** Whether the computer crashed, as known on both sides. */
+    public boolean hasErrored() {
+        return getBlockState().hasProperty(CaseBlock.ERROR) && getBlockState().getValue(CaseBlock.ERROR);
+    }
+
     /** Whether the computer is running, as known on both sides. */
     public boolean isRunning() {
         return getBlockState().hasProperty(CaseBlock.RUNNING) && getBlockState().getValue(CaseBlock.RUNNING);
@@ -118,8 +126,10 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
             hadError = errored;
             setChanged();
             BlockState state = getBlockState();
-            if (state.hasProperty(CaseBlock.RUNNING) && state.getValue(CaseBlock.RUNNING) != running) {
-                level.setBlock(worldPosition, state.setValue(CaseBlock.RUNNING, running), 3);
+            if (state.hasProperty(CaseBlock.RUNNING) && (state.getValue(CaseBlock.RUNNING) != running ||
+                    state.getValue(CaseBlock.ERROR) != errored)) {
+                level.setBlock(worldPosition,
+                        state.setValue(CaseBlock.RUNNING, running).setValue(CaseBlock.ERROR, errored), 3);
             }
         }
         updateComponents();

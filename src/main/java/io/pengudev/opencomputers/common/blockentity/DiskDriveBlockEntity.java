@@ -17,6 +17,11 @@ import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
@@ -25,7 +30,10 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
@@ -36,6 +44,9 @@ public class DiskDriveBlockEntity extends ComponentInventoryBlockEntity implemen
             DeviceAttribute.Description, "Floppy disk drive",
             DeviceAttribute.Vendor, Constants.DeviceInfo.DEFAULT_VENDOR,
             DeviceAttribute.Product, "Spinner 520p1");
+
+    /** When the floppy was last accessed, on the client, for the activity light. */
+    public volatile long lastAccess;
 
     public DiskDriveBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.DISK_DRIVE.get(), pos, state, 1);
@@ -106,12 +117,56 @@ public class DiskDriveBlockEntity extends ComponentInventoryBlockEntity implemen
             node.setVisibility(Visibility.Network);
         }
         playSound(OCSounds.FLOPPY_INSERT.get());
+        syncDisk();
     }
 
     @Override
     protected void onItemRemoved(int slot, ItemStack stack) {
         super.onItemRemoved(slot, stack);
         playSound(OCSounds.FLOPPY_EJECT.get());
+        syncDisk();
+    }
+
+    // ----------------------------------------------------------------------- //
+    // Clients know the floppy in the drive, to show it.
+
+    private static final String TAG_DISK = "oc:disk";
+
+    /** The floppy in the drive, as known on both sides. */
+    public ItemStack disk() {
+        return getItem(0);
+    }
+
+    private void syncDisk() {
+        if (level != null && !level.isClientSide()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = super.getUpdateTag();
+        ItemStack disk = disk();
+        if (!disk.isEmpty()) {
+            tag.put(TAG_DISK, disk.save(new CompoundTag()));
+        }
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        // Directly, without the inventory's change handling, which is for the server.
+        items().set(0, ItemStack.of(tag.getCompound(TAG_DISK)));
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
+        handleUpdateTag(packet.getTag() == null ? new CompoundTag() : packet.getTag());
     }
 
     private void playSound(SoundEvent sound) {

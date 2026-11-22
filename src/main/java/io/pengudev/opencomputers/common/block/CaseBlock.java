@@ -32,6 +32,8 @@ public class CaseBlock extends BaseEntityBlock implements NetworkBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");
+    /** Whether the computer crashed, for its error light. */
+    public static final BooleanProperty ERROR = BooleanProperty.create("error");
 
     private static final int[] TIER_COLORS = { 0xABABAB, 0xFFFF66, 0x66FFFF, 0xC354CD };
 
@@ -40,7 +42,8 @@ public class CaseBlock extends BaseEntityBlock implements NetworkBlock {
     public CaseBlock(Properties properties, int tier) {
         super(properties);
         this.tier = tier;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RUNNING, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RUNNING, false)
+                .setValue(ERROR, false));
     }
 
     public int tier() {
@@ -54,7 +57,7 @@ public class CaseBlock extends BaseEntityBlock implements NetworkBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, RUNNING);
+        builder.add(FACING, RUNNING, ERROR);
     }
 
     @Override
