@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -78,6 +79,35 @@ public class CaseBlock extends BaseEntityBlock implements NetworkBlock {
     @Override
     public boolean connectsOnSide(BlockState state, Direction side) {
         return side != state.getValue(FACING);
+    }
+
+    // ----------------------------------------------------------------------- //
+    // Redstone, emitted by redstone cards, see CaseBlockEntity.
+
+    @Override
+    public boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return level.getBlockEntity(pos) instanceof CaseBlockEntity computer ?
+                computer.emittedSignal(direction.getOpposite()) : 0;
+    }
+
+    @Override
+    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos,
+                                      @Nullable Direction direction) {
+        return level.getBlockEntity(pos) instanceof CaseBlockEntity computer && computer.isRedstoneOutputEnabled();
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos,
+                                boolean isMoving) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, isMoving);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof CaseBlockEntity computer) {
+            computer.checkRedstoneInputChanged();
+        }
     }
 
     @Override

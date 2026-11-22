@@ -18,6 +18,7 @@ public final class ItemDrivers {
         drivers.add(DriverLinkedCard.INSTANCE);
         drivers.add(DriverMemory.INSTANCE);
         drivers.add(DriverNetworkCard.INSTANCE);
+        drivers.add(DriverRedstoneCard.INSTANCE);
         drivers.add(DriverWirelessNetworkCard.INSTANCE);
 
         drivers.add(DriverAPU.PROVIDER);
@@ -30,6 +31,7 @@ public final class ItemDrivers {
         drivers.add(DriverLinkedCard.PROVIDER);
         drivers.add(DriverMemory.PROVIDER);
         drivers.add(DriverNetworkCard.PROVIDER);
+        drivers.add(DriverRedstoneCard.PROVIDER);
         drivers.add(DriverWirelessNetworkCard.PROVIDER);
     }
 }

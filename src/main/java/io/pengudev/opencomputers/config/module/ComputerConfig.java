@@ -119,6 +119,14 @@ public class ComputerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The time in seconds a computer pauses after changing a redstone output, e.g. with a redstone card.",
+            "Lowering this can have a very negative impact on server TPS, so beware."
+    })
+    @Configurable.DecimalRange(min = 0, max = 10)
+    public double redstoneDelay = 0.1;
+
+    @Configurable
+    @Configurable.Comment({
             "The maximum size of the byte array that can be stored on EEPROMs as executable data."
     })
     @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
