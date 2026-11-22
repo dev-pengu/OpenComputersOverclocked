@@ -89,7 +89,7 @@ public class ScreenGui extends Screen {
             graphics.fill(x0 - 1, y0 - 1, x1 + 1, y1 + 1, 0xFF555555);
             graphics.fill(x0, y0, x1, y1, 0xFF000000);
 
-            if (buffer.getPowerState()) {
+            if (buffer.isVisible()) {
                 graphics.pose().pushPose();
                 graphics.pose().translate(bufferX, bufferY, 10);
                 graphics.pose().scale(scale, scale, 1);

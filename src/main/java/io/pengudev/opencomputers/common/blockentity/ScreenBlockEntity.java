@@ -13,6 +13,8 @@ import io.pengudev.opencomputers.common.block.ScreenMultiBlock;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 
 import net.minecraft.core.BlockPos;
@@ -99,11 +101,14 @@ public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEn
         if (!(buffer.node() instanceof Component component)) {
             return;
         }
+        double screenCost = ConfigModules.get(PowerConfig.class).screenCost;
         if (layout.isOrigin(worldPosition)) {
             component.setVisibility(Visibility.Network);
             buffer.setAspectRatio(layout.width(), layout.height());
+            buffer.setEnergyCostPerTick(screenCost * layout.width() * layout.height());
         } else {
             component.setVisibility(Visibility.None);
+            buffer.setEnergyCostPerTick(screenCost);
             synchronized (buffer) {
                 buffer.setAspectRatio(1, 1);
                 buffer.setForegroundColor(0xFFFFFF, false);
@@ -161,6 +166,7 @@ public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEn
         if (!rolesApplied && node != null && node.network() != null) {
             onLayoutChanged(layout());
         }
+        buffer.update();
         byte[] operations = buffer.takePendingOperations();
         if (operations != null && level != null) {
             setChanged();

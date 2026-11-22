@@ -37,10 +37,10 @@ final class TestScreen extends ManagedEnvironment implements TextBufferProxy {
     }
 
     @Override
-    public void setEnergyCostPerTick(long value) {}
+    public void setEnergyCostPerTick(double value) {}
 
     @Override
-    public long getEnergyCostPerTick() {
+    public double getEnergyCostPerTick() {
         return 0;
     }
 

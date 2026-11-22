@@ -39,7 +39,7 @@ public class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
             return;
         }
         ScreenTextBuffer buffer = screen.buffer();
-        if (!buffer.getPowerState()) {
+        if (!buffer.isVisible()) {
             return;
         }
         pose.pushPose();

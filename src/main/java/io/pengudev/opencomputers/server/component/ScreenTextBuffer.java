@@ -5,12 +5,14 @@ import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
+import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
+import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.component.gpu.GpuTextBuffer;
 import io.pengudev.opencomputers.server.component.gpu.TextBufferProxy;
@@ -57,8 +59,10 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     private static final int OP_REGION = 8;
     private static final int OP_POWER = 9;
     private static final int OP_TOUCH_MODE = 10;
+    private static final int OP_HAS_POWER = 11;
 
     private static final String TAG_IS_ON = "oc:isOn";
+    private static final String TAG_HAS_POWER = "oc:hasPower";
     private static final String TAG_MAX_WIDTH = "oc:maxWidth";
     private static final String TAG_MAX_HEIGHT = "oc:maxHeight";
     private static final String TAG_PRECISE = "oc:precise";
@@ -80,7 +84,11 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     private boolean isDisplaying = true;
     private boolean precisionMode;
     private boolean invertTouchMode;
-    private long energyCostPerTick;
+    private double energyCostPerTick = ConfigModules.get(PowerConfig.class).screenCost;
+    private double fullyLitCost;
+    private boolean hasPower = true;
+    private double relativeLitArea = -1;
+    private int ticksUntilCharge;
     private boolean renderingEnabled = true;
 
     private @Nullable FriendlyByteBuf pending;
@@ -107,6 +115,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
         this.data = new TextBufferData(maxWidth, maxHeight, PackedColor.format(maxDepth));
         this.viewportWidth = maxWidth;
         this.viewportHeight = maxHeight;
+        this.fullyLitCost = computeFullyLitCost();
         setNode(NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network)
                 .withComponent("screen")
                 .withConnector()
@@ -152,6 +161,8 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
             pending = new FriendlyByteBuf(Unpooled.buffer());
         }
         pending.writeVarInt(op);
+        // Something changed, which may change how much of the screen is lit.
+        relativeLitArea = -1;
         // Not marking the host dirty here: this runs on executor threads. The host does when it takes these.
         return pending;
     }
@@ -199,6 +210,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
                         buffer.readBoolean());
                 case OP_REGION -> readRegion(buffer);
                 case OP_POWER -> isDisplaying = buffer.readBoolean();
+                case OP_HAS_POWER -> hasPower = buffer.readBoolean();
                 case OP_TOUCH_MODE -> invertTouchMode = buffer.readBoolean();
                 default -> throw new IllegalStateException("unknown text buffer operation");
             }
@@ -462,15 +474,20 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     // ----------------------------------------------------------------------- //
     // TextBuffer
 
-    // TODO Screens draw power depending on how much of them is lit, like the original (screenCost).
     @Override
-    public void setEnergyCostPerTick(long value) {
+    public synchronized void setEnergyCostPerTick(double value) {
         energyCostPerTick = value;
+        fullyLitCost = computeFullyLitCost();
     }
 
     @Override
-    public long getEnergyCostPerTick() {
+    public synchronized double getEnergyCostPerTick() {
         return energyCostPerTick;
+    }
+
+    /** The cost scales with the maximum resolution: higher tiers have more characters to light. */
+    private double computeFullyLitCost() {
+        return energyCostPerTick * maxWidth * maxHeight / ScreenTiers.basicScreenPixels();
     }
 
     @Override
@@ -481,7 +498,77 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
             if (buffer != null) {
                 buffer.writeBoolean(value);
             }
+            if (value && isRecording()) {
+                setHasPower(consume(fullyLitCost * ticksPerCharge()));
+            }
         }
+    }
+
+    /** Whether the screen shows its text: it's on, and has the energy for it. */
+    public synchronized boolean isVisible() {
+        return isDisplaying && hasPower;
+    }
+
+    // ----------------------------------------------------------------------- //
+    // Energy
+
+    @Override
+    public boolean canUpdate() {
+        return true;
+    }
+
+    @Override
+    public synchronized void update() {
+        if (!isDisplaying || --ticksUntilCharge > 0) {
+            return;
+        }
+        int ticks = ticksPerCharge();
+        ticksUntilCharge = ticks;
+        if (relativeLitArea < 0) {
+            relativeLitArea = computeRelativeLitArea();
+        }
+        setHasPower(consume(relativeLitArea * fullyLitCost * ticks));
+    }
+
+    private static int ticksPerCharge() {
+        return Math.max(1, (int) ConfigModules.get(PowerConfig.class).tickFrequency);
+    }
+
+    private boolean consume(double energy) {
+        return energy <= 0 || !(node() instanceof Connector connector) || connector.tryChangeBuffer(-energy);
+    }
+
+    private void setHasPower(boolean value) {
+        if (hasPower != value) {
+            hasPower = value;
+            FriendlyByteBuf buffer = record(OP_HAS_POWER);
+            if (buffer != null) {
+                buffer.writeBoolean(value);
+            }
+        }
+    }
+
+    private double computeRelativeLitArea() {
+        int width = Math.min(viewportWidth, data.width());
+        int height = Math.min(viewportHeight, data.height());
+        int lit = 0;
+        for (int y = 0; y < height; y++) {
+            int[] line = data.buffer()[y];
+            short[] colors = data.color()[y];
+            for (int x = 0; x < width; x++) {
+                int background = PackedColor.unpackBackground(colors[x], data.format());
+                int foreground = PackedColor.unpackForeground(colors[x], data.format());
+                boolean isLit = switch (line[x]) {
+                    case ' ' -> background != 0;
+                    case 0x2588 -> foreground != 0;
+                    default -> foreground != 0 || background != 0;
+                };
+                if (isLit) {
+                    lit++;
+                }
+            }
+        }
+        return width * height == 0 ? 0 : lit / (double) (width * height);
     }
 
     @Override
@@ -496,6 +583,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
         }
         maxWidth = width;
         maxHeight = height;
+        fullyLitCost = computeFullyLitCost();
     }
 
     @Override
@@ -584,7 +672,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
 
     @Override
     public boolean renderText() {
-        return isDisplaying;
+        return isVisible();
     }
 
     @Override
@@ -676,6 +764,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
 
     private CompoundTag saveSettings(CompoundTag nbt) {
         nbt.putBoolean(TAG_IS_ON, isDisplaying);
+        nbt.putBoolean(TAG_HAS_POWER, hasPower);
         nbt.putInt(TAG_MAX_WIDTH, maxWidth);
         nbt.putInt(TAG_MAX_HEIGHT, maxHeight);
         nbt.putBoolean(TAG_PRECISE, precisionMode);
@@ -689,9 +778,13 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
         if (nbt.contains(TAG_IS_ON)) {
             isDisplaying = nbt.getBoolean(TAG_IS_ON);
         }
+        if (nbt.contains(TAG_HAS_POWER)) {
+            hasPower = nbt.getBoolean(TAG_HAS_POWER);
+        }
         if (nbt.contains(TAG_MAX_WIDTH) && nbt.contains(TAG_MAX_HEIGHT)) {
             maxWidth = Math.max(1, nbt.getInt(TAG_MAX_WIDTH));
             maxHeight = Math.max(1, nbt.getInt(TAG_MAX_HEIGHT));
+            fullyLitCost = computeFullyLitCost();
         }
         precisionMode = nbt.getBoolean(TAG_PRECISE);
         invertTouchMode = nbt.getBoolean(TAG_INVERT_TOUCH_MODE);

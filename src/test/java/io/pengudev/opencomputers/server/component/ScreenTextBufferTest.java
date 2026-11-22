@@ -175,6 +175,39 @@ class ScreenTextBufferTest {
     }
 
     @Test
+    void blankScreensCostNothing() {
+        ServerSideExtension.config(PowerConfig.class).ignorePower = false;
+
+        server.update();
+
+        assertTrue(server.isVisible(), "nothing lit, so no energy needed");
+    }
+
+    @Test
+    void screensWithoutEnergyStopShowingTheirText() throws Exception {
+        call("set", 1, 1, "hello");
+        ServerSideExtension.config(PowerConfig.class).ignorePower = false;
+
+        server.update();
+        sync();
+
+        assertFalse(server.isVisible());
+        assertFalse(client.isVisible(), "clients stop drawing it");
+        assertTrue(client.getPowerState(), "the screen is still on");
+        assertEquals("hello", client.data().lineToString(0).substring(0, 5), "and keeps its text");
+    }
+
+    @Test
+    void screensWithEnergyShowTheirText() throws Exception {
+        call("set", 1, 1, "hello");
+
+        server.update();
+        sync();
+
+        assertTrue(client.isVisible());
+    }
+
+    @Test
     void touchModeIsSentToClients() throws Exception {
         Component screen = (Component) server.node();
 

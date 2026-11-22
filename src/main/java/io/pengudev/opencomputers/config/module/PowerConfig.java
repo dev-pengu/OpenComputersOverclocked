@@ -101,4 +101,14 @@ public class PowerConfig {
     })
     @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
     public double gpuCopyCost = 0.25;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy a tier 1 screen consumes per tick if every character is lit (not blank). Screens consume energy",
+            "relative to how much of them is lit, and their maximum resolution, so higher tiers consume more. Each",
+            "block of a multi-block screen consumes this. Screens without enough energy stop showing their text,",
+            "but keep it, and show it again once they have energy."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double screenCost = 0.05;
 }
