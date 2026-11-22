@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
+import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
 
 import net.minecraft.world.item.DyeColor;
@@ -138,7 +139,8 @@ public class OCItems {
     public static final ItemEntry<GraphicsCardItem> GRAPHICS_CARD_2 = item("graphics_card_2",
             p -> new GraphicsCardItem(p, 2), "Graphics Card (Tier 3)", Rarity.RARE);
     public static final ItemEntry<Item> INTERNET_CARD = item("internet_card", "Internet Card", Rarity.UNCOMMON);
-    public static final ItemEntry<Item> LINKED_CARD = item("linked_card", "Linked Card", Rarity.RARE);
+    public static final ItemEntry<LinkedCardItem> LINKED_CARD = item("linked_card", LinkedCardItem::new,
+            "Linked Card", Rarity.RARE);
     public static final ItemEntry<Item> NETWORK_CARD = item("network_card", "Network Card");
     public static final ItemEntry<Item> REDSTONE_CARD_0 = item("redstone_card_0", "Redstone Card (Tier 1)",
             Rarity.COMMON);

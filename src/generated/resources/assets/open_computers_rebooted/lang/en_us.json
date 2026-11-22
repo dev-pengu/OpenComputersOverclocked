@@ -174,5 +174,6 @@
   "tooltip.open_computers_rebooted.disk.usage": "Disk usage: %s/%s Byte",
   "tooltip.open_computers_rebooted.gpu.depth": "Maximum color depth: %s",
   "tooltip.open_computers_rebooted.gpu.operations": "Operations/tick: %s",
-  "tooltip.open_computers_rebooted.gpu.resolution": "Maximum resolution: %sx%s"
+  "tooltip.open_computers_rebooted.gpu.resolution": "Maximum resolution: %sx%s",
+  "tooltip.open_computers_rebooted.linked_card.channel": "Channel: %s"
 }

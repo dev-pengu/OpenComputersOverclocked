@@ -340,7 +340,6 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
             return new Object[] { signer.sign() };
         }
 
-        /** The key in the argument; if the kind is given, it must be a public (true) or private (false) key. */
         private static ECUserdata checkKey(Arguments args, int index, Boolean isPublic) {
             Object value = args.checkAny(index);
             if (!(value instanceof ECUserdata key)) {
@@ -357,7 +356,6 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
 
     // ----------------------------------------------------------------------- //
 
-    /** An elliptic curve key, as userdata in computers. Saved with the computer, like the original's. */
     public static class ECUserdata extends AbstractValue {
 
         public static final String PRIVATE_TYPE = "ec-private";
@@ -365,7 +363,6 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
 
         private Key value;
 
-        /** For loading. */
         public ECUserdata() {}
 
         public ECUserdata(Key value) {

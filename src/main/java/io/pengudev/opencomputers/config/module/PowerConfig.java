@@ -144,4 +144,19 @@ public class PowerConfig {
     @Configurable
     @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
     public double dataCardAsymmetric = 10.0;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it costs to send a wireless message with signal strength one, i.e. reaching one block, for tier 1",
+            "and tier 2 wireless network cards, in that order. It scales linearly: a message reaching 400 blocks",
+            "costs 400 times this."
+    })
+    @Configurable.FixedSize
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double[] wirelessCostPerRange = { 0.05, 0.05 };
+
+    /** The cost per block of range of the tier of wireless network card. */
+    public double wirelessCostPerRange(int tier) {
+        return wirelessCostPerRange[Math.max(0, Math.min(wirelessCostPerRange.length - 1, tier))];
+    }
 }

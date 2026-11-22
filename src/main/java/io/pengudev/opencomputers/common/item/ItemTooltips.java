@@ -24,6 +24,7 @@ public final class ItemTooltips {
     public static final String GPU_OPERATIONS = key("gpu.operations");
     public static final String DISK_USAGE = key("disk.usage");
     public static final String CASE_SLOTS = key("case.slots");
+    public static final String LINKED_CARD_CHANNEL = key("linked_card.channel");
     public static final String DISK_LOCKED = key("disk.locked");
     public static final String DISK_MODE_MANAGED = key("disk.mode_managed");
     public static final String DISK_MODE_UNMANAGED = key("disk.mode_unmanaged");
@@ -37,6 +38,7 @@ public final class ItemTooltips {
             new String[] { GPU_OPERATIONS, "Operations/tick: %s" },
             new String[] { DISK_USAGE, "Disk usage: %s/%s Byte" },
             new String[] { CASE_SLOTS, "Slots: %s" },
+            new String[] { LINKED_CARD_CHANNEL, "Channel: %s" },
             new String[] { DISK_LOCKED, "Locked by: %s" },
             new String[] { DISK_MODE_MANAGED, "Mode: Managed" },
             new String[] { DISK_MODE_UNMANAGED, "Mode: Unmanaged" });

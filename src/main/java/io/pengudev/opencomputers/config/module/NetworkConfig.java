@@ -37,4 +37,33 @@ public class NetworkConfig {
     })
     @Configurable.DecimalRange(min = 0, max = 256)
     public double maxNetworkClientSoundPacketDistance = 32.0;
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum number of ports a single network card can have open at any time, for wired network cards,",
+            "tier 1 and tier 2 wireless network cards, in that order."
+    })
+    @Configurable.FixedSize
+    @Configurable.Range(min = 0, max = 0xFFFF)
+    public int[] maxOpenPorts = { 16, 1, 16 };
+
+    /** The maximum number of open ports: 0 for wired cards, 1 and 2 for the tiers of wireless cards. */
+    public int maxOpenPorts(int index) {
+        return maxOpenPorts[Math.max(0, Math.min(maxOpenPorts.length - 1, index))];
+    }
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum distance a wireless message can be sent, i.e. the maximum signal strength of tier 1 and",
+            "tier 2 wireless network cards, in that order. This also limits the area searched for receivers, so",
+            "ridiculous ranges (more than the loaded area) may affect performance."
+    })
+    @Configurable.FixedSize
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double[] maxWirelessRange = { 16, 400 };
+
+    /** The maximum wireless range of the tier of wireless network card. */
+    public double maxWirelessRange(int tier) {
+        return maxWirelessRange[Math.max(0, Math.min(maxWirelessRange.length - 1, tier))];
+    }
 }
