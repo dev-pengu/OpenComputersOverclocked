@@ -1,7 +1,10 @@
 package io.pengudev.opencomputers.common.network;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
+import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -76,5 +79,8 @@ public class NetworkService {
 
     public static void init() {
         register(FileSystemActivityPacket.class, FileSystemActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(TextBufferPacket.class, TextBufferPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(ScreenInputPacket.class, ScreenInputPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(ComputerPowerPacket.class, ComputerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
     }
 }

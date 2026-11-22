@@ -1,7 +1,9 @@
 package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
+import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
@@ -24,5 +26,13 @@ public class ClientPacketHandler {
                 new FileSystemAccessEvent.Client(packet.sound(), blockEntity, packet.data()) :
                 new FileSystemAccessEvent.Client(packet.sound(), level, packet.x(), packet.y(), packet.z(),
                         packet.data()));
+    }
+
+    /** Applies changes to a screen's text buffer. */
+    public static void onTextBuffer(TextBufferPacket packet) {
+        Level level = Minecraft.getInstance().level;
+        if (level != null && level.getBlockEntity(packet.pos()) instanceof ScreenBlockEntity screen) {
+            screen.buffer().applyOperations(packet.operations());
+        }
     }
 }

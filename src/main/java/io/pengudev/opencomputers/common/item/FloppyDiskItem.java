@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
 
@@ -15,6 +16,7 @@ import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -61,7 +63,10 @@ public class FloppyDiskItem extends Item implements CreativeTabVariants, FileSys
 
     @Override
     public List<ItemStack> creativeTabStacks() {
-        return Arrays.stream(DyeColor.values()).map(color -> setColor(new ItemStack(this), color)).toList();
+        List<ItemStack> stacks = new ArrayList<>(
+                Arrays.stream(DyeColor.values()).map(color -> setColor(new ItemStack(this), color)).toList());
+        stacks.add(LootDisks.openOS(this));
+        return stacks;
     }
 
     public static DyeColor getColor(ItemStack stack) {

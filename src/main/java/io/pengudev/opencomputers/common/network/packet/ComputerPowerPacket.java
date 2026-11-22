@@ -1,0 +1,39 @@
+package io.pengudev.opencomputers.common.network.packet;
+
+import io.pengudev.opencomputers.api.machine.Machine;
+import io.pengudev.opencomputers.common.menu.CaseMenu;
+import io.pengudev.opencomputers.common.network.NetworkService;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkEvent;
+
+/** The power button in a computer's interface: turns the computer of the player's open menu on or off. */
+public record ComputerPowerPacket(boolean on) implements NetworkService.NetPacket {
+
+    public static ComputerPowerPacket decode(FriendlyByteBuf buffer) {
+        return new ComputerPowerPacket(buffer.readBoolean());
+    }
+
+    @Override
+    public void encode(FriendlyByteBuf buffer) {
+        buffer.writeBoolean(on);
+    }
+
+    @Override
+    public void execute(NetworkEvent.Context context) {
+        ServerPlayer player = context.getSender();
+        if (player == null || !(player.containerMenu instanceof CaseMenu menu) || !menu.stillValid(player)) {
+            return;
+        }
+        Machine machine = menu.computer().machine();
+        if (machine == null) {
+            return;
+        }
+        if (on) {
+            machine.start();
+        } else {
+            machine.stop();
+        }
+    }
+}

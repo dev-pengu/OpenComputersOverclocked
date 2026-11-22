@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.common.item.FileSystemItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.data.DriveData;
+import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
 import io.pengudev.opencomputers.server.component.Drive;
@@ -51,11 +52,21 @@ public class DriverFileSystem extends ItemDriver {
         return stack.getItem() instanceof FileSystemItem;
     }
 
-    // TODO Loot disks (oc:lootFactory) once loot is ported.
     @Override
     public @Nullable ManagedEnvironment createEnvironment(ItemStack stack, EnvironmentHost host) {
         if (isClient(host) || !(stack.getItem() instanceof FileSystemItem item)) {
             return null;
+        }
+        if (LootDisks.isLootDisk(stack)) {
+            FileSystem fileSystem = LootDisks.create(stack.getTag().getString(LootDisks.TAG_LOOT_FACTORY));
+            if (fileSystem == null) {
+                return null;
+            }
+            CompoundTag data = dataTag(stack);
+            String label = data.contains(FileSystemItem.TAG_LABEL, Tag.TAG_STRING) ?
+                    data.getString(FileSystemItem.TAG_LABEL) : null;
+            return FileSystemAPIImpl.INSTANCE.asManagedEnvironment(fileSystem, label, host, item.accessSound(),
+                    item.speed());
         }
         long capacity = Math.max(0, item.kiloBytes()) * 1024L;
         // We want the node's address as the folder name, so we pick the address here, if there is none yet. It's

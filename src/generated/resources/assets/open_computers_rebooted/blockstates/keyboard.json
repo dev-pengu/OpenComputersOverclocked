@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=down,yaw=east": {
+      "model": "open_computers_rebooted:block/keyboard_ceiling",
+      "y": 270
+    },
+    "facing=down,yaw=north": {
+      "model": "open_computers_rebooted:block/keyboard_ceiling",
+      "y": 180
+    },
+    "facing=down,yaw=south": {
+      "model": "open_computers_rebooted:block/keyboard_ceiling"
+    },
+    "facing=down,yaw=west": {
+      "model": "open_computers_rebooted:block/keyboard_ceiling",
+      "y": 90
+    },
+    "facing=east,yaw=east": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 90
+    },
+    "facing=east,yaw=north": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 90
+    },
+    "facing=east,yaw=south": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 90
+    },
+    "facing=east,yaw=west": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 90
+    },
+    "facing=north,yaw=east": {
+      "model": "open_computers_rebooted:block/keyboard_wall"
+    },
+    "facing=north,yaw=north": {
+      "model": "open_computers_rebooted:block/keyboard_wall"
+    },
+    "facing=north,yaw=south": {
+      "model": "open_computers_rebooted:block/keyboard_wall"
+    },
+    "facing=north,yaw=west": {
+      "model": "open_computers_rebooted:block/keyboard_wall"
+    },
+    "facing=south,yaw=east": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 180
+    },
+    "facing=south,yaw=north": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 180
+    },
+    "facing=south,yaw=south": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 180
+    },
+    "facing=south,yaw=west": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 180
+    },
+    "facing=up,yaw=east": {
+      "model": "open_computers_rebooted:block/keyboard",
+      "y": 270
+    },
+    "facing=up,yaw=north": {
+      "model": "open_computers_rebooted:block/keyboard",
+      "y": 180
+    },
+    "facing=up,yaw=south": {
+      "model": "open_computers_rebooted:block/keyboard"
+    },
+    "facing=up,yaw=west": {
+      "model": "open_computers_rebooted:block/keyboard",
+      "y": 90
+    },
+    "facing=west,yaw=east": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 270
+    },
+    "facing=west,yaw=north": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 270
+    },
+    "facing=west,yaw=south": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 270
+    },
+    "facing=west,yaw=west": {
+      "model": "open_computers_rebooted:block/keyboard_wall",
+      "y": 270
+    }
+  }
+}

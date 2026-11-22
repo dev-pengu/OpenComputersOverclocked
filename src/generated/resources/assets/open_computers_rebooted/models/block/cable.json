@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#part",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#cap",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#part",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#part",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#part",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#cap",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        16,
+        10,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "cap": "open_computers_rebooted:block/cable_cap",
+    "part": "open_computers_rebooted:block/cable_part",
+    "particle": "open_computers_rebooted:block/cable_part"
+  }
+}

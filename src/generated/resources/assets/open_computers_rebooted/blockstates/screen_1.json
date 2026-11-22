@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "open_computers_rebooted:block/screen_1",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "open_computers_rebooted:block/screen_1",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "open_computers_rebooted:block/screen_1"
+    },
+    "facing=south": {
+      "model": "open_computers_rebooted:block/screen_1",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "open_computers_rebooted:block/screen_1",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "open_computers_rebooted:block/screen_1",
+      "y": 270
+    }
+  }
+}

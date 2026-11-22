@@ -36,6 +36,7 @@ public class CommonProxy {
         OCSounds.init();
         OCBlocks.init();
         OCBlockEntities.init();
+        OCMenus.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
 

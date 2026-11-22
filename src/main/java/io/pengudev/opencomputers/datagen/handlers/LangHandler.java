@@ -1,6 +1,8 @@
 package io.pengudev.opencomputers.datagen.handlers;
 
+import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
+import io.pengudev.opencomputers.common.loot.LootDisks;
 
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -24,6 +26,9 @@ public class LangHandler {
         for (String[] entry : ItemTooltips.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
+        provider.add(CaseScreen.TURN_ON, "Turn on");
+        provider.add(CaseScreen.TURN_OFF, "Turn off");
+        provider.add(LootDisks.OPENOS_NAME, "OpenOS (Operating System)");
     }
 
     /**

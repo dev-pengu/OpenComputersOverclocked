@@ -1,6 +1,89 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.common.block.CableBlock;
+import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.DiskDriveBlock;
+import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.ScreenBlock;
+import io.pengudev.opencomputers.datagen.models.BlockModels;
+
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+
+import com.tterrag.registrate.util.entry.BlockEntry;
+
 public class OCBlocks {
+
+    private static final Rarity[] RARITIES = { Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE, Rarity.EPIC };
+
+    public static final BlockEntry<CaseBlock> CASE_0 = computerCase(0, "Computer Case (Tier 1)");
+    public static final BlockEntry<CaseBlock> CASE_1 = computerCase(1, "Computer Case (Tier 2)");
+    public static final BlockEntry<CaseBlock> CASE_2 = computerCase(2, "Computer Case (Tier 3)");
+    public static final BlockEntry<CaseBlock> CASE_3 = computerCase(3, "Computer Case (Creative)");
+
+    public static final BlockEntry<ScreenBlock> SCREEN_0 = screen(0, "Screen (Tier 1)");
+    public static final BlockEntry<ScreenBlock> SCREEN_1 = screen(1, "Screen (Tier 2)");
+    public static final BlockEntry<ScreenBlock> SCREEN_2 = screen(2, "Screen (Tier 3)");
+
+    public static final BlockEntry<CableBlock> CABLE = OCRegistration.REGISTRATE
+            .block("cable", CableBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(0.5f).noOcclusion().sound(SoundType.METAL))
+            .lang("Cable")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::cable)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<DiskDriveBlock> DISK_DRIVE = OCRegistration.REGISTRATE
+            .block("disk_drive", DiskDriveBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Disk Drive")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::diskDrive)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<KeyboardBlock> KEYBOARD = OCRegistration.REGISTRATE
+            .block("keyboard", KeyboardBlock::new)
+            .initialProperties(() -> Blocks.STONE)
+            .properties(p -> p.strength(1).noOcclusion())
+            .lang("Keyboard")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::keyboard)
+            .simpleItem()
+            .register();
+
+    private static BlockEntry<CaseBlock> computerCase(int tier, String displayName) {
+        return OCRegistration.REGISTRATE
+                .block("case_" + tier, p -> new CaseBlock(p, tier))
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .properties(p -> p.strength(2, 5))
+                .lang(displayName)
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .blockstate(BlockModels::computerCase)
+                .item()
+                .properties(p -> p.rarity(RARITIES[tier]))
+                .build()
+                .register();
+    }
+
+    private static BlockEntry<ScreenBlock> screen(int tier, String displayName) {
+        return OCRegistration.REGISTRATE
+                .block("screen_" + tier, p -> new ScreenBlock(p, tier))
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .properties(p -> p.strength(2, 5).lightLevel(state -> 5))
+                .lang(displayName)
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .blockstate(BlockModels::screen)
+                .item()
+                .properties(p -> p.rarity(RARITIES[tier]))
+                .build()
+                .register();
+    }
 
     public static void init() {}
 }

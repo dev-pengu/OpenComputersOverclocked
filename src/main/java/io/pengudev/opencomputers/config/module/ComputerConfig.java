@@ -76,6 +76,13 @@ public class ComputerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "Whether to pass along the name of the user that caused an input signal to the computer (mouse and",
+            "keyboard signals). If you feel this breaks the game's immersion, disable it."
+    })
+    public boolean inputUsername = true;
+
+    @Configurable
+    @Configurable.Comment({
             "The maximum size of the byte array that can be stored on EEPROMs as executable data."
     })
     @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
