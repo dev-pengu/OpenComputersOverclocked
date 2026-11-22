@@ -1,0 +1,104 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_white",
+      "predicate": {
+        "open_computers_rebooted:color": 0.0
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_orange",
+      "predicate": {
+        "open_computers_rebooted:color": 0.0625
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_magenta",
+      "predicate": {
+        "open_computers_rebooted:color": 0.125
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_light_blue",
+      "predicate": {
+        "open_computers_rebooted:color": 0.1875
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_yellow",
+      "predicate": {
+        "open_computers_rebooted:color": 0.25
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_lime",
+      "predicate": {
+        "open_computers_rebooted:color": 0.3125
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_pink",
+      "predicate": {
+        "open_computers_rebooted:color": 0.375
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_gray",
+      "predicate": {
+        "open_computers_rebooted:color": 0.4375
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_light_gray",
+      "predicate": {
+        "open_computers_rebooted:color": 0.5
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_cyan",
+      "predicate": {
+        "open_computers_rebooted:color": 0.5625
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_purple",
+      "predicate": {
+        "open_computers_rebooted:color": 0.625
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_blue",
+      "predicate": {
+        "open_computers_rebooted:color": 0.6875
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_brown",
+      "predicate": {
+        "open_computers_rebooted:color": 0.75
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_green",
+      "predicate": {
+        "open_computers_rebooted:color": 0.8125
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_red",
+      "predicate": {
+        "open_computers_rebooted:color": 0.875
+      }
+    },
+    {
+      "model": "open_computers_rebooted:item/floppy_disk_black",
+      "predicate": {
+        "open_computers_rebooted:color": 0.9375
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "open_computers_rebooted:item/floppy_disk_gray"
+  }
+}

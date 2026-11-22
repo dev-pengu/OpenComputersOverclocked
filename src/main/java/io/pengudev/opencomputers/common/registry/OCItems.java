@@ -1,6 +1,190 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.common.item.FloppyDiskItem;
+
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+
+import com.tterrag.registrate.util.entry.ItemEntry;
+
+import java.util.function.UnaryOperator;
+
 public class OCItems {
+
+    // ----------------------------------------------------------------------- //
+    // Crafting materials
+
+    public static final ItemEntry<Item> ALU = item("alu", "Arithmetic Logic Unit (ALU)");
+    public static final ItemEntry<Item> ARROW_KEYS = item("arrow_keys", "Arrow Keys");
+    public static final ItemEntry<Item> BUTTON_GROUP = item("button_group", "Button Group");
+    public static final ItemEntry<Item> CARD_BASE = item("card_base", "Card Base");
+    public static final ItemEntry<Item> CIRCUIT_BOARD = item("circuit_board", "Circuit Board");
+    public static final ItemEntry<Item> CONTROL_UNIT = item("control_unit", "Control Unit (CU)");
+    public static final ItemEntry<Item> DISK = item("disk", "Disk Platter");
+    public static final ItemEntry<Item> INTERWEB = item("interweb", "Interweb");
+    public static final ItemEntry<Item> MICROCHIP_0 = item("microchip_0", "Microchip (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> MICROCHIP_1 = item("microchip_1", "Microchip (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> MICROCHIP_2 = item("microchip_2", "Microchip (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<Item> NUM_PAD = item("num_pad", "Numeric Keypad");
+    public static final ItemEntry<Item> PRINTED_CIRCUIT_BOARD = item("printed_circuit_board",
+            "Printed Circuit Board (PCB)");
+    public static final ItemEntry<Item> RAW_CIRCUIT_BOARD = item("raw_circuit_board", "Raw Circuit Board");
+    public static final ItemEntry<Item> TRANSISTOR = item("transistor", "Transistor");
+
+    // ----------------------------------------------------------------------- //
+    // Tools
+
+    public static final ItemEntry<Item> ANALYZER = item("analyzer", "Analyzer");
+    public static final ItemEntry<Item> DEBUGGER = item("debugger", "Network Debugger");
+    public static final ItemEntry<Item> WRENCH = item("wrench", "Scrench");
+
+    // ----------------------------------------------------------------------- //
+    // Processors and memory
+
+    public static final ItemEntry<Item> CPU0 = item("cpu0", "Central Processing Unit (CPU) (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> CPU1 = item("cpu1", "Central Processing Unit (CPU) (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> CPU2 = item("cpu2", "Central Processing Unit (CPU) (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<Item> APU0 = item("apu0", "Accelerated Processing Unit (APU) (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> APU1 = item("apu1", "Accelerated Processing Unit (APU) (Tier 3)",
+            Rarity.RARE);
+    public static final ItemEntry<Item> APU2 = item("apu2", "Accelerated Processing Unit (APU) (Creative)",
+            Rarity.EPIC);
+    public static final ItemEntry<Item> COMPONENT_BUS_0 = item("component_bus_0", "Component Bus (Tier 1)",
+            Rarity.COMMON);
+    public static final ItemEntry<Item> COMPONENT_BUS_1 = item("component_bus_1", "Component Bus (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> COMPONENT_BUS_2 = item("component_bus_2", "Component Bus (Tier 3)",
+            Rarity.RARE);
+    public static final ItemEntry<Item> COMPONENT_BUS_3 = item("component_bus_3", "Component Bus (Creative)",
+            Rarity.EPIC);
+    public static final ItemEntry<Item> MEMORY_0 = item("memory_0", "Memory (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> MEMORY_1 = item("memory_1", "Memory (Tier 1.5)", Rarity.COMMON);
+    public static final ItemEntry<Item> MEMORY_2 = item("memory_2", "Memory (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> MEMORY_3 = item("memory_3", "Memory (Tier 2.5)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> MEMORY_4 = item("memory_4", "Memory (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<Item> MEMORY_5 = item("memory_5", "Memory (Tier 3.5)", Rarity.RARE);
+    public static final ItemEntry<Item> EEPROM = item("eeprom", "EEPROM");
+
+    // ----------------------------------------------------------------------- //
+    // Storage
+
+    public static final ItemEntry<Item> HARD_DISK_DRIVE_0 = item("hard_disk_drive_0", "Hard Disk Drive (Tier 1)",
+            Rarity.COMMON);
+    public static final ItemEntry<Item> HARD_DISK_DRIVE_1 = item("hard_disk_drive_1", "Hard Disk Drive (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> HARD_DISK_DRIVE_2 = item("hard_disk_drive_2", "Hard Disk Drive (Tier 3)",
+            Rarity.RARE);
+
+    /**
+     * One item for all colors: the color is in the stack's NBT (see {@link FloppyDiskItem}), and the model picks the
+     * matching {@code floppy_disk_<color>} texture through an override on the color item property.
+     */
+    public static final ItemEntry<FloppyDiskItem> FLOPPY_DISK = OCRegistration.REGISTRATE
+            .item("floppy_disk", FloppyDiskItem::new)
+            .lang("Floppy Disk")
+            .model((ctx, prov) -> {
+                var model = prov.generated(ctx,
+                        prov.modLoc("item/floppy_disk_" + FloppyDiskItem.DEFAULT_COLOR.getSerializedName()));
+                // Overrides are checked in order and the last match wins, so they go in ascending order.
+                for (DyeColor color : DyeColor.values()) {
+                    String name = "floppy_disk_" + color.getSerializedName();
+                    var variant = prov.withExistingParent(name, prov.mcLoc("item/generated"))
+                            .texture("layer0", prov.modLoc("item/" + name));
+                    model.override()
+                            .predicate(prov.modLoc(FloppyDiskItem.COLOR_PROPERTY),
+                                    FloppyDiskItem.colorProperty(color))
+                            .model(variant)
+                            .end();
+                }
+            })
+            .register();
+
+    // ----------------------------------------------------------------------- //
+    // Cards
+
+    public static final ItemEntry<Item> DATA_CARD_0 = item("data_card_0", "Data Card (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> DATA_CARD_1 = item("data_card_1", "Data Card (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> DATA_CARD_2 = item("data_card_2", "Data Card (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<Item> DEBUG_CARD = item("debug_card", "Debug Card");
+    public static final ItemEntry<Item> GRAPHICS_CARD_0 = item("graphics_card_0", "Graphics Card (Tier 1)",
+            Rarity.COMMON);
+    public static final ItemEntry<Item> GRAPHICS_CARD_1 = item("graphics_card_1", "Graphics Card (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> GRAPHICS_CARD_2 = item("graphics_card_2", "Graphics Card (Tier 3)",
+            Rarity.RARE);
+    public static final ItemEntry<Item> INTERNET_CARD = item("internet_card", "Internet Card", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> LINKED_CARD = item("linked_card", "Linked Card", Rarity.RARE);
+    public static final ItemEntry<Item> NETWORK_CARD = item("network_card", "Network Card");
+    public static final ItemEntry<Item> REDSTONE_CARD_0 = item("redstone_card_0", "Redstone Card (Tier 1)",
+            Rarity.COMMON);
+    public static final ItemEntry<Item> REDSTONE_CARD_1 = item("redstone_card_1", "Redstone Card (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> WIRELESS_NETWORK_CARD_0 = item("wireless_network_card_0",
+            "Wireless Network Card (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> WIRELESS_NETWORK_CARD_1 = item("wireless_network_card_1",
+            "Wireless Network Card (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> WORLD_SENSOR_CARD = item("world_sensor_card", "World Sensor Card");
+
+    // ----------------------------------------------------------------------- //
+    // Cases, servers and devices
+
+    public static final ItemEntry<Item> DRONE_CASE_0 = item("drone_case_0", "Drone Case (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> DRONE_CASE_1 = item("drone_case_1", "Drone Case (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> DRONE_CASE_3 = item("drone_case_3", "Drone Case (Creative)", Rarity.EPIC);
+    public static final ItemEntry<Item> MICROCONTROLLER_CASE_0 = item("microcontroller_case_0",
+            "Microcontroller Case (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> MICROCONTROLLER_CASE_1 = item("microcontroller_case_1",
+            "Microcontroller Case (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> MICROCONTROLLER_CASE_3 = item("microcontroller_case_3",
+            "Microcontroller Case (Creative)", Rarity.EPIC);
+    public static final ItemEntry<Item> TABLET_CASE_0 = item("tablet_case_0", "Tablet Case (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<Item> TABLET_CASE_1 = item("tablet_case_1", "Tablet Case (Tier 2)",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> TABLET_CASE_3 = item("tablet_case_3", "Tablet Case (Creative)", Rarity.EPIC);
+    public static final ItemEntry<Item> SERVER_0 = item("server_0", "Server (Tier 1)",
+            p -> p.stacksTo(1).rarity(Rarity.COMMON));
+    public static final ItemEntry<Item> SERVER_1 = item("server_1", "Server (Tier 2)",
+            p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final ItemEntry<Item> SERVER_2 = item("server_2", "Server (Tier 3)",
+            p -> p.stacksTo(1).rarity(Rarity.RARE));
+    public static final ItemEntry<Item> SERVER_3 = item("server_3", "Server (Creative)",
+            p -> p.stacksTo(1).rarity(Rarity.EPIC));
+    public static final ItemEntry<Item> DISK_DRIVE_MOUNTABLE = item("disk_drive_mountable", "Disk Drive",
+            p -> p.stacksTo(1));
+    /** Uses the tablet_on and tablet_off textures when it gets its behavior. */
+    public static final ItemEntry<Item> TABLET = item("tablet", "Tablet", p -> p.stacksTo(1));
+    /** Uses the terminal_on and terminal_off textures when it gets its behavior. */
+    public static final ItemEntry<Item> TERMINAL = item("terminal", "Remote Terminal", p -> p.stacksTo(1));
+    public static final ItemEntry<Item> TERMINAL_SERVER = item("terminal_server", "Terminal Server");
+    public static final ItemEntry<Item> NANOMACHINES = item("nanomachines", "Nanomachines", Rarity.UNCOMMON);
+
+    // ----------------------------------------------------------------------- //
+    // Printing
+
+    public static final ItemEntry<Item> INK_CARTRIDGE = item("ink_cartridge", "Ink Cartridge", p -> p.stacksTo(1));
+    public static final ItemEntry<Item> INK_CARTRIDGE_EMPTY = item("ink_cartridge_empty", "Ink Cartridge (Empty)",
+            p -> p.stacksTo(1));
+
+    // ----------------------------------------------------------------------- //
+
+    private static ItemEntry<Item> item(String name, String displayName) {
+        return item(name, displayName, UnaryOperator.identity());
+    }
+
+    private static ItemEntry<Item> item(String name, String displayName, Rarity rarity) {
+        return item(name, displayName, p -> p.rarity(rarity));
+    }
+
+    private static ItemEntry<Item> item(String name, String displayName, UnaryOperator<Item.Properties> properties) {
+        return OCRegistration.REGISTRATE
+                .item(name, Item::new)
+                .properties(properties::apply)
+                .lang(displayName)
+                .register();
+    }
 
     public static void init() {}
 }

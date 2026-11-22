@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "open_computers_rebooted:item/ink_cartridge_empty"
+  }
+}

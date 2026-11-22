@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.item.CreativeTabVariants;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.*;
@@ -45,6 +46,10 @@ public class OCCreativeModeTabs {
                 Item item = entry.get();
                 if (item instanceof BlockItem)
                     continue;
+                if (item instanceof CreativeTabVariants variants) {
+                    variants.creativeTabStacks().forEach(output::accept);
+                    continue;
+                }
                 output.accept(item);
             }
         }

@@ -1,0 +1,63 @@
+package io.pengudev.opencomputers.common.item;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class FloppyDiskItem extends Item implements CreativeTabVariants {
+
+    public static final String TAG_COLOR = "oc:color";
+
+    public static final DyeColor DEFAULT_COLOR = DyeColor.GRAY;
+
+    /**
+     * The item property models use to pick the texture: the dye's id divided by 16, see
+     * {@link #colorProperty(DyeColor)}.
+     */
+    public static final String COLOR_PROPERTY = "color";
+
+    public FloppyDiskItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public List<ItemStack> creativeTabStacks() {
+        return Arrays.stream(DyeColor.values()).map(color -> setColor(new ItemStack(this), color)).toList();
+    }
+
+    public static DyeColor getColor(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains(TAG_COLOR, Tag.TAG_STRING)) {
+            return DEFAULT_COLOR;
+        }
+        return DyeColor.byName(tag.getString(TAG_COLOR), DEFAULT_COLOR);
+    }
+
+    /** Sets the color; null resets it to the default. */
+    public static ItemStack setColor(ItemStack stack, @Nullable DyeColor color) {
+        if (color == null || color == DEFAULT_COLOR) {
+            CompoundTag tag = stack.getTag();
+            if (tag != null) {
+                tag.remove(TAG_COLOR);
+                if (tag.isEmpty()) {
+                    stack.setTag(null);
+                }
+            }
+        } else {
+            stack.getOrCreateTag().putString(TAG_COLOR, color.getSerializedName());
+        }
+        return stack;
+    }
+
+    /** The value of the color item property for the color, as used in the model's overrides. */
+    public static float colorProperty(DyeColor color) {
+        return color.getId() / 16f;
+    }
+}
