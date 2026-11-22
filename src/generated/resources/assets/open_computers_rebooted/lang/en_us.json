@@ -74,5 +74,14 @@
   "item.open_computers_rebooted.world_sensor_card": "World Sensor Card",
   "item.open_computers_rebooted.wrench": "Scrench",
   "itemGroup.open_computers_rebooted.open_computers": "Open Computers",
-  "ocGroup.open_computers_rebooted.open_computers": "Open Computers: Rebooted"
+  "ocGroup.open_computers_rebooted.open_computers": "Open Computers: Rebooted",
+  "tooltip.open_computers_rebooted.cpu.architecture": "Architecture: %s",
+  "tooltip.open_computers_rebooted.cpu.components": "Supported components: %s",
+  "tooltip.open_computers_rebooted.disk.locked": "Locked by: %s",
+  "tooltip.open_computers_rebooted.disk.mode_managed": "Mode: Managed",
+  "tooltip.open_computers_rebooted.disk.mode_unmanaged": "Mode: Unmanaged",
+  "tooltip.open_computers_rebooted.disk.usage": "Disk usage: %s/%s Byte",
+  "tooltip.open_computers_rebooted.gpu.depth": "Maximum color depth: %s",
+  "tooltip.open_computers_rebooted.gpu.operations": "Operations/tick: %s",
+  "tooltip.open_computers_rebooted.gpu.resolution": "Maximum resolution: %sx%s"
 }

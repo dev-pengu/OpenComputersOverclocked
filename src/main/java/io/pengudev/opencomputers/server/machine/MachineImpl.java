@@ -136,7 +136,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             var driver = DriverRegistry.INSTANCE.driverFor(stack, host.getClass());
             if (driver instanceof Processor processor) {
                 maxComponents += processor.supportedComponents(stack);
-                if (architectureClass == null && Slot.OCSlot.CPU.id().equals(processor.slot(stack))) {
+                if (architectureClass == null && processor.slot(stack) == Slot.OCSlot.CPU) {
                     architectureClass = processor.architecture(stack);
                 }
             }
@@ -366,9 +366,6 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
     @Override
     public boolean start() {
-        // Detect the hardware before taking the state lock: instantiating a new architecture needs the lock on
-        // this, which must not be taken while holding the state lock. The call in init() then finds the
-        // architecture unchanged. (The original took both locks in the wrong order here.)
         if (currentState() == MachineState.Stopped && node != null && node.network() != null) {
             onHostChanged();
         }
@@ -1181,7 +1178,6 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
     private static Tag signalArgToTag(@Nullable Object arg) {
         if (arg instanceof Boolean b) return ByteTag.valueOf((byte) (b ? 1 : 0));
-        // The original only kept longs and doubles, saving other numbers as nil.
         if (arg instanceof Byte || arg instanceof Short || arg instanceof Integer || arg instanceof Long) {
             return LongTag.valueOf(((Number) arg).longValue());
         }

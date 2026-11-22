@@ -6,10 +6,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 /**
- * Read-only file system over a directory, which may be in the native file system or inside an archive such as a
- * mod jar. Used for built-in content like the BIOS and loot disks.
- * <p>
- * The original had separate implementations for folders and zip files; with {@link Path} both are the same.
+ * Read-only file system over a directory, which may be in the native file system or inside an
+ * archive such as a mod jar. Used for built-in content like the BIOS and loot disks.
  */
 public final class PathFileSystem extends InputStreamFileSystem {
 

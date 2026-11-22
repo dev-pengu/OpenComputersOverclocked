@@ -1,12 +1,19 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.common.item.APUItem;
+import io.pengudev.opencomputers.common.item.CPUItem;
+import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
+import io.pengudev.opencomputers.common.item.GraphicsCardItem;
+import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
+import io.pengudev.opencomputers.common.item.MemoryItem;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.tterrag.registrate.util.nullness.NonNullFunction;
 
 import java.util.function.UnaryOperator;
 
@@ -42,16 +49,18 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Processors and memory
 
-    public static final ItemEntry<Item> CPU0 = item("cpu0", "Central Processing Unit (CPU) (Tier 1)", Rarity.COMMON);
-    public static final ItemEntry<Item> CPU1 = item("cpu1", "Central Processing Unit (CPU) (Tier 2)",
-            Rarity.UNCOMMON);
-    public static final ItemEntry<Item> CPU2 = item("cpu2", "Central Processing Unit (CPU) (Tier 3)", Rarity.RARE);
-    public static final ItemEntry<Item> APU0 = item("apu0", "Accelerated Processing Unit (APU) (Tier 2)",
-            Rarity.UNCOMMON);
-    public static final ItemEntry<Item> APU1 = item("apu1", "Accelerated Processing Unit (APU) (Tier 3)",
-            Rarity.RARE);
-    public static final ItemEntry<Item> APU2 = item("apu2", "Accelerated Processing Unit (APU) (Creative)",
-            Rarity.EPIC);
+    public static final ItemEntry<CPUItem> CPU0 = item("cpu0", p -> new CPUItem(p, 0),
+            "Central Processing Unit (CPU) (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<CPUItem> CPU1 = item("cpu1", p -> new CPUItem(p, 1),
+            "Central Processing Unit (CPU) (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<CPUItem> CPU2 = item("cpu2", p -> new CPUItem(p, 2),
+            "Central Processing Unit (CPU) (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<APUItem> APU0 = item("apu0", p -> new APUItem(p, 0),
+            "Accelerated Processing Unit (APU) (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<APUItem> APU1 = item("apu1", p -> new APUItem(p, 1),
+            "Accelerated Processing Unit (APU) (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<APUItem> APU2 = item("apu2", p -> new APUItem(p, 2),
+            "Accelerated Processing Unit (APU) (Creative)", Rarity.EPIC);
     public static final ItemEntry<Item> COMPONENT_BUS_0 = item("component_bus_0", "Component Bus (Tier 1)",
             Rarity.COMMON);
     public static final ItemEntry<Item> COMPONENT_BUS_1 = item("component_bus_1", "Component Bus (Tier 2)",
@@ -60,23 +69,29 @@ public class OCItems {
             Rarity.RARE);
     public static final ItemEntry<Item> COMPONENT_BUS_3 = item("component_bus_3", "Component Bus (Creative)",
             Rarity.EPIC);
-    public static final ItemEntry<Item> MEMORY_0 = item("memory_0", "Memory (Tier 1)", Rarity.COMMON);
-    public static final ItemEntry<Item> MEMORY_1 = item("memory_1", "Memory (Tier 1.5)", Rarity.COMMON);
-    public static final ItemEntry<Item> MEMORY_2 = item("memory_2", "Memory (Tier 2)", Rarity.UNCOMMON);
-    public static final ItemEntry<Item> MEMORY_3 = item("memory_3", "Memory (Tier 2.5)", Rarity.UNCOMMON);
-    public static final ItemEntry<Item> MEMORY_4 = item("memory_4", "Memory (Tier 3)", Rarity.RARE);
-    public static final ItemEntry<Item> MEMORY_5 = item("memory_5", "Memory (Tier 3.5)", Rarity.RARE);
-    public static final ItemEntry<Item> EEPROM = item("eeprom", "EEPROM");
+    public static final ItemEntry<MemoryItem> MEMORY_0 = item("memory_0", p -> new MemoryItem(p, 0),
+            "Memory (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<MemoryItem> MEMORY_1 = item("memory_1", p -> new MemoryItem(p, 1),
+            "Memory (Tier 1.5)", Rarity.COMMON);
+    public static final ItemEntry<MemoryItem> MEMORY_2 = item("memory_2", p -> new MemoryItem(p, 2),
+            "Memory (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<MemoryItem> MEMORY_3 = item("memory_3", p -> new MemoryItem(p, 3),
+            "Memory (Tier 2.5)", Rarity.UNCOMMON);
+    public static final ItemEntry<MemoryItem> MEMORY_4 = item("memory_4", p -> new MemoryItem(p, 4),
+            "Memory (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<MemoryItem> MEMORY_5 = item("memory_5", p -> new MemoryItem(p, 5),
+            "Memory (Tier 3.5)", Rarity.RARE);
+    public static final ItemEntry<EEPROMItem> EEPROM = item("eeprom", EEPROMItem::new, "EEPROM", Rarity.COMMON);
 
     // ----------------------------------------------------------------------- //
     // Storage
 
-    public static final ItemEntry<Item> HARD_DISK_DRIVE_0 = item("hard_disk_drive_0", "Hard Disk Drive (Tier 1)",
-            Rarity.COMMON);
-    public static final ItemEntry<Item> HARD_DISK_DRIVE_1 = item("hard_disk_drive_1", "Hard Disk Drive (Tier 2)",
-            Rarity.UNCOMMON);
-    public static final ItemEntry<Item> HARD_DISK_DRIVE_2 = item("hard_disk_drive_2", "Hard Disk Drive (Tier 3)",
-            Rarity.RARE);
+    public static final ItemEntry<HardDiskDriveItem> HARD_DISK_DRIVE_0 = item("hard_disk_drive_0",
+            p -> new HardDiskDriveItem(p, 0), "Hard Disk Drive (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<HardDiskDriveItem> HARD_DISK_DRIVE_1 = item("hard_disk_drive_1",
+            p -> new HardDiskDriveItem(p, 1), "Hard Disk Drive (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<HardDiskDriveItem> HARD_DISK_DRIVE_2 = item("hard_disk_drive_2",
+            p -> new HardDiskDriveItem(p, 2), "Hard Disk Drive (Tier 3)", Rarity.RARE);
 
     /**
      * One item for all colors: the color is in the stack's NBT (see {@link FloppyDiskItem}), and the model picks the
@@ -109,12 +124,12 @@ public class OCItems {
     public static final ItemEntry<Item> DATA_CARD_1 = item("data_card_1", "Data Card (Tier 2)", Rarity.UNCOMMON);
     public static final ItemEntry<Item> DATA_CARD_2 = item("data_card_2", "Data Card (Tier 3)", Rarity.RARE);
     public static final ItemEntry<Item> DEBUG_CARD = item("debug_card", "Debug Card");
-    public static final ItemEntry<Item> GRAPHICS_CARD_0 = item("graphics_card_0", "Graphics Card (Tier 1)",
-            Rarity.COMMON);
-    public static final ItemEntry<Item> GRAPHICS_CARD_1 = item("graphics_card_1", "Graphics Card (Tier 2)",
-            Rarity.UNCOMMON);
-    public static final ItemEntry<Item> GRAPHICS_CARD_2 = item("graphics_card_2", "Graphics Card (Tier 3)",
-            Rarity.RARE);
+    public static final ItemEntry<GraphicsCardItem> GRAPHICS_CARD_0 = item("graphics_card_0",
+            p -> new GraphicsCardItem(p, 0), "Graphics Card (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<GraphicsCardItem> GRAPHICS_CARD_1 = item("graphics_card_1",
+            p -> new GraphicsCardItem(p, 1), "Graphics Card (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<GraphicsCardItem> GRAPHICS_CARD_2 = item("graphics_card_2",
+            p -> new GraphicsCardItem(p, 2), "Graphics Card (Tier 3)", Rarity.RARE);
     public static final ItemEntry<Item> INTERNET_CARD = item("internet_card", "Internet Card", Rarity.UNCOMMON);
     public static final ItemEntry<Item> LINKED_CARD = item("linked_card", "Linked Card", Rarity.RARE);
     public static final ItemEntry<Item> NETWORK_CARD = item("network_card", "Network Card");
@@ -182,6 +197,15 @@ public class OCItems {
         return OCRegistration.REGISTRATE
                 .item(name, Item::new)
                 .properties(properties::apply)
+                .lang(displayName)
+                .register();
+    }
+
+    private static <T extends Item> ItemEntry<T> item(String name, NonNullFunction<Item.Properties, T> factory,
+                                                      String displayName, Rarity rarity) {
+        return OCRegistration.REGISTRATE
+                .item(name, factory)
+                .properties(p -> p.rarity(rarity))
                 .lang(displayName)
                 .register();
     }

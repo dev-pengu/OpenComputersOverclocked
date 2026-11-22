@@ -1,6 +1,6 @@
-// 1.20.1	2026-11-22T09:31:55.580639	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
-f2709527f5c44083d0018e8b505de95a12dff999 assets/open_computers_rebooted/lang/en_ud.json
-0d9c941620b3eeaaa38d39454f11bc99b4dbb735 assets/open_computers_rebooted/lang/en_us.json
+// 1.20.1	2026-11-22T11:46:08.253506	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+5ca07f678a809033e3c6bf56b2f542e29b00c7f9 assets/open_computers_rebooted/lang/en_ud.json
+0360bec56433389fd86e6bf3c2d9b114c0b842a5 assets/open_computers_rebooted/lang/en_us.json
 7f5700f9bb98da0c7676b32d160dd867fac71b51 assets/open_computers_rebooted/models/item/alu.json
 242f7ad4a2cf9e39de9435c2cf750f4a93884af6 assets/open_computers_rebooted/models/item/analyzer.json
 d07286081cd0b4855491af708f6bd3310490c816 assets/open_computers_rebooted/models/item/apu0.json

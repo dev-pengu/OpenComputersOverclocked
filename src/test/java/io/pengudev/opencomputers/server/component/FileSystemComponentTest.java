@@ -39,6 +39,7 @@ class FileSystemComponentTest {
 
         final Node node = NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network).create();
         double budgetUsed;
+        double paused;
 
         @Override
         public Node node() {
@@ -76,6 +77,7 @@ class FileSystemComponentTest {
 
         @Override
         public boolean pause(double seconds) {
+            paused += seconds;
             return false;
         }
 

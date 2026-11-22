@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.datagen.handlers;
 
+import io.pengudev.opencomputers.common.item.ItemTooltips;
+
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -18,7 +20,11 @@ import java.util.stream.Collectors;
 
 public class LangHandler {
 
-    public static void init(RegistrateLangProvider provider) {}
+    public static void init(RegistrateLangProvider provider) {
+        for (String[] entry : ItemTooltips.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+    }
 
     /**
      * Returns the sub-key consisting of the given key plus the given index.<br>

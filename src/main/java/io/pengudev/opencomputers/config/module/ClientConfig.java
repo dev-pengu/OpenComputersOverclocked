@@ -3,6 +3,19 @@ package io.pengudev.opencomputers.config.module;
 import io.pengudev.opencomputers.Constants;
 
 import dev.toma.configuration.config.Config;
+import dev.toma.configuration.config.Configurable;
 
-@Config(id = Constants.MOD_ID + "_client", group = Constants.MOD_ID)
-public class ClientConfig {}
+@Config(
+        id = Constants.MOD_ID + "_client",
+        group = Constants.MOD_ID,
+        filename = Constants.MOD_ID + "/client")
+public class ClientConfig {
+
+    @Configurable
+    @Configurable.Comment({
+            "The volume multiplier applied to sounds from this mod, like disk access sounds. Disable sounds by",
+            "setting this to zero."
+    })
+    @Configurable.DecimalRange(min = 0, max = 2)
+    public double soundVolume = 1.0;
+}

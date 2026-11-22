@@ -35,7 +35,6 @@ public final class CompoundBlockEnvironment implements ManagedEnvironment {
     public CompoundBlockEnvironment(String name, Map<String, ManagedEnvironment> environments) {
         this.name = name;
         this.environments = Collections.unmodifiableMap(environments);
-        // Use the highest reachability of the wrapped environments; the original took the "maximum" too.
         Visibility reachability = Visibility.None;
         for (ManagedEnvironment environment : environments.values()) {
             Node inner = environment.node();

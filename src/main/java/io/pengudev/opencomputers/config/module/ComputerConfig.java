@@ -5,7 +5,10 @@ import io.pengudev.opencomputers.Constants;
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
 
-@Config(id = Constants.MOD_ID + "_computer", group = Constants.MOD_ID)
+@Config(
+        id = Constants.MOD_ID + "_computer",
+        group = Constants.MOD_ID,
+        filename = Constants.MOD_ID + "/computer")
 public class ComputerConfig {
 
     @Configurable
@@ -59,9 +62,7 @@ public class ComputerConfig {
     public int maxUsers = 16;
 
     @Configurable
-    @Configurable.Comment({
-            "The maximum length of user names registered with computers."
-    })
+    @Configurable.Comment({ "The maximum length of user names registered with computers." })
     @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
     public int maxUsernameLength = 32;
 
@@ -72,4 +73,46 @@ public class ComputerConfig {
             "it crashed."
     })
     public boolean eraseTmpOnReboot = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum size of the byte array that can be stored on EEPROMs as executable data."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int eepromSize = 4096;
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum size of the byte array that can be stored on EEPROMs as configuration data."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int eepromDataSize = 256;
+
+    @Configurable
+    @Configurable.Comment({
+            "The number of components the different CPU tiers support: tier 1, 2, 3 and creative."
+    })
+    @Configurable.FixedSize
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int[] cpuComponentCount = { 8, 12, 16, 1024 };
+
+    @Configurable
+    @Configurable.Comment({
+            "The call budgets provided by the three tiers of CPU and memory. Higher budgets mean that more direct",
+            "calls can be performed per tick. Raise this to increase the 'speed' of computers at the cost of higher",
+            "real CPU time; lower it to reduce the load computers put on the server, at the cost of slower computers."
+    })
+    @Configurable.FixedSize
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double[] callBudgets = { 0.5, 1.0, 1.5 };
+
+    /** The number of components a CPU of the tier supports, clamped to the configured tiers. */
+    public int cpuComponentCount(int tier) {
+        return cpuComponentCount[Math.max(0, Math.min(cpuComponentCount.length - 1, tier))];
+    }
+
+    /** The call budget for the tier, clamped to the configured tiers. */
+    public double callBudget(int tier) {
+        return callBudgets[Math.max(0, Math.min(callBudgets.length - 1, tier))];
+    }
 }

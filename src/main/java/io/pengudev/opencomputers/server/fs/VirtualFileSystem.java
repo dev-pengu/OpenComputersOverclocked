@@ -143,8 +143,6 @@ public abstract class VirtualFileSystem extends OutputStreamFileSystem {
         if (isAncestorOrSelf(object, toParent)) {
             return false; // Moving a directory into itself.
         }
-        // Replace an existing target, but only if it could be deleted (no open handle, no contents). The
-        // original replaced it regardless, silently dropping non-empty directories.
         if (toParent.children.containsKey(toName) && !toParent.delete(toName)) {
             return false;
         }

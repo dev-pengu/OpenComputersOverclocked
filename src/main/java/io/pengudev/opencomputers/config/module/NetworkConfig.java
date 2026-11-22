@@ -5,7 +5,10 @@ import io.pengudev.opencomputers.Constants;
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
 
-@Config(id = Constants.MOD_ID + "_network", group = Constants.MOD_ID)
+@Config(
+        id = Constants.MOD_ID + "_network",
+        group = Constants.MOD_ID,
+        filename = Constants.MOD_ID + "/network")
 public class NetworkConfig {
 
     @Configurable
@@ -26,4 +29,12 @@ public class NetworkConfig {
     })
     @Configurable.Range(min = 4, max = Integer.MAX_VALUE)
     public int maxNetworkPacketParts = 8;
+
+    @Configurable
+    @Configurable.Comment({
+            "The maximum distance at which players get sound effects of e.g. disk activity. These are non-essential:",
+            "losing them should not cause glitches on the client side."
+    })
+    @Configurable.DecimalRange(min = 0, max = 256)
+    public double maxNetworkClientSoundPacketDistance = 32.0;
 }

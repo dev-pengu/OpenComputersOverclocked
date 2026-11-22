@@ -18,15 +18,17 @@ import java.util.Map;
 
 /**
  * Base for writable file systems with a limited capacity.
+ *
  * <p>
- * The original composed this from an output stream trait and a capacity trait; every writable file system used
- * both, so they're merged here. Subclasses implement the raw operations ({@link #deleteEntry},
- * {@link #renameEntry}, {@link #createDirectory}, {@link #openOutputHandle}) and this class wraps them with the
- * space accounting. Every file and directory costs {@link FileSystems#fileCost()} on top of its size, so the
- * space can't be exhausted with empty files.
+ * Every writable file system used both, so they're merged here. Subclasses implement the raw
+ * operations ({@link #deleteEntry}, {@link #renameEntry}, {@link #createDirectory}, {@link
+ * #openOutputHandle}) and this class wraps them with the space accounting. Every file and directory
+ * costs {@link FileSystems#fileCost()} on top of its size, so the space can't be exhausted with
+ * empty files.
+ *
  * <p>
- * Thread safety: all operations synchronize on the file system, which buffered file systems also hold while
- * saving in the background.
+ * Thread safety: all operations synchronize on the file system, which buffered file systems also
+ * hold while saving in the background.
  */
 public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
 
@@ -37,7 +39,8 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
     // Computed lazily, since subclasses can only list their contents once they are constructed.
     private long used = -1;
 
-    // Set while loading, so contents saved earlier can exceed the capacity (e.g. after the capacity was lowered).
+    // Set while loading, so contents saved earlier can exceed the capacity (e.g. after the capacity
+    // was lowered).
     private boolean ignoreCapacity;
 
     protected OutputStreamFileSystem(long capacity) {
@@ -84,8 +87,8 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
     }
 
     /**
-     * The API's mutating methods don't declare {@link IOException}, so running out of space is reported unchecked.
-     * Callers presenting errors to users (i.e. the machine) should unwrap it.
+     * The API's mutating methods don't declare {@link IOException}, so running out of space is
+     * reported unchecked. Callers presenting errors to users (i.e. the machine) should unwrap it.
      */
     static UncheckedIOException notEnoughSpace() {
         return new UncheckedIOException("not enough space", new IOException("not enough space"));
@@ -150,7 +153,7 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
             long delta;
             if (exists(path)) {
                 delta = mode == Mode.Write ? -size(path) : 0; // Overwriting clears the file; appending changes nothing
-                                                              // yet.
+                // yet.
             } else {
                 delta = FileSystems.fileCost(); // File creation.
             }
@@ -259,7 +262,9 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
         nbt.putLong("capacity.used", used());
     }
 
-    /** Restores the file system's contents, if they are stored in NBT. Capacity limits don't apply. */
+    /**
+     * Restores the file system's contents, if they are stored in NBT. Capacity limits don't apply.
+     */
     protected void loadContents(CompoundTag nbt) {}
 
     /** Persists the file system's contents, if they are stored in NBT (or flushes them elsewhere). */
@@ -277,10 +282,12 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
     protected abstract boolean createDirectory(String path);
 
     /**
-     * Opens a file for writing, creating it if necessary. Mode {@link Mode#Write} truncates the file. Returns null
-     * if the file can't be opened, e.g. because it is a directory or already open for writing.
+     * Opens a file for writing, creating it if necessary. Mode {@link Mode#Write} truncates the file.
+     * Returns null if the file can't be opened, e.g. because it is a directory or already open for
+     * writing.
      */
-    protected abstract @Nullable OutputHandle openOutputHandle(int id, String path, Mode mode) throws IOException;
+    protected abstract @Nullable OutputHandle openOutputHandle(int id, String path, Mode mode)
+                                                                                               throws IOException;
 
     // ----------------------------------------------------------------------- //
 

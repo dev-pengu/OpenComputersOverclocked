@@ -74,5 +74,14 @@
   "item.open_computers_rebooted.world_sensor_card": "pɹɐƆ ɹosuǝS pןɹoM",
   "item.open_computers_rebooted.wrench": "ɥɔuǝɹɔS",
   "itemGroup.open_computers_rebooted.open_computers": "sɹǝʇndɯoƆ uǝdO",
-  "ocGroup.open_computers_rebooted.open_computers": "pǝʇooqǝᴚ :sɹǝʇndɯoƆ uǝdO"
+  "ocGroup.open_computers_rebooted.open_computers": "pǝʇooqǝᴚ :sɹǝʇndɯoƆ uǝdO",
+  "tooltip.open_computers_rebooted.cpu.architecture": "%s :ǝɹnʇɔǝʇıɥɔɹⱯ",
+  "tooltip.open_computers_rebooted.cpu.components": "%s :sʇuǝuodɯoɔ pǝʇɹoddnS",
+  "tooltip.open_computers_rebooted.disk.locked": "%s :ʎq pǝʞɔoꞀ",
+  "tooltip.open_computers_rebooted.disk.mode_managed": "pǝbɐuɐW :ǝpoW",
+  "tooltip.open_computers_rebooted.disk.mode_unmanaged": "pǝbɐuɐɯu∩ :ǝpoW",
+  "tooltip.open_computers_rebooted.disk.usage": "ǝʇʎᗺ %s/%s :ǝbɐsn ʞsıᗡ",
+  "tooltip.open_computers_rebooted.gpu.depth": "%s :ɥʇdǝp ɹoןoɔ ɯnɯıxɐW",
+  "tooltip.open_computers_rebooted.gpu.operations": "%s :ʞɔıʇ/suoıʇɐɹǝdO",
+  "tooltip.open_computers_rebooted.gpu.resolution": "%sx%s :uoıʇnןosǝɹ ɯnɯıxɐW"
 }

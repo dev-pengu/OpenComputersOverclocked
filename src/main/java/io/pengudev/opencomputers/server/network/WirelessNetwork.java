@@ -19,13 +19,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.*;
 
-/**
- * Registry of wireless endpoints (wireless network cards, access points, ...) per dimension.
- * <p>
- * The original kept endpoints in an R-tree. Endpoint counts are small enough that a linear scan per packet is
- * cheap, and it reads positions live, so moving endpoints (robots, drones, tablets) never go stale. Packets can be
- * sent from machine threads, so all access is synchronized.
- */
+/** Registry of wireless endpoints (wireless network cards, access points, ...) per dimension. */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class WirelessNetwork {
 
@@ -62,13 +56,15 @@ public final class WirelessNetwork {
     // ----------------------------------------------------------------------- //
 
     public static synchronized void add(WirelessEndpoint endpoint) {
-        DIMENSIONS.computeIfAbsent(endpoint.level().dimension(), key -> new LinkedHashSet<>()).add(endpoint);
+        DIMENSIONS
+                .computeIfAbsent(endpoint.level().dimension(), key -> new LinkedHashSet<>())
+                .add(endpoint);
     }
 
     /**
-     * Called when an endpoint moved. Positions are read live when sending, so within a dimension there is nothing
-     * to update. A registered endpoint that changed dimensions is moved to its new dimension; endpoints that
-     * aren't registered stay unregistered.
+     * Called when an endpoint moved. Positions are read live when sending, so within a dimension
+     * there is nothing to update. A registered endpoint that changed dimensions is moved to its new
+     * dimension; endpoints that aren't registered stay unregistered.
      */
     public static synchronized void update(WirelessEndpoint endpoint) {
         ResourceKey<Level> dimension = endpoint.level().dimension();
@@ -85,7 +81,8 @@ public final class WirelessNetwork {
         }
     }
 
-    public static synchronized boolean remove(WirelessEndpoint endpoint, ResourceKey<Level> dimension) {
+    public static synchronized boolean remove(
+                                              WirelessEndpoint endpoint, ResourceKey<Level> dimension) {
         Set<WirelessEndpoint> endpoints = DIMENSIONS.get(dimension);
         return endpoints != null && endpoints.remove(endpoint);
     }
@@ -102,10 +99,11 @@ public final class WirelessNetwork {
     // ----------------------------------------------------------------------- //
 
     /**
-     * The endpoints a packet sent from the specified endpoint with the specified signal strength reaches. Blocks
-     * between the endpoints weaken the signal by their hardness.
+     * The endpoints a packet sent from the specified endpoint with the specified signal strength
+     * reaches. Blocks between the endpoints weaken the signal by their hardness.
      */
-    public static List<WirelessEndpoint> computeReachableFrom(WirelessEndpoint source, double strength) {
+    public static List<WirelessEndpoint> computeReachableFrom(
+                                                              WirelessEndpoint source, double strength) {
         if (strength <= 0) {
             return List.of();
         }
@@ -136,15 +134,19 @@ public final class WirelessNetwork {
         return result;
     }
 
-    private static boolean isUnobstructed(WirelessEndpoint reference, WirelessEndpoint endpoint, double distance,
+    private static boolean isUnobstructed(
+                                          WirelessEndpoint reference, WirelessEndpoint endpoint, double distance,
                                           double strength) {
         double gap = distance - 1;
         if (gap <= 0) {
             return true;
         }
-        // If there's some space between the two endpoints, figure out whether the signal is obstructed by taking
-        // a few samples (more the further apart they are) and summing the hardness of the blocks hit. If the
-        // strength left after crossing the distance doesn't suffice to get through them, the packet is blocked.
+        // If there's some space between the two endpoints, figure out whether the signal is obstructed
+        // by taking
+        // a few samples (more the further apart they are) and summing the hardness of the blocks hit.
+        // If the
+        // strength left after crossing the distance doesn't suffice to get through them, the packet is
+        // blocked.
         Level level = endpoint.level();
         RandomSource random = level.getRandom();
 
@@ -162,10 +164,12 @@ public final class WirelessNetwork {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int i = 0; i < samples; i++) {
             double rGap = random.nextDouble() * gap;
-            // Jitter, so we don't only test the perfect line between two endpoints that are diagonal to each other.
+            // Jitter, so we don't only test the perfect line between two endpoints that are diagonal to
+            // each other.
             int rSide = random.nextInt(3) - 1;
             int rTop = random.nextInt(3) - 1;
-            pos.set(origin.x + v.x * rGap + side.x * rSide + top.x * rTop,
+            pos.set(
+                    origin.x + v.x * rGap + side.x * rSide + top.x * rTop,
                     origin.y + v.y * rGap + side.y * rSide + top.y * rTop,
                     origin.z + v.z * rGap + side.z * rSide + top.z * rTop);
             if (level.isLoaded(pos)) {

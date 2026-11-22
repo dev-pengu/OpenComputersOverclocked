@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.registry.OCItems;
 
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -13,6 +14,7 @@ public class ClientProxy extends CommonProxy {
 
     public ClientProxy() {
         super();
+        MinecraftForge.EVENT_BUS.register(ClientEvents.class);
     }
 
     @SubscribeEvent

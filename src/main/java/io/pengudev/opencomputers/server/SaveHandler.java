@@ -36,23 +36,27 @@ import java.util.function.Supplier;
 import java.util.regex.Pattern;
 
 /**
- * Stores large state (e.g. a computer's {@code /tmp}, and later the persisted Lua state) in files of its own
- * instead of the block entity's NBT, so chunk data stays small: big chunk NBT is slow to save and more likely to
- * end up corrupted.
+ * Stores large state (e.g. a computer's {@code /tmp}, and Lua state) in files of its own instead of
+ * the block entity's NBT, so chunk data stays small
+ *
  * <p>
- * Files live in {@code <world>/opencomputers/state/<dimension namespace>/<dimension path>/<chunkX>.<chunkZ>/<name>}.
- * The dimension and chunk are recorded in the owner's NBT when saving, because the owner's position isn't known
- * yet when it loads (and it may have been moved since).
+ * Files live in {@code <world>/opencomputers/state/<dimension namespace>/<dimension
+ * path>/<chunkX>.<chunkZ>/<name>}. The dimension and chunk are recorded in the owner's NBT when
+ * saving, because the owner's position isn't known yet when it loads (and it may have been moved
+ * since).
+ *
  * <p>
- * Writes happen in the background, one at a time, and are atomic: data is written to a temporary file which then
- * replaces the old one, so a crash mid-write leaves the previous version intact. Loading waits for a pending write
- * of the same file.
+ * Writes happen in the background, one at a time, and are atomic: data is written to a temporary
+ * file which then replaces the old one, so a crash mid-write leaves the previous version intact.
+ * Loading waits for a pending write of the same file.
+ *
  * <p>
- * Cleanup: owners rewrite their files whenever their chunk is saved, so after a chunk save, files in that chunk's
- * folder that weren't written (or {@link #retain retained}) belong to owners that were destroyed or moved, and are
- * deleted. This assumes owners are saved with their chunk, i.e. are block entities. Owners saved elsewhere (e.g.
- * entities, which have their own storage) must not share these folders. Empty file system folders in the save
- * folder are removed when the world saves, like the original did.
+ * Cleanup: owners rewrite their files whenever their chunk is saved, so after a chunk save,
+ * files in that chunk's folder that weren't written (or {@link #retain retained}) belong to owners
+ * that were destroyed or moved, and are deleted. This assumes owners are saved with their chunk,
+ * i.e. are block entities. Owners saved elsewhere (e.g. entities, which have their own storage)
+ * must not share these folders. Empty file system folders in the save folder are removed when the
+ * world saves.
  */
 public final class SaveHandler {
 
@@ -69,15 +73,17 @@ public final class SaveHandler {
     private static final Pattern UUID = Pattern.compile(
             "[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}");
 
-    // How long an empty file system folder is kept, in case it's in use. Unbuffered file systems touch their
+    // How long an empty file system folder is kept, in case it's in use. Unbuffered file systems
+    // touch their
     // folder when saving to keep it alive.
     static final long EMPTY_FOLDER_GRACE_MILLIS = 60 * 1000;
 
-    private static final ExecutorService WRITER = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "OpenComputers-SaveHandler");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService WRITER = Executors.newSingleThreadExecutor(
+            runnable -> {
+                Thread thread = new Thread(runnable, "OpenComputers-SaveHandler");
+                thread.setDaemon(true);
+                return thread;
+            });
 
     private final Supplier<@Nullable Path> root;
     private final Map<String, Future<?>> pending = new ConcurrentHashMap<>();
@@ -94,14 +100,14 @@ public final class SaveHandler {
 
     private static @Nullable Path defaultRoot() {
         MinecraftServer server = OpenComputers.getMinecraftServer();
-        return server == null ? null :
-                server.getWorldPath(LevelResource.ROOT).resolve(FileSystemAPIImpl.SAVE_FOLDER).resolve("state");
+        return server == null ? null : server
+                .getWorldPath(LevelResource.ROOT)
+                .resolve(FileSystemAPIImpl.SAVE_FOLDER)
+                .resolve("state");
     }
 
-    /** Where an owner's state is stored: the id of its dimension, and its chunk. */
     public record Location(ResourceLocation dimension, ChunkPos chunk) {
 
-        /** The location of the host, or null if it isn't in a server level. */
         public static @Nullable Location of(EnvironmentHost host) {
             Level level = host.level();
             if (level == null || level.isClientSide()) {
@@ -115,8 +121,8 @@ public final class SaveHandler {
     // ----------------------------------------------------------------------- //
 
     /**
-     * Saves the data to the file with the specified name at the location, in the background. The location is
-     * recorded in the owner's NBT, which must be passed to {@link #load} later.
+     * Saves the data to the file with the specified name at the location, in the background. The
+     * location is recorded in the owner's NBT, which must be passed to {@link #load} later.
      *
      * @param ownerNbt the NBT of the owner of the data, e.g. the machine
      * @param name     a unique name, e.g. the address of the owner's node plus a suffix
@@ -147,8 +153,8 @@ public final class SaveHandler {
     }
 
     /**
-     * Keeps a file without writing it, e.g. when an owner skips saving because it's busy. Otherwise the file
-     * would be deleted as orphaned once the chunk finishes saving.
+     * Keeps a file without writing it, e.g. when an owner skips saving because it's busy. Otherwise
+     * the file would be deleted as orphaned once the chunk finishes saving.
      */
     public void retain(Location location, String name) {
         checkName(name);
@@ -160,8 +166,8 @@ public final class SaveHandler {
     }
 
     /**
-     * Called after the chunk at the location was saved: deletes the files in its folder that no owner wrote or
-     * retained while it saved.
+     * Called after the chunk at the location was saved: deletes the files in its folder that no owner
+     * wrote or retained while it saved.
      */
     public void chunkSaved(Location location) {
         Set<String> names = live.remove(location);
@@ -191,8 +197,8 @@ public final class SaveHandler {
     }
 
     /**
-     * Loads the data saved under the name for the owner whose NBT is passed. Returns an empty tag if there is no
-     * saved data, or it can't be read.
+     * Loads the data saved under the name for the owner whose NBT is passed. Returns an empty tag if
+     * there is no saved data, or it can't be read.
      */
     public CompoundTag load(CompoundTag ownerNbt, String name) {
         checkName(name);
@@ -203,8 +209,8 @@ public final class SaveHandler {
         if (dimension == null) {
             return new CompoundTag();
         }
-        Location location = new Location(dimension,
-                new ChunkPos(ownerNbt.getInt(TAG_CHUNK_X), ownerNbt.getInt(TAG_CHUNK_Z)));
+        Location location = new Location(
+                dimension, new ChunkPos(ownerNbt.getInt(TAG_CHUNK_X), ownerNbt.getInt(TAG_CHUNK_Z)));
 
         // Wait for the latest write of the file, so we never load an outdated version.
         Future<?> write = pending.remove(name);
@@ -223,15 +229,40 @@ public final class SaveHandler {
         try {
             return NbtIo.readCompressed(new ByteArrayInputStream(Files.readAllBytes(file)));
         } catch (IOException | RuntimeException e) {
-            OpenComputers.log().warn("There was an error trying to restore state from external data at {}. This " +
-                    "indicates that data was somehow corrupted.", file, e);
+            OpenComputers.log()
+                    .warn(
+                            "There was an error trying to restore state from external data at {}. This " +
+                                    "indicates that data was somehow corrupted.",
+                            file,
+                            e);
             return new CompoundTag();
         }
     }
 
+    /**
+     * Writes a file that isn't tied to a chunk (e.g. the contents of unmanaged drives) on the writer
+     * thread, atomically like states. The latest write of a file wins.
+     */
+    public void scheduleWrite(Path file, byte[] bytes) {
+        pending.put(file.toAbsolutePath().toString(), WRITER.submit(() -> write(file, bytes)));
+    }
+
+    /**
+     * Reads a file written with {@link #scheduleWrite}, waiting for a pending write of it first.
+     * Returns null if the file doesn't exist.
+     */
+    public byte @Nullable [] read(Path file) throws IOException {
+        Future<?> write = pending.remove(file.toAbsolutePath().toString());
+        if (write != null) {
+            await(write);
+        }
+        return Files.exists(file) ? Files.readAllBytes(file) : null;
+    }
+
     /** Waits for all pending writes and cleanups. Called when the server stops. */
     public void awaitPendingSaves() {
-        // Tasks run in order on a single thread, so once this one ran, everything submitted before it has too.
+        // Tasks run in order on a single thread, so once this one ran, everything submitted before it
+        // has too.
         await(WRITER.submit(() -> {}));
         pending.clear();
     }
@@ -244,7 +275,8 @@ public final class SaveHandler {
             return null;
         }
         ResourceLocation dimension = location.dimension();
-        return base.resolve(dimension.getNamespace()).resolve(dimension.getPath().replace('/', '_'))
+        return base.resolve(dimension.getNamespace())
+                .resolve(dimension.getPath().replace('/', '_'))
                 .resolve(location.chunk().x + "." + location.chunk().z);
     }
 
@@ -260,7 +292,8 @@ public final class SaveHandler {
             Path temporary = file.resolveSibling(file.getFileName() + ".tmp");
             Files.write(temporary, bytes);
             try {
-                Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                Files.move(
+                        temporary, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             } catch (AtomicMoveNotSupportedException e) {
                 Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
             }
@@ -269,7 +302,9 @@ public final class SaveHandler {
         }
     }
 
-    /** Deletes the files in the folder not in {@code keep}, and the folder itself if it ends up empty. */
+    /**
+     * Deletes the files in the folder not in {@code keep}, and the folder itself if it ends up empty.
+     */
     static void sweep(Path folder, Set<String> keep) {
         if (!Files.isDirectory(folder)) {
             return;
@@ -288,8 +323,8 @@ public final class SaveHandler {
     }
 
     /**
-     * Deletes empty file system folders (named like node addresses) in the save folder that weren't modified for a
-     * while, so folders of file systems in use aren't removed.
+     * Deletes empty file system folders (named like node addresses) in the save folder that weren't
+     * modified for a while, so folders of file systems in use aren't removed.
      */
     static void cleanEmptyFileSystemFolders(Path saveFolder, long now) {
         if (!Files.isDirectory(saveFolder)) {

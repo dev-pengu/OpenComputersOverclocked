@@ -50,8 +50,8 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
     }
 
     /**
-     * Finds the folder in the mod file the class was loaded from. In a running game mods live in (virtual) jar
-     * file systems, which is what this handles; the original located the jar through the class' code source URL.
+     * Finds the folder in the mod file the class was loaded from. In a running game mods live in
+     * (virtual) jar file systems, which is what this handles.
      */
     private static @Nullable Path findInModFile(Class<?> clazz, String[] segments) {
         ModList modList = ModList.get();
@@ -98,12 +98,16 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
         if (server == null) {
             return null;
         }
-        return fromSaveDirectory(server.getWorldPath(LevelResource.ROOT).resolve(SAVE_FOLDER), root, capacity,
-                buffered);
+        return fromSaveDirectory(
+                server.getWorldPath(LevelResource.ROOT).resolve(SAVE_FOLDER), root, capacity, buffered);
     }
 
-    /** Creates a file system in the specified folder, which normally is the {@link #SAVE_FOLDER} in the world. */
-    public static @Nullable FileSystem fromSaveDirectory(Path saveFolder, String root, long capacity,
+    /**
+     * Creates a file system in the specified folder, which normally is the {@link #SAVE_FOLDER} in
+     * the world.
+     */
+    public static @Nullable FileSystem fromSaveDirectory(
+                                                         Path saveFolder, String root, long capacity,
                                                          boolean buffered) {
         try {
             Path path = FileSystems.resolve(saveFolder, root);
@@ -138,8 +142,9 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
     }
 
     @Override
-    public @Nullable ManagedEnvironment asManagedEnvironment(FileSystem fileSystem, Label label,
-                                                             EnvironmentHost host, String accessSound, int speed) {
+    public @Nullable ManagedEnvironment asManagedEnvironment(
+                                                             FileSystem fileSystem, Label label, EnvironmentHost host,
+                                                             String accessSound, int speed) {
         if (fileSystem == null) {
             return null;
         }
@@ -148,8 +153,9 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
     }
 
     @Override
-    public @Nullable ManagedEnvironment asManagedEnvironment(FileSystem fileSystem, String label,
-                                                             EnvironmentHost host, String accessSound, int speed) {
+    public @Nullable ManagedEnvironment asManagedEnvironment(
+                                                             FileSystem fileSystem, String label, EnvironmentHost host,
+                                                             String accessSound, int speed) {
         return asManagedEnvironment(fileSystem, new ReadOnlyLabel(label), host, accessSound, speed);
     }
 }

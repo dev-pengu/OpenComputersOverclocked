@@ -116,10 +116,6 @@ public class LuaJLuaArchitecture implements Architecture {
         lua.set("dofile", LuaValue.NIL);
         lua.set("loadfile", LuaValue.NIL);
 
-        // LuaJ only runs debug hooks for functions whose environment is the Globals, but the kernel loads user code
-        // with its sandbox as environment, so its timeout hook never fired and an endless loop blocked a worker
-        // thread for good (in the original too). Create closures with the Globals, then point their _ENV at the
-        // requested environment instead. Functions they define inherit the Globals.
         Globals globals = lua;
         lua.loader = (prototype, chunkName, environment) -> {
             LuaClosure closure = new LuaClosure(prototype, globals);

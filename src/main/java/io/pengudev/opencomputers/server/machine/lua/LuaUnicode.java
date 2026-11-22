@@ -70,7 +70,7 @@ public final class LuaUnicode {
             end = s.offsetByCodePoints(end, 1);
         }
         if (width < count) {
-            return s; // The original threw here when running past the end of the string.
+            return s;
         }
         int cut = end - Character.charCount(s.codePointBefore(end));
         return cut > 0 ? s.substring(0, cut) : "";

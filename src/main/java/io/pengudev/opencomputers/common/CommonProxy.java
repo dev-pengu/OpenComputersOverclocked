@@ -8,10 +8,11 @@ import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
+import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
+import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.machine.MachineExecutor;
 import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
-import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 
 import net.minecraftforge.common.MinecraftForge;
@@ -32,6 +33,7 @@ public class CommonProxy {
         NetworkService.init();
         OCCreativeModeTabs.init();
         OCItems.init();
+        OCSounds.init();
         OCBlocks.init();
         OCBlockEntities.init();
         OCDatagen.init();
@@ -42,7 +44,8 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
-            // Hard drives and external state save in the background; make sure everything is on disk before the server is gone.
+            // Hard drives and external state save in the background; make sure everything is on disk before the server
+            // is gone.
             BufferedFileSystem.awaitPendingSaves();
             SaveHandler.INSTANCE.awaitPendingSaves();
             Callbacks.clear();
@@ -53,11 +56,11 @@ public class CommonProxy {
     public void commonSetup(FMLCommonSetupEvent e) {
         // Loads the native Lua libraries, which takes a moment, so not in the mod constructor.
         e.enqueueWork(LuaArchitectures::register);
+        ItemDrivers.register(DriverRegistry.INSTANCE);
     }
 
     @SubscribeEvent
     public void loadComplete(FMLLoadCompleteEvent e) {
-        // Like the original locking its driver registry in postInit: no registration after loading is done.
         OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
         DriverRegistry.INSTANCE.lock();
         e.enqueueWork(() -> {

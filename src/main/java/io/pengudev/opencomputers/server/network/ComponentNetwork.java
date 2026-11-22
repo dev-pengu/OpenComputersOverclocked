@@ -11,13 +11,15 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import java.util.*;
 
 /**
- * A connected graph of nodes. Every node is in at most one network, and a network always holds exactly the nodes
- * of one connected component of the graph: connecting nodes of two networks merges them, and removing a node or
- * an edge that splits the graph splits the network.
+ * A connected graph of nodes. Every node is in at most one network, and a network always holds
+ * exactly the nodes of one connected component of the graph: connecting nodes of two networks
+ * merges them, and removing a node or an edge that splits the graph splits the network.
+ *
  * <p>
- * Networks notify the hosts of their nodes about connects and disconnects according to the nodes'
- * {@link Visibility reachability}. They also act as the distributor for the energy buffers of all connector nodes
- * in them. Graph operations must happen on the server thread; the energy methods are thread safe.
+ * Networks notify the hosts of their nodes about connects and disconnects according to the
+ * nodes' {@link Visibility reachability}. They also act as the distributor for the energy buffers
+ * of all connector nodes in them. Graph operations must happen on the server thread; the energy
+ * methods are thread safe.
  */
 public final class ComponentNetwork implements Network {
 
@@ -53,8 +55,9 @@ public final class ComponentNetwork implements Network {
     // ----------------------------------------------------------------------- //
 
     /**
-     * Changes the address of a node in this network, e.g. when it loads its saved address after it was already
-     * added. Hosts don't expect their address to change, so the node is removed and reconnected to its neighbors.
+     * Changes the address of a node in this network, e.g. when it loads its saved address after it
+     * was already added. Hosts don't expect their address to change, so the node is removed and
+     * reconnected to its neighbors.
      */
     void remap(NodeImpl remappedNode, String newAddress) {
         Vertex vertex = data.get(remappedNode.address);
@@ -65,11 +68,8 @@ public final class ComponentNetwork implements Network {
         remappedNode.remove();
         remappedNode.address = newAddress;
         if (neighbors.isEmpty()) {
-            // The original re-added the node to this network without notifying it. Join a fresh network
-            // instead, so the host gets onConnect for the onDisconnect it just received.
             new ComponentNetwork(remappedNode);
         } else {
-            // Joining assigns a fresh address if the new one is already taken in the neighbors' network.
             for (NodeImpl neighbor : neighbors) {
                 neighbor.connect(remappedNode);
             }
@@ -89,11 +89,13 @@ public final class ComponentNetwork implements Network {
         boolean containsA = contains(a);
         boolean containsB = contains(b);
         if (!containsA && !containsB) {
-            throw new IllegalArgumentException("At least one of the nodes must already be in this network.");
+            throw new IllegalArgumentException(
+                    "At least one of the nodes must already be in this network.");
         }
 
         if (containsA && containsB) {
-            // Both nodes are in the network already, but there's a new connection between them. This happens when
+            // Both nodes are in the network already, but there's a new connection between them. This
+            // happens when
             // a new node connects to multiple nodes of an existing network one after another.
             Vertex vertexA = vertex(a);
             Vertex vertexB = vertex(b);
@@ -341,7 +343,8 @@ public final class ComponentNetwork implements Network {
 
     /** Connects {@code addedNode}, which is not in this network, to {@code oldNode}, which is. */
     private boolean add(Vertex oldNode, NodeImpl addedNode) {
-        // Queue onConnect calls so that side effects of the callbacks can't interfere with the graph update.
+        // Queue onConnect calls so that side effects of the callbacks can't interfere with the graph
+        // update.
         List<Connect> connects = new ArrayList<>();
 
         if (addedNode.network == null) {
@@ -373,10 +376,14 @@ public final class ComponentNetwork implements Network {
                 }
             }
 
-            // The added node's host may add more (internal) nodes to the network when it gets connected, e.g. a
-            // computer case connecting its components. Notify it right away, then make sure everything in the
-            // network, including those internal nodes, learns about every network-visible node. Without this a
-            // screen next to a case could miss the case's graphics card (MightyPirates/OpenComputers#2962).
+            // The added node's host may add more (internal) nodes to the network when it gets connected,
+            // e.g. a
+            // computer case connecting its components. Notify it right away, then make sure everything in
+            // the
+            // network, including those internal nodes, learns about every network-visible node. Without
+            // this a
+            // screen next to a case could miss the case's graphics card
+            // (MightyPirates/OpenComputers#2962).
             // Hosts must therefore handle repeated onConnect calls for the same node.
             addedNode.onConnect(addedNode);
             List<NodeImpl> nodes = nodeList();
@@ -390,7 +397,8 @@ public final class ComponentNetwork implements Network {
             ComponentNetwork otherNetwork = addedNode.network;
             ComponentNetwork mergedNetwork = readdressDuplicates(otherNetwork);
 
-            // Re-addressing can kick the added node from its network (via onConnect callbacks), so make sure it's
+            // Re-addressing can kick the added node from its network (via onConnect callbacks), so make
+            // sure it's
             // still in the network we're about to merge. If it isn't, start over.
             if (addedNode.network != null && addedNode.network == mergedNetwork) {
                 if (addedNode.reachability() == Visibility.Neighbors) {
@@ -443,12 +451,14 @@ public final class ComponentNetwork implements Network {
     }
 
     /**
-     * Gives the nodes of the other network whose addresses are already used in this network new addresses. This
-     * should never happen in normal operation, but can when NBT editing or cloning blocks (e.g. with WorldEdit).
-     * Hosts don't expect their address to change, so the nodes are removed and reconnected, which may break
-     * things slightly (a running computer will most likely crash).
+     * Gives the nodes of the other network whose addresses are already used in this network new
+     * addresses. This should never happen in normal operation, but can when NBT editing or cloning
+     * blocks (e.g. with WorldEdit). Hosts don't expect their address to change, so the nodes are
+     * removed and reconnected, which may break things slightly (a running computer will most likely
+     * crash).
      *
-     * @return the network to merge, which may differ from the passed one, as re-adding nodes can split it.
+     * @return the network to merge, which may differ from the passed one, as re-adding nodes can
+     *         split it.
      */
     private ComponentNetwork readdressDuplicates(ComponentNetwork otherNetwork) {
         List<Vertex> duplicates = new ArrayList<>();
@@ -470,7 +480,8 @@ public final class ComponentNetwork implements Network {
                 newAddress = UUID.randomUUID().toString();
             } while (data.containsKey(newAddress) || otherNetwork.data.containsKey(newAddress));
 
-            // This may split the other network, which is why the caller has to check which network the added
+            // This may split the other network, which is why the caller has to check which network the
+            // added
             // node is in afterwards.
             node.remove();
             node.address = newAddress;
@@ -483,8 +494,11 @@ public final class ComponentNetwork implements Network {
                     }
                 }
             } else {
-                OpenComputers.log().error("Node {} changed its address while being re-addressed. Removing it from " +
-                        "the network.", node);
+                OpenComputers.log()
+                        .error(
+                                "Node {} changed its address while being re-addressed. Removing it from " +
+                                        "the network.",
+                                node);
                 node.remove();
             }
         }
@@ -684,7 +698,9 @@ public final class ComponentNetwork implements Network {
             return (a == left && b == right) || (a == right && b == left);
         }
 
-        /** Unlinks this edge and returns the graphs its two ends now form (one, unless it was a bridge). */
+        /**
+         * Unlinks this edge and returns the graphs its two ends now form (one, unless it was a bridge).
+         */
         List<Map<String, Vertex>> remove() {
             left.edges.remove(this);
             right.edges.remove(this);
@@ -692,7 +708,9 @@ public final class ComponentNetwork implements Network {
         }
     }
 
-    /** Collects the connected graphs containing the specified vertices, one graph per distinct graph. */
+    /**
+     * Collects the connected graphs containing the specified vertices, one graph per distinct graph.
+     */
     private static List<Map<String, Vertex>> searchGraphs(List<Vertex> seeds) {
         Set<Vertex> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         List<Map<String, Vertex>> graphs = new ArrayList<>();

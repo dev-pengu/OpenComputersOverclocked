@@ -5,7 +5,10 @@ import io.pengudev.opencomputers.Constants;
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
 
-@Config(id = Constants.MOD_ID + "_lua", group = Constants.MOD_ID)
+@Config(
+        id = Constants.MOD_ID + "_lua",
+        group = Constants.MOD_ID,
+        filename = Constants.MOD_ID + "/lua")
 public class LuaConfig {
 
     @Configurable
@@ -104,9 +107,7 @@ public class LuaConfig {
     public boolean disableLocaleChanging = false;
 
     @Configurable
-    @Configurable.Comment({
-            "Debug: don't limit the memory of native Lua states."
-    })
+    @Configurable.Comment({ "Debug: don't limit the memory of native Lua states." })
     public boolean disableMemoryLimit = false;
 
     @Configurable
@@ -128,9 +129,7 @@ public class LuaConfig {
     public boolean logCallbackErrors = false;
 
     @Configurable
-    @Configurable.Comment({
-            "Debug: log the full error when a native library fails to load."
-    })
+    @Configurable.Comment({ "Debug: log the full error when a native library fails to load." })
     public boolean logFullNativeLibLoadErrors = false;
 
     @Configurable
@@ -138,4 +137,18 @@ public class LuaConfig {
             "Debug: include the path to values that can't be persisted in persistence errors. Slows down saving."
     })
     public boolean verbosePersistenceErrors = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "The sizes of the six levels of RAM, in kilobytes. While there are six levels of RAM, they still fall into",
+            "the three tiers of items (level 1, 2 = tier 1, level 3, 4 = tier 2, level 5, 6 = tier 3)."
+    })
+    @Configurable.FixedSize
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int[] ramSizes = { 192, 256, 384, 512, 768, 1024 };
+
+    /** The size of memory of the level, in kilobytes, clamped to the configured levels. */
+    public int ramSize(int level) {
+        return ramSizes[Math.max(0, Math.min(ramSizes.length - 1, level))];
+    }
 }

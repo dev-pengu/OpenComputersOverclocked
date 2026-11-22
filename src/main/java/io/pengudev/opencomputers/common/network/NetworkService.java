@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.network;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -73,5 +74,7 @@ public class NetworkService {
         }, Optional.ofNullable(direction));
     }
 
-    public static void init() {}
+    public static void init() {
+        register(FileSystemActivityPacket.class, FileSystemActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+    }
 }

@@ -88,8 +88,6 @@ final class NativePersistence {
                             childKeys.add(lua.toString(-1));
                         }
                     }
-                    // Visit children in a fixed order, so aliases get the same name in every state. (The original
-                    // meant to sort, but discarded the sorted list.)
                     childKeys.sort(String::compareTo);
                     for (String childKey : childKeys) {
                         lua.pushString(key + "." + childKey); /* ... k v ck */

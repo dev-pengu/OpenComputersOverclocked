@@ -5,7 +5,10 @@ import io.pengudev.opencomputers.Constants;
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
 
-@Config(id = Constants.MOD_ID + "_filesystem", group = Constants.MOD_ID)
+@Config(
+        id = Constants.MOD_ID + "_filesystem",
+        group = Constants.MOD_ID,
+        filename = Constants.MOD_ID + "/filesystem")
 public class FileSystemConfig {
 
     @Configurable
@@ -67,4 +70,50 @@ public class FileSystemConfig {
             "avoid problems when moving worlds between case sensitive and case insensitive file systems."
     })
     public boolean forceCaseInsensitive = false;
+
+    @Configurable
+    @Configurable.Comment({ "The sizes of the three tiers of hard drives, in kilobytes." })
+    @Configurable.FixedSize
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int[] hddSizes = { 1024, 2048, 4096 };
+
+    @Configurable
+    @Configurable.Comment({ "The size of writable floppy disks, in kilobytes." })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int floppySize = 512;
+
+    @Configurable
+    @Configurable.Comment({
+            "The number of physical platters to pretend a disk has in unmanaged mode, per hard drive tier. This",
+            "controls seek times, in how it emulates sectors overlapping (thus sharing a common head position)."
+    })
+    @Configurable.FixedSize
+    @Configurable.Range(min = 1, max = 64)
+    public int[] hddPlatterCounts = { 2, 4, 8 };
+
+    @Configurable
+    @Configurable.Comment({
+            "When skipping more than this number of sectors in unmanaged mode, the pause specified in sectorSeekTime",
+            "is enforced. Used instead of linear scaling for head movement, since those values would have to be",
+            "really small, which is hard to conceptualize and configure."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int sectorSeekThreshold = 128;
+
+    @Configurable
+    @Configurable.Comment({
+            "The time to pause, in seconds, when the head movement threshold is exceeded."
+    })
+    @Configurable.DecimalRange(min = 0, max = 10)
+    public double sectorSeekTime = 0.1;
+
+    /** The size of hard drives of the tier, in kilobytes, clamped to the configured tiers. */
+    public int hddSize(int tier) {
+        return hddSizes[Math.max(0, Math.min(hddSizes.length - 1, tier))];
+    }
+
+    /** The platter count of hard drives of the tier, clamped to the configured tiers. */
+    public int hddPlatterCount(int tier) {
+        return Math.max(1, hddPlatterCounts[Math.max(0, Math.min(hddPlatterCounts.length - 1, tier))]);
+    }
 }

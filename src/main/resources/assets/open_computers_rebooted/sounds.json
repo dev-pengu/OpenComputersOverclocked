@@ -1,0 +1,43 @@
+{
+  "computer_running": {
+    "category": "block",
+    "sounds": [
+      { "name": "open_computers_rebooted:computer_running", "stream": true }
+    ]
+  },
+  "floppy_access": {
+    "category": "block",
+    "sounds": [
+      "open_computers_rebooted:floppy_access1",
+      "open_computers_rebooted:floppy_access2",
+      "open_computers_rebooted:floppy_access3",
+      "open_computers_rebooted:floppy_access4",
+      "open_computers_rebooted:floppy_access5",
+      "open_computers_rebooted:floppy_access6"
+    ]
+  },
+  "floppy_eject": {
+    "category": "block",
+    "sounds": [
+      "open_computers_rebooted:floppy_eject"
+    ]
+  },
+  "floppy_insert": {
+    "category": "block",
+    "sounds": [
+      "open_computers_rebooted:floppy_insert"
+    ]
+  },
+  "hdd_access": {
+    "category": "block",
+    "sounds": [
+      "open_computers_rebooted:hdd_access1",
+      "open_computers_rebooted:hdd_access2",
+      "open_computers_rebooted:hdd_access3",
+      "open_computers_rebooted:hdd_access4",
+      "open_computers_rebooted:hdd_access5",
+      "open_computers_rebooted:hdd_access6",
+      "open_computers_rebooted:hdd_access7"
+    ]
+  }
+}

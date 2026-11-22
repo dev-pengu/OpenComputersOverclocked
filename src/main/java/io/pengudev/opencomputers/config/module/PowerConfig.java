@@ -5,7 +5,10 @@ import io.pengudev.opencomputers.Constants;
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
 
-@Config(id = Constants.MOD_ID + "_power", group = Constants.MOD_ID)
+@Config(
+        id = Constants.MOD_ID + "_power",
+        group = Constants.MOD_ID,
+        filename = Constants.MOD_ID + "/power")
 public class PowerConfig {
 
     @Configurable
@@ -34,9 +37,7 @@ public class PowerConfig {
     public double computerBuffer = 500;
 
     @Configurable
-    @Configurable.Comment({
-            "The amount of energy a computer consumes per tick while running."
-    })
+    @Configurable.Comment({ "The amount of energy a computer consumes per tick while running." })
     @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
     public double computerCost = 0.5;
 
@@ -63,4 +64,41 @@ public class PowerConfig {
     })
     @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
     public double hddWriteCost = 0.25;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it costs to re-program an EEPROM. This is deliberately expensive, to discourage frequent",
+            "re-writing of EEPROMs."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double eepromWriteCost = 50;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it takes to change a whole tier 1 screen with the set command. Applied per character changed, so",
+            "this implicitly defines the cost for higher tier screens."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double gpuSetCost = 2.0;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it takes to change a whole tier 1 screen with the fill command. Applied per character changed."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double gpuFillCost = 1.0;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it takes to clear a whole tier 1 screen, i.e. to fill it with spaces. Applied per character."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double gpuClearCost = 0.1;
+
+    @Configurable
+    @Configurable.Comment({
+            "Energy it takes to copy a whole tier 1 screen with the copy command. Applied per character copied."
+    })
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double gpuCopyCost = 0.25;
 }
