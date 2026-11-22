@@ -30,6 +30,8 @@ public class CommonProxy {
 
     @SubscribeEvent
     public void loadComplete(FMLLoadCompleteEvent e) {
+        // Like the original locking its driver registry in postInit: no registration after loading is done.
+        OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
         e.enqueueWork(() -> {
             if (Constants.Integrations.isModLoaded(Constants.Integrations.TOP)) {
                 OpenComputers.log().info("TheOneProbe found. Enabling integration...");

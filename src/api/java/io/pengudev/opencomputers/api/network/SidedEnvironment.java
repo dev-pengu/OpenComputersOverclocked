@@ -3,6 +3,8 @@ package io.pengudev.opencomputers.api.network;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.core.Direction;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
  * Allows an environment to specify different node access for its different sides.
@@ -27,6 +29,6 @@ public interface SidedEnvironment {
    * @param side the side to check for
    * @return whether the environment provides a node for the specified side
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn(Dist.CLIENT)
   boolean canConnect(Direction side);
 }

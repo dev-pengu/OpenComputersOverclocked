@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "refmap": "open_computers_rebooted.refmap.json",
   "package": "io.pengudev.opencomputers.mixins",
+  "plugin": "io.pengudev.opencomputers.mixins.OpenComputersMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
 

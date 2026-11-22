@@ -26,7 +26,8 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
     @Getter
     protected final ResourceLocation registryName;
     @Getter
-    protected boolean frozen = true;
+    // Open for registration during mod loading, frozen once loading completes (see CommonProxy#loadComplete).
+    protected boolean frozen = false;
 
     public OCRegistry(ResourceLocation registryName) {
         this.entries = new HashMap<>();
@@ -166,11 +167,20 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
 
     public abstract Codec<V> codec();
 
+    /**
+     * Returns true when a mod other than the registry's owner, Open Computers or Minecraft is the active
+     * container, i.e. when the caller is not allowed to freeze or unfreeze this registry. Outside of mod loading
+     * there is no active container, which means our own code is calling, so that is allowed.
+     */
     private boolean checkActiveModContainer() {
         ModContainer container = ModLoadingContext.get().getActiveContainer();
-        return (container == null || !container.getModId().equals(this.registryName.getNamespace())) &&
-                !container.getModId().equals(OpenComputersAPI.MOD_ID) &&
-                !container.getModId().equals("minecraft");
+        if (container == null) {
+            return false;
+        }
+        String modId = container.getModId();
+        return !modId.equals(this.registryName.getNamespace()) &&
+                !modId.equals(OpenComputersAPI.MOD_ID) &&
+                !modId.equals("minecraft");
     }
 
 

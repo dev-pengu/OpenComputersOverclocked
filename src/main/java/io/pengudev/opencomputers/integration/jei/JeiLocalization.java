@@ -18,6 +18,6 @@ public enum JeiLocalization implements IntegrationLocalization {
 
     @Override
     public String getTranslationKey() {
-        return "oc.jei" + name().toLowerCase(Locale.ROOT);
+        return "oc.jei." + name().toLowerCase(Locale.ROOT);
     }
 }

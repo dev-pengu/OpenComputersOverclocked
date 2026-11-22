@@ -2,14 +2,6 @@ repositories {
     mavenLocal()
     mavenCentral()
 
-    maven {
-        name = "GTCEu Maven"
-        url = uri("https://maven.gtceu.com")
-        content {
-            includeGroup("com.gregtechceu.gtceu")
-        }
-    }
-
     maven { // JEI
         name = "Jared's Maven"
         url = uri("https://maven.blamejared.com/")

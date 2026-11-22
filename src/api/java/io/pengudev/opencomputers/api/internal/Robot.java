@@ -5,6 +5,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 import io.pengudev.opencomputers.api.network.Environment;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import net.minecraft.world.WorldlyContainer;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 /**
@@ -64,6 +66,6 @@ public interface Robot
    * This is explicitly meant for client side use, to allow upgrade renderers to know whether to
    * resume animations or not, based on whether the robot is currently powered on or not.
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn(Dist.CLIENT)
   boolean shouldAnimate();
 }

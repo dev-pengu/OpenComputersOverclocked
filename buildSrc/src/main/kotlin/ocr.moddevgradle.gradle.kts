@@ -87,7 +87,7 @@ legacyForge {
             systemProperty("forge.enabledGameTestNamespaces", modId)
         }
 
-        // Client with only GTNA, GTM, TOP, EMI and AE2. It has its own game directory as opening a Client 1 world here
+        // Client with only TOP, EMI and AE2. It has its own game directory as opening a Client 1 world here
         // would delete everything from the mods that are missing.
         create("cleanClient") {
             client()
@@ -129,7 +129,6 @@ legacyForge {
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             programArguments.addAll("--mod", modId)
             programArguments.addAll("--all")
-            programArguments.addAll("--existing-mod", "gtceu")
             programArguments.addAll("--output", file("src/generated/resources/").absolutePath)
             programArguments.addAll("--existing", file("src/main/resources/").absolutePath)
         }
@@ -145,7 +144,7 @@ legacyForge {
             // "REGISTRYDUMP": For getting the contents of all registries.
             systemProperty("forge.logging.markers", "REGISTRIES")
             // Enable assertions for our classes in dev environment
-            jvmArgument("-ea:dev.pengu.opencomputers...")
+            jvmArgument("-ea:io.pengudev.opencomputers...")
 
             // Recommended logging level for the console
             // You can set various levels here.

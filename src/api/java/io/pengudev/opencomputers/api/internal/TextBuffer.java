@@ -5,6 +5,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 import io.pengudev.opencomputers.api.Persistable;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 /**
  * This interface implements functionality for displaying and manipulating
@@ -359,7 +361,7 @@ public interface TextBuffer extends ManagedEnvironment, Persistable {
    * either render the text in a GUI or in the world.
    * @return <tt>true</tt> if the displayed content changed since the last call to this method
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn( Dist.CLIENT)
   boolean renderText();
 
   /**
@@ -368,7 +370,7 @@ public interface TextBuffer extends ManagedEnvironment, Persistable {
    * in pixels.
    * @return the total width of the rendered buffer, in pixels
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn(Dist.CLIENT)
   int renderWidth();
 
   /**
@@ -377,7 +379,7 @@ public interface TextBuffer extends ManagedEnvironment, Persistable {
    * single char in pixels.
    * @return the total heigh of the rendered buffer, in pixels
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn(Dist.CLIENT)
   int renderHeight();
 
   /**
@@ -385,14 +387,14 @@ public interface TextBuffer extends ManagedEnvironment, Persistable {
    * overwritten when the buffer's power state changes
    * @param enabled whether the text buffer should be rendered
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn(Dist.CLIENT)
   void setRenderingEnabled(boolean enabled);
 
   /**
    * Gets whether the contents of the buffer should currently be rendered
    * @see #setRenderingEnabled(boolean)
    */
-  @SideOnly(Side.CLIENT)
+   @OnlyIn(Dist.CLIENT)
   boolean isRenderingEnabled();
 
   // ----------------------------------------------------------------------- //
