@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.ScreenPart;
 
@@ -88,6 +89,16 @@ public final class BlockModels {
                     .end();
             builder.part().modelFile(overlay).addModel().condition(AdapterBlock.open(side), true).end();
         }
+    }
+
+    /** Not rotated: each side has its own texture, for the world direction it faces. */
+    public static void redstoneIO(DataGenContext<Block, RedstoneIOBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = cube(prov, ctx.getName(), side -> "redstone_io_" + switch (side) {
+            case UP -> "top";
+            case DOWN -> "bottom";
+            default -> side.getName();
+        });
+        prov.simpleBlock(ctx.get(), model);
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {

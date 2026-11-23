@@ -46,12 +46,19 @@ public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
             DeviceAttribute.Width, "1");
 
     private final RedstoneAware redstone;
+    /** Whether this is the redstone I/O block's, which is a component for, and wakes, the whole network. */
+    private final boolean block;
     private int wakeThreshold;
 
     public RedstoneCard(RedstoneAware redstone) {
+        this(redstone, false);
+    }
+
+    public RedstoneCard(RedstoneAware redstone, boolean block) {
         this.redstone = redstone;
+        this.block = block;
         setNode(NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network)
-                .withComponent("redstone", Visibility.Neighbors)
+                .withComponent("redstone", block ? Visibility.Network : Visibility.Neighbors)
                 .create());
     }
 
@@ -167,7 +174,7 @@ public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
         }
     }
 
-    private void onRedstoneChanged(RedstoneChangedEventArgs change) {
+    public void onRedstoneChanged(RedstoneChangedEventArgs change) {
         Node node = node();
         if (node == null) {
             return;
@@ -183,7 +190,11 @@ public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
             threshold = wakeThreshold;
         }
         if (change.oldValue() < threshold && change.newValue() >= threshold) {
-            node.sendToNeighbors("computer.start");
+            if (block) {
+                node.sendToReachable("computer.start");
+            } else {
+                node.sendToNeighbors("computer.start");
+            }
         }
     }
 

@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
@@ -59,6 +60,16 @@ public class OCBlocks {
             .lang("Adapter")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::adapter)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<RedstoneIOBlock> REDSTONE_IO = OCRegistration.REGISTRATE
+            .block("redstone_io", RedstoneIOBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Redstone I/O")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::redstoneIO)
             .simpleItem()
             .register();
 

@@ -11,7 +11,7 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.inventory.InventorySlots;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
-import io.pengudev.opencomputers.common.redstone.RedstoneChangedEventArgs;
+import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.registry.OCSounds;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -31,7 +31,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -50,14 +49,12 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     private boolean hadError;
     private boolean unloading;
 
-    private static final String TAG_REDSTONE_INPUT = "oc:rs.input";
-    private static final String TAG_REDSTONE_OUTPUT = "oc:rs.output";
-
-    private final int[] redstoneInput = { -1, -1, -1, -1, -1, -1 };
-    private final int[] redstoneOutput = new int[6];
-    @Getter
-    private boolean redstoneOutputEnabled;
-    private boolean shouldUpdateRedstoneInput = true;
+    private final RedstoneSides redstone = new RedstoneSides(this, this::toGlobal, this::toLocal, change -> {
+        Machine current = machine;
+        if (current != null && current.node() != null) {
+            current.node().sendToNeighbors("redstone.changed", change);
+        }
+    });
     private int color;
 
     private Map<String, String> deviceInfo;
@@ -121,12 +118,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
 
     public void serverTick() {
         super.serverTick();
-        if (shouldUpdateRedstoneInput) {
-            shouldUpdateRedstoneInput = false;
-            for (Direction side : Direction.values()) {
-                updateRedstoneInput(side);
-            }
-        }
+        redstone.tick();
         Machine machine = this.machine;
         if (machine == null || machine.node() == null || machine.node().network() == null) {
             // Not connected yet: give other block entities loaded with us a tick to join the network first, so
@@ -152,7 +144,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
                         state.setValue(CaseBlock.RUNNING, running).setValue(CaseBlock.ERROR, errored), 3);
             }
         }
-        setRedstoneOutputEnabled(running && hasRedstoneCard());
+        redstone.setOutputEnabled(running && hasRedstoneCard());
         updateComponents();
     }
 
@@ -273,58 +265,30 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     }
 
     public void checkRedstoneInputChanged() {
-        shouldUpdateRedstoneInput = true;
+        redstone.checkInputChanged();
     }
 
-    private void updateRedstoneInput(Direction side) {
-        int value = level.getSignal(worldPosition.relative(side), side);
-        int old = redstoneInput[side.get3DDataValue()];
-        redstoneInput[side.get3DDataValue()] = value;
-        if (old >= 0 && old != value && machine != null && machine.node() != null) {
-            // The card tells the computer, with the local side.
-            machine.node().sendToNeighbors("redstone.changed",
-                    new RedstoneChangedEventArgs(toLocal(side), old, value, -1));
-        }
+    public boolean isRedstoneOutputEnabled() {
+        return redstone.isOutputEnabled();
     }
 
     public int emittedSignal(Direction side) {
-        return redstoneOutputEnabled ? redstoneOutput[toLocal(side).get3DDataValue()] : 0;
-    }
-
-    private void setRedstoneOutputEnabled(boolean value) {
-        if (value == redstoneOutputEnabled) {
-            return;
-        }
-        redstoneOutputEnabled = value;
-        if (!value) {
-            java.util.Arrays.fill(redstoneOutput, 0);
-        }
-        setChanged();
-        level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
+        return redstone.emittedSignal(side);
     }
 
     @Override
     public int getInput(Direction side) {
-        return Math.max(0, redstoneInput[toGlobal(side).get3DDataValue()]);
+        return redstone.getInput(side);
     }
 
     @Override
     public int getOutput(Direction side) {
-        return redstoneOutput[side.get3DDataValue()];
+        return redstone.getOutput(side);
     }
 
     @Override
     public boolean setOutput(Direction side, int value) {
-        if (redstoneOutput[side.get3DDataValue()] == value) {
-            return false;
-        }
-        redstoneOutput[side.get3DDataValue()] = value;
-        setChanged();
-        Direction global = toGlobal(side);
-        BlockPos neighbor = worldPosition.relative(global);
-        level.neighborChanged(neighbor, getBlockState().getBlock(), worldPosition);
-        level.updateNeighborsAtExceptFromFacing(neighbor, getBlockState().getBlock(), global.getOpposite());
-        return true;
+        return redstone.setOutput(side, value);
     }
 
     @Override
@@ -337,10 +301,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        int[] input = tag.getIntArray(TAG_REDSTONE_INPUT);
-        System.arraycopy(input, 0, redstoneInput, 0, Math.min(input.length, redstoneInput.length));
-        int[] output = tag.getIntArray(TAG_REDSTONE_OUTPUT);
-        System.arraycopy(output, 0, redstoneOutput, 0, Math.min(output.length, redstoneOutput.length));
+        redstone.load(tag);
         CompoundTag machineNbt = tag.getCompound(TAG_COMPUTER);
         if (machine != null) {
             machine.load(machineNbt);
@@ -352,8 +313,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.putIntArray(TAG_REDSTONE_INPUT, redstoneInput.clone());
-        tag.putIntArray(TAG_REDSTONE_OUTPUT, redstoneOutput.clone());
+        redstone.save(tag);
         if (machine != null) {
             CompoundTag machineNbt = new CompoundTag();
             machine.save(machineNbt);

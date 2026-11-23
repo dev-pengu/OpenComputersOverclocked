@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
@@ -34,6 +35,12 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<AdapterBlockEntity> ADAPTER = OCRegistration.REGISTRATE
             .<AdapterBlockEntity>blockEntity("adapter", (type, pos, state) -> new AdapterBlockEntity(pos, state))
             .validBlocks(OCBlocks.ADAPTER)
+            .register();
+
+    public static final BlockEntityEntry<RedstoneIOBlockEntity> REDSTONE_IO = OCRegistration.REGISTRATE
+            .<RedstoneIOBlockEntity>blockEntity("redstone_io",
+                    (type, pos, state) -> new RedstoneIOBlockEntity(pos, state))
+            .validBlocks(OCBlocks.REDSTONE_IO)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE

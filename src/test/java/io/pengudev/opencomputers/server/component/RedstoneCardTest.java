@@ -158,6 +158,21 @@ class RedstoneCardTest {
         assertEquals(10, call("getWakeThreshold")[0]);
     }
 
+    @Test
+    void theBlocksComponentWakesTheWholeNetwork() throws Exception {
+        // The listener is only connected to the computer, not to the block's component.
+        RedstoneCard block = new RedstoneCard(host, true);
+        computer.node.connect(block.node());
+        assertEquals(io.pengudev.opencomputers.api.network.Visibility.Network,
+                ((Component) block.node()).visibility());
+        ((Component) block.node()).invoke("setWakeThreshold", computer, 1);
+
+        card.onMessage(message(new RedstoneChangedEventArgs(Direction.UP, 0, 1, -1)));
+        assertFalse(listener.wasStarted(), "the card only wakes its neighbors");
+        block.onRedstoneChanged(new RedstoneChangedEventArgs(Direction.UP, 0, 1, -1));
+        assertTrue(listener.wasStarted());
+    }
+
     private io.pengudev.opencomputers.api.network.Message message(RedstoneChangedEventArgs args) {
         return new io.pengudev.opencomputers.api.network.Message() {
 

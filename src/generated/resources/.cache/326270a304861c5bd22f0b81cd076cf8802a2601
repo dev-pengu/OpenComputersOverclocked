@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-22T18:19:31.943577	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-22T19:04:02.21843	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
 ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blockstates/case_0.json
@@ -7,11 +7,12 @@ ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blocksta
 078c61529b3e024afe3560b14046312b9b96f047 assets/open_computers_rebooted/blockstates/case_3.json
 c1fdceefa4551a0922dfcfbe330cd21c686f0d51 assets/open_computers_rebooted/blockstates/disk_drive.json
 e5b55271238f8310e62ba9c7be1be21a558d635f assets/open_computers_rebooted/blockstates/keyboard.json
+660c2e73ce69f416b373f312b293747255dbb556 assets/open_computers_rebooted/blockstates/redstone_io.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_0.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_1.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
-1c905ddf5d54180a63f8a5360a23e347b484a37d assets/open_computers_rebooted/lang/en_ud.json
-b0392b33e475a8c8b73d47b90a3a7208ea2db1b0 assets/open_computers_rebooted/lang/en_us.json
+fabf617b3783095746e44cf1334bee03da1de937 assets/open_computers_rebooted/lang/en_ud.json
+c4ff317bedb6fa51f2cd8205c19d432cdf4fabbd assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 c45d5e0e64dd1e15a816427a0d32794fb2bfc44d assets/open_computers_rebooted/models/block/adapter_open_down.json
 2ab833d3b51522de60f7957f515e9dbe4f217880 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -34,6 +35,7 @@ c2e2193c0f5323c44411d04037cf3d1d6b0439fd assets/open_computers_rebooted/models/b
 203a29c068ce48a4e0da4345c4a170ef02c994e5 assets/open_computers_rebooted/models/block/keyboard.json
 d1cc6611b90e8b1d16f20e97b1c127c8be8a70a0 assets/open_computers_rebooted/models/block/keyboard_ceiling.json
 fbe5968dd89ef9e353d860b346aac9eceda8f898 assets/open_computers_rebooted/models/block/keyboard_wall.json
+2acd9087f37074535457d70a2e51f6a0c4d372bd assets/open_computers_rebooted/models/block/redstone_io.json
 857a5ead5a43ef6eeb13f41d0579fd16a703f49e assets/open_computers_rebooted/models/block/screen_first_first.json
 e82da20db5f2733b4072e28b1bc2b431fd9d2219 assets/open_computers_rebooted/models/block/screen_first_last.json
 4051bb9d21367070a33ba71e6d98dc2bb991d9e4 assets/open_computers_rebooted/models/block/screen_first_middle.json
@@ -134,6 +136,7 @@ af670acb1381ae53fc65a55c9d78768a78ca06fa assets/open_computers_rebooted/models/i
 6fb136dec2164f49b6c5d9429dd91c8f9d842c3a assets/open_computers_rebooted/models/item/raw_circuit_board.json
 a41e379a2d403fe4670eed7739190f0d1b6aea96 assets/open_computers_rebooted/models/item/redstone_card_0.json
 159bbc36c6688af62b320d7189239f32aa3fdd3c assets/open_computers_rebooted/models/item/redstone_card_1.json
+79f4537cb8ee19acafb18c3002872287907eb3d0 assets/open_computers_rebooted/models/item/redstone_io.json
 f0e1ca6d537a0545b0576391bfa480190825dd22 assets/open_computers_rebooted/models/item/screen_0.json
 f0e1ca6d537a0545b0576391bfa480190825dd22 assets/open_computers_rebooted/models/item/screen_1.json
 f0e1ca6d537a0545b0576391bfa480190825dd22 assets/open_computers_rebooted/models/item/screen_2.json
@@ -154,7 +157,7 @@ abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/i
 56dfafcc0a9a0e58a1df23da4f89f7d6b9928f8f assets/open_computers_rebooted/models/item/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/tools/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/wrenches.json
-eccfb31ef0ab6889e7b745db1e76d408e9cfd424 data/minecraft/tags/blocks/mineable/pickaxe.json
+403b241c8314510e64b7265fd050d4b4f92e0df8 data/minecraft/tags/blocks/mineable/pickaxe.json
 84d20b635d802111d94ce864d4d8357d5ae3db22 data/open_computers_rebooted/loot_tables/blocks/adapter.json
 ee3b127cf4202239e925c86c83c9fadea8d79465 data/open_computers_rebooted/loot_tables/blocks/cable.json
 980b8156f8f24842926f233cd7a968fbf93fd52a data/open_computers_rebooted/loot_tables/blocks/case_0.json
@@ -163,6 +166,7 @@ b7bb14dc5449708d1e764b4c0e18a7fddc9c64f3 data/open_computers_rebooted/loot_table
 cf801ef3d47830ced32e29e11ed9b4340380d3f1 data/open_computers_rebooted/loot_tables/blocks/case_3.json
 9428e7be34e655ab724e8c61482946dc2a3edaf7 data/open_computers_rebooted/loot_tables/blocks/disk_drive.json
 9f8051da89666ac54a55e51464c5a9d0c56faece data/open_computers_rebooted/loot_tables/blocks/keyboard.json
+17f4e301b106dddc17c12a900fde906d4de9ef1f data/open_computers_rebooted/loot_tables/blocks/redstone_io.json
 8da8a1efc7ec7fd9c97108c3bd10cd3c78960637 data/open_computers_rebooted/loot_tables/blocks/screen_0.json
 da477d3527c6aeb70f97cf79bc7461341b0d3cb7 data/open_computers_rebooted/loot_tables/blocks/screen_1.json
 7efe64d7af99e7c874b3e38688591dd89ea48bcd data/open_computers_rebooted/loot_tables/blocks/screen_2.json
