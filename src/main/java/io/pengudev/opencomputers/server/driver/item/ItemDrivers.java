@@ -19,6 +19,10 @@ public final class ItemDrivers {
         drivers.add(DriverMemory.INSTANCE);
         drivers.add(DriverNetworkCard.INSTANCE);
         drivers.add(DriverRedstoneCard.INSTANCE);
+        drivers.add(DriverServer.INSTANCE);
+        drivers.add(DriverDiskDriveMountable.INSTANCE);
+        drivers.add(DriverTerminalServer.INSTANCE);
+        drivers.add(DriverComponentBus.INSTANCE);
         drivers.add(DriverTransposer.INSTANCE);
         drivers.add(DriverMotionSensor.INSTANCE);
         drivers.add(DriverDatabaseUpgrade.INSTANCE);
@@ -38,6 +42,9 @@ public final class ItemDrivers {
         drivers.add(DriverMemory.PROVIDER);
         drivers.add(DriverNetworkCard.PROVIDER);
         drivers.add(DriverRedstoneCard.PROVIDER);
+        drivers.add(DriverServer.PROVIDER);
+        drivers.add(DriverDiskDriveMountable.PROVIDER);
+        drivers.add(DriverTerminalServer.PROVIDER);
         drivers.add(DriverTransposer.PROVIDER);
         drivers.add(DriverMotionSensor.PROVIDER);
         drivers.add(DriverDatabaseUpgrade.PROVIDER);

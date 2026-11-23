@@ -11,8 +11,10 @@ import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
 
 import org.lwjgl.glfw.GLFW;
 
@@ -25,7 +27,59 @@ public class ScreenGui extends Screen {
     private static final int MARGIN = 8;
     private static final int FRAME = 4;
 
-    private final ScreenBlockEntity screen;
+    /** What the GUI shows and sends input to: a screen, or a terminal server through a remote terminal. */
+    public interface Target {
+
+        ScreenTextBuffer buffer();
+
+        BlockPos pos();
+
+        /** The rack slot of a terminal server, or -1 for screens. */
+        default int slot() {
+            return -1;
+        }
+
+        boolean hasMouse();
+
+        boolean hasKeyboard();
+
+        /** Whether the GUI may stay open. */
+        boolean isValid(Player player);
+
+        default void onClosed() {}
+    }
+
+    /** A screen block, looked at up close. */
+    private record ScreenTarget(ScreenBlockEntity screen) implements Target {
+
+        @Override
+        public ScreenTextBuffer buffer() {
+            return screen.buffer();
+        }
+
+        @Override
+        public BlockPos pos() {
+            return screen.getBlockPos();
+        }
+
+        @Override
+        public boolean hasMouse() {
+            return screen.tier() > 0;
+        }
+
+        @Override
+        public boolean hasKeyboard() {
+            return screen.hasKeyboard();
+        }
+
+        @Override
+        public boolean isValid(Player player) {
+            return !screen.isRemoved() &&
+                    player.distanceToSqr(screen.xPosition(), screen.yPosition(), screen.zPosition()) <= 64;
+        }
+    }
+
+    private final Target target;
     private final Map<Integer, Character> pressedKeys = new HashMap<>();
     private int pendingCode = -1;
     private long showKeyboardMissing;
@@ -40,16 +94,24 @@ public class ScreenGui extends Screen {
     private float scale = 1;
 
     public ScreenGui(ScreenBlockEntity screen) {
+        this(new ScreenTarget(screen));
+    }
+
+    public ScreenGui(Target target) {
         super(Component.empty());
-        this.screen = screen;
+        this.target = target;
+    }
+
+    public Target target() {
+        return target;
     }
 
     private ScreenTextBuffer buffer() {
-        return screen.buffer();
+        return target.buffer();
     }
 
     private boolean hasMouse() {
-        return screen.tier() > 0;
+        return target.hasMouse();
     }
 
     @Override
@@ -59,8 +121,7 @@ public class ScreenGui extends Screen {
 
     @Override
     public void tick() {
-        if (screen.isRemoved() || minecraft == null || minecraft.player == null ||
-                minecraft.player.distanceToSqr(screen.xPosition(), screen.yPosition(), screen.zPosition()) > 64) {
+        if (minecraft == null || minecraft.player == null || !target.isValid(minecraft.player)) {
             onClose();
         }
     }
@@ -117,7 +178,7 @@ public class ScreenGui extends Screen {
 
     private void keyDown(char character, int code) {
         pressedKeys.put(code, character);
-        send(ScreenInputPacket.key(screen.getBlockPos(), true, character, code));
+        send(ScreenInputPacket.key(target.pos(), target.slot(), true, character, code));
     }
 
     /** Sends a held back key whose character never came, e.g. a dead key. */
@@ -129,7 +190,7 @@ public class ScreenGui extends Screen {
     }
 
     private boolean checkKeyboard() {
-        if (screen.hasKeyboard()) {
+        if (target.hasKeyboard()) {
             return true;
         }
         showKeyboardMissing = System.currentTimeMillis();
@@ -192,7 +253,7 @@ public class ScreenGui extends Screen {
         }
         Character character = pressedKeys.remove(code);
         if (character != null) {
-            send(ScreenInputPacket.key(screen.getBlockPos(), false, character, code));
+            send(ScreenInputPacket.key(target.pos(), target.slot(), false, character, code));
         }
         return true;
     }
@@ -201,16 +262,17 @@ public class ScreenGui extends Screen {
         if (minecraft != null && checkKeyboard()) {
             String text = minecraft.keyboardHandler.getClipboard();
             if (!text.isEmpty()) {
-                send(ScreenInputPacket.clipboard(screen.getBlockPos(), text));
+                send(ScreenInputPacket.clipboard(target.pos(), target.slot(), text));
             }
         }
     }
 
     @Override
     public void removed() {
+        target.onClosed();
         flushPendingKey();
         for (Map.Entry<Integer, Character> key : pressedKeys.entrySet()) {
-            send(ScreenInputPacket.key(screen.getBlockPos(), false, key.getValue(), key.getKey()));
+            send(ScreenInputPacket.key(target.pos(), target.slot(), false, key.getValue(), key.getKey()));
         }
         pressedKeys.clear();
         super.removed();
@@ -239,7 +301,7 @@ public class ScreenGui extends Screen {
         if (hasMouse() && (button == 0 || button == 1)) {
             double[] position = toBuffer(mouseX, mouseY);
             if (position != null) {
-                send(ScreenInputPacket.mouse(screen.getBlockPos(), ScreenInputPacket.Type.MOUSE_DOWN,
+                send(ScreenInputPacket.mouse(target.pos(), target.slot(), ScreenInputPacket.Type.MOUSE_DOWN,
                         position[0], position[1], button));
                 didClick = true;
                 lastCellX = (int) position[0];
@@ -255,7 +317,7 @@ public class ScreenGui extends Screen {
             double[] position = toBuffer(mouseX, mouseY);
             // Only when entering another cell (or half cell, for high precision mode).
             if (position != null && ((int) position[0] != lastCellX || (int) (position[1] * 2) != lastCellY)) {
-                send(ScreenInputPacket.mouse(screen.getBlockPos(), ScreenInputPacket.Type.MOUSE_DRAG,
+                send(ScreenInputPacket.mouse(target.pos(), target.slot(), ScreenInputPacket.Type.MOUSE_DRAG,
                         position[0], position[1], button));
                 lastCellX = (int) position[0];
                 lastCellY = (int) (position[1] * 2);
@@ -268,7 +330,7 @@ public class ScreenGui extends Screen {
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (hasMouse() && didClick) {
             double[] position = toBuffer(mouseX, mouseY);
-            send(ScreenInputPacket.mouse(screen.getBlockPos(), ScreenInputPacket.Type.MOUSE_UP,
+            send(ScreenInputPacket.mouse(target.pos(), target.slot(), ScreenInputPacket.Type.MOUSE_UP,
                     position == null ? -1 : position[0], position == null ? -1 : position[1], button));
         }
         didClick = false;
@@ -282,7 +344,7 @@ public class ScreenGui extends Screen {
         if (hasMouse() && delta != 0) {
             double[] position = toBuffer(mouseX, mouseY);
             if (position != null) {
-                send(ScreenInputPacket.mouse(screen.getBlockPos(), ScreenInputPacket.Type.MOUSE_SCROLL,
+                send(ScreenInputPacket.mouse(target.pos(), target.slot(), ScreenInputPacket.Type.MOUSE_SCROLL,
                         position[0], position[1], (int) Math.signum(delta)));
             }
         }

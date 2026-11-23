@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.api.component.RackBusConnectable;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
 import io.pengudev.opencomputers.api.internal.Rack;
@@ -12,13 +13,19 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Packet;
 import io.pengudev.opencomputers.api.network.Visibility;
+import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.network.PacketDistributor;
 
 import java.io.IOException;
 import java.util.Map;
@@ -30,7 +37,7 @@ import java.util.TreeSet;
  * packets on its open ports into {@code modem_message} signals. A wake message starts the computer when it arrives,
  * on any port.
  */
-public class NetworkCard extends WakeMessageAware implements DeviceInfo {
+public class NetworkCard extends WakeMessageAware implements DeviceInfo, RackBusConnectable {
 
     private static final String TAG_OPEN_PORTS = "openPorts";
 
@@ -196,6 +203,11 @@ public class NetworkCard extends WakeMessageAware implements DeviceInfo {
     }
 
     @Override
+    public void receivePacket(Packet packet) {
+        receivePacket(packet, 0);
+    }
+
+    @Override
     protected synchronized boolean isPacketAccepted(Packet packet, double distance) {
         if (openPorts.contains(packet.port())) {
             networkActivity();
@@ -204,16 +216,39 @@ public class NetworkCard extends WakeMessageAware implements DeviceInfo {
         return false;
     }
 
-    // TODO Send the activity to clients, for the network activity lights of servers in racks, once they exist.
+    /** The minimum time between activity packets sent to clients, per card, in milliseconds. */
+    private static final long CLIENT_ACTIVITY_INTERVAL = 100;
+
+    private volatile long nextClientActivity;
+
+    /**
+     * Reports activity: posts a {@link NetworkActivityEvent.Server}, and tells nearby players, which post a
+     * {@link NetworkActivityEvent.Client}. Those are throttled, since cards can be busy.
+     */
     protected void networkActivity() {
         Node node = node();
-        if (node == null || host.level() == null) {
+        Level level = host.level();
+        if (node == null || level == null) {
             return;
         }
-        MinecraftForge.EVENT_BUS.post(host instanceof BlockEntity blockEntity ?
+        EnvironmentHost reporter = host instanceof io.pengudev.opencomputers.api.internal.Server server &&
+                server.rack() instanceof BlockEntity ? server.rack() : host;
+        NetworkActivityEvent.Server event = reporter instanceof BlockEntity blockEntity ?
                 new NetworkActivityEvent.Server(blockEntity, node) :
-                new NetworkActivityEvent.Server(host.level(), host.xPosition(), host.yPosition(), host.zPosition(),
-                        node));
+                new NetworkActivityEvent.Server(level, host.xPosition(), host.yPosition(), host.zPosition(), node);
+        MinecraftForge.EVENT_BUS.post(event);
+        long now = System.currentTimeMillis();
+        if (now < nextClientActivity) {
+            return;
+        }
+        nextClientActivity = now + CLIENT_ACTIVITY_INTERVAL;
+        ResourceKey<Level> dimension = level.dimension();
+        BlockPos pos = event.getBlockEntity() == null ? null : event.getBlockEntity().getBlockPos();
+        NetworkService.sendToPlayersNearPoint(
+                new PacketDistributor.TargetPoint(event.getX(), event.getY(), event.getZ(),
+                        ConfigModules.get(NetworkConfig.class).maxNetworkClientEffectPacketDistance, dimension),
+                new NetworkActivityPacket(event.getData() == null ? new CompoundTag() : event.getData(),
+                        dimension.location(), pos, event.getX(), event.getY(), event.getZ()));
     }
 
     // ----------------------------------------------------------------------- //

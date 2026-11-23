@@ -9,16 +9,22 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkEvent;
 
-/** Changes to a screen's text buffer, recorded on the server during a tick. */
-public record TextBufferPacket(BlockPos pos, byte[] operations) implements NetworkService.NetPacket {
+/** Changes to a text buffer, recorded on the server during a tick: of a screen, or of a terminal server (slot). */
+public record TextBufferPacket(BlockPos pos, int slot, byte[] operations) implements NetworkService.NetPacket {
+
+    /** For the screen at the position. */
+    public TextBufferPacket(BlockPos pos, byte[] operations) {
+        this(pos, -1, operations);
+    }
 
     public static TextBufferPacket decode(FriendlyByteBuf buffer) {
-        return new TextBufferPacket(buffer.readBlockPos(), buffer.readByteArray());
+        return new TextBufferPacket(buffer.readBlockPos(), buffer.readVarInt(), buffer.readByteArray());
     }
 
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBlockPos(pos);
+        buffer.writeVarInt(slot);
         buffer.writeByteArray(operations);
     }
 

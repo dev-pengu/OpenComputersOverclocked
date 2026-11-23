@@ -52,7 +52,52 @@ public final class InventorySlots {
                     new SlotInfo(OCSlot.CPU, 2),
                     new SlotInfo(OCSlot.EEPROM, ANY_TIER)));
 
+    private static SlotInfo card(int tier) {
+        return new SlotInfo(OCSlot.Card, tier);
+    }
+
+    private static final List<List<SlotInfo>> SERVER = List.of(
+            List.of(card(1), card(1),
+                    new SlotInfo(OCSlot.CPU, 1),
+                    new SlotInfo(OCSlot.ComponentBus, 1),
+                    new SlotInfo(OCSlot.Memory, 1), new SlotInfo(OCSlot.Memory, 1),
+                    new SlotInfo(OCSlot.HDD, 1), new SlotInfo(OCSlot.HDD, 1),
+                    new SlotInfo(OCSlot.EEPROM, ANY_TIER)),
+            List.of(card(2), card(1),
+                    new SlotInfo(OCSlot.CPU, 2),
+                    new SlotInfo(OCSlot.ComponentBus, 2), new SlotInfo(OCSlot.ComponentBus, 2),
+                    new SlotInfo(OCSlot.Memory, 2), new SlotInfo(OCSlot.Memory, 2),
+                    new SlotInfo(OCSlot.Memory, 2),
+                    new SlotInfo(OCSlot.HDD, 2), new SlotInfo(OCSlot.HDD, 2), new SlotInfo(OCSlot.HDD, 2),
+                    card(1),
+                    new SlotInfo(OCSlot.EEPROM, ANY_TIER)),
+            List.of(card(2), card(2),
+                    new SlotInfo(OCSlot.CPU, 2),
+                    new SlotInfo(OCSlot.ComponentBus, 2), new SlotInfo(OCSlot.ComponentBus, 2),
+                    new SlotInfo(OCSlot.ComponentBus, 2),
+                    new SlotInfo(OCSlot.Memory, 2), new SlotInfo(OCSlot.Memory, 2),
+                    new SlotInfo(OCSlot.Memory, 2), new SlotInfo(OCSlot.Memory, 2),
+                    new SlotInfo(OCSlot.HDD, 2), new SlotInfo(OCSlot.HDD, 2), new SlotInfo(OCSlot.HDD, 2),
+                    new SlotInfo(OCSlot.HDD, 2),
+                    card(1), card(1),
+                    new SlotInfo(OCSlot.EEPROM, ANY_TIER)),
+            List.of(card(2), card(2),
+                    new SlotInfo(OCSlot.CPU, 2),
+                    new SlotInfo(OCSlot.ComponentBus, 2), new SlotInfo(OCSlot.ComponentBus, 2),
+                    new SlotInfo(OCSlot.ComponentBus, 2),
+                    new SlotInfo(OCSlot.Memory, 2), new SlotInfo(OCSlot.Memory, 2),
+                    new SlotInfo(OCSlot.Memory, 2), new SlotInfo(OCSlot.Memory, 2),
+                    new SlotInfo(OCSlot.HDD, 2), new SlotInfo(OCSlot.HDD, 2), new SlotInfo(OCSlot.HDD, 2),
+                    new SlotInfo(OCSlot.HDD, 2),
+                    card(2), card(2),
+                    new SlotInfo(OCSlot.EEPROM, ANY_TIER)));
+
     private InventorySlots() {}
+
+    /** The slots of servers of the tier, 3 being creative. */
+    public static List<SlotInfo> server(int tier) {
+        return SERVER.get(Math.max(0, Math.min(SERVER.size() - 1, tier)));
+    }
 
     public static List<SlotInfo> computer(int tier) {
         return COMPUTER.get(Math.max(0, Math.min(COMPUTER.size() - 1, tier)));

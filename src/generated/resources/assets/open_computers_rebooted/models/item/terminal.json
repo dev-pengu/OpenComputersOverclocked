@@ -1,6 +1,14 @@
 {
   "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "open_computers_rebooted:item/terminal_on",
+      "predicate": {
+        "open_computers_rebooted:bound": 1.0
+      }
+    }
+  ],
   "textures": {
-    "layer0": "open_computers_rebooted:item/terminal"
+    "layer0": "open_computers_rebooted:item/terminal_off"
   }
 }

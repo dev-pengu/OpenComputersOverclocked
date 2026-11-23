@@ -29,6 +29,13 @@ public class LangHandler {
             provider.add(entry[0], entry[1]);
         }
         ItemDescriptions.english().forEach(provider::add);
+        for (String[] entry : io.pengudev.opencomputers.client.gui.RackScreen.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        provider.add(io.pengudev.opencomputers.common.item.ServerItem.COMPONENTS, "Installed components:");
+        for (String[] entry : io.pengudev.opencomputers.common.item.TerminalItem.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
         for (String[] entry : AnalyzerItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }

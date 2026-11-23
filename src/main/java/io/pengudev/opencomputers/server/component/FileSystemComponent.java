@@ -581,7 +581,11 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
                     return;
                 }
             }
-            FileSystemAccessEvent event = host instanceof BlockEntity blockEntity ?
+            // Servers report as their rack, which lights up the right one.
+            EnvironmentHost reporter = host instanceof io.pengudev.opencomputers.api.internal.Server server &&
+                    server.rack() instanceof BlockEntity ? server.rack() :
+                            host instanceof DiskDriveMountable drive ? drive.rack() : host;
+            FileSystemAccessEvent event = reporter instanceof BlockEntity blockEntity ?
                     new FileSystemAccessEvent.Server(soundId, blockEntity, node) : new FileSystemAccessEvent.Server(
                             soundId,
                             host.level(),

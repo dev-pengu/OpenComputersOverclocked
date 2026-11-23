@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.client.render.CaseRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
+import io.pengudev.opencomputers.client.render.RackRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
 import io.pengudev.opencomputers.client.render.TransposerRenderer;
 import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
@@ -11,6 +12,7 @@ import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity;
@@ -63,6 +65,12 @@ public class OCBlockEntities {
                     (type, pos, state) -> new TransposerBlockEntity(pos, state))
             .validBlocks(OCBlocks.TRANSPOSER)
             .renderer(() -> TransposerRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<RackBlockEntity> RACK = OCRegistration.REGISTRATE
+            .<RackBlockEntity>blockEntity("rack", (type, pos, state) -> new RackBlockEntity(pos, state))
+            .validBlocks(OCBlocks.RACK)
+            .renderer(() -> RackRenderer::new)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE

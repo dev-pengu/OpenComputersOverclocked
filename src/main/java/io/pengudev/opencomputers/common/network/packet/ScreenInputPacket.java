@@ -10,8 +10,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;
 
 /** Input of a player looking at a screen: keys, the clipboard and the mouse. */
-public record ScreenInputPacket(BlockPos pos, Type type, int character, int code, double x, double y, int button,
-                                String text)
+public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character, int code, double x, double y,
+                                int button, String text)
         implements NetworkService.NetPacket {
 
     /** The maximum distance from which players may use a screen, squared. Generous, to allow for lag. */
@@ -29,27 +29,33 @@ public record ScreenInputPacket(BlockPos pos, Type type, int character, int code
         MOUSE_SCROLL
     }
 
-    public static ScreenInputPacket key(BlockPos pos, boolean down, char character, int code) {
-        return new ScreenInputPacket(pos, down ? Type.KEY_DOWN : Type.KEY_UP, character, code, 0, 0, 0, "");
+    /** Input for the screen at the position, or for the terminal server in the rack's slot if it's not -1. */
+    public static ScreenInputPacket key(BlockPos pos, int slot, boolean down, char character, int code) {
+        return new ScreenInputPacket(pos, slot, down ? Type.KEY_DOWN : Type.KEY_UP, character, code, 0, 0, 0, "");
     }
 
-    public static ScreenInputPacket clipboard(BlockPos pos, String text) {
-        return new ScreenInputPacket(pos, Type.CLIPBOARD, 0, 0, 0, 0, 0, text);
+    public static ScreenInputPacket clipboard(BlockPos pos, int slot, String text) {
+        return new ScreenInputPacket(pos, slot, Type.CLIPBOARD, 0, 0, 0, 0, 0, text);
+    }
+
+    public static ScreenInputPacket mouse(BlockPos pos, int slot, Type type, double x, double y, int button) {
+        return new ScreenInputPacket(pos, slot, type, 0, 0, x, y, button, "");
     }
 
     public static ScreenInputPacket mouse(BlockPos pos, Type type, double x, double y, int button) {
-        return new ScreenInputPacket(pos, type, 0, 0, x, y, button, "");
+        return mouse(pos, -1, type, x, y, button);
     }
 
     public static ScreenInputPacket decode(FriendlyByteBuf buffer) {
-        return new ScreenInputPacket(buffer.readBlockPos(), buffer.readEnum(Type.class), buffer.readVarInt(),
-                buffer.readVarInt(), buffer.readDouble(), buffer.readDouble(), buffer.readVarInt(),
-                buffer.readUtf(MAX_CLIPBOARD_LENGTH));
+        return new ScreenInputPacket(buffer.readBlockPos(), buffer.readVarInt(), buffer.readEnum(Type.class),
+                buffer.readVarInt(), buffer.readVarInt(), buffer.readDouble(), buffer.readDouble(),
+                buffer.readVarInt(), buffer.readUtf(MAX_CLIPBOARD_LENGTH));
     }
 
     @Override
     public void encode(FriendlyByteBuf buffer) {
         buffer.writeBlockPos(pos);
+        buffer.writeVarInt(slot);
         buffer.writeEnum(type);
         buffer.writeVarInt(character);
         buffer.writeVarInt(code);
@@ -63,12 +69,26 @@ public record ScreenInputPacket(BlockPos pos, Type type, int character, int code
     @Override
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
+        if (player != null && slot >= 0) {
+            // A terminal server, used remotely: only by players viewing it with a bound terminal.
+            if (player.level().isLoaded(pos) &&
+                    player.level().getBlockEntity(
+                            pos) instanceof io.pengudev.opencomputers.common.blockentity.RackBlockEntity rack &&
+                    rack.getMountable(slot) instanceof io.pengudev.opencomputers.server.component.TerminalServer term &&
+                    term.isViewer(player)) {
+                apply(term.buffer(), player);
+            }
+            return;
+        }
         if (player == null || !player.level().isLoaded(pos) ||
                 player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > MAX_DISTANCE_SQUARED ||
                 !(player.level().getBlockEntity(pos) instanceof ScreenBlockEntity screen)) {
             return;
         }
-        ScreenTextBuffer buffer = screen.buffer();
+        apply(screen.buffer(), player);
+    }
+
+    private void apply(ScreenTextBuffer buffer, ServerPlayer player) {
         switch (type) {
             case KEY_DOWN -> buffer.keyDown((char) character, code, player);
             case KEY_UP -> buffer.keyUp((char) character, code, player);

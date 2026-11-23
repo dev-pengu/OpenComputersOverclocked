@@ -49,6 +49,8 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
+        MinecraftForge.EVENT_BUS.addListener(io.pengudev.opencomputers.common.block.RackBlock::onRightClickBlock);
+        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.common.blockentity.RackBlockEntity.class);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(

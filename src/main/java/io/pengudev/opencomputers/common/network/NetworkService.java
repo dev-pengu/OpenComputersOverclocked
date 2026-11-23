@@ -5,7 +5,13 @@ import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.RackMappingPacket;
+import io.pengudev.opencomputers.common.network.packet.RackRelayPacket;
 import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
+import io.pengudev.opencomputers.common.network.packet.ServerPowerPacket;
+import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
+import io.pengudev.opencomputers.common.network.packet.TerminalOpenPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.network.packet.TransposerActivityPacket;
 
@@ -83,10 +89,17 @@ public class NetworkService {
     public static void init() {
         register(FileSystemActivityPacket.class, FileSystemActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(TextBufferPacket.class, TextBufferPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(NetworkActivityPacket.class, NetworkActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(ScreenInputPacket.class, ScreenInputPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ComputerPowerPacket.class, ComputerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ClipboardPacket.class, ClipboardPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(AnalyzePacket.class, AnalyzePacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(TransposerActivityPacket.class, TransposerActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(RackMappingPacket.class, RackMappingPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(RackRelayPacket.class, RackRelayPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(ServerPowerPacket.class, ServerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(TerminalOpenPacket.class, TerminalOpenPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        // Both ways: closed by the player, or by the server.
+        register(TerminalClosePacket.class, TerminalClosePacket::decode, null);
     }
 }

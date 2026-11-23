@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.ScreenPart;
@@ -140,6 +141,33 @@ public final class BlockModels {
                     .end();
         }
         prov.simpleBlock(ctx.get(), model);
+    }
+
+    /**
+     * The rack's frame, open at the front: top and bottom, sides and back. The mountables' fronts are drawn by its
+     * renderer.
+     */
+    public static void rack(DataGenContext<Block, RackBlock> ctx, RegistrateBlockstateProvider prov) {
+        BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/rack_side"))
+                .texture("front", prov.modLoc("block/rack_front"))
+                .texture("side", prov.modLoc("block/rack_side"))
+                .texture("top", prov.modLoc("block/generic_top"));
+        int[][] boxes = { { 0, 0, 0, 16, 2, 16 }, { 0, 14, 0, 16, 16, 16 },
+                { 0, 2, 0, 1, 14, 16 }, { 15, 2, 0, 16, 14, 16 }, { 1, 2, 15, 15, 14, 16 } };
+        for (int[] box : boxes) {
+            model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                    .allFaces((side, face) -> face.texture(switch (side) {
+                        case UP, DOWN -> "#top";
+                        case NORTH -> "#front";
+                        default -> "#side";
+                    }))
+                    .end();
+        }
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(RackBlock.FACING)))
+                .build());
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {

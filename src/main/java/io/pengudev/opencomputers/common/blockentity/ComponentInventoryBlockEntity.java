@@ -82,7 +82,7 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
 
     /** Creates the environments of all items that don't have one yet, and connects them to our node. */
     protected void connectComponents() {
-        if (!isServer() || node() == null) {
+        if (!isServer() || !canConnectComponents()) {
             return;
         }
         for (int slot = 0; slot < items.size(); slot++) {
@@ -121,14 +121,26 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
     }
 
     private void connectComponent(ManagedEnvironment component) {
+        if (component.node() == null || !canConnectComponents()) {
+            return;
+        }
         Node node = node();
-        if (node == null || component.node() == null || component.node().network() == node.network() &&
-                node.network() != null) {
+        if (node != null && component.node().network() == node.network() && node.network() != null) {
             return;
         }
         applyLifecycleState(component, LifecycleState.Initializing);
-        node.connect(component.node());
+        connectItemNode(component.node());
         applyLifecycleState(component, LifecycleState.Initialized);
+    }
+
+    /** Whether components can be connected now; by default, once our node exists. */
+    protected boolean canConnectComponents() {
+        return node() != null;
+    }
+
+    /** Connects a component's node; by default to our node. Hosts without one, like racks, wire them up. */
+    protected void connectItemNode(Node node) {
+        node().connect(node);
     }
 
     /** Removes the components' nodes, e.g. when our node leaves the network. */

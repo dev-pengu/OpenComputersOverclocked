@@ -3,11 +3,17 @@ package io.pengudev.opencomputers.common.registry;
 import io.pengudev.opencomputers.client.gui.AdapterScreen;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.client.gui.DatabaseScreen;
+import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
+import io.pengudev.opencomputers.client.gui.RackScreen;
+import io.pengudev.opencomputers.client.gui.ServerScreen;
 import io.pengudev.opencomputers.common.menu.AdapterMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
 import io.pengudev.opencomputers.common.menu.DatabaseMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
+import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
+import io.pengudev.opencomputers.common.menu.RackMenu;
+import io.pengudev.opencomputers.common.menu.ServerMenu;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,6 +42,27 @@ public class OCMenus {
                     (MenuType<DatabaseMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new DatabaseMenu(type, id, inventory, buffer),
                     () -> DatabaseScreen::new)
+            .register();
+
+    public static final MenuEntry<RackMenu> RACK = OCRegistration.REGISTRATE
+            .menu("rack",
+                    (MenuType<RackMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new RackMenu(type, id, inventory, buffer),
+                    () -> RackScreen::new)
+            .register();
+
+    public static final MenuEntry<ServerMenu> SERVER = OCRegistration.REGISTRATE
+            .menu("server",
+                    (MenuType<ServerMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new ServerMenu(type, id, inventory, buffer),
+                    () -> ServerScreen::new)
+            .register();
+
+    public static final MenuEntry<DiskDriveMountableMenu> DISK_DRIVE_MOUNTABLE = OCRegistration.REGISTRATE
+            .menu("disk_drive_mountable",
+                    (MenuType<DiskDriveMountableMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new DiskDriveMountableMenu(type, id, inventory, buffer),
+                    () -> DiskDriveMountableScreen::new)
             .register();
 
     public static final MenuEntry<DiskDriveMenu> DISK_DRIVE = OCRegistration.REGISTRATE

@@ -165,6 +165,19 @@ public class PowerConfig {
     @Configurable.DecimalRange(min = 0, max = 10000)
     public double transposerCost = 1;
 
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy a distributor, like each side of a rack, can store. This basically controls the",
+            "bandwidth of power exchanged between the networks it connects."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double distributorBuffer = 500;
+
+    @Configurable
+    @Configurable.Comment("The energy per tick a rack passes on to each of its mountables, like servers.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double serverRackRate = 50;
+
     /** The cost per block of range of the tier of wireless network card. */
     public double wirelessCostPerRange(int tier) {
         return wirelessCostPerRange[Math.max(0, Math.min(wirelessCostPerRange.length - 1, tier))];

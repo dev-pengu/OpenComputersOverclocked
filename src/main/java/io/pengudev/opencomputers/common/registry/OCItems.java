@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.item.APUItem;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
 import io.pengudev.opencomputers.common.item.CardItem;
+import io.pengudev.opencomputers.common.item.ComponentBusItem;
 import io.pengudev.opencomputers.common.item.DatabaseUpgradeItem;
 import io.pengudev.opencomputers.common.item.DebugCardItem;
 import io.pengudev.opencomputers.common.item.DebuggerItem;
@@ -13,6 +14,8 @@ import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
+import io.pengudev.opencomputers.common.item.ServerItem;
+import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.item.WrenchItem;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
@@ -76,14 +79,14 @@ public class OCItems {
             "Accelerated Processing Unit (APU) (Tier 3)", Rarity.RARE);
     public static final ItemEntry<APUItem> APU2 = item("apu2", p -> new APUItem(p, 2),
             "Accelerated Processing Unit (APU) (Creative)", Rarity.EPIC);
-    public static final ItemEntry<Item> COMPONENT_BUS_0 = item("component_bus_0", "Component Bus (Tier 1)",
-            Rarity.COMMON);
-    public static final ItemEntry<Item> COMPONENT_BUS_1 = item("component_bus_1", "Component Bus (Tier 2)",
-            Rarity.UNCOMMON);
-    public static final ItemEntry<Item> COMPONENT_BUS_2 = item("component_bus_2", "Component Bus (Tier 3)",
-            Rarity.RARE);
-    public static final ItemEntry<Item> COMPONENT_BUS_3 = item("component_bus_3", "Component Bus (Creative)",
-            Rarity.EPIC);
+    public static final ItemEntry<ComponentBusItem> COMPONENT_BUS_0 = item("component_bus_0",
+            p -> new ComponentBusItem(p, 0), "Component Bus (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<ComponentBusItem> COMPONENT_BUS_1 = item("component_bus_1",
+            p -> new ComponentBusItem(p, 1), "Component Bus (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<ComponentBusItem> COMPONENT_BUS_2 = item("component_bus_2",
+            p -> new ComponentBusItem(p, 2), "Component Bus (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<ComponentBusItem> COMPONENT_BUS_3 = item("component_bus_3",
+            p -> new ComponentBusItem(p, 3), "Component Bus (Creative)", Rarity.EPIC);
     public static final ItemEntry<MemoryItem> MEMORY_0 = item("memory_0", p -> new MemoryItem(p, 0),
             "Memory (Tier 1)", Rarity.COMMON);
     public static final ItemEntry<MemoryItem> MEMORY_1 = item("memory_1", p -> new MemoryItem(p, 1),
@@ -192,20 +195,30 @@ public class OCItems {
     public static final ItemEntry<Item> TABLET_CASE_1 = item("tablet_case_1", "Tablet Case (Tier 2)",
             Rarity.UNCOMMON);
     public static final ItemEntry<Item> TABLET_CASE_3 = item("tablet_case_3", "Tablet Case (Creative)", Rarity.EPIC);
-    public static final ItemEntry<Item> SERVER_0 = item("server_0", "Server (Tier 1)",
-            p -> p.stacksTo(1).rarity(Rarity.COMMON));
-    public static final ItemEntry<Item> SERVER_1 = item("server_1", "Server (Tier 2)",
-            p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
-    public static final ItemEntry<Item> SERVER_2 = item("server_2", "Server (Tier 3)",
-            p -> p.stacksTo(1).rarity(Rarity.RARE));
-    public static final ItemEntry<Item> SERVER_3 = item("server_3", "Server (Creative)",
-            p -> p.stacksTo(1).rarity(Rarity.EPIC));
+    public static final ItemEntry<ServerItem> SERVER_0 = item("server_0", p -> new ServerItem(p, 0),
+            "Server (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<ServerItem> SERVER_1 = item("server_1", p -> new ServerItem(p, 1),
+            "Server (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<ServerItem> SERVER_2 = item("server_2", p -> new ServerItem(p, 2),
+            "Server (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<ServerItem> SERVER_3 = item("server_3", p -> new ServerItem(p, 3),
+            "Server (Creative)", Rarity.EPIC);
     public static final ItemEntry<Item> DISK_DRIVE_MOUNTABLE = item("disk_drive_mountable", "Disk Drive",
             p -> p.stacksTo(1));
     /** Uses the tablet_on and tablet_off textures when it gets its behavior. */
     public static final ItemEntry<Item> TABLET = item("tablet", "Tablet", p -> p.stacksTo(1));
     /** Uses the terminal_on and terminal_off textures when it gets its behavior. */
-    public static final ItemEntry<Item> TERMINAL = item("terminal", "Remote Terminal", p -> p.stacksTo(1));
+    /** Shows as on while bound to a terminal server. */
+    public static final ItemEntry<TerminalItem> TERMINAL = OCRegistration.REGISTRATE
+            .item("terminal", TerminalItem::new)
+            .lang("Remote Terminal")
+            .model((ctx, prov) -> prov.generated(ctx, prov.modLoc("item/terminal_off"))
+                    .override()
+                    .predicate(prov.modLoc(TerminalItem.BOUND_PROPERTY), 1)
+                    .model(prov.withExistingParent("terminal_on", prov.mcLoc("item/generated"))
+                            .texture("layer0", prov.modLoc("item/terminal_on")))
+                    .end())
+            .register();
     public static final ItemEntry<Item> TERMINAL_SERVER = item("terminal_server", "Terminal Server");
     public static final ItemEntry<Item> NANOMACHINES = item("nanomachines", "Nanomachines", Rarity.UNCOMMON);
 

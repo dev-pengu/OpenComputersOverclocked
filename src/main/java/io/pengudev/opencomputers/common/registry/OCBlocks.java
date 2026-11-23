@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.MotionSensorBlock;
+import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
@@ -104,6 +105,16 @@ public class OCBlocks {
             .lang("Transposer")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::transposer)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<RackBlock> RACK = OCRegistration.REGISTRATE
+            .block("rack", RackBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noOcclusion())
+            .lang("Rack")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::rack)
             .simpleItem()
             .register();
 

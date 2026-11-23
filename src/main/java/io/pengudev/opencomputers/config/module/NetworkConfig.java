@@ -40,6 +40,14 @@ public class NetworkConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The maximum distance at which players get visual effects of e.g. network activity. These are",
+            "non-essential: losing them should not cause glitches on the client side."
+    })
+    @Configurable.DecimalRange(min = 0, max = 256)
+    public double maxNetworkClientEffectPacketDistance = 64.0;
+
+    @Configurable
+    @Configurable.Comment({
             "The maximum number of ports a single network card can have open at any time, for wired network cards,",
             "tier 1 and tier 2 wireless network cards, in that order."
     })
@@ -61,6 +69,25 @@ public class NetworkConfig {
     @Configurable.FixedSize
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double[] maxWirelessRange = { 16, 400 };
+
+    @Configurable
+    @Configurable.Comment({
+            "The delay a switch, or a rack in relay mode, has by default between relaying packets, in ticks.",
+            "WARNING: lowering this value will result in higher maximum CPU load, and may in extreme cases cause",
+            "server lag."
+    })
+    @Configurable.Range(min = 1, max = 100)
+    public int switchRelayDelay = 5;
+
+    @Configurable
+    @Configurable.Comment("The number of packets a switch, or a rack in relay mode, can have queued at most.")
+    @Configurable.Range(min = 1, max = 1000)
+    public int switchMaxQueueSize = 20;
+
+    @Configurable
+    @Configurable.Comment("The number of packets a switch, or a rack in relay mode, relays each time.")
+    @Configurable.Range(min = 1, max = 100)
+    public int switchRelayAmount = 1;
 
     /** The maximum wireless range of the tier of wireless network card. */
     public double maxWirelessRange(int tier) {

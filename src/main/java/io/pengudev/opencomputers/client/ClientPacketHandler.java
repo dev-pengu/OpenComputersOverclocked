@@ -56,8 +56,26 @@ public class ClientPacketHandler {
                                 packet.sound(), level, packet.x(), packet.y(), packet.z(), packet.data()));
     }
 
+    /** Posts the client side network activity event. */
+    public static void onNetworkActivity(
+                                         io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket packet) {
+        Level level = Minecraft.getInstance().level;
+        if (level == null || !level.dimension().location().equals(packet.dimension())) {
+            return;
+        }
+        BlockEntity blockEntity = packet.blockEntity() == null ? null : level.getBlockEntity(packet.blockEntity());
+        MinecraftForge.EVENT_BUS.post(blockEntity != null ?
+                new io.pengudev.opencomputers.api.event.NetworkActivityEvent.Client(blockEntity, packet.data()) :
+                new io.pengudev.opencomputers.api.event.NetworkActivityEvent.Client(level, packet.x(), packet.y(),
+                        packet.z(), packet.data()));
+    }
+
     /** Applies changes to a screen's text buffer. */
     public static void onTextBuffer(TextBufferPacket packet) {
+        if (packet.slot() >= 0) {
+            ClientTerminals.onTextBuffer(packet);
+            return;
+        }
         Level level = Minecraft.getInstance().level;
         if (level != null && level.getBlockEntity(packet.pos()) instanceof ScreenBlockEntity screen) {
             screen.buffer().applyOperations(packet.operations());
