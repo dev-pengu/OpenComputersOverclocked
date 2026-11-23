@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
@@ -49,6 +50,16 @@ public class OCBlocks {
                     .when(ExplosionCondition.survivesExplosion()))))
             .item(CableItem::new)
             .build()
+            .register();
+
+    public static final BlockEntry<AdapterBlock> ADAPTER = OCRegistration.REGISTRATE
+            .block("adapter", AdapterBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Adapter")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::adapter)
+            .simpleItem()
             .register();
 
     public static final BlockEntry<DiskDriveBlock> DISK_DRIVE = OCRegistration.REGISTRATE

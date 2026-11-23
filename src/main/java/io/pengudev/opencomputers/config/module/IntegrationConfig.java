@@ -22,6 +22,50 @@ public class IntegrationConfig {
     @Configurable.Comment("The UUID of the fake player used by OpenComputers.")
     public String fakePlayerUuid = "7e506b5d-2ccb-4ac4-a249-5624925b0c67";
 
+    @Configurable
+    @Configurable.Comment({
+            "Whether to enable the inventory driver. This driver allows interacting with inventories adjacent to",
+            "adapters in a way similar to what the inventory controller upgrade allows when built into a robot or",
+            "placed inside an adapter. It is therefore considered to be somewhat cheaty by some, and disabled by",
+            "default. If you don't care about that, feel free to enable this driver."
+    })
+    public boolean enableInventoryDriver = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "Whether to enable the tank driver. This driver is like the inventory driver, just for fluid tanks, and",
+            "is disabled by default with the same reasoning as the inventory driver - using a tank controller",
+            "upgrade in an adapter has pretty much the same effect."
+    })
+    public boolean enableTankDriver = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "Whether to enable the command block driver. Enabling this allows computers to set and execute commands",
+            "via command blocks next to adapter blocks. The commands are run using OC's general fake player."
+    })
+    public boolean enableCommandBlockDriver = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "Allow getting table representations of item stacks, e.g. with the getStackInSlot method of the",
+            "inventory driver and the inventory controller upgrade. Also applies to fluids in tanks."
+    })
+    public boolean allowItemStackInspection = true;
+
+    @Configurable
+    @Configurable.Comment({
+            "Whether to include the NBT tags of item stacks in their table representations, in compressed format",
+            "(GZIP'ed). Given a sophisticated enough Lua script it is possible to decode this data, and get access to",
+            "things that should be considered implementation detail / private (mods may keep \"secret\" data in",
+            "such NBT tags). The recommended method is to use the database component instead."
+    })
+    public boolean allowItemStackNBTTags = false;
+
+    @Configurable
+    @Configurable.Comment("Pass along the numeric IDs and tags of items and fluids in their table representations.")
+    public boolean insertIdsInConverters = false;
+
     public com.mojang.authlib.GameProfile fakePlayerProfile() {
         java.util.UUID uuid;
         try {

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.datagen.models;
 
+import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
@@ -67,6 +68,26 @@ public final class BlockModels {
                 .modelFile(state.getValue(CaseBlock.RUNNING) ? on : off)
                 .rotationY(yRotation(state.getValue(CaseBlock.FACING)))
                 .build());
+    }
+
+    public static void adapter(DataGenContext<Block, AdapterBlock> ctx, RegistrateBlockstateProvider prov) {
+        String name = ctx.getName();
+        ModelFile base = prov.models().cubeBottomTop(name, prov.modLoc("block/adapter_side"),
+                prov.modLoc("block/adapter_top"), prov.modLoc("block/adapter_top"));
+        MultiPartBlockStateBuilder builder = prov.getMultipartBuilder(ctx.get());
+        builder.part().modelFile(base).addModel().end();
+        for (Direction side : Direction.values()) {
+            BlockModelBuilder overlay = prov.models()
+                    .withExistingParent(name + "_open_" + side.getName(), prov.mcLoc("block/block"))
+                    .texture("particle", prov.modLoc("block/adapter_side"))
+                    .texture("overlay", prov.modLoc("block/adapter_on"))
+                    .renderType("translucent");
+            overlay.element().from(-0.01f, -0.01f, -0.01f).to(16.01f, 16.01f, 16.01f)
+                    .face(side).texture("#overlay").emissivity(15, 15).end()
+                    .shade(false)
+                    .end();
+            builder.part().modelFile(overlay).addModel().condition(AdapterBlock.open(side), true).end();
+        }
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {

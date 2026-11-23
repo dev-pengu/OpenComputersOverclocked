@@ -1,4 +1,5 @@
 {
+  "block.open_computers_rebooted.adapter": "Adapter",
   "block.open_computers_rebooted.cable": "Cable",
   "block.open_computers_rebooted.case_0": "Computer Case (Tier 1)",
   "block.open_computers_rebooted.case_1": "Computer Case (Tier 2)",
@@ -106,6 +107,7 @@
   "tooltip.open_computers_rebooted.case.slots": "Slots: %s",
   "tooltip.open_computers_rebooted.cpu.architecture": "Architecture: %s",
   "tooltip.open_computers_rebooted.cpu.components": "Supported components: %s",
+  "tooltip.open_computers_rebooted.description.adapter": "Used to control non-component blocks, such as vanilla blocks or blocks from other mods.",
   "tooltip.open_computers_rebooted.description.alu": "Adds numbers so you don't have to. It might be better this way.",
   "tooltip.open_computers_rebooted.description.analyzer": "Used to display information about blocks, such as their §faddress§7 and §fcomponent name§7.\nAlso displays the error that caused a computer to crash if it did not shut down normally.",
   "tooltip.open_computers_rebooted.description.apu0": "This is a CPU with an integrated GPU (or IGP), when you just need that extra card slot.",

@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
+import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
@@ -67,6 +68,7 @@ public class CommonProxy {
         // Loads the native Lua libraries, which takes a moment, so not in the mod constructor.
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
+        ModVanilla.register(DriverRegistry.INSTANCE);
     }
 
     @SubscribeEvent

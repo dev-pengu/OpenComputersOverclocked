@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.registry;
 import io.pengudev.opencomputers.client.render.CaseRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
+import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
@@ -28,6 +29,11 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<CableBlockEntity> CABLE = OCRegistration.REGISTRATE
             .<CableBlockEntity>blockEntity("cable", (type, pos, state) -> new CableBlockEntity(pos, state))
             .validBlocks(OCBlocks.CABLE)
+            .register();
+
+    public static final BlockEntityEntry<AdapterBlockEntity> ADAPTER = OCRegistration.REGISTRATE
+            .<AdapterBlockEntity>blockEntity("adapter", (type, pos, state) -> new AdapterBlockEntity(pos, state))
+            .validBlocks(OCBlocks.ADAPTER)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE

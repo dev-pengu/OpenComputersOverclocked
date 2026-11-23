@@ -1,4 +1,5 @@
-// 1.20.1	2026-11-22T17:48:34.898503	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-22T18:19:31.943577	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
 ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blockstates/case_0.json
 80ac0e73d0d75be815fc4621522d6081ee20aa01 assets/open_computers_rebooted/blockstates/case_1.json
@@ -9,8 +10,15 @@ e5b55271238f8310e62ba9c7be1be21a558d635f assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_0.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_1.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
-2e27d1a42ec1be35975a68eecd8ac9cf1f190a6d assets/open_computers_rebooted/lang/en_ud.json
-370db78296d91437fe3922cf3c3e8b769ffa0496 assets/open_computers_rebooted/lang/en_us.json
+1c905ddf5d54180a63f8a5360a23e347b484a37d assets/open_computers_rebooted/lang/en_ud.json
+b0392b33e475a8c8b73d47b90a3a7208ea2db1b0 assets/open_computers_rebooted/lang/en_us.json
+88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
+c45d5e0e64dd1e15a816427a0d32794fb2bfc44d assets/open_computers_rebooted/models/block/adapter_open_down.json
+2ab833d3b51522de60f7957f515e9dbe4f217880 assets/open_computers_rebooted/models/block/adapter_open_east.json
+7da816b8140985c862b7469c1919ed4d14efd66d assets/open_computers_rebooted/models/block/adapter_open_north.json
+a8e1482e67cfd2a7025cf334e3b55016bb6c469e assets/open_computers_rebooted/models/block/adapter_open_south.json
+0e39e593d43a4c0f8350f1120ab4f8d9d083c8bb assets/open_computers_rebooted/models/block/adapter_open_up.json
+aea7aac34b85b2da70b9c2f491e964cf005a8de7 assets/open_computers_rebooted/models/block/adapter_open_west.json
 9e03f3672816cd8b1d036b5fb9501e91cec12feb assets/open_computers_rebooted/models/block/cable.json
 585c97b7d4c37152e3688d2a3bfaa0a967ba1f6a assets/open_computers_rebooted/models/block/cable_arm.json
 c95bb5bd97d02bfc4f95232e0084ebc926ea1d47 assets/open_computers_rebooted/models/block/cable_core.json
@@ -43,6 +51,7 @@ f5815d010c7a448a127c6c7317a7afbb1bd2a06f assets/open_computers_rebooted/models/b
 0047630838d3fc4945e2d4da663a7244117b3296 assets/open_computers_rebooted/models/block/screen_single_last.json
 2e2eae0c942d5620b37cbb0968fa70fcb0c9c2da assets/open_computers_rebooted/models/block/screen_single_middle.json
 2615e3288a0d6f481a56cd8157ae2c461582eba1 assets/open_computers_rebooted/models/block/screen_single_single.json
+9952c9e8f4ddd1cc15fb265a41707fb85d6e657d assets/open_computers_rebooted/models/item/adapter.json
 7f5700f9bb98da0c7676b32d160dd867fac71b51 assets/open_computers_rebooted/models/item/alu.json
 242f7ad4a2cf9e39de9435c2cf750f4a93884af6 assets/open_computers_rebooted/models/item/analyzer.json
 d07286081cd0b4855491af708f6bd3310490c816 assets/open_computers_rebooted/models/item/apu0.json
@@ -145,7 +154,8 @@ abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/i
 56dfafcc0a9a0e58a1df23da4f89f7d6b9928f8f assets/open_computers_rebooted/models/item/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/tools/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/wrenches.json
-dab8ad13f9475d6b8d720e01cf966bb83d5e6e5b data/minecraft/tags/blocks/mineable/pickaxe.json
+eccfb31ef0ab6889e7b745db1e76d408e9cfd424 data/minecraft/tags/blocks/mineable/pickaxe.json
+84d20b635d802111d94ce864d4d8357d5ae3db22 data/open_computers_rebooted/loot_tables/blocks/adapter.json
 ee3b127cf4202239e925c86c83c9fadea8d79465 data/open_computers_rebooted/loot_tables/blocks/cable.json
 980b8156f8f24842926f233cd7a968fbf93fd52a data/open_computers_rebooted/loot_tables/blocks/case_0.json
 eb05ad5a2bf4b164c4b13be0fd062c84db7a928a data/open_computers_rebooted/loot_tables/blocks/case_1.json

@@ -1,7 +1,9 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.client.gui.AdapterScreen;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
+import io.pengudev.opencomputers.common.menu.AdapterMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 
@@ -18,6 +20,13 @@ public class OCMenus {
                     (MenuType<CaseMenu> type, int id, Inventory inventory, FriendlyByteBuf buffer) -> new CaseMenu(type,
                             id, inventory, buffer),
                     () -> CaseScreen::new)
+            .register();
+
+    public static final MenuEntry<AdapterMenu> ADAPTER = OCRegistration.REGISTRATE
+            .menu("adapter",
+                    (MenuType<AdapterMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new AdapterMenu(type, id, inventory, buffer),
+                    () -> AdapterScreen::new)
             .register();
 
     public static final MenuEntry<DiskDriveMenu> DISK_DRIVE = OCRegistration.REGISTRATE

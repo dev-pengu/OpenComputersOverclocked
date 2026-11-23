@@ -1,4 +1,5 @@
 {
+  "block.open_computers_rebooted.adapter": "ɹǝʇdɐpⱯ",
   "block.open_computers_rebooted.cable": "ǝןqɐƆ",
   "block.open_computers_rebooted.case_0": ")Ɩ ɹǝı⟘( ǝsɐƆ ɹǝʇndɯoƆ",
   "block.open_computers_rebooted.case_1": ")ᄅ ɹǝı⟘( ǝsɐƆ ɹǝʇndɯoƆ",
@@ -106,6 +107,7 @@
   "tooltip.open_computers_rebooted.case.slots": "%s :sʇoןS",
   "tooltip.open_computers_rebooted.cpu.architecture": "%s :ǝɹnʇɔǝʇıɥɔɹⱯ",
   "tooltip.open_computers_rebooted.cpu.components": "%s :sʇuǝuodɯoɔ pǝʇɹoddnS",
+  "tooltip.open_computers_rebooted.description.adapter": "˙spoɯ ɹǝɥʇo ɯoɹɟ sʞɔoןq ɹo sʞɔoןq ɐןןıuɐʌ sɐ ɥɔns 'sʞɔoןq ʇuǝuodɯoɔ-uou ןoɹʇuoɔ oʇ pǝs∩",
   "tooltip.open_computers_rebooted.description.alu": "˙ʎɐʍ sıɥʇ ɹǝʇʇǝq ǝq ʇɥbıɯ ʇI ˙oʇ ǝʌɐɥ ʇ,uop noʎ os sɹǝqɯnu sppⱯ",
   "tooltip.open_computers_rebooted.description.analyzer": "˙ʎןןɐɯɹou uʍop ʇnɥs ʇou pıp ʇı ɟı ɥsɐɹɔ oʇ ɹǝʇndɯoɔ ɐ pǝsnɐɔ ʇɐɥʇ ɹoɹɹǝ ǝɥʇ sʎɐןdsıp osןⱯ\n˙ㄥ§ǝɯɐu ʇuǝuodɯoɔɟ§ puɐ ㄥ§ssǝɹppɐɟ§ ɹıǝɥʇ sɐ ɥɔns 'sʞɔoןq ʇnoqɐ uoıʇɐɯɹoɟuı ʎɐןdsıp oʇ pǝs∩",
   "tooltip.open_computers_rebooted.description.apu0": "˙ʇoןs pɹɐɔ ɐɹʇxǝ ʇɐɥʇ pǝǝu ʇsnظ noʎ uǝɥʍ ')Ԁ⅁I ɹo( ∩Ԁ⅁ pǝʇɐɹbǝʇuı uɐ ɥʇıʍ ∩ԀƆ ɐ sı sıɥ⟘",
