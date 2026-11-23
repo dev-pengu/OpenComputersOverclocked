@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
+import io.pengudev.opencomputers.common.tool.Wrenches;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 
-public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock {
+public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -49,6 +50,11 @@ public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock {
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState rotatedAround(BlockState state, Direction face) {
+        return state.setValue(FACING, ToolRotatable.rotateHorizontal(state.getValue(FACING), face));
     }
 
     @Override
@@ -76,6 +82,9 @@ public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                  BlockHitResult hit) {
+        if (Wrenches.rotateWithHeldWrench(level, pos, player, player.getItemInHand(hand), hit.getDirection())) {
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
             BlockUtil.openMenu(serverPlayer, level.getBlockEntity(pos));
         }

@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-22T16:15:23.489675	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-22T17:48:34.898503	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
 ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blockstates/case_0.json
 80ac0e73d0d75be815fc4621522d6081ee20aa01 assets/open_computers_rebooted/blockstates/case_1.json
@@ -9,8 +9,8 @@ e5b55271238f8310e62ba9c7be1be21a558d635f assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_0.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_1.json
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
-00d6954274521cd82c10157c189bc941f7d8e618 assets/open_computers_rebooted/lang/en_ud.json
-c218ffe9a5d9b0569d3f05f004497e3fca009fe3 assets/open_computers_rebooted/lang/en_us.json
+2e27d1a42ec1be35975a68eecd8ac9cf1f190a6d assets/open_computers_rebooted/lang/en_ud.json
+370db78296d91437fe3922cf3c3e8b769ffa0496 assets/open_computers_rebooted/lang/en_us.json
 9e03f3672816cd8b1d036b5fb9501e91cec12feb assets/open_computers_rebooted/models/block/cable.json
 585c97b7d4c37152e3688d2a3bfaa0a967ba1f6a assets/open_computers_rebooted/models/block/cable_arm.json
 c95bb5bd97d02bfc4f95232e0084ebc926ea1d47 assets/open_computers_rebooted/models/block/cable_core.json
@@ -143,6 +143,8 @@ c2ec1a506583789545f0b22796af46a69d3a33dc assets/open_computers_rebooted/models/i
 4d67939b3c01caf99b94ac4b3f785fe35aae58cf assets/open_computers_rebooted/models/item/wireless_network_card_1.json
 abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/item/world_sensor_card.json
 56dfafcc0a9a0e58a1df23da4f89f7d6b9928f8f assets/open_computers_rebooted/models/item/wrench.json
+1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/tools/wrench.json
+1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/wrenches.json
 dab8ad13f9475d6b8d720e01cf966bb83d5e6e5b data/minecraft/tags/blocks/mineable/pickaxe.json
 ee3b127cf4202239e925c86c83c9fadea8d79465 data/open_computers_rebooted/loot_tables/blocks/cable.json
 980b8156f8f24842926f233cd7a968fbf93fd52a data/open_computers_rebooted/loot_tables/blocks/case_0.json

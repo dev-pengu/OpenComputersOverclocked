@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
+import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
@@ -40,7 +41,7 @@ import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
-public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
+public class ScreenBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
@@ -93,17 +94,45 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
                 state.setValue(FACING, rotation.rotate(facing));
     }
 
+    /**
+     * Like the original: screens facing up or down turn every way, others not around the axis they face. Rotated
+     * screens leave their multi-block screen, which is rebuilt in {@link #onPlace}.
+     */
+    @Override
+    public @Nullable BlockState rotatedAround(BlockState state, Direction face) {
+        Direction facing = state.getValue(FACING);
+        if (!facing.getAxis().isVertical() && face.getAxis() == facing.getAxis()) {
+            return null;
+        }
+        Direction newFacing = ToolRotatable.rotate(facing, face);
+        Direction yaw = state.getValue(YAW);
+        if (newFacing == facing) {
+            yaw = ToolRotatable.rotate(yaw, face);
+        }
+        return state.setValue(FACING, newFacing).setValue(YAW, yaw)
+                .setValue(HORIZONTAL, defaultBlockState().getValue(HORIZONTAL))
+                .setValue(VERTICAL, defaultBlockState().getValue(VERTICAL));
+    }
+
     // ----------------------------------------------------------------------- //
-    // Multi-block screens: rebuilt on the server when screens are placed or removed.
+    // Multi-block screens: rebuilt on the server when screens are placed, rotated or removed.
 
     @Override
     public void onPlace(
                         BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         super.onPlace(state, level, pos, oldState, isMoving);
         // Layout changes change the state too; only new screens matter.
-        if (!level.isClientSide() && !oldState.is(this)) {
-            rebuild(level, pos);
+        if (level.isClientSide()) {
+            return;
         }
+        if (!oldState.is(this)) {
+            rebuild(level, pos);
+        } else if (oldState.getValue(FACING) != state.getValue(FACING) ||
+                oldState.getValue(YAW) != state.getValue(YAW)) {
+                    // Rotated, by a wrench: it leaves its old screen, and maybe joins another.
+                    rebuildNeighbors(level, pos, oldState);
+                    rebuild(level, pos);
+                }
     }
 
     @Override
@@ -112,16 +141,21 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
         boolean removed = !state.is(newState.getBlock());
         super.onRemove(state, level, pos, newState, isMoving);
         if (removed && !level.isClientSide()) {
-            ScreenFrame frame = ScreenFrame.of(state);
-            for (BlockPos neighbor : new BlockPos[] {
-                    frame.offset(pos, -1, 0),
-                    frame.offset(pos, 1, 0),
-                    frame.offset(pos, 0, -1),
-                    frame.offset(pos, 0, 1)
-            }) {
-                if (level.getBlockState(neighbor).getBlock() == this) {
-                    rebuild(level, neighbor);
-                }
+            rebuildNeighbors(level, pos, state);
+        }
+    }
+
+    /** Rebuilds the screens next to the position, in the frame of the state it had. */
+    private void rebuildNeighbors(Level level, BlockPos pos, BlockState state) {
+        ScreenFrame frame = ScreenFrame.of(state);
+        for (BlockPos neighbor : new BlockPos[] {
+                frame.offset(pos, -1, 0),
+                frame.offset(pos, 1, 0),
+                frame.offset(pos, 0, -1),
+                frame.offset(pos, 0, 1)
+        }) {
+            if (level.getBlockState(neighbor).getBlock() == this) {
+                rebuild(level, neighbor);
             }
         }
     }
@@ -174,6 +208,9 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
                                  Player player,
                                  InteractionHand hand,
                                  BlockHitResult hit) {
+        if (Wrenches.rotateWithHeldWrench(level, pos, player, player.getItemInHand(hand), hit.getDirection())) {
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
         if (!(level.getBlockEntity(pos) instanceof ScreenBlockEntity screen)) {
             return InteractionResult.PASS;
         }
@@ -201,7 +238,7 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
      * client.
      */
     private static void touch(ScreenBlockEntity screen, BlockHitResult hit) {
-        double[] position = touchPosition(screen, hit.getLocation());
+        double[] position = bufferPosition(screen, hit.getLocation());
         if (position != null) {
             NetworkService.sendToServer(
                     ScreenInputPacket.mouse(
@@ -217,7 +254,7 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
      * The position in the buffer, in characters, of a point on the screen's face, or null if not on
      * its text.
      */
-    private static double @Nullable [] touchPosition(ScreenBlockEntity screen, Vec3 point) {
+    public static double @Nullable [] bufferPosition(ScreenBlockEntity screen, Vec3 point) {
         ScreenMultiBlock.Layout layout = screen.layout();
         ScreenTextBuffer buffer = screen.origin().buffer();
         ScreenFrame frame = layout.frame();
@@ -248,7 +285,7 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock {
                 !(level.getBlockEntity(hit.getBlockPos()) instanceof ScreenBlockEntity screen)) {
             return;
         }
-        double[] position = touchPosition(screen, hit.getLocation());
+        double[] position = bufferPosition(screen, hit.getLocation());
         if (position != null) {
             screen.origin().buffer().mouseDown(position[0], position[1], 0, player);
         }

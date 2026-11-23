@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
+import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.datagen.OCDatagen;
@@ -46,6 +47,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
+        MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(

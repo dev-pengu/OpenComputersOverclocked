@@ -1,15 +1,19 @@
 package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.item.APUItem;
+import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
 import io.pengudev.opencomputers.common.item.CardItem;
 import io.pengudev.opencomputers.common.item.DebugCardItem;
+import io.pengudev.opencomputers.common.item.DebuggerItem;
 import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
+import io.pengudev.opencomputers.common.item.WrenchItem;
+import io.pengudev.opencomputers.common.tool.Wrenches;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -45,9 +49,16 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Tools
 
-    public static final ItemEntry<Item> ANALYZER = item("analyzer", "Analyzer");
-    public static final ItemEntry<Item> DEBUGGER = item("debugger", "Network Debugger");
-    public static final ItemEntry<Item> WRENCH = item("wrench", "Scrench");
+    public static final ItemEntry<AnalyzerItem> ANALYZER = item("analyzer", AnalyzerItem::new, "Analyzer",
+            Rarity.COMMON);
+    public static final ItemEntry<DebuggerItem> DEBUGGER = item("debugger", DebuggerItem::new, "Network Debugger",
+            Rarity.COMMON);
+    /** Tagged as a wrench, so other mods recognize it, see {@link Wrenches}. */
+    public static final ItemEntry<WrenchItem> WRENCH = OCRegistration.REGISTRATE
+            .item("wrench", WrenchItem::new)
+            .tag(Wrenches.TOOLS_WRENCH, Wrenches.WRENCHES)
+            .lang("Scrench")
+            .register();
 
     // ----------------------------------------------------------------------- //
     // Processors and memory
