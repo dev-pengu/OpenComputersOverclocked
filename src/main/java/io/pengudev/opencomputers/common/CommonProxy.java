@@ -5,6 +5,10 @@ import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
+import io.pengudev.opencomputers.common.template.AssemblerTemplates;
+import io.pengudev.opencomputers.common.template.MicrocontrollerTemplate;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
@@ -71,6 +75,10 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
+        MicrocontrollerTemplate.register();
+        AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(
+                ConfigModules.get(ComputerConfig.class).assemblerBlacklist)
+                .contains(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));
     }
 
     @SubscribeEvent

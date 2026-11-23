@@ -2,12 +2,14 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.client.render.CaseRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
+import io.pengudev.opencomputers.client.render.MicrocontrollerRenderer;
 import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
 import io.pengudev.opencomputers.client.render.RackRenderer;
 import io.pengudev.opencomputers.client.render.RelayRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
 import io.pengudev.opencomputers.client.render.TransposerRenderer;
 import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CapacitorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
@@ -15,6 +17,7 @@ import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEnti
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.MicrocontrollerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.NetSplitterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PowerAcceptorBlockEntity;
@@ -115,6 +118,18 @@ public class OCBlockEntities {
             .<CreativeRfGeneratorBlockEntity>blockEntity("creative_rf_generator",
                     (type, pos, state) -> new CreativeRfGeneratorBlockEntity(pos, state))
             .validBlocks(OCBlocks.CREATIVE_RF_GENERATOR)
+            .register();
+
+    public static final BlockEntityEntry<AssemblerBlockEntity> ASSEMBLER = OCRegistration.REGISTRATE
+            .<AssemblerBlockEntity>blockEntity("assembler", (type, pos, state) -> new AssemblerBlockEntity(pos, state))
+            .validBlocks(OCBlocks.ASSEMBLER)
+            .register();
+
+    public static final BlockEntityEntry<MicrocontrollerBlockEntity> MICROCONTROLLER = OCRegistration.REGISTRATE
+            .<MicrocontrollerBlockEntity>blockEntity("microcontroller",
+                    (type, pos, state) -> new MicrocontrollerBlockEntity(pos, state))
+            .validBlocks(OCBlocks.MICROCONTROLLER)
+            .renderer(() -> MicrocontrollerRenderer::new)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE

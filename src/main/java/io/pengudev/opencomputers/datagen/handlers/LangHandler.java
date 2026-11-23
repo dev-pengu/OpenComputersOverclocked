@@ -43,6 +43,9 @@ public class LangHandler {
         for (String[] entry : AnalyzerItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
+        for (String[] entry : io.pengudev.opencomputers.common.template.ComputerTemplate.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
         provider.add(LootDisks.OPENOS_NAME, "OpenOS (Operating System)");

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "open_computers_rebooted:block/microcontroller",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "open_computers_rebooted:block/microcontroller"
+    },
+    "facing=south": {
+      "model": "open_computers_rebooted:block/microcontroller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "open_computers_rebooted:block/microcontroller",
+      "y": 270
+    }
+  }
+}

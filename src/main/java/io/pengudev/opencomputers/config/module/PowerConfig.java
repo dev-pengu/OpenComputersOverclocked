@@ -212,6 +212,34 @@ public class PowerConfig {
     public double rfPerEnergy = 10;
 
     @Configurable
+    @Configurable.Comment("The amount of energy a microcontroller can store in its internal buffer.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double microcontrollerBuffer = 1000;
+
+    @Configurable
+    @Configurable.Comment("Amount of energy a microcontroller consumes per tick while running.")
+    @Configurable.DecimalRange(min = 0, max = 1000)
+    public double microcontrollerCost = 0.1;
+
+    @Configurable
+    @Configurable.Comment("The base energy cost for assembling a microcontroller.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double microcontrollerAssemblyBase = 10000;
+
+    @Configurable
+    @Configurable.Comment("The additional amount of energy required to assemble a microcontroller for each point of complexity.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double microcontrollerAssemblyComplexity = 10000;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy the assembler can apply per tick. This controls the speed at which devices are",
+            "assembled, basically."
+    })
+    @Configurable.DecimalRange(min = 1, max = 1000000)
+    public double assemblerTickAmount = 50;
+
+    @Configurable
     @Configurable.Comment("The energy per tick a rack passes on to each of its mountables, like servers.")
     @Configurable.DecimalRange(min = 0, max = 1000000)
     public double serverRackRate = 50;

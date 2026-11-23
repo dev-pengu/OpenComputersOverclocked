@@ -1,12 +1,14 @@
 package io.pengudev.opencomputers.datagen.models;
 
 import io.pengudev.opencomputers.common.block.AdapterBlock;
+import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.MicrocontrollerBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
 import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
@@ -272,6 +274,68 @@ public final class BlockModels {
                                      RegistrateBlockstateProvider prov) {
         prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> side.getAxis().isVertical() ?
                 "generic_top" : "power_acceptor_side"));
+    }
+
+    /**
+     * The assembler: a bottom and a top with a narrower middle, its lights, and, while assembling, an animated light
+     * in the middle.
+     */
+    public static void assembler(DataGenContext<Block, AssemblerBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile idle = assemblerModel(prov, ctx.getName(), false);
+        ModelFile assembling = assemblerModel(prov, ctx.getName() + "_assembling", true);
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(AssemblerBlock.ASSEMBLING) ? assembling : idle)
+                .build());
+    }
+
+    private static BlockModelBuilder assemblerModel(RegistrateBlockstateProvider prov, String name,
+                                                    boolean assembling) {
+        BlockModelBuilder model = prov.models().withExistingParent(name, prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/assembler_side"))
+                .texture("side", prov.modLoc("block/assembler_side"))
+                .texture("top", prov.modLoc("block/assembler_top"))
+                .texture("bottom", prov.modLoc("block/generic_top"))
+                .texture("side_on", prov.modLoc("block/assembler_side_on"))
+                .texture("top_on", prov.modLoc("block/assembler_top_on"))
+                .texture("assembling", prov.modLoc("block/assembler_side_assembling"))
+                .renderType("cutout");
+        int[][] boxes = { { 0, 0, 0, 16, 7, 16 }, { 2, 7, 2, 14, 9, 14 }, { 0, 9, 0, 16, 16, 16 } };
+        for (int[] box : boxes) {
+            model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                    .allFaces((side, face) -> face.texture(switch (side) {
+                        case UP -> "#top";
+                        case DOWN -> "#bottom";
+                        default -> "#side";
+                    }))
+                    .end();
+        }
+        var lights = model.element().from(-0.01f, -0.01f, -0.01f).to(16.01f, 16.01f, 16.01f).shade(false);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            lights.face(side).texture("#side_on").emissivity(15, 15).end();
+        }
+        lights.face(Direction.UP).texture("#top_on").emissivity(15, 15).end();
+        lights.end();
+        if (assembling) {
+            var middle = model.element().from(1.99f, 7, 1.99f).to(14.01f, 9, 14.01f).shade(false);
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                middle.face(side).texture("#assembling").uvs(2, 7, 14, 9).emissivity(15, 15).end();
+            }
+            middle.end();
+        }
+        return model;
+    }
+
+    public static void microcontroller(DataGenContext<Block, MicrocontrollerBlock> ctx,
+                                       RegistrateBlockstateProvider prov) {
+        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+            case UP, DOWN -> "microcontroller_top";
+            case NORTH -> "microcontroller_front";
+            default -> "microcontroller_side";
+        });
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(MicrocontrollerBlock.FACING)))
+                .build());
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {

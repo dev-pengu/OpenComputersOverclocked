@@ -74,4 +74,12 @@ public class EEPROMItem extends Item implements CreativeTabVariants {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         ItemTooltips.address(stack, tooltip);
     }
+
+    @Override
+    public boolean doesSneakBypassUse(ItemStack stack, net.minecraft.world.level.LevelReader level,
+                                      net.minecraft.core.BlockPos pos,
+                                      net.minecraft.world.entity.player.Player player) {
+        return level
+                .getBlockEntity(pos) instanceof io.pengudev.opencomputers.common.blockentity.MicrocontrollerBlockEntity;
+    }
 }

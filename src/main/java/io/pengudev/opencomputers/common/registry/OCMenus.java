@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.client.gui.AdapterScreen;
+import io.pengudev.opencomputers.client.gui.AssemblerScreen;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.client.gui.DatabaseScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
@@ -9,6 +10,7 @@ import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.client.gui.ServerScreen;
 import io.pengudev.opencomputers.common.menu.AdapterMenu;
+import io.pengudev.opencomputers.common.menu.AssemblerMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
 import io.pengudev.opencomputers.common.menu.DatabaseMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
@@ -65,6 +67,13 @@ public class OCMenus {
                     (MenuType<DiskDriveMountableMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new DiskDriveMountableMenu(type, id, inventory, buffer),
                     () -> DiskDriveMountableScreen::new)
+            .register();
+
+    public static final MenuEntry<AssemblerMenu> ASSEMBLER = OCRegistration.REGISTRATE
+            .menu("assembler",
+                    (MenuType<AssemblerMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new AssemblerMenu(type, id, inventory, buffer),
+                    () -> AssemblerScreen::new)
             .register();
 
     public static final MenuEntry<RelayMenu> RELAY = OCRegistration.REGISTRATE

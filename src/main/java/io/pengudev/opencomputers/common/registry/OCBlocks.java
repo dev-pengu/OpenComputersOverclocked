@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.block.AdapterBlock;
+import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
@@ -8,6 +9,7 @@ import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.MicrocontrollerBlock;
 import io.pengudev.opencomputers.common.block.MotionSensorBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
@@ -18,6 +20,7 @@ import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
+import io.pengudev.opencomputers.common.item.MicrocontrollerItem;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
 
 import net.minecraft.tags.BlockTags;
@@ -186,6 +189,29 @@ public class OCBlocks {
                     prov.models().cubeAll(ctx.getName(), prov.modLoc("block/creative_rf_generator"))))
             .item()
             .properties(p -> p.rarity(net.minecraft.world.item.Rarity.EPIC))
+            .build()
+            .register();
+
+    public static final BlockEntry<AssemblerBlock> ASSEMBLER = OCRegistration.REGISTRATE
+            .block("assembler", AssemblerBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noOcclusion())
+            .lang("Electronics Assembler")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::assembler)
+            .simpleItem()
+            .register();
+
+    /** Only made by the assembler: it drops itself with its components. */
+    public static final BlockEntry<MicrocontrollerBlock> MICROCONTROLLER = OCRegistration.REGISTRATE
+            .block("microcontroller", MicrocontrollerBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noLootTable())
+            .lang("Microcontroller")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::microcontroller)
+            .item(MicrocontrollerItem::new)
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/microcontroller")))
             .build()
             .register();
 

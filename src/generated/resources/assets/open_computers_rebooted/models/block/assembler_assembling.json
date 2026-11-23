@@ -1,0 +1,228 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        7,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        2,
+        7,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        9,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#side_on"
+        },
+        "north": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#side_on"
+        },
+        "south": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#side_on"
+        },
+        "up": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#top_on"
+        },
+        "west": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#side_on"
+        }
+      },
+      "from": [
+        -0.01,
+        -0.01,
+        -0.01
+      ],
+      "shade": false,
+      "to": [
+        16.01,
+        16.01,
+        16.01
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#assembling",
+          "uv": [
+            2.0,
+            7.0,
+            14.0,
+            9.0
+          ]
+        },
+        "north": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#assembling",
+          "uv": [
+            2.0,
+            7.0,
+            14.0,
+            9.0
+          ]
+        },
+        "south": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#assembling",
+          "uv": [
+            2.0,
+            7.0,
+            14.0,
+            9.0
+          ]
+        },
+        "west": {
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#assembling",
+          "uv": [
+            2.0,
+            7.0,
+            14.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        1.99,
+        7,
+        1.99
+      ],
+      "shade": false,
+      "to": [
+        14.01,
+        9,
+        14.01
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "assembling": "open_computers_rebooted:block/assembler_side_assembling",
+    "bottom": "open_computers_rebooted:block/generic_top",
+    "particle": "open_computers_rebooted:block/assembler_side",
+    "side": "open_computers_rebooted:block/assembler_side",
+    "side_on": "open_computers_rebooted:block/assembler_side_on",
+    "top": "open_computers_rebooted:block/assembler_top",
+    "top_on": "open_computers_rebooted:block/assembler_top_on"
+  }
+}

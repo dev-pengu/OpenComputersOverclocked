@@ -205,6 +205,13 @@ public class ComputerConfig {
     })
     public DebugCardAccess debugCardAccess = DebugCardAccess.ALLOW;
 
+    @Configurable
+    @Configurable.Comment({
+            "Items that can't be used as the base of a device in the assembler, by their ids, e.g.",
+            "\"minecraft:stone\". Useful to prevent assembling things that shouldn't be."
+    })
+    public String[] assemblerBlacklist = {};
+
     /** The call budget for the tier, clamped to the configured tiers. */
     public double callBudget(int tier) {
         return callBudgets[Math.max(0, Math.min(callBudgets.length - 1, tier))];
