@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.ScreenPart;
+import io.pengudev.opencomputers.common.block.TransposerBlock;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -113,6 +114,31 @@ public final class BlockModels {
                 .face(Direction.UP).texture("#light").cullface(Direction.UP).emissivity(15, 15).end()
                 .shade(false)
                 .end();
+        prov.simpleBlock(ctx.get(), model);
+    }
+
+    /** The original's shape: corners, the bars between them and a core, all with the block's textures. */
+    public static void transposer(DataGenContext<Block, TransposerBlock> ctx, RegistrateBlockstateProvider prov) {
+        BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/transposer_side"))
+                .texture("top", prov.modLoc("block/transposer_top"))
+                .texture("side", prov.modLoc("block/transposer_side"))
+                .renderType("cutout");
+        int[][] boxes = {
+                // Corners.
+                { 0, 0, 0, 7, 7, 7 }, { 0, 0, 9, 7, 7, 16 }, { 0, 9, 0, 7, 16, 7 }, { 0, 9, 9, 7, 16, 16 },
+                { 9, 0, 0, 16, 7, 7 }, { 9, 0, 9, 16, 7, 16 }, { 9, 9, 0, 16, 16, 7 }, { 9, 9, 9, 16, 16, 16 },
+                // Gaps.
+                { 0, 0, 7, 5, 5, 9 }, { 0, 11, 7, 5, 16, 9 }, { 11, 0, 7, 16, 5, 9 }, { 11, 11, 7, 16, 16, 9 },
+                { 0, 7, 0, 5, 9, 5 }, { 0, 7, 11, 5, 9, 16 }, { 11, 7, 0, 16, 9, 5 }, { 11, 7, 11, 16, 9, 16 },
+                { 7, 0, 0, 9, 5, 5 }, { 7, 0, 11, 9, 5, 16 }, { 7, 11, 0, 9, 16, 5 }, { 7, 11, 11, 9, 16, 16 },
+                // Core.
+                { 1, 1, 1, 15, 15, 15 } };
+        for (int[] box : boxes) {
+            model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                    .allFaces((side, face) -> face.texture(side.getAxis().isVertical() ? "#top" : "#side"))
+                    .end();
+        }
         prov.simpleBlock(ctx.get(), model);
     }
 

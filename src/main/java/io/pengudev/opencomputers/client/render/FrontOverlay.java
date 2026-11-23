@@ -39,13 +39,19 @@ final class FrontOverlay {
 
     /** Draws the whole texture over the face. */
     static void draw(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture) {
+        draw(pose, buffers, texture, 1);
+    }
+
+    /** Draws the whole texture over the face, faded by the alpha in [0, 1]. */
+    static void draw(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, float alpha) {
         Matrix4f matrix = pose.last().pose();
         int light = LightTexture.FULL_BRIGHT;
+        int a = Math.max(0, Math.min(255, (int) (alpha * 255)));
         VertexConsumer consumer = buffers.getBuffer(RenderType.text(texture));
-        consumer.vertex(matrix, 0, 0, 0).color(255, 255, 255, 255).uv(0, 0).uv2(light).endVertex();
-        consumer.vertex(matrix, 0, 16, 0).color(255, 255, 255, 255).uv(0, 1).uv2(light).endVertex();
-        consumer.vertex(matrix, 16, 16, 0).color(255, 255, 255, 255).uv(1, 1).uv2(light).endVertex();
-        consumer.vertex(matrix, 16, 0, 0).color(255, 255, 255, 255).uv(1, 0).uv2(light).endVertex();
+        consumer.vertex(matrix, 0, 0, 0).color(255, 255, 255, a).uv(0, 0).uv2(light).endVertex();
+        consumer.vertex(matrix, 0, 16, 0).color(255, 255, 255, a).uv(0, 1).uv2(light).endVertex();
+        consumer.vertex(matrix, 16, 16, 0).color(255, 255, 255, a).uv(1, 1).uv2(light).endVertex();
+        consumer.vertex(matrix, 16, 0, 0).color(255, 255, 255, a).uv(1, 0).uv2(light).endVertex();
     }
 
     /** Whether a recently accessed disk's activity light is on: it flickers for a moment after each access. */

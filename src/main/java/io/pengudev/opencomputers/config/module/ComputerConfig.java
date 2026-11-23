@@ -180,6 +180,15 @@ public class ComputerConfig {
     @Configurable.DecimalRange(min = 0, max = 100)
     public double geolyzerNoise = 2;
 
+    @Configurable
+    @Configurable.Comment({
+            "Transposer fluid transfer rate specified in millibuckets per second. While the transposer can transfer",
+            "an unlimited amount in a single operation, it will block the computer for a duration matching the",
+            "limit set in this config option."
+    })
+    @Configurable.Range(min = 1, max = 1000000)
+    public int transposerFluidTransferRate = 4000;
+
     public enum DebugCardAccess {
         ALLOW,
         DENY,

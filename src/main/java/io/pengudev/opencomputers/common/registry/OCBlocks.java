@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.MotionSensorBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
+import io.pengudev.opencomputers.common.block.TransposerBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
 
@@ -93,6 +94,16 @@ public class OCBlocks {
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(), prov.models().cubeColumn(ctx.getName(),
                     prov.modLoc("block/motion_sensor_side"), prov.modLoc("block/motion_sensor_top"))))
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<TransposerBlock> TRANSPOSER = OCRegistration.REGISTRATE
+            .block("transposer", TransposerBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noOcclusion())
+            .lang("Transposer")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::transposer)
             .simpleItem()
             .register();
 

@@ -11,21 +11,35 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.MinecraftForge;
 
 /**
- * Client side packet logic, kept out of the packet classes so that they can be loaded on a dedicated server.
+ * Client side packet logic, kept out of the packet classes so that they can be loaded on a
+ * dedicated server.
  */
 public class ClientPacketHandler {
 
-    public static void onAnalyze(io.pengudev.opencomputers.common.network.packet.AnalyzePacket packet) {
+    public static void onAnalyze(
+                                 io.pengudev.opencomputers.common.network.packet.AnalyzePacket packet) {
         if (net.minecraft.client.gui.screens.Screen.hasControlDown()) {
             Minecraft.getInstance().keyboardHandler.setClipboard(packet.address());
             if (Minecraft.getInstance().player != null) {
-                Minecraft.getInstance().player.sendSystemMessage(net.minecraft.network.chat.Component.translatable(
-                        io.pengudev.opencomputers.common.item.AnalyzerItem.ADDRESS_COPIED));
+                Minecraft.getInstance().player
+                        .sendSystemMessage(
+                                net.minecraft.network.chat.Component.translatable(
+                                        io.pengudev.opencomputers.common.item.AnalyzerItem.ADDRESS_COPIED));
             }
         }
     }
 
-    public static void onClipboard(io.pengudev.opencomputers.common.network.packet.ClipboardPacket packet) {
+    public static void onTransposerActivity(
+                                            io.pengudev.opencomputers.common.network.packet.TransposerActivityPacket packet) {
+        Level level = Minecraft.getInstance().level;
+        if (level != null && level.getBlockEntity(packet
+                .pos()) instanceof io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity transposer) {
+            transposer.lastOperation = System.currentTimeMillis();
+        }
+    }
+
+    public static void onClipboard(
+                                   io.pengudev.opencomputers.common.network.packet.ClipboardPacket packet) {
         Minecraft.getInstance().keyboardHandler.setClipboard(packet.text());
     }
 
@@ -36,10 +50,10 @@ public class ClientPacketHandler {
             return;
         }
         BlockEntity blockEntity = packet.blockEntity() == null ? null : level.getBlockEntity(packet.blockEntity());
-        MinecraftForge.EVENT_BUS.post(blockEntity != null ?
-                new FileSystemAccessEvent.Client(packet.sound(), blockEntity, packet.data()) :
-                new FileSystemAccessEvent.Client(packet.sound(), level, packet.x(), packet.y(), packet.z(),
-                        packet.data()));
+        MinecraftForge.EVENT_BUS.post(
+                blockEntity != null ? new FileSystemAccessEvent.Client(packet.sound(), blockEntity, packet.data()) :
+                        new FileSystemAccessEvent.Client(
+                                packet.sound(), level, packet.x(), packet.y(), packet.z(), packet.data()));
     }
 
     /** Applies changes to a screen's text buffer. */

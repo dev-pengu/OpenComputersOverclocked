@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.registry;
 import io.pengudev.opencomputers.client.render.CaseRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
+import io.pengudev.opencomputers.client.render.TransposerRenderer;
 import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
@@ -12,6 +13,7 @@ import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
@@ -54,6 +56,13 @@ public class OCBlockEntities {
             .<MotionSensorBlockEntity>blockEntity("motion_sensor",
                     (type, pos, state) -> new MotionSensorBlockEntity(pos, state))
             .validBlocks(OCBlocks.MOTION_SENSOR)
+            .register();
+
+    public static final BlockEntityEntry<TransposerBlockEntity> TRANSPOSER = OCRegistration.REGISTRATE
+            .<TransposerBlockEntity>blockEntity("transposer",
+                    (type, pos, state) -> new TransposerBlockEntity(pos, state))
+            .validBlocks(OCBlocks.TRANSPOSER)
+            .renderer(() -> TransposerRenderer::new)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE
