@@ -7,8 +7,10 @@ import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.MotionSensorBlock;
+import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
+import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
@@ -116,6 +118,28 @@ public class OCBlocks {
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::rack)
             .simpleItem()
+            .register();
+
+    public static final BlockEntry<RelayBlock> RELAY = OCRegistration.REGISTRATE
+            .block("relay", RelayBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Relay")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::relay)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<NetSplitterBlock> NET_SPLITTER = OCRegistration.REGISTRATE
+            .block("net_splitter", NetSplitterBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noOcclusion())
+            .lang("Net Splitter")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::netSplitter)
+            .item()
+            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/net_splitter_item")))
+            .build()
             .register();
 
     public static final BlockEntry<DiskDriveBlock> DISK_DRIVE = OCRegistration.REGISTRATE

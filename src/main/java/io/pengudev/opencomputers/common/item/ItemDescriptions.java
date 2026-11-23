@@ -102,6 +102,11 @@ public final class ItemDescriptions {
                 "cards§7, §fRAM§7 and §fhard disks§7.", "case_0", "case_1", "case_2", "case_3");
         add("Display text, controlled by a Graphics Card in a Case.", "screen_0", "screen_1", "screen_2");
         add("A cheap way of connecting blocks.", "cable");
+        add("Allows connecting different networks to each other. Only network messages will be passed along, " +
+                "components will not be visible through this. Use this to separate networks while still allowing " +
+                "communication using Network Cards, for example.", "relay");
+        add("Acts as a dynamic connector. Connectivity of each side can be toggled by hitting it with a wrench. " +
+                "Connectivity of all sides can be inverted by applying a redstone signal.", "net_splitter");
         add("Allows the installation of up to four servers or other rack mountables.", "rack");
         add("Allows automated transferral of items and fluids between adjacent inventories and fluid containers.",
                 "transposer");

@@ -174,6 +174,11 @@ public class PowerConfig {
     public double distributorBuffer = 500;
 
     @Configurable
+    @Configurable.Comment("The amount of energy each side of a relay can store.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double accessPointBuffer = 600;
+
+    @Configurable
     @Configurable.Comment("The energy per tick a rack passes on to each of its mountables, like servers.")
     @Configurable.DecimalRange(min = 0, max = 1000000)
     public double serverRackRate = 50;

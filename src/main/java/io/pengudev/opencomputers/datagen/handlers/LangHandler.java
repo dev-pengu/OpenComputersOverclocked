@@ -36,6 +36,9 @@ public class LangHandler {
         for (String[] entry : io.pengudev.opencomputers.common.item.TerminalItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
+        for (String[] entry : io.pengudev.opencomputers.client.gui.RelayScreen.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
         for (String[] entry : AnalyzerItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }

@@ -46,9 +46,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayDeque;
 import java.util.Arrays;
-import java.util.Deque;
 
 /**
  * The rack: holds up to four mountables, like servers. Like a hub, it has a node on each side but its front, and
@@ -58,19 +56,19 @@ import java.util.Deque;
  * <p>
  * Sides in the wiring are local: the front is south and never used.
  */
-public class RackBlockEntity extends ComponentInventoryBlockEntity implements Rack, Analyzable, MenuProvider {
+public class RackBlockEntity extends ComponentInventoryBlockEntity implements Rack, Analyzable, MenuProvider,
+                             Hub.Owner {
 
     public static final int SLOTS = 4;
     public static final int CONNECTIONS = 4;
 
-    private static final String TAG_PLUGS = "oc:plugs";
     private static final String TAG_RELAY = "oc:isRelayEnabled";
     private static final String TAG_MAPPING = "oc:nodeMapping";
     private static final String TAG_LAST_DATA = "oc:lastData";
     private static final String TAG_PRESENCE = "oc:nodePresence";
     private static final String TAG_ITEMS = "oc:rackItems";
 
-    private final Plug[] plugs = new Plug[6];
+    private final Hub hub;
     /** Slot -> connection (0 primary, 1-3 connectables) -> local side, or null. */
     private final Direction[][] nodeMapping = new Direction[SLOTS][CONNECTIONS];
     private final Sniffer[][] sniffers = new Sniffer[SLOTS][CONNECTIONS - 1];
@@ -78,9 +76,6 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     private final boolean[] hasChanged = new boolean[SLOTS];
     private final boolean[][] nodePresence = new boolean[SLOTS][CONNECTIONS];
     private boolean relayEnabled;
-
-    private final Deque<QueuedPacket> queue = new ArrayDeque<>();
-    private int relayCooldown = -1;
 
     private final RedstoneSides redstone = new RedstoneSides(this, this::toGlobal, this::toLocal, change -> {
         for (int slot = 0; slot < SLOTS; slot++) {
@@ -91,14 +86,11 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         }
     });
 
-    private record QueuedPacket(@Nullable Direction side, Packet packet) {}
-
     public RackBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.RACK.get(), pos, state, SLOTS);
-        double buffer = ConfigModules.get(PowerConfig.class).distributorBuffer;
-        for (Direction side : Direction.values()) {
-            plugs[side.get3DDataValue()] = new Plug(side, buffer);
-        }
+        NetworkConfig network = ConfigModules.get(NetworkConfig.class);
+        hub = new Hub(this, side -> side != facing(), ConfigModules.get(PowerConfig.class).distributorBuffer,
+                network.relayDelay, network.relayAmount, network.relayMaxQueueSize);
         for (int slot = 0; slot < SLOTS; slot++) {
             for (int i = 0; i < CONNECTIONS - 1; i++) {
                 sniffers[slot][i] = new Sniffer(slot, i);
@@ -134,7 +126,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
 
     @Override
     public @Nullable Node sidedNode(Direction side) {
-        return side == facing() ? null : plugs[side.get3DDataValue()].node;
+        return hub.sidedNode(side);
     }
 
     @Override
@@ -143,57 +135,34 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     }
 
     private boolean isConnected() {
-        for (Plug plug : plugs) {
-            if (plug.node.network() != null) {
-                return true;
-            }
-        }
-        return false;
+        return hub.isConnected();
     }
 
-    private final class Plug implements Environment {
+    // Hub.Owner
 
-        final Direction side;
-        final Node node;
-
-        Plug(Direction side, double buffer) {
-            this.side = side;
-            node = NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network).withConnector(buffer).create();
-        }
-
-        @Override
-        public Node node() {
-            return node;
-        }
-
-        boolean isPrimary() {
-            for (Plug plug : plugs) {
-                if (plug.node.network() == node.network()) {
-                    return plug == this;
-                }
-            }
-            return false;
-        }
-
-        @Override
-        public void onMessage(Message message) {
-            if (isPrimary()) {
-                onPlugMessage(this, message);
-            }
-        }
-
-        @Override
-        public void onConnect(Node other) {
-            if (other == node) {
-                connectComponents();
-                reconnect(side);
-            }
-        }
-
-        @Override
-        public void onDisconnect(Node other) {}
+    @Override
+    public void onPlugConnected(Hub.Plug plug) {
+        connectComponents();
+        reconnect(plug.side);
     }
 
+    /** A packet arrived on a side: to the connectables wired to it, and relayed, in relay mode. */
+    @Override
+    public void onPacket(Hub.Plug plug, Packet packet) {
+        sendPacketToMountables(plug.side, packet);
+        if (relayEnabled) {
+            hub.tryEnqueue(plug.side, packet);
+        }
+    }
+
+    @Override
+    public void relay(@Nullable Direction source, Packet packet) {
+        if (relayEnabled) {
+            hub.relayToOtherSides(source, packet);
+        }
+    }
+
+    /** Listens to a mountable's bus connectable, to pass its packets on to the side it's wired to. */
     private final class Sniffer implements Environment {
 
         final int slot;
@@ -265,7 +234,10 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
                     mountable.node().disconnect(plug);
                 }
             } else {
-                sniffers[slot][connection - 1].node.remove();
+                Node sniffer = sniffers[slot][connection - 1].node;
+                if (sniffer != null) {
+                    sniffer.remove();
+                }
             }
         }
         nodeMapping[slot][connection] = newSide;
@@ -338,22 +310,6 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     // ----------------------------------------------------------------------- //
     // Packets
 
-    private void onPlugMessage(Plug plug, Message message) {
-        if (!message.name().equals("network.message") || message.data().length != 1 ||
-                !(message.data()[0] instanceof Packet packet)) {
-            return;
-        }
-        for (Plug other : plugs) {
-            if (other.node == message.source()) {
-                return;
-            }
-        }
-        sendPacketToMountables(plug.side, packet);
-        if (relayEnabled) {
-            tryEnqueuePacket(plug.side, packet);
-        }
-    }
-
     private void sendPacketToMountables(Direction globalSide, Packet packet) {
         for (int slot = 0; slot < SLOTS; slot++) {
             RackMountable mountable = getMountable(slot);
@@ -394,45 +350,6 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
                         otherConnectable.node() != message.source()) {
                     sniffers[otherSlot][connection - 1].node.sendToNeighbors("network.message", packet);
                 }
-            }
-        }
-    }
-
-    private void tryEnqueuePacket(Direction side, Packet packet) {
-        synchronized (queue) {
-            if (packet.ttl() > 0 && queue.size() < ConfigModules.get(NetworkConfig.class).switchMaxQueueSize) {
-                queue.add(new QueuedPacket(side, packet.hop()));
-                if (relayCooldown < 0) {
-                    relayCooldown = ConfigModules.get(NetworkConfig.class).switchRelayDelay - 1;
-                }
-            }
-        }
-    }
-
-    private void relayQueuedPackets() {
-        if (relayCooldown > 0) {
-            relayCooldown--;
-            return;
-        }
-        relayCooldown = -1;
-        synchronized (queue) {
-            if (queue.isEmpty()) {
-                return;
-            }
-            NetworkConfig config = ConfigModules.get(NetworkConfig.class);
-            for (int i = 0; i < config.switchRelayAmount && !queue.isEmpty(); i++) {
-                QueuedPacket queued = queue.poll();
-                if (relayEnabled) {
-                    for (Direction side : Direction.values()) {
-                        Node node = sidedNode(side);
-                        if (side != queued.side() && node != null) {
-                            node.sendToReachable("network.message", queued.packet());
-                        }
-                    }
-                }
-            }
-            if (!queue.isEmpty()) {
-                relayCooldown = config.switchRelayDelay - 1;
             }
         }
     }
@@ -488,7 +405,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         if (!isConnected()) {
             return;
         }
-        relayQueuedPackets();
+        hub.tick(level.getGameTime());
         boolean synced = false;
         boolean redstoneOutput = false;
         Connector[] connectors = connectors();
@@ -533,11 +450,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     }
 
     private Connector[] connectors() {
-        return Arrays.stream(Direction.values())
-                .map(this::sidedNode)
-                .filter(node -> node instanceof Connector connector && connector.network() != null)
-                .map(node -> (Connector) node)
-                .toArray(Connector[]::new);
+        return hub.connectors().toArray(Connector[]::new);
     }
 
     private void balancePower(Connector[] connectors) {
@@ -603,7 +516,9 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         }
         if (level != null && !level.isClientSide()) {
             for (Sniffer sniffer : sniffers[slot]) {
-                sniffer.node.remove();
+                if (sniffer.node != null) {
+                    sniffer.node.remove();
+                }
             }
             Arrays.fill(nodeMapping[slot], null);
             lastData[slot] = null;
@@ -619,12 +534,12 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     // Lifecycle
 
     private void removeNodes() {
-        for (Plug plug : plugs) {
-            plug.node.remove();
-        }
+        hub.remove();
         for (Sniffer[] slot : sniffers) {
             for (Sniffer sniffer : slot) {
-                sniffer.node.remove();
+                if (sniffer.node != null) {
+                    sniffer.node.remove();
+                }
             }
         }
         disconnectComponents();
@@ -658,10 +573,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        ListTag plugsTag = tag.getList(TAG_PLUGS, Tag.TAG_COMPOUND);
-        for (int i = 0; i < Math.min(plugsTag.size(), plugs.length); i++) {
-            plugs[i].node.load(plugsTag.getCompound(i));
-        }
+        hub.load(tag);
         relayEnabled = tag.getBoolean(TAG_RELAY);
         loadMapping(tag);
         redstone.load(tag);
@@ -690,13 +602,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        ListTag plugsTag = new ListTag();
-        for (Plug plug : plugs) {
-            CompoundTag plugTag = new CompoundTag();
-            plug.node.save(plugTag);
-            plugsTag.add(plugTag);
-        }
-        tag.put(TAG_PLUGS, plugsTag);
+        hub.save(tag);
         tag.putBoolean(TAG_RELAY, relayEnabled);
         tag.put(TAG_MAPPING, saveMapping());
         redstone.save(tag);

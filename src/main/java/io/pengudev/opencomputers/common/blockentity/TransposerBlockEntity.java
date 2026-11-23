@@ -5,7 +5,7 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.prefab.BlockEntityEnvironment;
 import io.pengudev.opencomputers.common.network.NetworkService;
-import io.pengudev.opencomputers.common.network.packet.TransposerActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.server.component.Transposer;
 
@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PacketDistributor;
 
 /** The transposer block: hosts the {@link Transposer} component. */
-public class TransposerBlockEntity extends BlockEntityEnvironment implements EnvironmentHost {
+public class TransposerBlockEntity extends BlockEntityEnvironment implements EnvironmentHost, ActivityLight {
 
     private static final double ACTIVITY_DISTANCE = 64;
 
@@ -34,8 +34,13 @@ public class TransposerBlockEntity extends BlockEntityEnvironment implements Env
         if (level != null && !level.isClientSide()) {
             Vec3 center = Vec3.atCenterOf(worldPosition);
             NetworkService.sendToPlayersNearPoint(new PacketDistributor.TargetPoint(center.x, center.y, center.z,
-                    ACTIVITY_DISTANCE, level.dimension()), new TransposerActivityPacket(worldPosition));
+                    ACTIVITY_DISTANCE, level.dimension()), new BlockActivityPacket(worldPosition));
         }
+    }
+
+    @Override
+    public void onActivity() {
+        lastOperation = System.currentTimeMillis();
     }
 
     @Override

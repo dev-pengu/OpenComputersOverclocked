@@ -14,6 +14,8 @@
     "open_computers_rebooted:motion_sensor",
     "open_computers_rebooted:transposer",
     "open_computers_rebooted:rack",
+    "open_computers_rebooted:relay",
+    "open_computers_rebooted:net_splitter",
     "open_computers_rebooted:disk_drive",
     "open_computers_rebooted:keyboard"
   ]

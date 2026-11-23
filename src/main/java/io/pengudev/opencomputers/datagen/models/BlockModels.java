@@ -6,8 +6,10 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
+import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.ScreenPart;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
@@ -85,7 +87,7 @@ public final class BlockModels {
                     .withExistingParent(name + "_open_" + side.getName(), prov.mcLoc("block/block"))
                     .texture("particle", prov.modLoc("block/adapter_side"))
                     .texture("overlay", prov.modLoc("block/adapter_on"))
-                    .renderType("translucent");
+                    .renderType("cutout");
             overlay.element().from(-0.01f, -0.01f, -0.01f).to(16.01f, 16.01f, 16.01f)
                     .face(side).texture("#overlay").emissivity(15, 15).end()
                     .shade(false)
@@ -168,6 +170,80 @@ public final class BlockModels {
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(RackBlock.FACING)))
                 .build());
+    }
+
+    public static void relay(DataGenContext<Block, RelayBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+            case UP -> "relay_top";
+            case DOWN -> "generic_top";
+            default -> "relay_side";
+        });
+        prov.simpleBlock(ctx.get(), model);
+    }
+
+    /**
+     * The original's net splitter: a frame of bars, and a plug on each side that reaches the edge, with a light,
+     * while the side is open. The item shows all sides closed.
+     */
+    public static void netSplitter(DataGenContext<Block, NetSplitterBlock> ctx, RegistrateBlockstateProvider prov) {
+        String name = ctx.getName();
+        int[][] frame = {
+                // Bottom.
+                { 0, 0, 5, 5, 5, 11 }, { 11, 0, 5, 16, 5, 11 }, { 5, 0, 0, 11, 5, 5 }, { 5, 0, 11, 11, 5, 16 },
+                // Corners.
+                { 0, 0, 0, 5, 16, 5 }, { 11, 0, 0, 16, 16, 5 }, { 0, 0, 11, 5, 16, 16 }, { 11, 0, 11, 16, 16, 16 },
+                // Top.
+                { 0, 11, 5, 5, 16, 11 }, { 11, 11, 5, 16, 16, 11 }, { 5, 11, 0, 11, 16, 5 },
+                { 5, 11, 11, 11, 16, 16 } };
+        BlockModelBuilder base = splitterModel(prov, name + "_frame", frame);
+        MultiPartBlockStateBuilder builder = prov.getMultipartBuilder(ctx.get());
+        builder.part().modelFile(base).addModel().end();
+        int[][] closed = new int[6][];
+        for (Direction side : Direction.values()) {
+            int[] open = plug(side, true);
+            closed[side.get3DDataValue()] = plug(side, false);
+            BlockModelBuilder openModel = splitterModel(prov, name + "_open_" + side.getName(), new int[][] { open })
+                    .texture("light", prov.modLoc("block/net_splitter_on"));
+            openModel.element().from(-0.01f, -0.01f, -0.01f).to(16.01f, 16.01f, 16.01f)
+                    .face(side).texture("#light").emissivity(15, 15).end()
+                    .shade(false)
+                    .end();
+            builder.part().modelFile(openModel).addModel().condition(NetSplitterBlock.open(side), true).end();
+            builder.part().modelFile(splitterModel(prov, name + "_closed_" + side.getName(),
+                    new int[][] { plug(side, false) })).addModel().condition(NetSplitterBlock.open(side), false).end();
+        }
+        int[][] item = new int[frame.length + 6][];
+        System.arraycopy(frame, 0, item, 0, frame.length);
+        System.arraycopy(closed, 0, item, frame.length, 6);
+        splitterModel(prov, name + "_item", item);
+    }
+
+    /** The plug on the side, reaching the edge if open, like the original's. */
+    private static int[] plug(Direction side, boolean open) {
+        int near = open ? 0 : 2;
+        int far = open ? 16 : 14;
+        return switch (side) {
+            case DOWN -> new int[] { 5, near, 5, 11, 5, 11 };
+            case UP -> new int[] { 5, 11, 5, 11, far, 11 };
+            case NORTH -> new int[] { 5, 5, near, 11, 11, 5 };
+            case SOUTH -> new int[] { 5, 5, 11, 11, 11, far };
+            case WEST -> new int[] { near, 5, 5, 5, 11, 11 };
+            case EAST -> new int[] { 11, 5, 5, far, 11, 11 };
+        };
+    }
+
+    private static BlockModelBuilder splitterModel(RegistrateBlockstateProvider prov, String name, int[][] boxes) {
+        BlockModelBuilder model = prov.models().withExistingParent(name, prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/net_splitter_side"))
+                .texture("top", prov.modLoc("block/net_splitter_top"))
+                .texture("side", prov.modLoc("block/net_splitter_side"))
+                .renderType("cutout");
+        for (int[] box : boxes) {
+            model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                    .allFaces((face, builder) -> builder.texture(face.getAxis().isVertical() ? "#top" : "#side"))
+                    .end();
+        }
+        return model;
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {

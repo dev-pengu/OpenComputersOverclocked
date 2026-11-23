@@ -24,7 +24,7 @@
       ]
     }
   ],
-  "render_type": "minecraft:translucent",
+  "render_type": "minecraft:cutout",
   "textures": {
     "overlay": "open_computers_rebooted:block/adapter_on",
     "particle": "open_computers_rebooted:block/adapter_side"

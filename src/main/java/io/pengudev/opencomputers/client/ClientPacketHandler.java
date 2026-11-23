@@ -29,12 +29,12 @@ public class ClientPacketHandler {
         }
     }
 
-    public static void onTransposerActivity(
-                                            io.pengudev.opencomputers.common.network.packet.TransposerActivityPacket packet) {
+    public static void onBlockActivity(
+                                       io.pengudev.opencomputers.common.network.packet.BlockActivityPacket packet) {
         Level level = Minecraft.getInstance().level;
         if (level != null && level.getBlockEntity(packet
-                .pos()) instanceof io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity transposer) {
-            transposer.lastOperation = System.currentTimeMillis();
+                .pos()) instanceof io.pengudev.opencomputers.common.blockentity.ActivityLight light) {
+            light.onActivity();
         }
     }
 

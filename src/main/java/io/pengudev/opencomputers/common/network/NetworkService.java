@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.network;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
+import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
@@ -13,7 +14,6 @@ import io.pengudev.opencomputers.common.network.packet.ServerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalOpenPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
-import io.pengudev.opencomputers.common.network.packet.TransposerActivityPacket;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -94,7 +94,7 @@ public class NetworkService {
         register(ComputerPowerPacket.class, ComputerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ClipboardPacket.class, ClipboardPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(AnalyzePacket.class, AnalyzePacket::decode, NetworkDirection.PLAY_TO_CLIENT);
-        register(TransposerActivityPacket.class, TransposerActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(BlockActivityPacket.class, BlockActivityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(RackMappingPacket.class, RackMappingPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(RackRelayPacket.class, RackRelayPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ServerPowerPacket.class, ServerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);

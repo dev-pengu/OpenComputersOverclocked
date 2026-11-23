@@ -72,22 +72,40 @@ public class NetworkConfig {
 
     @Configurable
     @Configurable.Comment({
-            "The delay a switch, or a rack in relay mode, has by default between relaying packets, in ticks.",
+            "The delay a relay, or a rack in relay mode, has by default between relaying packets, in ticks.",
             "WARNING: lowering this value will result in higher maximum CPU load, and may in extreme cases cause",
             "server lag."
     })
     @Configurable.Range(min = 1, max = 100)
-    public int switchRelayDelay = 5;
+    public int relayDelay = 5;
 
     @Configurable
-    @Configurable.Comment("The number of packets a switch, or a rack in relay mode, can have queued at most.")
+    @Configurable.Comment("The number of packets a relay, or a rack in relay mode, can have queued at most.")
     @Configurable.Range(min = 1, max = 1000)
-    public int switchMaxQueueSize = 20;
+    public int relayMaxQueueSize = 20;
 
     @Configurable
-    @Configurable.Comment("The number of packets a switch, or a rack in relay mode, relays each time.")
+    @Configurable.Comment("The number of packets a relay, or a rack in relay mode, relays each time.")
     @Configurable.Range(min = 1, max = 100)
-    public int switchRelayAmount = 1;
+    public int relayAmount = 1;
+
+    @Configurable
+    @Configurable.Comment("The number of ticks the relay delay is reduced by per tier of the CPU installed in a relay.")
+    @Configurable.DecimalRange(min = 0, max = 10)
+    public double relayDelayUpgrade = 1.5;
+
+    @Configurable
+    @Configurable.Comment("The amount by which the queue size increases per tier of the hard drive installed in a relay.")
+    @Configurable.Range(min = 0, max = 1000)
+    public int relayQueueSizeUpgrade = 10;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of packets a relay relays each cycle more per tier of the RAM installed in it, which",
+            "increases by one per half-tier."
+    })
+    @Configurable.Range(min = 0, max = 100)
+    public int relayAmountUpgrade = 1;
 
     /** The maximum wireless range of the tier of wireless network card. */
     public double maxWirelessRange(int tier) {

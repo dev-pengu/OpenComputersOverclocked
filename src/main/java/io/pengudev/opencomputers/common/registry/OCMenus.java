@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.client.gui.DatabaseScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
+import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.client.gui.ServerScreen;
 import io.pengudev.opencomputers.common.menu.AdapterMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
@@ -13,6 +14,7 @@ import io.pengudev.opencomputers.common.menu.DatabaseMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
+import io.pengudev.opencomputers.common.menu.RelayMenu;
 import io.pengudev.opencomputers.common.menu.ServerMenu;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -63,6 +65,13 @@ public class OCMenus {
                     (MenuType<DiskDriveMountableMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new DiskDriveMountableMenu(type, id, inventory, buffer),
                     () -> DiskDriveMountableScreen::new)
+            .register();
+
+    public static final MenuEntry<RelayMenu> RELAY = OCRegistration.REGISTRATE
+            .menu("relay",
+                    (MenuType<RelayMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new RelayMenu(type, id, inventory, buffer),
+                    () -> RelayScreen::new)
             .register();
 
     public static final MenuEntry<DiskDriveMenu> DISK_DRIVE = OCRegistration.REGISTRATE

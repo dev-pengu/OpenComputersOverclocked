@@ -55,6 +55,7 @@ public class AnalyzerItem extends Item {
     public static final String STORED_ENERGY = PREFIX + "stored_energy";
     public static final String TOTAL_ENERGY = PREFIX + "total_energy";
     public static final String USERS = PREFIX + "users";
+    public static final String WIRELESS_STRENGTH = PREFIX + "wireless_strength";
 
     public static final String[][] ENGLISH = {
             { ADDRESS, "Address: %s" },
@@ -66,6 +67,7 @@ public class AnalyzerItem extends Item {
             { STORED_ENERGY, "Stored energy: %s" },
             { TOTAL_ENERGY, "Total stored energy: %s" },
             { USERS, "Users: %s" },
+            { WIRELESS_STRENGTH, "Signal strength: %s" },
             { "gui.Error.ComponentOverflow", "Too many components connected to the computer." },
             { "gui.Error.InternalError", "Internal error, please see the log file. This is probably a bug." },
             { "gui.Error.NoCPU", "No CPU is installed in the computer." },
