@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
@@ -274,6 +275,19 @@ public final class BlockModels {
                                      RegistrateBlockstateProvider prov) {
         prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> side.getAxis().isVertical() ?
                 "generic_top" : "power_acceptor_side"));
+    }
+
+    /** The charger. Its lights are drawn by its renderer. */
+    public static void charger(DataGenContext<Block, ChargerBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+            case UP, DOWN -> "generic_top";
+            case NORTH -> "charger_front";
+            default -> "charger_side";
+        });
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(ChargerBlock.FACING)))
+                .build());
     }
 
     /**

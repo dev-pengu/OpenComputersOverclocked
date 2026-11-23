@@ -63,6 +63,22 @@ final class FrontOverlay {
                 .endVertex();
     }
 
+    /** Draws the bottom part of the texture over the bottom part of the face, the fraction in [0, 1] of it. */
+    static void drawBottom(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, float fraction) {
+        Matrix4f matrix = pose.last().pose();
+        int light = LightTexture.FULL_BRIGHT;
+        float top = 16 * (1 - Math.max(0, Math.min(1, fraction)));
+        TextureAtlasSprite sprite = sprite(texture);
+        float v0 = sprite.getV(top);
+        VertexConsumer consumer = buffers.getBuffer(RenderType.text(InventoryMenu.BLOCK_ATLAS));
+        consumer.vertex(matrix, 0, top, 0).color(255, 255, 255, 255).uv(sprite.getU0(), v0).uv2(light).endVertex();
+        consumer.vertex(matrix, 0, 16, 0).color(255, 255, 255, 255).uv(sprite.getU0(), sprite.getV1()).uv2(light)
+                .endVertex();
+        consumer.vertex(matrix, 16, 16, 0).color(255, 255, 255, 255).uv(sprite.getU1(), sprite.getV1()).uv2(light)
+                .endVertex();
+        consumer.vertex(matrix, 16, top, 0).color(255, 255, 255, 255).uv(sprite.getU1(), v0).uv2(light).endVertex();
+    }
+
     /** The block atlas sprite of a block texture, given by its file, like {@code ns:textures/block/name.png}. */
     private static TextureAtlasSprite sprite(ResourceLocation texture) {
         String path = texture.getPath();

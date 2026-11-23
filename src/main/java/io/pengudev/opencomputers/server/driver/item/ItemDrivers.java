@@ -30,6 +30,9 @@ public final class ItemDrivers {
         drivers.add(DriverDebugCard.INSTANCE);
         drivers.add(DriverWorldSensorCard.INSTANCE);
         drivers.add(DriverWirelessNetworkCard.INSTANCE);
+        drivers.add(DriverScreen.INSTANCE);
+        drivers.add(DriverKeyboard.INSTANCE);
+        drivers.add(DriverTablet.INSTANCE);
 
         drivers.add(DriverAPU.PROVIDER);
         drivers.add(DriverCPU.PROVIDER);
@@ -52,5 +55,8 @@ public final class ItemDrivers {
         drivers.add(DriverDebugCard.PROVIDER);
         drivers.add(DriverWorldSensorCard.PROVIDER);
         drivers.add(DriverWirelessNetworkCard.PROVIDER);
+        drivers.add(DriverScreen.PROVIDER);
+        drivers.add(DriverKeyboard.PROVIDER);
+        drivers.add(DriverTablet.PROVIDER);
     }
 }

@@ -69,6 +69,15 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
     @Override
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
+        if (player != null && slot == io.pengudev.opencomputers.common.item.TabletItem.SCREEN_SLOT) {
+            // The screen of the tablet in the player's hand.
+            io.pengudev.opencomputers.server.tablet.TabletWrapper tablet = io.pengudev.opencomputers.server.tablet.Tablets
+                    .viewed(player);
+            if (tablet != null && tablet.buffer() != null) {
+                apply(tablet.buffer(), player);
+            }
+            return;
+        }
         if (player != null && slot >= 0) {
             // A terminal server, used remotely: only by players viewing it with a bound terminal.
             if (player.level().isLoaded(pos) &&

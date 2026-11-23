@@ -35,6 +35,10 @@ public record TerminalClosePacket(BlockPos pos, int slot) implements NetworkServ
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientTerminals.close(this));
             return;
         }
+        if (slot == io.pengudev.opencomputers.common.item.TabletItem.SCREEN_SLOT) {
+            io.pengudev.opencomputers.server.tablet.Tablets.close(player);
+            return;
+        }
         if (player.level().isLoaded(pos) && player.level().getBlockEntity(pos) instanceof RackBlockEntity rack &&
                 rack.getMountable(slot) instanceof TerminalServer term) {
             term.close(player);

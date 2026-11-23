@@ -232,6 +232,29 @@ public class PowerConfig {
     public double microcontrollerAssemblyComplexity = 10000;
 
     @Configurable
+    @Configurable.Comment("The amount a tablet can store in its internal buffer.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double tabletBuffer = 10000;
+
+    @Configurable
+    @Configurable.Comment("The base energy cost for assembling a tablet.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double tabletAssemblyBase = 20000;
+
+    @Configurable
+    @Configurable.Comment("The additional amount of energy required to assemble a tablet for each point of complexity.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double tabletAssemblyComplexity = 5000;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy a charger transfers into a tablet per tick, at full speed. The speed depends on",
+            "the strongest redstone signal going into the charger: none means no charging, 15 full speed."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double chargerChargeRateTablet = 10;
+
+    @Configurable
     @Configurable.Comment({
             "The amount of energy the assembler can apply per tick. This controls the speed at which devices are",
             "assembled, basically."

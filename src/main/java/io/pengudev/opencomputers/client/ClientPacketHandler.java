@@ -72,7 +72,7 @@ public class ClientPacketHandler {
 
     /** Applies changes to a screen's text buffer. */
     public static void onTextBuffer(TextBufferPacket packet) {
-        if (packet.slot() >= 0) {
+        if (packet.slot() >= 0 || packet.slot() == io.pengudev.opencomputers.common.item.TabletItem.SCREEN_SLOT) {
             ClientTerminals.onTextBuffer(packet);
             return;
         }

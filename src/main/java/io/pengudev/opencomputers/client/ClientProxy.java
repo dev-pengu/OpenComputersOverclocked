@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
+import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
@@ -72,6 +73,8 @@ public class ClientProxy extends CommonProxy {
 
     /** Item properties that item models use to pick textures. */
     private static void registerItemProperties() {
+        ItemProperties.register(OCItems.TABLET.get(), Constants.resource(TabletItem.RUNNING_PROPERTY),
+                (stack, level, entity, seed) -> TabletItem.isRunning(stack) ? 1 : 0);
         ItemProperties.register(OCItems.TERMINAL.get(), Constants.resource(TerminalItem.BOUND_PROPERTY),
                 (stack, level, entity, seed) -> TerminalItem.isBound(stack) ? 1 : 0);
         ItemProperties.register(

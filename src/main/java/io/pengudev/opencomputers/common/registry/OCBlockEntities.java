@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.client.render.CaseRenderer;
+import io.pengudev.opencomputers.client.render.ChargerRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
 import io.pengudev.opencomputers.client.render.MicrocontrollerRenderer;
 import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
@@ -13,6 +14,7 @@ import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CapacitorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.ChargerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
@@ -118,6 +120,12 @@ public class OCBlockEntities {
             .<CreativeRfGeneratorBlockEntity>blockEntity("creative_rf_generator",
                     (type, pos, state) -> new CreativeRfGeneratorBlockEntity(pos, state))
             .validBlocks(OCBlocks.CREATIVE_RF_GENERATOR)
+            .register();
+
+    public static final BlockEntityEntry<ChargerBlockEntity> CHARGER = OCRegistration.REGISTRATE
+            .<ChargerBlockEntity>blockEntity("charger", (type, pos, state) -> new ChargerBlockEntity(pos, state))
+            .validBlocks(OCBlocks.CHARGER)
+            .renderer(() -> ChargerRenderer::new)
             .register();
 
     public static final BlockEntityEntry<AssemblerBlockEntity> ASSEMBLER = OCRegistration.REGISTRATE

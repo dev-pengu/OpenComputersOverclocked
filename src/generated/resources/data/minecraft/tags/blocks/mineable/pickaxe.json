@@ -19,6 +19,7 @@
     "open_computers_rebooted:capacitor",
     "open_computers_rebooted:power_distributor",
     "open_computers_rebooted:power_acceptor",
+    "open_computers_rebooted:charger",
     "open_computers_rebooted:assembler",
     "open_computers_rebooted:microcontroller",
     "open_computers_rebooted:disk_drive",

@@ -1,0 +1,83 @@
+package io.pengudev.opencomputers.common.item.data;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * What a tablet is made of and its state, kept in its item: its components (the first is its
+ * screen), its container, tier, energy and whether it's running.
+ */
+public final class TabletData {
+
+    public static final String TAG_ITEMS = "oc:items";
+    public static final String TAG_RUNNING = "oc:isRunning";
+    public static final String TAG_ENERGY = "oc:energy";
+    public static final String TAG_MAX_ENERGY = "oc:maxEnergy";
+    public static final String TAG_TIER = "oc:tier";
+    public static final String TAG_CONTAINER = "oc:container";
+
+    public final List<ItemStack> items = new ArrayList<>();
+    public ItemStack container = ItemStack.EMPTY;
+    public boolean isRunning;
+    public double energy;
+    public double maxEnergy;
+    public int tier;
+
+    public TabletData() {}
+
+    public TabletData(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag != null) {
+            load(tag);
+        }
+    }
+
+    public void load(CompoundTag nbt) {
+        items.clear();
+        ListTag list = nbt.getList(TAG_ITEMS, Tag.TAG_COMPOUND);
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag slot = list.getCompound(i);
+            int index = slot.getByte("slot");
+            while (items.size() <= index) {
+                items.add(ItemStack.EMPTY);
+            }
+            items.set(index, ItemStack.of(slot.getCompound("item")));
+        }
+        isRunning = nbt.getBoolean(TAG_RUNNING);
+        energy = nbt.getDouble(TAG_ENERGY);
+        maxEnergy = nbt.getDouble(TAG_MAX_ENERGY);
+        tier = nbt.getInt(TAG_TIER);
+        container = nbt.contains(TAG_CONTAINER) ? ItemStack.of(nbt.getCompound(TAG_CONTAINER)) : ItemStack.EMPTY;
+    }
+
+    public void save(CompoundTag nbt) {
+        ListTag list = new ListTag();
+        for (int i = 0; i < items.size(); i++) {
+            if (!items.get(i).isEmpty()) {
+                CompoundTag slot = new CompoundTag();
+                slot.putByte("slot", (byte) i);
+                slot.put("item", items.get(i).save(new CompoundTag()));
+                list.add(slot);
+            }
+        }
+        nbt.put(TAG_ITEMS, list);
+        nbt.putBoolean(TAG_RUNNING, isRunning);
+        nbt.putDouble(TAG_ENERGY, energy);
+        nbt.putDouble(TAG_MAX_ENERGY, maxEnergy);
+        nbt.putInt(TAG_TIER, tier);
+        if (container.isEmpty()) {
+            nbt.remove(TAG_CONTAINER);
+        } else {
+            nbt.put(TAG_CONTAINER, container.save(new CompoundTag()));
+        }
+    }
+
+    public void save(ItemStack stack) {
+        save(stack.getOrCreateTag());
+    }
+}

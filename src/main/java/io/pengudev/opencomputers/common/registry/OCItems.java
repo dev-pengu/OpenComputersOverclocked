@@ -15,6 +15,7 @@ import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
+import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.item.WrenchItem;
 import io.pengudev.opencomputers.common.tool.Wrenches;
@@ -205,8 +206,17 @@ public class OCItems {
             "Server (Creative)", Rarity.EPIC);
     public static final ItemEntry<Item> DISK_DRIVE_MOUNTABLE = item("disk_drive_mountable", "Disk Drive",
             p -> p.stacksTo(1));
-    /** Uses the tablet_on and tablet_off textures when it gets its behavior. */
-    public static final ItemEntry<Item> TABLET = item("tablet", "Tablet", p -> p.stacksTo(1));
+    /** Shows as on while running. */
+    public static final ItemEntry<TabletItem> TABLET = OCRegistration.REGISTRATE
+            .item("tablet", TabletItem::new)
+            .lang("Tablet")
+            .model((ctx, prov) -> prov.generated(ctx, prov.modLoc("item/tablet_off"))
+                    .override()
+                    .predicate(prov.modLoc(TabletItem.RUNNING_PROPERTY), 1)
+                    .model(prov.withExistingParent("tablet_on", prov.mcLoc("item/generated"))
+                            .texture("layer0", prov.modLoc("item/tablet_on")))
+                    .end())
+            .register();
     /** Uses the terminal_on and terminal_off textures when it gets its behavior. */
     /** Shows as on while bound to a terminal server. */
     public static final ItemEntry<TerminalItem> TERMINAL = OCRegistration.REGISTRATE

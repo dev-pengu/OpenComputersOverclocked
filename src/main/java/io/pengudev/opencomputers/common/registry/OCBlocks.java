@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
@@ -190,6 +191,16 @@ public class OCBlocks {
             .item()
             .properties(p -> p.rarity(net.minecraft.world.item.Rarity.EPIC))
             .build()
+            .register();
+
+    public static final BlockEntry<ChargerBlock> CHARGER = OCRegistration.REGISTRATE
+            .block("charger", ChargerBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Charger")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::charger)
+            .simpleItem()
             .register();
 
     public static final BlockEntry<AssemblerBlock> ASSEMBLER = OCRegistration.REGISTRATE

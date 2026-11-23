@@ -102,6 +102,9 @@ public final class ItemDescriptions {
                 "cards§7, §fRAM§7 and §fhard disks§7.", "case_0", "case_1", "case_2", "case_3");
         add("Display text, controlled by a Graphics Card in a Case.", "screen_0", "screen_1", "screen_2");
         add("A cheap way of connecting blocks.", "cable");
+        add("Charges tablets placed in it, and those carried by players next to it, with energy from its network. " +
+                "The charge speed depends on the incoming redstone signal: none means no charging, maximum " +
+                "strength full speed. Use a wrench to invert that.", "charger");
         add("Allows constructing robots and other devices from a number of different computer parts.", "assembler");
         add("Microcontrollers are computers boiled down to the essentials. They are intended to take care of very " +
                 "specific tasks, running only a single program that is provided on the EEPROM built into them.\n" +

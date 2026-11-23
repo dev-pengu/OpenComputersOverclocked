@@ -46,6 +46,7 @@ public class LangHandler {
         for (String[] entry : io.pengudev.opencomputers.common.template.ComputerTemplate.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
+        provider.add(io.pengudev.opencomputers.common.block.ChargerBlock.CHARGE_SPEED, "Charge speed: %s");
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
         provider.add(LootDisks.OPENOS_NAME, "OpenOS (Operating System)");
