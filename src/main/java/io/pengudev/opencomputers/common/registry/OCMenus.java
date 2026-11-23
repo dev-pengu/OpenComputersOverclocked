@@ -2,9 +2,11 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.client.gui.AdapterScreen;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
+import io.pengudev.opencomputers.client.gui.DatabaseScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.common.menu.AdapterMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
+import io.pengudev.opencomputers.common.menu.DatabaseMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -27,6 +29,13 @@ public class OCMenus {
                     (MenuType<AdapterMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new AdapterMenu(type, id, inventory, buffer),
                     () -> AdapterScreen::new)
+            .register();
+
+    public static final MenuEntry<DatabaseMenu> DATABASE = OCRegistration.REGISTRATE
+            .menu("database",
+                    (MenuType<DatabaseMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new DatabaseMenu(type, id, inventory, buffer),
+                    () -> DatabaseScreen::new)
             .register();
 
     public static final MenuEntry<DiskDriveMenu> DISK_DRIVE = OCRegistration.REGISTRATE

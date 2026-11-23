@@ -10,6 +10,7 @@
     "open_computers_rebooted:cable",
     "open_computers_rebooted:adapter",
     "open_computers_rebooted:redstone_io",
+    "open_computers_rebooted:geolyzer",
     "open_computers_rebooted:disk_drive",
     "open_computers_rebooted:keyboard"
   ]

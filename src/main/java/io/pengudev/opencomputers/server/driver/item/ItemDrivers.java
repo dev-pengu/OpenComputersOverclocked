@@ -19,6 +19,8 @@ public final class ItemDrivers {
         drivers.add(DriverMemory.INSTANCE);
         drivers.add(DriverNetworkCard.INSTANCE);
         drivers.add(DriverRedstoneCard.INSTANCE);
+        drivers.add(DriverDatabaseUpgrade.INSTANCE);
+        drivers.add(DriverGeolyzer.INSTANCE);
         drivers.add(DriverDebugCard.INSTANCE);
         drivers.add(DriverWorldSensorCard.INSTANCE);
         drivers.add(DriverWirelessNetworkCard.INSTANCE);
@@ -34,6 +36,8 @@ public final class ItemDrivers {
         drivers.add(DriverMemory.PROVIDER);
         drivers.add(DriverNetworkCard.PROVIDER);
         drivers.add(DriverRedstoneCard.PROVIDER);
+        drivers.add(DriverDatabaseUpgrade.PROVIDER);
+        drivers.add(DriverGeolyzer.PROVIDER);
         drivers.add(DriverDebugCard.PROVIDER);
         drivers.add(DriverWorldSensorCard.PROVIDER);
         drivers.add(DriverWirelessNetworkCard.PROVIDER);

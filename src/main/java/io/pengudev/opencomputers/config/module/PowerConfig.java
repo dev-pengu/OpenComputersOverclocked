@@ -155,6 +155,11 @@ public class PowerConfig {
     @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
     public double[] wirelessCostPerRange = { 0.05, 0.05 };
 
+    @Configurable
+    @Configurable.Comment("How much energy is consumed when the Geolyzer scans a block.")
+    @Configurable.DecimalRange(min = 0, max = 10000)
+    public double geolyzerScanCost = 10;
+
     /** The cost per block of range of the tier of wireless network card. */
     public double wirelessCostPerRange(int tier) {
         return wirelessCostPerRange[Math.max(0, Math.min(wirelessCostPerRange.length - 1, tier))];

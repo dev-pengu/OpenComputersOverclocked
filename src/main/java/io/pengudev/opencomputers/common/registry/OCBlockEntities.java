@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
@@ -41,6 +42,11 @@ public class OCBlockEntities {
             .<RedstoneIOBlockEntity>blockEntity("redstone_io",
                     (type, pos, state) -> new RedstoneIOBlockEntity(pos, state))
             .validBlocks(OCBlocks.REDSTONE_IO)
+            .register();
+
+    public static final BlockEntityEntry<GeolyzerBlockEntity> GEOLYZER = OCRegistration.REGISTRATE
+            .<GeolyzerBlockEntity>blockEntity("geolyzer", (type, pos, state) -> new GeolyzerBlockEntity(pos, state))
+            .validBlocks(OCBlocks.GEOLYZER)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE

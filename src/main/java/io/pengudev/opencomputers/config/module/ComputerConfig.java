@@ -162,6 +162,24 @@ public class ComputerConfig {
         return cpuComponentCount[Math.max(0, Math.min(cpuComponentCount.length - 1, tier))];
     }
 
+    @Configurable
+    @Configurable.Comment({
+            "The range, in blocks, in which the Geolyzer can scan blocks. Note that it uses the maximum-distance,",
+            "not the euclidean one, i.e. it can scan in a cube surrounding it with twice this value as its edge length."
+    })
+    @Configurable.Range(min = 0, max = 256)
+    public int geolyzerRange = 32;
+
+    @Configurable
+    @Configurable.Comment({
+            "Controls how noisy results from the Geolyzer are. This is the maximum deviation from the original value",
+            "at the maximum vertical distance from the geolyzer. Noise increases linearly with the vertical distance",
+            "to the Geolyzer. So yes, on the same height, the returned value are of equal 'quality', regardless of",
+            "the real distance. This is a performance trade-off."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100)
+    public double geolyzerNoise = 2;
+
     public enum DebugCardAccess {
         ALLOW,
         DENY,

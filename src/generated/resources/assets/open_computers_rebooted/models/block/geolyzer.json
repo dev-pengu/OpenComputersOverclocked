@@ -1,0 +1,83 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down",
+          "tintindex": 0
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east",
+          "tintindex": 0
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north",
+          "tintindex": 0
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south",
+          "tintindex": 0
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up",
+          "tintindex": 0
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "cullface": "up",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#light"
+        }
+      },
+      "from": [
+        0,
+        16.01,
+        0
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16.01,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "down": "open_computers_rebooted:block/generic_top",
+    "east": "open_computers_rebooted:block/geolyzer_side",
+    "light": "open_computers_rebooted:block/geolyzer_top_on",
+    "north": "open_computers_rebooted:block/geolyzer_side",
+    "particle": "open_computers_rebooted:block/geolyzer_side",
+    "south": "open_computers_rebooted:block/geolyzer_side",
+    "up": "open_computers_rebooted:block/geolyzer_top",
+    "west": "open_computers_rebooted:block/geolyzer_side"
+  }
+}

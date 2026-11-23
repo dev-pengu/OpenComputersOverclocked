@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.item.APUItem;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
 import io.pengudev.opencomputers.common.item.CardItem;
+import io.pengudev.opencomputers.common.item.DatabaseUpgradeItem;
 import io.pengudev.opencomputers.common.item.DebugCardItem;
 import io.pengudev.opencomputers.common.item.DebuggerItem;
 import io.pengudev.opencomputers.common.item.EEPROMItem;
@@ -164,6 +165,16 @@ public class OCItems {
     public static final ItemEntry<Item> WIRELESS_NETWORK_CARD_1 = item("wireless_network_card_1",
             "Wireless Network Card (Tier 2)", Rarity.UNCOMMON);
     public static final ItemEntry<Item> WORLD_SENSOR_CARD = item("world_sensor_card", "World Sensor Card");
+
+    // ----------------------------------------------------------------------- //
+    // Upgrades
+
+    public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_0 = item("database_upgrade_0",
+            p -> new DatabaseUpgradeItem(p, 0), "Database Upgrade (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_1 = item("database_upgrade_1",
+            p -> new DatabaseUpgradeItem(p, 1), "Database Upgrade (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_2 = item("database_upgrade_2",
+            p -> new DatabaseUpgradeItem(p, 2), "Database Upgrade (Tier 3)", Rarity.RARE);
 
     // ----------------------------------------------------------------------- //
     // Cases, servers and devices

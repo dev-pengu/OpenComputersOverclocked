@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
+import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
@@ -98,6 +99,20 @@ public final class BlockModels {
             case DOWN -> "bottom";
             default -> side.getName();
         });
+        prov.simpleBlock(ctx.get(), model);
+    }
+
+    /** The block, with the animated light on top, unaffected by light like the original's. */
+    public static void geolyzer(DataGenContext<Block, GeolyzerBlock> ctx, RegistrateBlockstateProvider prov) {
+        BlockModelBuilder model = cube(prov, ctx.getName(), side -> switch (side) {
+            case UP -> "geolyzer_top";
+            case DOWN -> "generic_top";
+            default -> "geolyzer_side";
+        }).texture("light", prov.modLoc("block/geolyzer_top_on")).renderType("cutout");
+        model.element().from(0, 16.01f, 0).to(16, 16.01f, 16)
+                .face(Direction.UP).texture("#light").cullface(Direction.UP).emissivity(15, 15).end()
+                .shade(false)
+                .end();
         prov.simpleBlock(ctx.get(), model);
     }
 

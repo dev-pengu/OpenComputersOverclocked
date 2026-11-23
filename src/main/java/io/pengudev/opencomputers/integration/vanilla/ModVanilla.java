@@ -27,5 +27,7 @@ public final class ModVanilla {
         registry.add(VanillaConverters.FLUID_TANK_INFO);
         registry.add(VanillaConverters.NBT);
         registry.add(VanillaConverters.LEVEL);
+
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(GeolyzerHandler.class);
     }
 }
