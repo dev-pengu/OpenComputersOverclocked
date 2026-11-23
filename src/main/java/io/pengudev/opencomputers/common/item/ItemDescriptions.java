@@ -102,6 +102,12 @@ public final class ItemDescriptions {
                 "cards§7, §fRAM§7 and §fhard disks§7.", "case_0", "case_1", "case_2", "case_3");
         add("Display text, controlled by a Graphics Card in a Case.", "screen_0", "screen_1", "screen_2");
         add("A cheap way of connecting blocks.", "cable");
+        add("Stores energy for later use. Can be filled and emptied very quickly.", "capacitor");
+        add("Creative only. Endlessly supplies Forge Energy (RF) to the blocks around it.", "creative_rf_generator");
+        add("Distributes energy among different networks. This is useful for sharing power fed into your system " +
+                "from one acceptor among different sub-networks that should remain separate.", "power_distributor");
+        add("Accepts Forge Energy (RF) from other mods and supplies it to its network, wherever it is placed. " +
+                "Conversion rate:", "power_acceptor");
         add("Allows connecting different networks to each other. Only network messages will be passed along, " +
                 "components will not be visible through this. Use this to separate networks while still allowing " +
                 "communication using Network Cards, for example.", "relay");

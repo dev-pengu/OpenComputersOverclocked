@@ -39,6 +39,7 @@ public class LangHandler {
         for (String[] entry : io.pengudev.opencomputers.client.gui.RelayScreen.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
+        provider.add(io.pengudev.opencomputers.common.block.PowerAcceptorBlock.RATE, "Forge Energy (RF): %s:%s");
         for (String[] entry : AnalyzerItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }

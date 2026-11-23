@@ -16,6 +16,9 @@
     "open_computers_rebooted:rack",
     "open_computers_rebooted:relay",
     "open_computers_rebooted:net_splitter",
+    "open_computers_rebooted:capacitor",
+    "open_computers_rebooted:power_distributor",
+    "open_computers_rebooted:power_acceptor",
     "open_computers_rebooted:disk_drive",
     "open_computers_rebooted:keyboard"
   ]

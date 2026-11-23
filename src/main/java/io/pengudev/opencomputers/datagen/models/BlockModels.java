@@ -2,11 +2,14 @@ package io.pengudev.opencomputers.datagen.models;
 
 import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
+import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
+import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
+import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.RelayBlock;
@@ -244,6 +247,31 @@ public final class BlockModels {
                     .end();
         }
         return model;
+    }
+
+    public static void capacitor(DataGenContext<Block, CapacitorBlock> ctx, RegistrateBlockstateProvider prov) {
+        prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> switch (side) {
+            case UP -> "capacitor_top";
+            case DOWN -> "generic_top";
+            default -> "capacitor_side";
+        }));
+    }
+
+    /** The lights, as bright as the networks are full, are drawn by the distributor's renderer. */
+    public static void powerDistributor(DataGenContext<Block, PowerDistributorBlock> ctx,
+                                        RegistrateBlockstateProvider prov) {
+        prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> switch (side) {
+            case UP -> "power_distributor_top";
+            case DOWN -> "generic_top";
+            default -> "power_distributor_side";
+        }));
+    }
+
+    /** The original power converter's textures. */
+    public static void powerAcceptor(DataGenContext<Block, PowerAcceptorBlock> ctx,
+                                     RegistrateBlockstateProvider prov) {
+        prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> side.getAxis().isVertical() ?
+                "generic_top" : "power_acceptor_side"));
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {

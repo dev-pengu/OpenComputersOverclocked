@@ -1,10 +1,13 @@
 package io.pengudev.opencomputers.client.render;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -47,11 +50,30 @@ final class FrontOverlay {
         Matrix4f matrix = pose.last().pose();
         int light = LightTexture.FULL_BRIGHT;
         int a = Math.max(0, Math.min(255, (int) (alpha * 255)));
-        VertexConsumer consumer = buffers.getBuffer(RenderType.text(texture));
-        consumer.vertex(matrix, 0, 0, 0).color(255, 255, 255, a).uv(0, 0).uv2(light).endVertex();
-        consumer.vertex(matrix, 0, 16, 0).color(255, 255, 255, a).uv(0, 1).uv2(light).endVertex();
-        consumer.vertex(matrix, 16, 16, 0).color(255, 255, 255, a).uv(1, 1).uv2(light).endVertex();
-        consumer.vertex(matrix, 16, 0, 0).color(255, 255, 255, a).uv(1, 0).uv2(light).endVertex();
+        // From the block atlas, where animated textures show their current frame.
+        TextureAtlasSprite sprite = sprite(texture);
+        VertexConsumer consumer = buffers.getBuffer(RenderType.text(InventoryMenu.BLOCK_ATLAS));
+        consumer.vertex(matrix, 0, 0, 0).color(255, 255, 255, a).uv(sprite.getU0(), sprite.getV0()).uv2(light)
+                .endVertex();
+        consumer.vertex(matrix, 0, 16, 0).color(255, 255, 255, a).uv(sprite.getU0(), sprite.getV1()).uv2(light)
+                .endVertex();
+        consumer.vertex(matrix, 16, 16, 0).color(255, 255, 255, a).uv(sprite.getU1(), sprite.getV1()).uv2(light)
+                .endVertex();
+        consumer.vertex(matrix, 16, 0, 0).color(255, 255, 255, a).uv(sprite.getU1(), sprite.getV0()).uv2(light)
+                .endVertex();
+    }
+
+    /** The block atlas sprite of a block texture, given by its file, like {@code ns:textures/block/name.png}. */
+    private static TextureAtlasSprite sprite(ResourceLocation texture) {
+        String path = texture.getPath();
+        if (path.startsWith("textures/")) {
+            path = path.substring("textures/".length());
+        }
+        if (path.endsWith(".png")) {
+            path = path.substring(0, path.length() - ".png".length());
+        }
+        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(new ResourceLocation(texture.getNamespace(), path));
     }
 
     /** Whether a recently accessed disk's activity light is on: it flickers for a moment after each access. */

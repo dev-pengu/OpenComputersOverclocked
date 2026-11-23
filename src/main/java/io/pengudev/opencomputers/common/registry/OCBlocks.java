@@ -2,12 +2,16 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
+import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.MotionSensorBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
+import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
+import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.RelayBlock;
@@ -139,6 +143,49 @@ public class OCBlocks {
             .blockstate(BlockModels::netSplitter)
             .item()
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/net_splitter_item")))
+            .build()
+            .register();
+
+    public static final BlockEntry<CapacitorBlock> CAPACITOR = OCRegistration.REGISTRATE
+            .block("capacitor", CapacitorBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Capacitor")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::capacitor)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<PowerDistributorBlock> POWER_DISTRIBUTOR = OCRegistration.REGISTRATE
+            .block("power_distributor", PowerDistributorBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Power Distributor")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::powerDistributor)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<PowerAcceptorBlock> POWER_ACCEPTOR = OCRegistration.REGISTRATE
+            .block("power_acceptor", PowerAcceptorBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Power Acceptor")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::powerAcceptor)
+            .simpleItem()
+            .register();
+
+    /** Not from the original: unlimited RF, for testing power acceptors without other mods. */
+    public static final BlockEntry<CreativeRfGeneratorBlock> CREATIVE_RF_GENERATOR = OCRegistration.REGISTRATE
+            .block("creative_rf_generator", CreativeRfGeneratorBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(-1, 3600000).noLootTable())
+            .lang("Creative RF Generator")
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(),
+                    prov.models().cubeAll(ctx.getName(), prov.modLoc("block/creative_rf_generator"))))
+            .item()
+            .properties(p -> p.rarity(net.minecraft.world.item.Rarity.EPIC))
             .build()
             .register();
 

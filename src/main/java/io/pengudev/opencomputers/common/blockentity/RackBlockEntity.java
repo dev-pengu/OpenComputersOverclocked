@@ -457,22 +457,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         if (level.getGameTime() % (long) ConfigModules.get(PowerConfig.class).tickFrequency != 0) {
             return;
         }
-        double sumBuffer = 0;
-        double sumSize = 0;
-        java.util.List<Connector> primaries = new java.util.ArrayList<>();
-        for (Connector connector : connectors) {
-            if (primaries.stream().noneMatch(other -> other.network() == connector.network())) {
-                primaries.add(connector);
-                sumBuffer += connector.globalBuffer();
-                sumSize += connector.globalBufferSize();
-            }
-        }
-        if (primaries.size() > 1 && sumSize > 0) {
-            double ratio = sumBuffer / sumSize;
-            for (Connector connector : primaries) {
-                connector.changeBuffer(connector.globalBufferSize() * ratio - connector.globalBuffer());
-            }
-        }
+        io.pengudev.opencomputers.util.PowerBalancer.balance(Arrays.asList(connectors));
     }
 
     private void updatePresence(int slot, @Nullable RackMountable mountable) {

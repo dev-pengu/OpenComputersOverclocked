@@ -179,6 +179,39 @@ public class PowerConfig {
     public double accessPointBuffer = 600;
 
     @Configurable
+    @Configurable.Comment("The amount of energy a single capacitor can store.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double capacitorBuffer = 1600;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of bonus energy a capacitor can store for each other capacitor it shares a face with. This",
+            "bonus applies to both of the involved capacitors. It reaches a total of two blocks, where the bonus is",
+            "halved for the second neighbor. So three capacitors in a row will give a total of 8.8k storage with",
+            "default values: (1.6 + 0.8 + 0.4)k + (0.8 + 1.6 + 0.8)k + (0.4 + 0.8 + 1.6)k"
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double capacitorAdjacencyBonus = 800;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy a power acceptor can store. This allows directly connecting an acceptor to a",
+            "distributor, without having to have a capacitor on the side of the acceptor."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double powerAcceptorBuffer = 1000;
+
+    @Configurable
+    @Configurable.Comment("The energy per tick a power acceptor can take in at most, in OC energy.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double powerAcceptorRate = 500;
+
+    @Configurable
+    @Configurable.Comment("How much Forge Energy (RF) is one unit of OC energy, for power acceptors.")
+    @Configurable.DecimalRange(min = 0.001, max = 1000000)
+    public double rfPerEnergy = 10;
+
+    @Configurable
     @Configurable.Comment("The energy per tick a rack passes on to each of its mountables, like servers.")
     @Configurable.DecimalRange(min = 0, max = 1000000)
     public double serverRackRate = 50;

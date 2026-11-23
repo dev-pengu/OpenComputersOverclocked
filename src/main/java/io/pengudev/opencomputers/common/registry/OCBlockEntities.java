@@ -2,18 +2,23 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.client.render.CaseRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
+import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
 import io.pengudev.opencomputers.client.render.RackRenderer;
 import io.pengudev.opencomputers.client.render.RelayRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
 import io.pengudev.opencomputers.client.render.TransposerRenderer;
 import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.CapacitorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.NetSplitterBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.PowerAcceptorBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.PowerDistributorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
@@ -86,6 +91,30 @@ public class OCBlockEntities {
             .<NetSplitterBlockEntity>blockEntity("net_splitter",
                     (type, pos, state) -> new NetSplitterBlockEntity(pos, state))
             .validBlocks(OCBlocks.NET_SPLITTER)
+            .register();
+
+    public static final BlockEntityEntry<CapacitorBlockEntity> CAPACITOR = OCRegistration.REGISTRATE
+            .<CapacitorBlockEntity>blockEntity("capacitor", (type, pos, state) -> new CapacitorBlockEntity(pos, state))
+            .validBlocks(OCBlocks.CAPACITOR)
+            .register();
+
+    public static final BlockEntityEntry<PowerDistributorBlockEntity> POWER_DISTRIBUTOR = OCRegistration.REGISTRATE
+            .<PowerDistributorBlockEntity>blockEntity("power_distributor",
+                    (type, pos, state) -> new PowerDistributorBlockEntity(pos, state))
+            .validBlocks(OCBlocks.POWER_DISTRIBUTOR)
+            .renderer(() -> PowerDistributorRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<PowerAcceptorBlockEntity> POWER_ACCEPTOR = OCRegistration.REGISTRATE
+            .<PowerAcceptorBlockEntity>blockEntity("power_acceptor",
+                    (type, pos, state) -> new PowerAcceptorBlockEntity(pos, state))
+            .validBlocks(OCBlocks.POWER_ACCEPTOR)
+            .register();
+
+    public static final BlockEntityEntry<CreativeRfGeneratorBlockEntity> CREATIVE_RF_GENERATOR = OCRegistration.REGISTRATE
+            .<CreativeRfGeneratorBlockEntity>blockEntity("creative_rf_generator",
+                    (type, pos, state) -> new CreativeRfGeneratorBlockEntity(pos, state))
+            .validBlocks(OCBlocks.CREATIVE_RF_GENERATOR)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE
