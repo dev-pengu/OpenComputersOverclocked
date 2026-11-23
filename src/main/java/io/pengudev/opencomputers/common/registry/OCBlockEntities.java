@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 
@@ -47,6 +48,12 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<GeolyzerBlockEntity> GEOLYZER = OCRegistration.REGISTRATE
             .<GeolyzerBlockEntity>blockEntity("geolyzer", (type, pos, state) -> new GeolyzerBlockEntity(pos, state))
             .validBlocks(OCBlocks.GEOLYZER)
+            .register();
+
+    public static final BlockEntityEntry<MotionSensorBlockEntity> MOTION_SENSOR = OCRegistration.REGISTRATE
+            .<MotionSensorBlockEntity>blockEntity("motion_sensor",
+                    (type, pos, state) -> new MotionSensorBlockEntity(pos, state))
+            .validBlocks(OCBlocks.MOTION_SENSOR)
             .register();
 
     public static final BlockEntityEntry<DiskDriveBlockEntity> DISK_DRIVE = OCRegistration.REGISTRATE

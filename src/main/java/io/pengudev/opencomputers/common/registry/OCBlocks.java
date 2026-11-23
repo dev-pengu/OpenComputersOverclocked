@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
+import io.pengudev.opencomputers.common.block.MotionSensorBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
@@ -81,6 +82,17 @@ public class OCBlocks {
             .lang("Geolyzer")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::geolyzer)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<MotionSensorBlock> MOTION_SENSOR = OCRegistration.REGISTRATE
+            .block("motion_sensor", MotionSensorBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Motion Sensor")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(), prov.models().cubeColumn(ctx.getName(),
+                    prov.modLoc("block/motion_sensor_side"), prov.modLoc("block/motion_sensor_top"))))
             .simpleItem()
             .register();
 

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "open_computers_rebooted:block/motion_sensor_top",
+    "side": "open_computers_rebooted:block/motion_sensor_side"
+  }
+}

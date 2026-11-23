@@ -102,6 +102,7 @@ public final class ItemDescriptions {
                 "cards§7, §fRAM§7 and §fhard disks§7.", "case_0", "case_1", "case_2", "case_3");
         add("Display text, controlled by a Graphics Card in a Case.", "screen_0", "screen_1", "screen_2");
         add("A cheap way of connecting blocks.", "cable");
+        add("Can detect movement of nearby living beings. Requires clear line-of-sight.", "motion_sensor");
         add("This upgrade allows storing item stack information for later retrieval and use by other components.",
                 "database_upgrade_0", "database_upgrade_1", "database_upgrade_2");
         add("Allows scanning the surrounding area's blocks' hardness. This information can be useful for " +
