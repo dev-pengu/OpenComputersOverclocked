@@ -20,6 +20,7 @@ import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
+import io.pengudev.opencomputers.common.block.WaypointBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.common.item.MicrocontrollerItem;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
@@ -191,6 +192,16 @@ public class OCBlocks {
             .item()
             .properties(p -> p.rarity(net.minecraft.world.item.Rarity.EPIC))
             .build()
+            .register();
+
+    public static final BlockEntry<WaypointBlock> WAYPOINT = OCRegistration.REGISTRATE
+            .block("waypoint", WaypointBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Waypoint")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::waypoint)
+            .simpleItem()
             .register();
 
     public static final BlockEntry<ChargerBlock> CHARGER = OCRegistration.REGISTRATE

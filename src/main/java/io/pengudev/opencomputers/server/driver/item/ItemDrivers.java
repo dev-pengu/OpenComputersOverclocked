@@ -33,6 +33,9 @@ public final class ItemDrivers {
         drivers.add(DriverScreen.INSTANCE);
         drivers.add(DriverKeyboard.INSTANCE);
         drivers.add(DriverTablet.INSTANCE);
+        drivers.add(DriverBatteryUpgrade.INSTANCE);
+        drivers.add(DriverSolarGeneratorUpgrade.INSTANCE);
+        drivers.add(DriverNavigationUpgrade.INSTANCE);
 
         drivers.add(DriverAPU.PROVIDER);
         drivers.add(DriverCPU.PROVIDER);
@@ -58,5 +61,8 @@ public final class ItemDrivers {
         drivers.add(DriverScreen.PROVIDER);
         drivers.add(DriverKeyboard.PROVIDER);
         drivers.add(DriverTablet.PROVIDER);
+        drivers.add(DriverBatteryUpgrade.PROVIDER);
+        drivers.add(DriverSolarGeneratorUpgrade.PROVIDER);
+        drivers.add(DriverNavigationUpgrade.PROVIDER);
     }
 }

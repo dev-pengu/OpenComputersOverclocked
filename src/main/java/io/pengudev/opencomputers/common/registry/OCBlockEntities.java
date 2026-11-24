@@ -29,6 +29,7 @@ import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 
@@ -120,6 +121,11 @@ public class OCBlockEntities {
             .<CreativeRfGeneratorBlockEntity>blockEntity("creative_rf_generator",
                     (type, pos, state) -> new CreativeRfGeneratorBlockEntity(pos, state))
             .validBlocks(OCBlocks.CREATIVE_RF_GENERATOR)
+            .register();
+
+    public static final BlockEntityEntry<WaypointBlockEntity> WAYPOINT = OCRegistration.REGISTRATE
+            .<WaypointBlockEntity>blockEntity("waypoint", (type, pos, state) -> new WaypointBlockEntity(pos, state))
+            .validBlocks(OCBlocks.WAYPOINT)
             .register();
 
     public static final BlockEntityEntry<ChargerBlockEntity> CHARGER = OCRegistration.REGISTRATE

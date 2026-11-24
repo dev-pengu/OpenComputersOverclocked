@@ -98,6 +98,9 @@ public class NetworkService {
         register(RackMappingPacket.class, RackMappingPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(RackRelayPacket.class, RackRelayPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ServerPowerPacket.class, ServerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket.class,
+                io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket::decode,
+                NetworkDirection.PLAY_TO_SERVER);
         register(TerminalOpenPacket.class, TerminalOpenPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         // Both ways: closed by the player, or by the server.
         register(TerminalClosePacket.class, TerminalClosePacket::decode, null);

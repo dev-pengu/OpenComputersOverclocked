@@ -47,6 +47,10 @@ public class LangHandler {
             provider.add(entry[0], entry[1]);
         }
         provider.add(io.pengudev.opencomputers.common.block.ChargerBlock.CHARGE_SPEED, "Charge speed: %s");
+        provider.add(io.pengudev.opencomputers.common.item.BatteryUpgradeItem.STORED, "Stored: %s");
+        provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.MAP, "Map: %s");
+        provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.NO_MAP,
+                "No map: craft it with a filled map");
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
         provider.add(LootDisks.OPENOS_NAME, "OpenOS (Operating System)");

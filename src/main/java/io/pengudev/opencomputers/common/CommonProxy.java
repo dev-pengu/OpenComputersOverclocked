@@ -43,6 +43,7 @@ public class CommonProxy {
         OCCreativeModeTabs.init();
         OCItems.init();
         OCSounds.init();
+        OCRecipes.init();
         OCBlocks.init();
         OCBlockEntities.init();
         OCMenus.init();

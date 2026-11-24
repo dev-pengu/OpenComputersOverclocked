@@ -19,6 +19,7 @@ import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.ScreenPart;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
+import io.pengudev.opencomputers.common.block.WaypointBlock;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -275,6 +276,26 @@ public final class BlockModels {
                                      RegistrateBlockstateProvider prov) {
         prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> side.getAxis().isVertical() ?
                 "generic_top" : "power_acceptor_side"));
+    }
+
+    /** The waypoint, facing any direction. */
+    public static void waypoint(DataGenContext<Block, WaypointBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+            case UP -> "waypoint_top";
+            case DOWN -> "generic_top";
+            case NORTH -> "waypoint_front";
+            case SOUTH -> "waypoint_back";
+            default -> "waypoint_side";
+        });
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
+            Direction facing = state.getValue(WaypointBlock.FACING);
+            ConfiguredModel.Builder<?> builder = ConfiguredModel.builder().modelFile(model);
+            return switch (facing) {
+                case UP -> builder.rotationX(270).rotationY(180).build();
+                case DOWN -> builder.rotationX(90).build();
+                default -> builder.rotationY(yRotation(facing)).build();
+            };
+        });
     }
 
     /** The charger. Its lights are drawn by its renderer. */

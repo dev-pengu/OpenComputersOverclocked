@@ -267,6 +267,24 @@ public class PowerConfig {
     @Configurable.DecimalRange(min = 0, max = 1000000)
     public double serverRackRate = 50;
 
+    @Configurable
+    @Configurable.Comment("The amount of energy a battery upgrade can store, by its tier.")
+    @Configurable.FixedSize
+    @Configurable.DecimalRange(min = 0, max = Double.MAX_VALUE)
+    public double[] batteryUpgradeBuffers = { 10000, 15000, 20000 };
+
+    @Configurable
+    @Configurable.Comment({
+            "The energy a solar generator upgrade generates per tick while it sees the sun. Greatly reduced by",
+            "default, to discourage fully autonomous devices."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double solarGeneratorEfficiency = 0.2;
+
+    public double batteryUpgradeBuffer(int tier) {
+        return batteryUpgradeBuffers[Math.max(0, Math.min(batteryUpgradeBuffers.length - 1, tier))];
+    }
+
     /** The cost per block of range of the tier of wireless network card. */
     public double wirelessCostPerRange(int tier) {
         return wirelessCostPerRange[Math.max(0, Math.min(wirelessCostPerRange.length - 1, tier))];

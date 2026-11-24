@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.item.APUItem;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
+import io.pengudev.opencomputers.common.item.BatteryUpgradeItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
 import io.pengudev.opencomputers.common.item.CardItem;
 import io.pengudev.opencomputers.common.item.ComponentBusItem;
@@ -14,6 +15,7 @@ import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
+import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
@@ -173,6 +175,16 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Upgrades
 
+    public static final ItemEntry<BatteryUpgradeItem> BATTERY_UPGRADE_0 = item("battery_upgrade_0",
+            p -> new BatteryUpgradeItem(p, 0), "Battery Upgrade (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<BatteryUpgradeItem> BATTERY_UPGRADE_1 = item("battery_upgrade_1",
+            p -> new BatteryUpgradeItem(p, 1), "Battery Upgrade (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<BatteryUpgradeItem> BATTERY_UPGRADE_2 = item("battery_upgrade_2",
+            p -> new BatteryUpgradeItem(p, 2), "Battery Upgrade (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<Item> SOLAR_GENERATOR_UPGRADE = item("solar_generator_upgrade",
+            "Solar Generator Upgrade", Rarity.UNCOMMON);
+    public static final ItemEntry<NavigationUpgradeItem> NAVIGATION_UPGRADE = item("navigation_upgrade",
+            NavigationUpgradeItem::new, "Navigation Upgrade", Rarity.UNCOMMON);
     public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_0 = item("database_upgrade_0",
             p -> new DatabaseUpgradeItem(p, 0), "Database Upgrade (Tier 1)", Rarity.COMMON);
     public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_1 = item("database_upgrade_1",
