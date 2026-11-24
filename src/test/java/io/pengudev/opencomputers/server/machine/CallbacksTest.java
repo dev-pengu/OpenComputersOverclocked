@@ -103,6 +103,47 @@ class CallbacksTest {
         }
     }
 
+    /** A group of callbacks, like the original's Scala traits. */
+    public interface Trait {
+
+        @Callback(doc = "trait")
+        default Object[] fromTrait(Context context, Arguments args) {
+            return new Object[] { "trait" };
+        }
+
+        @Callback(doc = "trait")
+        default Object[] shadowed(Context context, Arguments args) {
+            return new Object[] { "trait" };
+        }
+    }
+
+    public static class WithTrait extends Base implements Trait {
+
+        @Override
+        @Callback(doc = "class")
+        public Object[] shadowed(Context context, Arguments args) {
+            return new Object[] { "class" };
+        }
+    }
+
+    @Test
+    void findsCallbacksOfInterfaces() throws Exception {
+        WithTrait host = new WithTrait();
+        var callbacks = Callbacks.of(host);
+
+        assertEquals(Set.of("inherited", "overridden", "fromTrait", "shadowed"), callbacks.keySet());
+        assertEquals("trait", callbacks.get("fromTrait").apply(host, null, new ArgumentsImpl())[0]);
+    }
+
+    @Test
+    void classDeclarationWinsOverInterface() throws Exception {
+        WithTrait host = new WithTrait();
+        var callbacks = Callbacks.of(host);
+
+        assertEquals("class", callbacks.get("shadowed").annotation().doc());
+        assertEquals("class", callbacks.get("shadowed").apply(host, null, new ArgumentsImpl())[0]);
+    }
+
     @Test
     void findsValidCallbacksIncludingInherited() {
         var callbacks = Callbacks.of(new Derived());

@@ -52,6 +52,7 @@ public class CommonProxy {
 
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
+        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets.class);
         MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.server.tablet.Tablets.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
@@ -77,6 +78,7 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
+        e.enqueueWork(io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets::register);
         MicrocontrollerTemplate.register();
         io.pengudev.opencomputers.common.template.TabletTemplate.register();
         AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(

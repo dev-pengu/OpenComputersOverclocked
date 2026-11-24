@@ -134,9 +134,22 @@ public final class Callbacks {
         return Collections.unmodifiableMap(callbacks);
     }
 
+    /**
+     * The callbacks of the class and its superclasses, then of the interfaces they implement.
+     * Those of subclasses come first.
+     */
     private static void staticAnalyze(Class<?> seed, Predicate<String> shouldAdd,
                                       Map<String, CallbackHandle> callbacks) {
+        java.util.List<Class<?>> types = new java.util.ArrayList<>();
         for (Class<?> c = seed; c != null && c != Object.class; c = c.getSuperclass()) {
+            types.add(c);
+        }
+        java.util.Set<Class<?>> interfaces = new java.util.LinkedHashSet<>();
+        for (int i = 0, n = types.size(); i < n; i++) {
+            collectInterfaces(types.get(i), interfaces);
+        }
+        types.addAll(interfaces);
+        for (Class<?> c : types) {
             for (Method m : c.getDeclaredMethods()) {
                 Callback annotation = m.getAnnotation(Callback.class);
                 if (annotation == null) {
@@ -161,12 +174,20 @@ public final class Callbacks {
                             m.getName();
                     if (shouldAdd.test(name)) {
                         try {
-                            callbacks.put(name, new ComponentCallback(m, annotation));
+                            callbacks.putIfAbsent(name, new ComponentCallback(m, annotation));
                         } catch (IllegalAccessException e) {
                             OpenComputers.log().error("Callback {} is not accessible.", where, e);
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private static void collectInterfaces(Class<?> type, java.util.Set<Class<?>> into) {
+        for (Class<?> i : type.getInterfaces()) {
+            if (into.add(i)) {
+                collectInterfaces(i, into);
             }
         }
     }

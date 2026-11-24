@@ -212,6 +212,20 @@ public class ComputerConfig {
     })
     public String[] assemblerBlacklist = {};
 
+    @Configurable
+    @Configurable.Comment({
+            "Dimensions in which chunkloader upgrades may not load chunks, by their ids, e.g.",
+            "\"minecraft:the_nether\"."
+    })
+    public String[] chunkloaderDimensionBlacklist = {};
+
+    @Configurable
+    @Configurable.Comment({
+            "If not empty, the only dimensions in which chunkloader upgrades may load chunks, by their ids, e.g.",
+            "\"minecraft:overworld\". Applied before the blacklist."
+    })
+    public String[] chunkloaderDimensionWhitelist = {};
+
     /** The call budget for the tier, clamped to the configured tiers. */
     public double callBudget(int tier) {
         return callBudgets[Math.max(0, Math.min(callBudgets.length - 1, tier))];

@@ -281,6 +281,16 @@ public class PowerConfig {
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double solarGeneratorEfficiency = 0.2;
 
+    @Configurable
+    @Configurable.Comment("The amount of energy pushing blocks with the piston upgrade costs.")
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double pistonCost = 20;
+
+    @Configurable
+    @Configurable.Comment("The amount of energy the chunkloader upgrade draws per tick while it is active.")
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double chunkloaderCost = 0.06;
+
     public double batteryUpgradeBuffer(int tier) {
         return batteryUpgradeBuffers[Math.max(0, Math.min(batteryUpgradeBuffers.length - 1, tier))];
     }

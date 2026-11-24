@@ -185,6 +185,16 @@ public class OCItems {
             "Solar Generator Upgrade", Rarity.UNCOMMON);
     public static final ItemEntry<NavigationUpgradeItem> NAVIGATION_UPGRADE = item("navigation_upgrade",
             NavigationUpgradeItem::new, "Navigation Upgrade", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> PISTON_UPGRADE = item("piston_upgrade", "Piston Upgrade", Rarity.COMMON);
+    public static final ItemEntry<Item> TRACTOR_BEAM_UPGRADE = item("tractor_beam_upgrade", "Tractor Beam Upgrade",
+            Rarity.RARE);
+    public static final ItemEntry<Item> CHUNKLOADER_UPGRADE = item("chunkloader_upgrade", "Chunkloader Upgrade",
+            Rarity.RARE);
+    public static final ItemEntry<Item> INVENTORY_CONTROLLER_UPGRADE = item("inventory_controller_upgrade",
+            "Inventory Controller Upgrade", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> TANK_CONTROLLER_UPGRADE = item("tank_controller_upgrade",
+            "Tank Controller Upgrade", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> SIGN_UPGRADE = item("sign_upgrade", "Sign I/O Upgrade", Rarity.COMMON);
     public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_0 = item("database_upgrade_0",
             p -> new DatabaseUpgradeItem(p, 0), "Database Upgrade (Tier 1)", Rarity.COMMON);
     public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_1 = item("database_upgrade_1",

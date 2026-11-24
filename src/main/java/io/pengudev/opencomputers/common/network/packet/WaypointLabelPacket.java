@@ -25,7 +25,7 @@ public record WaypointLabelPacket(BlockPos pos, String label) implements Network
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
         if (player != null && player.level().isLoaded(pos) &&
-                player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64 &&
+                player.distanceToSqr(pos.getCenter()) <= 64 &&
                 player.level().getBlockEntity(pos) instanceof WaypointBlockEntity waypoint) {
             waypoint.setLabel(label);
         }

@@ -11,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -19,7 +18,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
@@ -73,32 +71,67 @@ public class TabletItem extends Item implements Chargeable, CreativeTabVariants 
         }
     }
 
+    /** How long to hold the use button on a block to analyze it, in ticks. */
+    public static final int TIME_TO_ANALYZE = 10;
+    private static final int USE_DURATION = 72000;
+
+    /** Using it is decided on release: a click starts (or, sneaking, stops) it, holding it analyzes a block. */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
-            TabletWrapper tablet = Tablets.update(stack, serverPlayer);
-            Machine machine = tablet.machine();
-            if (player.isShiftKeyDown()) {
-                machine.stop();
-            } else {
-                machine.start();
-                if (machine.lastError() != null) {
-                    player.displayClientMessage(Component.translatable(AnalyzerItem.LAST_ERROR,
-                            Component.translatable(machine.lastError())), false);
-                }
-                Tablets.open(serverPlayer, tablet);
-            }
-        }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
 
     @Override
-    public InteractionResult useOn(UseOnContext context) {
-        if (context.getPlayer() == null) {
-            return InteractionResult.PASS;
+    public int getUseDuration(ItemStack stack) {
+        return USE_DURATION;
+    }
+
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) {
+        return net.minecraft.world.item.UseAnim.NONE;
+    }
+
+    /** A beep when held long enough to analyze, like the original's. */
+    @Override
+    public void onUseTick(Level level, net.minecraft.world.entity.LivingEntity entity, ItemStack stack, int remaining) {
+        if (level.isClientSide() && USE_DURATION - remaining == TIME_TO_ANALYZE) {
+            entity.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HAT.value(), 0.5f, 2f);
         }
-        return use(context.getLevel(), context.getPlayer(), context.getHand()).getResult();
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, net.minecraft.world.entity.LivingEntity entity,
+                             int remaining) {
+        if (level.isClientSide() || !(entity instanceof ServerPlayer player)) {
+            return;
+        }
+        TabletWrapper tablet = Tablets.update(stack, player);
+        Machine machine = tablet.machine();
+        if (USE_DURATION - remaining >= TIME_TO_ANALYZE) {
+            net.minecraft.world.phys.BlockHitResult hit = getPlayerPOVHitResult(level, player,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE);
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && machine.isRunning() &&
+                    machine.node() != null) {
+                net.minecraft.nbt.CompoundTag data = new net.minecraft.nbt.CompoundTag();
+                machine.node().sendToReachable(io.pengudev.opencomputers.server.tablet.TabletUse.MESSAGE,
+                        new io.pengudev.opencomputers.server.tablet.TabletUse(data, stack, player, hit));
+                if (!data.isEmpty()) {
+                    machine.signal("tablet_use", data);
+                }
+            }
+            return;
+        }
+        if (player.isShiftKeyDown()) {
+            machine.stop();
+            return;
+        }
+        machine.start();
+        if (machine.lastError() != null) {
+            player.displayClientMessage(Component.translatable(AnalyzerItem.LAST_ERROR,
+                    Component.translatable(machine.lastError())), false);
+        }
+        Tablets.open(player, tablet);
     }
 
     @Override

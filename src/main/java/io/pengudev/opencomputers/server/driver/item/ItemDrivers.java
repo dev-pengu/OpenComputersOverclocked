@@ -36,6 +36,13 @@ public final class ItemDrivers {
         drivers.add(DriverBatteryUpgrade.INSTANCE);
         drivers.add(DriverSolarGeneratorUpgrade.INSTANCE);
         drivers.add(DriverNavigationUpgrade.INSTANCE);
+        drivers.add(DriverSignUpgrade.INSTANCE);
+        drivers.add(DriverPistonUpgrade.INSTANCE);
+        drivers.add(DriverTractorBeamUpgrade.INSTANCE);
+        drivers.add(DriverBarcodeReaderUpgrade.INSTANCE);
+        drivers.add(DriverChunkloaderUpgrade.INSTANCE);
+        drivers.add(DriverInventoryControllerUpgrade.INSTANCE);
+        drivers.add(DriverTankControllerUpgrade.INSTANCE);
 
         drivers.add(DriverAPU.PROVIDER);
         drivers.add(DriverCPU.PROVIDER);
@@ -64,5 +71,12 @@ public final class ItemDrivers {
         drivers.add(DriverBatteryUpgrade.PROVIDER);
         drivers.add(DriverSolarGeneratorUpgrade.PROVIDER);
         drivers.add(DriverNavigationUpgrade.PROVIDER);
+        drivers.add(DriverSignUpgrade.PROVIDER);
+        drivers.add(DriverPistonUpgrade.PROVIDER);
+        drivers.add(DriverTractorBeamUpgrade.PROVIDER);
+        drivers.add(DriverBarcodeReaderUpgrade.PROVIDER);
+        drivers.add(DriverChunkloaderUpgrade.PROVIDER);
+        drivers.add(DriverInventoryControllerUpgrade.PROVIDER);
+        drivers.add(DriverTankControllerUpgrade.PROVIDER);
     }
 }

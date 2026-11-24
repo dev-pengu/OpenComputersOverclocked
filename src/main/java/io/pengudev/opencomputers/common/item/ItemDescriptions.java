@@ -131,6 +131,20 @@ public final class ItemDescriptions {
                 "above the device.", "solar_generator_upgrade");
         add("Can be used to determine the position and orientation of a device. The position is relative to the " +
                 "center of the map that was used to craft this upgrade.", "navigation_upgrade");
+        add("Allows reading text on and writing text to signs.", "sign_upgrade");
+        add("Allows robots and drones more control in how they interact with external tanks, and allows them to " +
+                "transfer fluids into and out of fluid tank items in their inventory. In adapters, it allows " +
+                "inspecting the tanks next to them.", "tank_controller_upgrade");
+        add("This upgrade allows robots and drones more control in how it interact with external inventories, " +
+                "and allows robots to swap their equipped tool with an item in their inventory. In adapters, it " +
+                "allows inspecting the inventories next to them.", "inventory_controller_upgrade");
+        add("If a robot moves in a forest and no one is around to see it, does it really move? This upgrade makes " +
+                "sure it does. It keeps the chunks around a device loaded, but continually consumes energy while " +
+                "active.", "chunkloader_upgrade");
+        add("Equips a device with extremely advanced technology, nicknamed the \"Item Magnet\". Allows the device " +
+                "to pick up items anywhere within 3 blocks of its location.", "tractor_beam_upgrade");
+        add("This upgrade is very pushy. It allows moving blocks, similar to when using a piston. It does not move " +
+                "entities, however.", "piston_upgrade");
         add("This upgrade allows storing item stack information for later retrieval and use by other components.",
                 "database_upgrade_0", "database_upgrade_1", "database_upgrade_2");
         add("Allows scanning the surrounding area's blocks' hardness. This information can be useful for " +

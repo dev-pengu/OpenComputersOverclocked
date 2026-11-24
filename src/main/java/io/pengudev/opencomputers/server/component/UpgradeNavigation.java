@@ -16,8 +16,11 @@ import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.navigation.Waypoints;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.server.tablet.TabletUse;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.Level;
@@ -128,6 +131,18 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
             result[i] = entry;
         }
         return new Object[] { result };
+    }
+
+    /** A tablet held on a block: the block's position relative to the map's center, as {@code pos}. */
+    @Override
+    public void onMessage(io.pengudev.opencomputers.api.network.Message message) {
+        super.onMessage(message);
+        TabletUse use = TabletUse.of(message);
+        MapItemSavedData data = use == null ? null : mapData();
+        if (data != null) {
+            BlockPos relative = use.pos().offset(-data.centerX, 0, -data.centerZ);
+            use.data().put("pos", NbtUtils.writeBlockPos(relative));
+        }
     }
 
     // ----------------------------------------------------------------------- //

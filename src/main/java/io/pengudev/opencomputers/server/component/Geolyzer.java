@@ -17,6 +17,7 @@ import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.IntegrationConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.server.tablet.TabletUse;
 import io.pengudev.opencomputers.util.DatabaseAccess;
 
 import net.minecraft.core.BlockPos;
@@ -95,6 +96,29 @@ public class Geolyzer extends ManagedEnvironment implements DeviceInfo {
         }
         Direction direction = Direction.from3DDataValue(side);
         return host instanceof Rotatable rotatable ? rotatable.toGlobal(direction) : direction;
+    }
+
+    /** A tablet held on a block: the block's analysis, like {@code analyze}. */
+    @Override
+    public void onMessage(io.pengudev.opencomputers.api.network.Message message) {
+        super.onMessage(message);
+        TabletUse use = TabletUse.of(message);
+        if (use == null || !consumeEnergy()) {
+            return;
+        }
+        GeolyzerEvent.Analyze event = new GeolyzerEvent.Analyze(host, Map.of(), use.pos());
+        eventPoster.accept(event);
+        if (event.isCanceled()) {
+            return;
+        }
+        for (Map.Entry<?, ?> entry : event.data.entrySet()) {
+            String key = String.valueOf(entry.getKey());
+            if (entry.getValue() instanceof Number number) {
+                use.data().putDouble(key, number.doubleValue());
+            } else if (entry.getValue() instanceof String string && !string.isEmpty()) {
+                use.data().putString(key, string);
+            }
+        }
     }
 
     private boolean consumeEnergy() {
