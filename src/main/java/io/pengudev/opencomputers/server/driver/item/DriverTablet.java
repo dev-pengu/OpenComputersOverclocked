@@ -75,6 +75,10 @@ public class DriverTablet extends ItemDriver {
             return null;
         }
         component.setVisibility(Visibility.Network);
+        CompoundTag data = dataTag(stack);
+        CompoundTag node = data.getCompound("node");
+        node.putInt("visibility", Visibility.Network.ordinal());
+        data.put("node", node);
         return environment;
     }
 

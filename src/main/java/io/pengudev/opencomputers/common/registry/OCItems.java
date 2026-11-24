@@ -1,11 +1,13 @@
 package io.pengudev.opencomputers.common.registry;
 
+import io.pengudev.opencomputers.api.driver.item.Slot;
 import io.pengudev.opencomputers.common.item.APUItem;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.BatteryUpgradeItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
 import io.pengudev.opencomputers.common.item.CardItem;
 import io.pengudev.opencomputers.common.item.ComponentBusItem;
+import io.pengudev.opencomputers.common.item.ContainerItem;
 import io.pengudev.opencomputers.common.item.DatabaseUpgradeItem;
 import io.pengudev.opencomputers.common.item.DebugCardItem;
 import io.pengudev.opencomputers.common.item.DebuggerItem;
@@ -15,6 +17,7 @@ import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
+import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
@@ -194,6 +197,19 @@ public class OCItems {
             "Inventory Controller Upgrade", Rarity.UNCOMMON);
     public static final ItemEntry<Item> TANK_CONTROLLER_UPGRADE = item("tank_controller_upgrade",
             "Tank Controller Upgrade", Rarity.UNCOMMON);
+    public static final ItemEntry<MfuItem> MFU = item("mfu", MfuItem::new, "MFU", Rarity.RARE);
+    public static final ItemEntry<ContainerItem> CARD_CONTAINER_0 = item("card_container_0",
+            p -> new ContainerItem(p, Slot.OCSlot.Card, 0), "Card Container (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<ContainerItem> CARD_CONTAINER_1 = item("card_container_1",
+            p -> new ContainerItem(p, Slot.OCSlot.Card, 1), "Card Container (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<ContainerItem> CARD_CONTAINER_2 = item("card_container_2",
+            p -> new ContainerItem(p, Slot.OCSlot.Card, 2), "Card Container (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<ContainerItem> UPGRADE_CONTAINER_0 = item("upgrade_container_0",
+            p -> new ContainerItem(p, Slot.OCSlot.Upgrade, 0), "Upgrade Container (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<ContainerItem> UPGRADE_CONTAINER_1 = item("upgrade_container_1",
+            p -> new ContainerItem(p, Slot.OCSlot.Upgrade, 1), "Upgrade Container (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<ContainerItem> UPGRADE_CONTAINER_2 = item("upgrade_container_2",
+            p -> new ContainerItem(p, Slot.OCSlot.Upgrade, 2), "Upgrade Container (Tier 3)", Rarity.RARE);
     public static final ItemEntry<Item> SIGN_UPGRADE = item("sign_upgrade", "Sign I/O Upgrade", Rarity.COMMON);
     public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_0 = item("database_upgrade_0",
             p -> new DatabaseUpgradeItem(p, 0), "Database Upgrade (Tier 1)", Rarity.COMMON);

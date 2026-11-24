@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-23T20:43:19.293051	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-23T21:17:17.993604	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
@@ -25,8 +25,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
 098fc1173d00712cb19589e7c58128aae78de4ad assets/open_computers_rebooted/blockstates/transposer.json
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
-8bbaebc79384be1ee34a3fcf7b2093258b606963 assets/open_computers_rebooted/lang/en_ud.json
-1ea270c0fc7e2e88da50060fde9dced632d4b290 assets/open_computers_rebooted/lang/en_us.json
+1636968a34e2a5590a79ed4c6bed0fd68c1ebfaa assets/open_computers_rebooted/lang/en_ud.json
+3813d781a560042300ac8a80be4ee9b81cead3ae assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -110,6 +110,9 @@ beab9500e92db974301a8aea9c4259dea015158e assets/open_computers_rebooted/models/i
 fcbd7d72f5c75657fc7262a1bff3240fc1f140ac assets/open_computers_rebooted/models/item/cable.json
 a2c7e1ee9104144ca7988a07e94c7a73bc6809a9 assets/open_computers_rebooted/models/item/capacitor.json
 0626a6e3ceda09d2909020ff463f2d9a5f9ade5a assets/open_computers_rebooted/models/item/card_base.json
+2b9e6da9119a1306b1f31f946f7cd9e6e5b50864 assets/open_computers_rebooted/models/item/card_container_0.json
+3632a5bb51ef15b816cbfc4b686287be423a9e4e assets/open_computers_rebooted/models/item/card_container_1.json
+cb2249fcdb30482bc1ae4130de801e6c63d65895 assets/open_computers_rebooted/models/item/card_container_2.json
 d92460172d6f68935e86eae7da6b012360a2fabf assets/open_computers_rebooted/models/item/case_0.json
 7009b656fc2e10fd2e831a250ad93540256fc046 assets/open_computers_rebooted/models/item/case_1.json
 086d98c35fcbf03337cfd0f306986a99e6f98f56 assets/open_computers_rebooted/models/item/case_2.json
@@ -178,6 +181,7 @@ c71ea43c50769f34666d9c35544edc5f720e144d assets/open_computers_rebooted/models/i
 193b726c7b3599c86b08f22b9060f34faef182fe assets/open_computers_rebooted/models/item/memory_3.json
 050118edb724d6e6521eaa6aa73ddd1d667415d3 assets/open_computers_rebooted/models/item/memory_4.json
 56937836cf08f9fecfb6f30e069c3cd76b7f5276 assets/open_computers_rebooted/models/item/memory_5.json
+d443754f9474a0cd9f8aa22b89b8167c4fa7cf8b assets/open_computers_rebooted/models/item/mfu.json
 e1007764af21b0ccc399b213efc3cc335f7ae882 assets/open_computers_rebooted/models/item/microchip_0.json
 d926062fcf5548f15950230dd0087ec0364d44ce assets/open_computers_rebooted/models/item/microchip_1.json
 0da57af07b96bc84cd2f3d219982f9e1707bcd5b assets/open_computers_rebooted/models/item/microchip_2.json
@@ -222,6 +226,9 @@ c2ec1a506583789545f0b22796af46a69d3a33dc assets/open_computers_rebooted/models/i
 5a22a45696eeaf3210c66a24395dd03c6c92e545 assets/open_computers_rebooted/models/item/tractor_beam_upgrade.json
 9239d18879f40930a9c021b36f8ebb8e5413b322 assets/open_computers_rebooted/models/item/transistor.json
 f50423cc7292482be9caf1869a96b87ef13e27eb assets/open_computers_rebooted/models/item/transposer.json
+82974c256fc3db8f5ac425dea1323be8d71b2bd7 assets/open_computers_rebooted/models/item/upgrade_container_0.json
+b40a8019ad76aa79e5a98b39689ca323184adc61 assets/open_computers_rebooted/models/item/upgrade_container_1.json
+055d30d7de678ca639b46b76e6033a3c5c22535f assets/open_computers_rebooted/models/item/upgrade_container_2.json
 d5ca425cc9b3a3ad4fbddb7decff433b5d1b898b assets/open_computers_rebooted/models/item/waypoint.json
 0184eba8c0a43b59642f80df2e93a99662bb25a6 assets/open_computers_rebooted/models/item/wireless_network_card_0.json
 4d67939b3c01caf99b94ac4b3f785fe35aae58cf assets/open_computers_rebooted/models/item/wireless_network_card_1.json

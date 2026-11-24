@@ -108,6 +108,11 @@ public class NetworkConfig {
     public int relayAmountUpgrade = 1;
 
     /** The maximum wireless range of the tier of wireless network card. */
+    @Configurable
+    @Configurable.Comment("The range in blocks within which an MFU can reach the block it's bound to.")
+    @Configurable.Range(min = 0, max = 128)
+    public int mfuRange = 3;
+
     public double maxWirelessRange(int tier) {
         return maxWirelessRange[Math.max(0, Math.min(maxWirelessRange.length - 1, tier))];
     }

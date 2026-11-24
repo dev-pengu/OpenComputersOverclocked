@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item;
 import io.pengudev.opencomputers.api.driver.item.Chargeable;
 import io.pengudev.opencomputers.api.machine.Machine;
 import io.pengudev.opencomputers.common.item.data.TabletData;
+import io.pengudev.opencomputers.common.menu.TabletContainerMenu;
 import io.pengudev.opencomputers.server.tablet.TabletWrapper;
 import io.pengudev.opencomputers.server.tablet.Tablets;
 
@@ -124,6 +125,7 @@ public class TabletItem extends Item implements Chargeable, CreativeTabVariants 
         }
         if (player.isShiftKeyDown()) {
             machine.stop();
+            TabletContainerMenu.open(player, player.getUsedItemHand());
             return;
         }
         machine.start();

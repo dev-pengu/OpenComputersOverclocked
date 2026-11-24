@@ -10,6 +10,7 @@ import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.client.gui.ServerScreen;
+import io.pengudev.opencomputers.client.gui.TabletContainerScreen;
 import io.pengudev.opencomputers.common.menu.AdapterMenu;
 import io.pengudev.opencomputers.common.menu.AssemblerMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
@@ -20,6 +21,7 @@ import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
 import io.pengudev.opencomputers.common.menu.ServerMenu;
+import io.pengudev.opencomputers.common.menu.TabletContainerMenu;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
@@ -69,6 +71,13 @@ public class OCMenus {
                     (MenuType<DiskDriveMountableMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new DiskDriveMountableMenu(type, id, inventory, buffer),
                     () -> DiskDriveMountableScreen::new)
+            .register();
+
+    public static final MenuEntry<TabletContainerMenu> TABLET_CONTAINER = OCRegistration.REGISTRATE
+            .menu("tablet_container",
+                    (MenuType<TabletContainerMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new TabletContainerMenu(type, id, inventory, buffer),
+                    () -> TabletContainerScreen::new)
             .register();
 
     public static final MenuEntry<ChargerMenu> CHARGER = OCRegistration.REGISTRATE

@@ -164,4 +164,33 @@ class PowerDistributionTest {
 
         assertEquals(42, restored.localBuffer());
     }
+
+    /** A tablet: its full battery, a battery upgrade, and a solar upgrade's zero-size connector. */
+    @Test
+    void energyFromABufferlessConnectorFillsOtherBuffers() {
+        Connector tablet = connector("tablet", 100);
+        Connector battery = connector("battery", 100);
+        Connector solar = connector("solar", 0);
+        api.joinNewNetwork(tablet);
+        tablet.connect(battery);
+        tablet.connect(solar);
+        tablet.changeBuffer(100);
+
+        assertEquals(0, solar.changeBuffer(30), 1e-9);
+        assertEquals(100, tablet.localBuffer(), 1e-9);
+        assertEquals(30, battery.localBuffer(), 1e-9);
+        assertEquals(130, tablet.globalBuffer(), 1e-9);
+    }
+
+    @Test
+    void energyIntoAFullBufferFillsOtherBuffers() {
+        Connector tablet = connector("tablet", 100);
+        Connector battery = connector("battery", 100);
+        api.joinNewNetwork(tablet);
+        tablet.connect(battery);
+        tablet.changeBuffer(100);
+
+        assertEquals(0, tablet.changeBuffer(30), 1e-9);
+        assertEquals(30, battery.localBuffer(), 1e-9);
+    }
 }

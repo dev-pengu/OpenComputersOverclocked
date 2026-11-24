@@ -20,9 +20,11 @@ public final class TabletData {
     public static final String TAG_MAX_ENERGY = "oc:maxEnergy";
     public static final String TAG_TIER = "oc:tier";
     public static final String TAG_CONTAINER = "oc:container";
+    public static final String TAG_CONTAINER_CONTENT = "oc:containerContent";
 
     public final List<ItemStack> items = new ArrayList<>();
     public ItemStack container = ItemStack.EMPTY;
+    public ItemStack containerContent = ItemStack.EMPTY;
     public boolean isRunning;
     public double energy;
     public double maxEnergy;
@@ -53,6 +55,8 @@ public final class TabletData {
         maxEnergy = nbt.getDouble(TAG_MAX_ENERGY);
         tier = nbt.getInt(TAG_TIER);
         container = nbt.contains(TAG_CONTAINER) ? ItemStack.of(nbt.getCompound(TAG_CONTAINER)) : ItemStack.EMPTY;
+        containerContent = nbt.contains(TAG_CONTAINER_CONTENT) ?
+                ItemStack.of(nbt.getCompound(TAG_CONTAINER_CONTENT)) : ItemStack.EMPTY;
     }
 
     public void save(CompoundTag nbt) {
@@ -70,6 +74,11 @@ public final class TabletData {
         nbt.putDouble(TAG_ENERGY, energy);
         nbt.putDouble(TAG_MAX_ENERGY, maxEnergy);
         nbt.putInt(TAG_TIER, tier);
+        if (containerContent.isEmpty()) {
+            nbt.remove(TAG_CONTAINER_CONTENT);
+        } else {
+            nbt.put(TAG_CONTAINER_CONTENT, containerContent.save(new CompoundTag()));
+        }
         if (container.isEmpty()) {
             nbt.remove(TAG_CONTAINER);
         } else {

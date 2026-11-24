@@ -337,10 +337,11 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
             return;
         }
         ItemStack old = items.get(slot);
-        if (ItemStack.matches(old, stack)) {
+        boolean orphaned = old.isEmpty() && components[slot] != null;
+        if (ItemStack.matches(old, stack) && !orphaned) {
             return;
         }
-        if (!old.isEmpty()) {
+        if (!old.isEmpty() || orphaned) {
             items.set(slot, ItemStack.EMPTY);
             onItemRemoved(slot, old);
         }

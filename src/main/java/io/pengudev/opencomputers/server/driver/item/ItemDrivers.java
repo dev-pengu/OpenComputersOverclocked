@@ -43,6 +43,8 @@ public final class ItemDrivers {
         drivers.add(DriverChunkloaderUpgrade.INSTANCE);
         drivers.add(DriverInventoryControllerUpgrade.INSTANCE);
         drivers.add(DriverTankControllerUpgrade.INSTANCE);
+        drivers.add(DriverMfuUpgrade.INSTANCE);
+        drivers.add(DriverContainer.INSTANCE);
 
         drivers.add(DriverAPU.PROVIDER);
         drivers.add(DriverCPU.PROVIDER);
@@ -78,5 +80,6 @@ public final class ItemDrivers {
         drivers.add(DriverChunkloaderUpgrade.PROVIDER);
         drivers.add(DriverInventoryControllerUpgrade.PROVIDER);
         drivers.add(DriverTankControllerUpgrade.PROVIDER);
+        drivers.add(DriverMfuUpgrade.PROVIDER);
     }
 }

@@ -60,10 +60,11 @@ public final class TabletWrapper implements Tablet {
         this.level = player.level();
         this.data = new TabletData(stack);
         this.tablet = new TabletComponent(this);
-        this.components = new ItemComponents(this, Tablet.class, this::machineNode, data.items.size());
+        this.components = new ItemComponents(this, Tablet.class, this::machineNode, data.items.size() + 1);
         for (int i = 0; i < data.items.size(); i++) {
             components.items().set(i, data.items.get(i));
         }
+        components.items().set(containerIndex(), data.containerContent);
         this.machine = MachineAPIImpl.INSTANCE.create(this);
         CompoundTag tag = stack.getOrCreateTag();
         if (tablet.node() != null) {
@@ -76,6 +77,31 @@ public final class TabletWrapper implements Tablet {
         }
         lastRunning = machine.isRunning();
         writeToStack();
+    }
+
+    private int containerIndex() {
+        return components.items().size() - 1;
+    }
+
+    public ItemStack containerContent() {
+        return components.items().get(containerIndex());
+    }
+
+    public void setContainerContent(ItemStack stack) {
+        int index = containerIndex();
+        ItemStack old = components.items().get(index);
+        if (!old.isEmpty()) {
+            components.removed(index, old);
+        }
+        if (!stack.isEmpty() && components.added(index, stack) instanceof Keyboard keyboard) {
+            ScreenTextBuffer buffer = buffer();
+            if (buffer != null && buffer.node() != null && keyboard.node() != null) {
+                buffer.node().connect(keyboard.node());
+            }
+        }
+        data.containerContent = stack;
+        machine.onHostChanged();
+        saveComponents();
     }
 
     private @Nullable Node machineNode() {
@@ -150,7 +176,8 @@ public final class TabletWrapper implements Tablet {
 
     private void saveComponents() {
         components.saveAll();
-        if (tablet.node() instanceof Connector connector) {
+        data.containerContent = containerContent();
+        if (tablet.node() instanceof Connector connector && tablet.node().network() != null) {
             data.energy = connector.globalBuffer();
             data.maxEnergy = connector.globalBufferSize();
         }
@@ -171,16 +198,15 @@ public final class TabletWrapper implements Tablet {
     }
 
     void dispose() {
-        writeToStack();
         machine.stop();
+        data.isRunning = false;
+        writeToStack();
         Node node = machine.node();
         if (node != null && node.network() != null) {
             List<Node> nodes = new ArrayList<>();
             node.network().nodes().forEach(nodes::add);
             nodes.forEach(Node::remove);
         }
-        data.isRunning = false;
-        writeToStack();
     }
 
     public double charge(double amount) {

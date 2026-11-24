@@ -41,24 +41,34 @@ public abstract class ComponentMenu extends AbstractContainerMenu {
         if (!slot.hasItem()) {
             return ItemStack.EMPTY;
         }
+        if (index < componentSlots) {
+            ItemStack taken = slot.remove(slot.getItem().getCount());
+            if (taken.isEmpty()) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack original = taken.copy();
+            if (!moveItemStackTo(taken, componentSlots, slots.size(), true)) {
+                slot.set(taken);
+                return ItemStack.EMPTY;
+            }
+            if (!taken.isEmpty()) {
+                player.drop(taken, false);
+            }
+            slot.setChanged();
+            return original;
+        }
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        if (index < componentSlots) {
-            if (!moveItemStackTo(stack, componentSlots, slots.size(), true)) {
-                return ItemStack.EMPTY;
+        boolean moved = false;
+        for (int i = 0; i < componentSlots && !moved; i++) {
+            Slot target = slots.get(i);
+            if (!target.hasItem() && target.mayPlace(stack)) {
+                target.set(stack.split(1));
+                moved = true;
             }
-        } else {
-            boolean moved = false;
-            for (int i = 0; i < componentSlots && !moved; i++) {
-                Slot target = slots.get(i);
-                if (!target.hasItem() && target.mayPlace(stack)) {
-                    target.set(stack.split(1));
-                    moved = true;
-                }
-            }
-            if (!moved) {
-                return ItemStack.EMPTY;
-            }
+        }
+        if (!moved) {
+            return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) {
             slot.set(ItemStack.EMPTY);

@@ -132,6 +132,12 @@ public final class ItemDescriptions {
         add("Can be used to determine the position and orientation of a device. The position is relative to the " +
                 "center of the map that was used to craft this upgrade.", "navigation_upgrade");
         add("Allows reading text on and writing text to signs.", "sign_upgrade");
+        add("This container upgrade allows dynamically installing and removing a card from an assembled device.",
+                "card_container_0", "card_container_1", "card_container_2");
+        add("This container upgrade allows dynamically installing and removing another upgrade from an assembled " +
+                "device.", "upgrade_container_0", "upgrade_container_1", "upgrade_container_2");
+        add("Allows adapters to access blocks they are not adjacent to. Sneak-use it on a side of a block to bind " +
+                "it there.", "mfu");
         add("Allows robots and drones more control in how they interact with external tanks, and allows them to " +
                 "transfer fluids into and out of fluid tank items in their inventory. In adapters, it allows " +
                 "inspecting the tanks next to them.", "tank_controller_upgrade");

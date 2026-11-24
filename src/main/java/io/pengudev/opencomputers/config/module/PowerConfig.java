@@ -291,6 +291,13 @@ public class PowerConfig {
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double chunkloaderCost = 0.06;
 
+    @Configurable
+    @Configurable.Comment({
+            "Energy consumed by an MFU per tick while connected, multiplied by the distance to the bound block."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double mfuCost = 1;
+
     public double batteryUpgradeBuffer(int tier) {
         return batteryUpgradeBuffers[Math.max(0, Math.min(batteryUpgradeBuffers.length - 1, tier))];
     }

@@ -51,6 +51,10 @@ public class LangHandler {
         provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.MAP, "Map: %s");
         provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.NO_MAP,
                 "No map: craft it with a filled map");
+        provider.add(io.pengudev.opencomputers.common.item.MfuItem.LINKED, "Connection established");
+        provider.add(io.pengudev.opencomputers.common.item.MfuItem.UNLINKED, "No connection");
+        provider.add(io.pengudev.opencomputers.common.item.MfuItem.BOUND, "MFU bound to this side");
+        provider.add(io.pengudev.opencomputers.common.item.ContainerItem.MAX_TIER, "Maximum Tier: %s");
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
         provider.add(LootDisks.OPENOS_NAME, "OpenOS (Operating System)");

@@ -122,7 +122,10 @@ public class ChargerBlockEntity extends ComponentInventoryBlockEntity implements
         boolean canCharge = charge > 0 && (power.ignorePower ||
                 (node instanceof Connector connector && connector.globalBuffer() >= charge * 0.5));
         if (canCharge) {
-            chargeStack(getItem(0), charge);
+            if (!getItem(0).isEmpty()) {
+                chargeStack(getItem(0), charge);
+                setChanged();
+            }
             for (Player player : level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(1))) {
                 for (ItemStack stack : player.getInventory().items) {
                     chargeStack(stack, charge);
