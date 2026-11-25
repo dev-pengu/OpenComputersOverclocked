@@ -10,9 +10,15 @@ import li.cil.repack.com.naef.jnlua.LuaState;
 import li.cil.repack.com.naef.jnlua.LuaStateFiveFour;
 import li.cil.repack.com.naef.jnlua.LuaStateFiveThree;
 import org.jetbrains.annotations.Nullable;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.invoke.MethodHandles;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -128,9 +134,9 @@ public abstract class LuaStateFactory {
     }
 
     private static String platform() {
-        String forced = ConfigModules.get(LuaConfig.class).forceNativeLibPlatform;
-        if (forced != null && !forced.isBlank()) {
-            return forced.trim();
+        String forced = ConfigModules.get(LuaConfig.class).forcedNativeLibPlatform();
+        if (forced != null) {
+            return forced;
         }
         String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
         String system;
@@ -165,7 +171,7 @@ public abstract class LuaStateFactory {
                 OpenComputers.log().warn("Native library '{}' not found.", name);
                 return false;
             }
-            System.load(library.toAbsolutePath().toString());
+            loadLibrary(library.toAbsolutePath().toString());
             create(null).close();
             OpenComputers.log().info("Found a compatible native library: '{}'.", library.getFileName());
             return true;
@@ -179,11 +185,54 @@ public abstract class LuaStateFactory {
         }
     }
 
+    private static @Nullable Method jnluaLoader;
+
+    /**
+     * Loads the library for JNLua's class loader. A JNI library is bound to the class loader of the class that calls
+     * {@link System#load}, and JNLua's native methods only link against libraries bound to its own loader. In the
+     * built mod JNLua is shaded into the mod jar, so that's ours; in dev runs it's on the plain classpath, so the call
+     * has to come from a class defined in JNLua's loader.
+     */
+    private static void loadLibrary(String path) throws ReflectiveOperationException {
+        if (LuaState.class.getClassLoader() == LuaStateFactory.class.getClassLoader()) {
+            System.load(path);
+            return;
+        }
+        if (jnluaLoader == null) {
+            Class<?> loader = MethodHandles.privateLookupIn(LuaState.class, MethodHandles.lookup())
+                    .defineClass(loaderClassBytes(LuaState.class.getPackageName()));
+            jnluaLoader = loader.getMethod("load", String.class);
+        }
+        try {
+            jnluaLoader.invoke(null, path);
+        } catch (InvocationTargetException e) {
+            if (e.getCause() instanceof Error error) throw error;
+            throw e;
+        }
+    }
+
+    private static byte[] loaderClassBytes(String packageName) {
+        ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        writer.visit(Opcodes.V17, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL | Opcodes.ACC_SUPER,
+                packageName.replace('.', '/') + "/OcrNativeLoader", null, "java/lang/Object", null);
+        MethodVisitor method = writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "load",
+                "(Ljava/lang/String;)V", null, null);
+        method.visitCode();
+        method.visitVarInsn(Opcodes.ALOAD, 0);
+        method.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/System", "load", "(Ljava/lang/String;)V", false);
+        method.visitInsn(Opcodes.RETURN);
+        method.visitMaxs(0, 0);
+        method.visitEnd();
+        writer.visitEnd();
+        return writer.toByteArray();
+    }
+
     private static @Nullable Path findOverride(LuaConfig config, String name) {
-        if (config.forceNativeLibPathFirst == null || config.forceNativeLibPathFirst.isBlank()) {
+        String folder = config.forcedNativeLibPath();
+        if (folder == null) {
             return null;
         }
-        Path candidate = Path.of(config.forceNativeLibPathFirst).resolve(name);
+        Path candidate = Path.of(folder).resolve(name);
         if (Files.isReadable(candidate)) {
             OpenComputers.log().info("Found forced-path native library {}.", candidate);
             return candidate;

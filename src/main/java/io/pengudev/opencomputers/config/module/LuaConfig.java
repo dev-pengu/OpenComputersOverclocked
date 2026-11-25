@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
+import org.jetbrains.annotations.Nullable;
 
 @Config(
         id = Constants.MOD_ID + "_lua",
@@ -146,6 +147,26 @@ public class LuaConfig {
     @Configurable.FixedSize
     @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
     public int[] ramSizes = { 192, 256, 384, 512, 768, 1024 };
+
+    /** {@link #forceNativeLibPlatform}, or null when unset. */
+    public @Nullable String forcedNativeLibPlatform() {
+        return unsetToNull(forceNativeLibPlatform);
+    }
+
+    /** {@link #forceNativeLibPathFirst}, or null when unset. */
+    public @Nullable String forcedNativeLibPath() {
+        return unsetToNull(forceNativeLibPathFirst);
+    }
+
+    /**
+     * The config library saves an empty string as an empty YAML map ({@code {}}), which reads back as the string
+     * "{}", so that counts as unset too.
+     */
+    private static @Nullable String unsetToNull(@Nullable String value) {
+        if (value == null) return null;
+        String trimmed = value.trim();
+        return trimmed.isEmpty() || trimmed.equals("{}") ? null : trimmed;
+    }
 
     /** The size of memory of the level, in kilobytes, clamped to the configured levels. */
     public int ramSize(int level) {
