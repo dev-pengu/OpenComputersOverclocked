@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "open_computers_rebooted:block/disassembler"
+    },
+    "active=true": {
+      "model": "open_computers_rebooted:block/disassembler_active"
+    }
+  }
+}

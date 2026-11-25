@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CarpetedCapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
+import io.pengudev.opencomputers.common.block.DisassemblerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
@@ -344,6 +345,36 @@ public final class BlockModels {
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(ChargerBlock.FACING)))
                 .build());
+    }
+
+    /** The disassembler, with its animated lights over the sides and top while it works. */
+    public static void disassembler(DataGenContext<Block, DisassemblerBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile idle = disassemblerModel(prov, ctx.getName(), false);
+        ModelFile active = disassemblerModel(prov, ctx.getName() + "_active", true);
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(DisassemblerBlock.ACTIVE) ? active : idle)
+                .build());
+    }
+
+    private static BlockModelBuilder disassemblerModel(RegistrateBlockstateProvider prov, String name,
+                                                       boolean active) {
+        BlockModelBuilder model = cube(prov, name, side -> switch (side) {
+            case UP -> "disassembler_top";
+            case DOWN -> "generic_top";
+            default -> "disassembler_side";
+        });
+        if (active) {
+            model.texture("side_on", prov.modLoc("block/disassembler_side_on"))
+                    .texture("top_on", prov.modLoc("block/disassembler_top_on"))
+                    .renderType("cutout");
+            var lights = model.element().from(-0.01f, -0.01f, -0.01f).to(16.01f, 16.01f, 16.01f).shade(false);
+            for (Direction side : Direction.Plane.HORIZONTAL) {
+                lights.face(side).texture("#side_on").emissivity(15, 15).end();
+            }
+            lights.face(Direction.UP).texture("#top_on").emissivity(15, 15).end();
+            lights.end();
+        }
+        return model;
     }
 
     /**

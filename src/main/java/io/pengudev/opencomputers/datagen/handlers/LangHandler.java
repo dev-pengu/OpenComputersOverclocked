@@ -47,6 +47,8 @@ public class LangHandler {
             provider.add(entry[0], entry[1]);
         }
         provider.add(io.pengudev.opencomputers.common.block.ChargerBlock.CHARGE_SPEED, "Charge speed: %s");
+        provider.add(io.pengudev.opencomputers.common.block.DisassemblerBlock.BREAK_CHANCE,
+                "\u00a7lWarning\u00a77: returned items have a %s chance of breaking in the process!");
         provider.add(io.pengudev.opencomputers.common.item.BatteryUpgradeItem.STORED, "Stored: %s");
         provider.add(io.pengudev.opencomputers.common.item.HoverUpgradeItem.MAX_HEIGHT, "Maximum height: %s");
         provider.add(io.pengudev.opencomputers.common.item.RobotItem.STORED_ENERGY, "Stored energy: %s");

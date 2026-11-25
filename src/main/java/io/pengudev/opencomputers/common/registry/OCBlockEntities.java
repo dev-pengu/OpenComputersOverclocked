@@ -18,6 +18,7 @@ import io.pengudev.opencomputers.common.blockentity.CarpetedCapacitorBlockEntity
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ChargerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.DisassemblerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
@@ -105,6 +106,12 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<CapacitorBlockEntity> CAPACITOR = OCRegistration.REGISTRATE
             .<CapacitorBlockEntity>blockEntity("capacitor", (type, pos, state) -> new CapacitorBlockEntity(pos, state))
             .validBlocks(OCBlocks.CAPACITOR)
+            .register();
+
+    public static final BlockEntityEntry<DisassemblerBlockEntity> DISASSEMBLER = OCRegistration.REGISTRATE
+            .<DisassemblerBlockEntity>blockEntity("disassembler",
+                    (type, pos, state) -> new DisassemblerBlockEntity(pos, state))
+            .validBlocks(OCBlocks.DISASSEMBLER)
             .register();
 
     public static final BlockEntityEntry<CarpetedCapacitorBlockEntity> CARPETED_CAPACITOR = OCRegistration.REGISTRATE

@@ -214,6 +214,28 @@ public class ComputerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "By default the disassembler only takes apart items from OpenComputers itself. Set this to true to let",
+            "it take apart any item that has a crafting recipe, from any mod."
+    })
+    public boolean disassembleAllTheThings = false;
+
+    @Configurable
+    @Configurable.Comment({
+            "The probability that an item breaks when disassembled. This applies *per extracted item*: if an item",
+            "was crafted from three other items, each of those three has this chance of breaking."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1)
+    public double disassemblerBreakChance = 0.05;
+
+    @Configurable
+    @Configurable.Comment({
+            "Items, by their ids, that the disassembler ignores recipes with: recipes that have one of them as an",
+            "ingredient aren't used to take an item apart."
+    })
+    public String[] disassemblerInputBlacklist = { "minecraft:fire" };
+
+    @Configurable
+    @Configurable.Comment({
             "Dimensions in which chunkloader upgrades may not load chunks, by their ids, e.g.",
             "\"minecraft:the_nether\"."
     })

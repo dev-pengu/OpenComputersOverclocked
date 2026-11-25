@@ -23,6 +23,7 @@
     "open_computers_rebooted:waypoint",
     "open_computers_rebooted:charger",
     "open_computers_rebooted:assembler",
+    "open_computers_rebooted:disassembler",
     "open_computers_rebooted:robot",
     "open_computers_rebooted:microcontroller",
     "open_computers_rebooted:disk_drive",

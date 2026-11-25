@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.common.block.CarpetedCapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
+import io.pengudev.opencomputers.common.block.DisassemblerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
@@ -233,6 +234,16 @@ public class OCBlocks {
             .lang("Electronics Assembler")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::assembler)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<DisassemblerBlock> DISASSEMBLER = OCRegistration.REGISTRATE
+            .block("disassembler", DisassemblerBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Disassembler")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::disassembler)
             .simpleItem()
             .register();
 

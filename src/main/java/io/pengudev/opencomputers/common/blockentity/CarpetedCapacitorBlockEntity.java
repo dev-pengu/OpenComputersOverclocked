@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A capacitor with a carpet on it: generates energy once a second while two or more sheep, or two or more cats
- * or cats, stand on it. Now and then one of them gets a shock for it.
+ * A capacitor with a carpet on it: generates energy once a second while two or more sheep, or two or more cats,
+ * stand on it. Now and then one of them gets a shock for it.
  */
 public class CarpetedCapacitorBlockEntity extends CapacitorBlockEntity {
 

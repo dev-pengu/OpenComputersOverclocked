@@ -416,6 +416,29 @@ public class PowerConfig {
     public double assemblerRate = 100;
 
     @Configurable
+    @Configurable.Comment("The most energy the disassembler accepts per tick from other mods' power fed into it.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double disassemblerRate = 50;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy the disassembler can apply per tick. This controls the speed at which items are",
+            "disassembled, basically."
+    })
+    @Configurable.DecimalRange(min = 0.1, max = 1000000)
+    public double disassemblerTickAmount = 2.5;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy it takes to extract one ingredient from an item that is being disassembled. For",
+            "example, if an item that was crafted from three other items gets disassembled, a total of 6000 energy",
+            "will be required by default. This is consumed over time, and each time this amount is reached *one*",
+            "ingredient gets ejected (unless it breaks, see the disassemblerBreakChance setting)."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double disassemblerItemCost = 2000;
+
+    @Configurable
     @Configurable.Comment("The most energy racks accept per tick from other mods' power fed into them.")
     @Configurable.DecimalRange(min = 0, max = 1000000)
     public double rackRate = 50;

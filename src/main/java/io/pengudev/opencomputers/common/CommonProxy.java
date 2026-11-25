@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
+import io.pengudev.opencomputers.common.template.DisassemblerTemplates;
 import io.pengudev.opencomputers.common.template.DroneTemplate;
 import io.pengudev.opencomputers.common.template.MicrocontrollerTemplate;
 import io.pengudev.opencomputers.common.template.RobotTemplate;
@@ -20,6 +21,7 @@ import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
+import io.pengudev.opencomputers.server.command.PreventDisassemblingCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.HostBlacklists;
@@ -71,6 +73,9 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(RackBlockEntity.class);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
+        MinecraftForge.EVENT_BUS
+                .addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> PreventDisassemblingCommand
+                        .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(
                 (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
@@ -95,6 +100,7 @@ public class CommonProxy {
         HostBlacklists.register(DriverRegistry.INSTANCE);
         TabletTemplate.register();
         RobotTemplate.register();
+        DisassemblerTemplates.registerDefaults();
         AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(
                 ConfigModules.get(ComputerConfig.class).assemblerBlacklist)
                 .contains(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));

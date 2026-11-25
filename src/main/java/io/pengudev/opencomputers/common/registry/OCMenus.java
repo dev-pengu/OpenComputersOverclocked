@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.client.gui.AssemblerScreen;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.client.gui.ChargerScreen;
 import io.pengudev.opencomputers.client.gui.DatabaseScreen;
+import io.pengudev.opencomputers.client.gui.DisassemblerScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.DroneScreen;
@@ -18,6 +19,7 @@ import io.pengudev.opencomputers.common.menu.AssemblerMenu;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
 import io.pengudev.opencomputers.common.menu.ChargerMenu;
 import io.pengudev.opencomputers.common.menu.DatabaseMenu;
+import io.pengudev.opencomputers.common.menu.DisassemblerMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.DroneMenu;
@@ -96,6 +98,13 @@ public class OCMenus {
                     (MenuType<TabletContainerMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new TabletContainerMenu(type, id, inventory, buffer),
                     () -> TabletContainerScreen::new)
+            .register();
+
+    public static final MenuEntry<DisassemblerMenu> DISASSEMBLER = OCRegistration.REGISTRATE
+            .menu("disassembler",
+                    (MenuType<DisassemblerMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new DisassemblerMenu(type, id, inventory, buffer),
+                    () -> DisassemblerScreen::new)
             .register();
 
     public static final MenuEntry<ChargerMenu> CHARGER = OCRegistration.REGISTRATE
