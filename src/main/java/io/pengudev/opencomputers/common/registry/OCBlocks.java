@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
+import io.pengudev.opencomputers.common.block.CarpetedCapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
@@ -160,6 +161,16 @@ public class OCBlocks {
             .lang("Capacitor")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::capacitor)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<CarpetedCapacitorBlock> CARPETED_CAPACITOR = OCRegistration.REGISTRATE
+            .block("carpeted_capacitor", CarpetedCapacitorBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5))
+            .lang("Carpeted Capacitor")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::carpetedCapacitor)
             .simpleItem()
             .register();
 

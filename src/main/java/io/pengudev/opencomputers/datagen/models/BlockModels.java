@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
+import io.pengudev.opencomputers.common.block.CarpetedCapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
@@ -258,6 +259,15 @@ public final class BlockModels {
     public static void capacitor(DataGenContext<Block, CapacitorBlock> ctx, RegistrateBlockstateProvider prov) {
         prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> switch (side) {
             case UP -> "capacitor_top";
+            case DOWN -> "generic_top";
+            default -> "capacitor_side";
+        }));
+    }
+
+    public static void carpetedCapacitor(DataGenContext<Block, CarpetedCapacitorBlock> ctx,
+                                         RegistrateBlockstateProvider prov) {
+        prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> switch (side) {
+            case UP -> "carpeted_capacitor_top";
             case DOWN -> "generic_top";
             default -> "capacitor_side";
         }));

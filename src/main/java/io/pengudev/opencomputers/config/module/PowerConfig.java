@@ -195,6 +195,31 @@ public class PowerConfig {
 
     @Configurable
     @Configurable.Comment({
+            "The energy a carpeted capacitor generates per second while two or more sheep stand on it. A single",
+            "sheep generates nothing. A computer flashing its screen from white to black uses about 36 per second,",
+            "so with the defaults that takes 12 carpeted capacitors with 2 sheep each."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double sheepPower = 3;
+
+    @Configurable
+    @Configurable.Comment({
+            "The energy a carpeted capacitor generates per second while two or more cats stand on it. A",
+            "single one generates nothing, and neither does one sheep and one cat."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double catPower = 6;
+
+    @Configurable
+    @Configurable.Comment({
+            "The chance, per animal and second, that one of the animals generating energy on a carpeted capacitor",
+            "takes a little damage. Each capacitor shocks at most one animal a minute."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1)
+    public double carpetDamageChance = 0.001;
+
+    @Configurable
+    @Configurable.Comment({
             "The amount of energy a power acceptor can store. This allows directly connecting an acceptor to a",
             "distributor, without having to have a capacitor on the side of the acceptor."
     })

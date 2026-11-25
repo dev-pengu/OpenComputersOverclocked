@@ -1,7 +1,6 @@
 package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.CapacitorBlockEntity;
-import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
@@ -41,8 +40,11 @@ public class CapacitorBlock extends BaseEntityBlock implements NetworkBlock {
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                             BlockEntityType<T> type) {
-        return level.isClientSide() ? null : createTickerHelper(type, OCBlockEntities.CAPACITOR.get(),
-                (l, pos, s, blockEntity) -> blockEntity.serverTick());
+        return level.isClientSide() ? null : (l, pos, s, blockEntity) -> {
+            if (blockEntity instanceof CapacitorBlockEntity capacitor) {
+                capacitor.serverTick();
+            }
+        };
     }
 
     @Override

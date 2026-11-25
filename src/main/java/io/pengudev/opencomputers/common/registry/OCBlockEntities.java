@@ -14,6 +14,7 @@ import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CapacitorBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.CarpetedCapacitorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ChargerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEntity;
@@ -104,6 +105,12 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<CapacitorBlockEntity> CAPACITOR = OCRegistration.REGISTRATE
             .<CapacitorBlockEntity>blockEntity("capacitor", (type, pos, state) -> new CapacitorBlockEntity(pos, state))
             .validBlocks(OCBlocks.CAPACITOR)
+            .register();
+
+    public static final BlockEntityEntry<CarpetedCapacitorBlockEntity> CARPETED_CAPACITOR = OCRegistration.REGISTRATE
+            .<CarpetedCapacitorBlockEntity>blockEntity("carpeted_capacitor",
+                    (type, pos, state) -> new CarpetedCapacitorBlockEntity(pos, state))
+            .validBlocks(OCBlocks.CARPETED_CAPACITOR)
             .register();
 
     public static final BlockEntityEntry<PowerDistributorBlockEntity> POWER_DISTRIBUTOR = OCRegistration.REGISTRATE

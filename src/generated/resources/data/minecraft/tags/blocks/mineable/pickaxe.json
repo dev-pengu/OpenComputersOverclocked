@@ -17,6 +17,7 @@
     "open_computers_rebooted:relay",
     "open_computers_rebooted:net_splitter",
     "open_computers_rebooted:capacitor",
+    "open_computers_rebooted:carpeted_capacitor",
     "open_computers_rebooted:power_distributor",
     "open_computers_rebooted:power_acceptor",
     "open_computers_rebooted:waypoint",

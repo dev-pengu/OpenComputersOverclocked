@@ -22,6 +22,7 @@ import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
+import io.pengudev.opencomputers.server.driver.HostBlacklists;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
 import io.pengudev.opencomputers.server.internet.InternetFilter;
@@ -91,12 +92,7 @@ public class CommonProxy {
         e.enqueueWork(ChunkloaderTickets::register);
         MicrocontrollerTemplate.register();
         DroneTemplate.register();
-        DriverRegistry.INSTANCE.blacklistHost(io.pengudev.opencomputers.api.internal.Drone.class,
-                OCBlocks.KEYBOARD.get(), OCBlocks.SCREEN_0.get(), OCBlocks.TRANSPOSER.get(), OCItems.ANALYZER.get(),
-                OCItems.APU0.get(), OCItems.APU1.get(), OCItems.GRAPHICS_CARD_0.get(), OCItems.GRAPHICS_CARD_1.get(),
-                OCItems.GRAPHICS_CARD_2.get(), OCItems.NETWORK_CARD.get(), OCItems.REDSTONE_CARD_0.get(),
-                OCItems.ANGEL_UPGRADE.get(), OCItems.CRAFTING_UPGRADE.get(), OCItems.HOVER_UPGRADE_0.get(),
-                OCItems.HOVER_UPGRADE_1.get());
+        HostBlacklists.register(DriverRegistry.INSTANCE);
         TabletTemplate.register();
         RobotTemplate.register();
         AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(

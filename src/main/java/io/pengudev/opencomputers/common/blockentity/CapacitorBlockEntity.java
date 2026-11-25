@@ -14,6 +14,7 @@ import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Map;
@@ -27,11 +28,15 @@ public class CapacitorBlockEntity extends BlockEntityEnvironment implements Devi
     private int lastComparatorOutput = -1;
 
     public CapacitorBlockEntity(BlockPos pos, BlockState state) {
-        super(OCBlockEntities.CAPACITOR.get(), pos, state);
+        this(OCBlockEntities.CAPACITOR.get(), pos, state);
+    }
+
+    protected CapacitorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
         node = NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network).withConnector(maxCapacity()).create();
     }
 
-    private static double maxCapacity() {
+    protected static double maxCapacity() {
         PowerConfig config = ConfigModules.get(PowerConfig.class);
         return config.capacitorBuffer + config.capacitorAdjacencyBonus * 9;
     }

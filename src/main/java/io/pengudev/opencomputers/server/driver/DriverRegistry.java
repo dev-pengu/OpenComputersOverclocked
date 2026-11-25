@@ -21,6 +21,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
@@ -39,15 +40,13 @@ public final class DriverRegistry implements DriverAPI {
     private final List<Converter> converters = new CopyOnWriteArrayList<>();
     private final List<EnvironmentProvider> environmentProviders = new CopyOnWriteArrayList<>();
     private final List<ContainerProvider> containerProviders = new CopyOnWriteArrayList<>();
-    /** Items that don't work in some kinds of hosts, even if their drivers would accept them. */
-    private final Map<Class<? extends EnvironmentHost>, Set<net.minecraft.world.item.Item>> hostBlacklist = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<Class<?>, Set<net.minecraft.world.item.Item>> hostBlacklist = new ConcurrentHashMap<>();
 
     private volatile boolean locked;
 
     // Package-private for tests, which need fresh instances.
     DriverRegistry() {}
 
-    /** Prevents further registrations. Called when the game finished loading. */
     public void lock() {
         locked = true;
     }
@@ -107,9 +106,6 @@ public final class DriverRegistry implements DriverAPI {
 
     // ----------------------------------------------------------------------- //
 
-    /**
-     * A driver combining all block drivers that work with the block at the position, or null if there are none.
-     */
     @Override
     public @Nullable SidedBlock driverFor(Level level, BlockPos pos, Direction side) {
         List<SidedBlock> matching = new ArrayList<>();
@@ -121,8 +117,7 @@ public final class DriverRegistry implements DriverAPI {
         return matching.isEmpty() ? null : new CompoundBlockDriver(matching);
     }
 
-    /** Keeps the items from working in hosts of the type (and its subtypes), like the original's IMC blacklist. */
-    public void blacklistHost(Class<? extends EnvironmentHost> host, net.minecraft.world.level.ItemLike... items) {
+    public void blacklistHost(Class<?> host, net.minecraft.world.level.ItemLike... items) {
         Set<net.minecraft.world.item.Item> blacklist = hostBlacklist.computeIfAbsent(host,
                 key -> java.util.concurrent.ConcurrentHashMap.newKeySet());
         for (net.minecraft.world.level.ItemLike item : items) {
@@ -131,7 +126,7 @@ public final class DriverRegistry implements DriverAPI {
     }
 
     private boolean isBlacklisted(ItemStack stack, Class<? extends EnvironmentHost> host) {
-        for (Map.Entry<Class<? extends EnvironmentHost>, Set<net.minecraft.world.item.Item>> entry : hostBlacklist
+        for (Map.Entry<Class<?>, Set<net.minecraft.world.item.Item>> entry : hostBlacklist
                 .entrySet()) {
             if (entry.getKey().isAssignableFrom(host) && entry.getValue().contains(stack.getItem())) {
                 return true;
@@ -140,10 +135,6 @@ public final class DriverRegistry implements DriverAPI {
         return false;
     }
 
-    /**
-     * The driver for the item in the specified host. If any {@link HostAware} driver works with the item, only
-     * those are considered, and the first that accepts the host wins.
-     */
     @Override
     public @Nullable Item driverFor(ItemStack stack, Class<? extends EnvironmentHost> host) {
         if (stack == null || stack.isEmpty() || isBlacklisted(stack, host)) {

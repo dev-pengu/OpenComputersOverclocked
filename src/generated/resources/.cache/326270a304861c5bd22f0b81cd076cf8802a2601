@@ -1,8 +1,9 @@
-// 1.20.1	2026-11-25T14:17:45.602478	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-25T15:46:33.787197	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
 660b14118cdbd06ce3a25cf00d9e38c049df9a85 assets/open_computers_rebooted/blockstates/capacitor.json
+ac69c15e9e0cdf02ecf9af6fdf939ad22bca8d11 assets/open_computers_rebooted/blockstates/carpeted_capacitor.json
 ef95149807b22a6c952b104c30412113070cd62f assets/open_computers_rebooted/blockstates/case_0.json
 80ac0e73d0d75be815fc4621522d6081ee20aa01 assets/open_computers_rebooted/blockstates/case_1.json
 7fa6fd9a35733025ca05c8c6597a21fdd86020e3 assets/open_computers_rebooted/blockstates/case_2.json
@@ -27,8 +28,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
 098fc1173d00712cb19589e7c58128aae78de4ad assets/open_computers_rebooted/blockstates/transposer.json
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
-c5c72103ce113e9aa7450ae482f2c8071a9e5a1e assets/open_computers_rebooted/lang/en_ud.json
-c6b6e2b0f4c97d6ac25a688b1a6ed5e0aab609eb assets/open_computers_rebooted/lang/en_us.json
+90b0bc2f5391c67593b0878c016224d62c3370bd assets/open_computers_rebooted/lang/en_ud.json
+88902443a98d5131db589d980b0ac3a797ab4151 assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -42,6 +43,7 @@ b9b25d055dd8038607b3655c56b08e7b99efb141 assets/open_computers_rebooted/models/b
 585c97b7d4c37152e3688d2a3bfaa0a967ba1f6a assets/open_computers_rebooted/models/block/cable_arm.json
 c95bb5bd97d02bfc4f95232e0084ebc926ea1d47 assets/open_computers_rebooted/models/block/cable_core.json
 e3f8fa479f15284269323491439165fe0abf3f2f assets/open_computers_rebooted/models/block/capacitor.json
+1224ffdbd66eb38873ded08aa1eaf3bdd35c830b assets/open_computers_rebooted/models/block/carpeted_capacitor.json
 45e8f626cac3f3f7e6cdad841b145bd17dd4a9f8 assets/open_computers_rebooted/models/block/case_0.json
 c2e2193c0f5323c44411d04037cf3d1d6b0439fd assets/open_computers_rebooted/models/block/case_0_on.json
 45e8f626cac3f3f7e6cdad841b145bd17dd4a9f8 assets/open_computers_rebooted/models/block/case_1.json
@@ -118,6 +120,7 @@ a2c7e1ee9104144ca7988a07e94c7a73bc6809a9 assets/open_computers_rebooted/models/i
 2b9e6da9119a1306b1f31f946f7cd9e6e5b50864 assets/open_computers_rebooted/models/item/card_container_0.json
 3632a5bb51ef15b816cbfc4b686287be423a9e4e assets/open_computers_rebooted/models/item/card_container_1.json
 cb2249fcdb30482bc1ae4130de801e6c63d65895 assets/open_computers_rebooted/models/item/card_container_2.json
+a579a561c512be4a98a7074980e43dd9b2a2f329 assets/open_computers_rebooted/models/item/carpeted_capacitor.json
 d92460172d6f68935e86eae7da6b012360a2fabf assets/open_computers_rebooted/models/item/case_0.json
 7009b656fc2e10fd2e831a250ad93540256fc046 assets/open_computers_rebooted/models/item/case_1.json
 086d98c35fcbf03337cfd0f306986a99e6f98f56 assets/open_computers_rebooted/models/item/case_2.json
@@ -252,11 +255,12 @@ abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/i
 56dfafcc0a9a0e58a1df23da4f89f7d6b9928f8f assets/open_computers_rebooted/models/item/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/tools/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/wrenches.json
-b60e1c3702f0ec204193629f5876d1e216b0b9e1 data/minecraft/tags/blocks/mineable/pickaxe.json
+ebc61c97d3450faf3a4ab4ff42702a964c0f08e7 data/minecraft/tags/blocks/mineable/pickaxe.json
 84d20b635d802111d94ce864d4d8357d5ae3db22 data/open_computers_rebooted/loot_tables/blocks/adapter.json
 3817b3a724757a9972d981d5f6e60d98aec859e7 data/open_computers_rebooted/loot_tables/blocks/assembler.json
 ee3b127cf4202239e925c86c83c9fadea8d79465 data/open_computers_rebooted/loot_tables/blocks/cable.json
 cf8afa8e8dacb7ce5c83e1b339f1e2b2d1d05c83 data/open_computers_rebooted/loot_tables/blocks/capacitor.json
+e4a3a48ccc42b8b176366fecfc06bce6c1b1d7be data/open_computers_rebooted/loot_tables/blocks/carpeted_capacitor.json
 980b8156f8f24842926f233cd7a968fbf93fd52a data/open_computers_rebooted/loot_tables/blocks/case_0.json
 eb05ad5a2bf4b164c4b13be0fd062c84db7a928a data/open_computers_rebooted/loot_tables/blocks/case_1.json
 b7bb14dc5449708d1e764b4c0e18a7fddc9c64f3 data/open_computers_rebooted/loot_tables/blocks/case_2.json

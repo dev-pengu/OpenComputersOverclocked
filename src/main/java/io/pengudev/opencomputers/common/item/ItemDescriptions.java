@@ -111,6 +111,8 @@ public final class ItemDescriptions {
                 "specific tasks, running only a single program that is provided on the EEPROM built into them.\n" +
                 "Can not connect to external components.", "microcontroller");
         add("Stores energy for later use. Can be filled and emptied very quickly.", "capacitor");
+        add("Stores energy for later use. Can be filled and emptied very quickly. Charges when Sheep, Ocelots or " +
+                "Cats walk on it.", "carpeted_capacitor");
         add("Creative only. Endlessly supplies Forge Energy (RF) to the blocks around it.", "creative_rf_generator");
         add("Distributes energy among different networks. This is useful for sharing power fed into your system " +
                 "from one acceptor among different sub-networks that should remain separate.", "power_distributor");
