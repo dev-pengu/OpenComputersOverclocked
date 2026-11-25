@@ -16,6 +16,7 @@ import io.pengudev.opencomputers.api.network.SidedEnvironment;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.common.inventory.ItemComponents;
 import io.pengudev.opencomputers.common.item.data.MicrocontrollerData;
+import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
@@ -39,7 +40,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -82,6 +86,25 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     private boolean unloading;
     private boolean running;
     private boolean errored;
+
+    private final RfAcceptor rfAcceptor = new RfAcceptor(
+            side -> machine == null ? null : machine.node(), this::getLevel,
+            () -> ConfigModules.get(PowerConfig.class).caseRate(0));
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
+        LazyOptional<T> energy = rfAcceptor.capability(capability, side);
+        if (energy != null) {
+            return energy;
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        rfAcceptor.invalidate();
+    }
 
     public MicrocontrollerBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.MICROCONTROLLER.get(), pos, state);

@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.block;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -19,7 +20,11 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The relay, see {@link RelayBlockEntity}. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class RelayBlock extends BaseEntityBlock implements NetworkBlock {
 
     public RelayBlock(Properties properties) {

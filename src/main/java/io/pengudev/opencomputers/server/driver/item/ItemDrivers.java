@@ -45,6 +45,10 @@ public final class ItemDrivers {
         drivers.add(DriverTankControllerUpgrade.INSTANCE);
         drivers.add(DriverMfuUpgrade.INSTANCE);
         drivers.add(DriverContainer.INSTANCE);
+        drivers.add(DriverFloppyContainer.INSTANCE);
+        drivers.add(DriverInventoryUpgrade.INSTANCE);
+        drivers.add(DriverTankUpgrade.INSTANCE);
+        DriverAgentUpgrade.ALL.forEach(drivers::add);
 
         drivers.add(DriverAPU.PROVIDER);
         drivers.add(DriverCPU.PROVIDER);
@@ -81,5 +85,7 @@ public final class ItemDrivers {
         drivers.add(DriverInventoryControllerUpgrade.PROVIDER);
         drivers.add(DriverTankControllerUpgrade.PROVIDER);
         drivers.add(DriverMfuUpgrade.PROVIDER);
+        drivers.add(DriverTankUpgrade.PROVIDER);
+        drivers.add(DriverAgentUpgrade.PROVIDER);
     }
 }

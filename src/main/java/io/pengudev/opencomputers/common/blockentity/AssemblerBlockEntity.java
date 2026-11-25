@@ -12,6 +12,7 @@ import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.BlockEntityEnvironment;
 import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.menu.AssemblerMenu;
+import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -34,7 +35,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -56,6 +60,27 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
     private ItemStack output = ItemStack.EMPTY;
     private double totalRequiredEnergy;
     private double requiredEnergy;
+
+    private final RfAcceptor rfAcceptor = new RfAcceptor(
+            side -> node, this::getLevel,
+            () -> ConfigModules.get(PowerConfig.class).assemblerRate);
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
+        if (side != Direction.UP) {
+            LazyOptional<T> energy = rfAcceptor.capability(capability, side);
+            if (energy != null) {
+                return energy;
+            }
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        rfAcceptor.invalidate();
+    }
 
     public AssemblerBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.ASSEMBLER.get(), pos, state);
@@ -161,10 +186,11 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
             return;
         }
         double want = Math.max(1, Math.min(requiredEnergy, power.assemblerTickAmount * frequency));
-        boolean success = power.ignorePower ||
-                (node instanceof Connector connector && connector.tryChangeBuffer(-want));
+        double have = power.ignorePower ? want :
+                node instanceof Connector connector ? want + connector.changeBuffer(-want) : 0;
+        boolean success = have > 0;
         if (success) {
-            requiredEnergy -= want;
+            requiredEnergy -= have;
         }
         if (requiredEnergy <= 0) {
             finish();

@@ -16,9 +16,13 @@ import java.util.Map;
 public class UpgradeTankController extends WorldAware implements WorldTankAnalytics, DeviceInfo {
 
     public UpgradeTankController(EnvironmentHost host) {
+        this(host, Visibility.Network);
+    }
+
+    protected UpgradeTankController(EnvironmentHost host, Visibility visibility) {
         super(host);
         setNode(NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network)
-                .withComponent("tank_controller", Visibility.Network)
+                .withComponent("tank_controller", visibility)
                 .create());
     }
 

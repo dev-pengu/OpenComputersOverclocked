@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.client.gui.ClientScreens;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -33,6 +34,10 @@ import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class KeyboardBlock extends BaseEntityBlock implements NetworkBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;

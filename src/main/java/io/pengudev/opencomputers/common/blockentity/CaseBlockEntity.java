@@ -8,8 +8,10 @@ import io.pengudev.opencomputers.api.internal.Case;
 import io.pengudev.opencomputers.api.machine.Machine;
 import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.Node;
+import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.inventory.InventorySlots;
+import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
@@ -30,15 +32,21 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fml.DistExecutor;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Case, DeviceInfo, MenuProvider,
-                             RedstoneAware {
+public class CaseBlockEntity extends ComponentInventoryBlockEntity
+                             implements Case, DeviceInfo, MenuProvider, RedstoneAware {
 
     private static final String TAG_COMPUTER = "oc:computer";
 
@@ -49,15 +57,40 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     private boolean hadError;
     private boolean unloading;
 
-    private final RedstoneSides redstone = new RedstoneSides(this, this::toGlobal, this::toLocal, change -> {
-        Machine current = machine;
-        if (current != null && current.node() != null) {
-            current.node().sendToNeighbors("redstone.changed", change);
-        }
-    });
+    private final RedstoneSides redstone = new RedstoneSides(
+            this,
+            this::toGlobal,
+            this::toLocal,
+            change -> {
+                Machine current = machine;
+                if (current != null && current.node() != null) {
+                    current.node().sendToNeighbors("redstone.changed", change);
+                }
+            });
     private int color;
 
     private Map<String, String> deviceInfo;
+
+    private final RfAcceptor rfAcceptor = new RfAcceptor(
+            side -> machine == null ? null : machine.node(),
+            this::getLevel,
+            () -> ConfigModules.get(PowerConfig.class).caseRate(tier()));
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(
+                                                      @NotNull Capability<T> capability, @Nullable Direction side) {
+        LazyOptional<T> energy = rfAcceptor.capability(capability, side);
+        if (energy != null) {
+            return energy;
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        rfAcceptor.invalidate();
+    }
 
     public CaseBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.CASE.get(), pos, state, InventorySlots.computer(tierOf(state)).size());
@@ -121,7 +154,8 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
         redstone.tick();
         Machine machine = this.machine;
         if (machine == null || machine.node() == null || machine.node().network() == null) {
-            // Not connected yet: give other block entities loaded with us a tick to join the network first, so
+            // Not connected yet: give other block entities loaded with us a tick to join the network
+            // first, so
             // e.g. graphics cards don't lose track of their screens.
             return;
         }
@@ -138,14 +172,29 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
             hadError = errored;
             setChanged();
             BlockState state = getBlockState();
-            if (state.hasProperty(CaseBlock.RUNNING) && (state.getValue(CaseBlock.RUNNING) != running ||
-                    state.getValue(CaseBlock.ERROR) != errored)) {
-                level.setBlock(worldPosition,
-                        state.setValue(CaseBlock.RUNNING, running).setValue(CaseBlock.ERROR, errored), 3);
+            if (state.hasProperty(CaseBlock.RUNNING) &&
+                    (state.getValue(CaseBlock.RUNNING) != running || state.getValue(CaseBlock.ERROR) != errored)) {
+                level.setBlock(
+                        worldPosition,
+                        state.setValue(CaseBlock.RUNNING, running).setValue(CaseBlock.ERROR, errored),
+                        3);
             }
         }
         redstone.setOutputEnabled(running && hasRedstoneCard());
         updateComponents();
+    }
+
+    private boolean clientTicked;
+
+    public void clientTick() {
+        if (isRunning()) {
+            boolean justLoaded = !clientTicked;
+            DistExecutor.unsafeRunWhenOn(
+                    Dist.CLIENT,
+                    () -> () -> RunningSounds.keepAlive(
+                            worldPosition.immutable(), Vec3.atCenterOf(worldPosition), justLoaded));
+        }
+        clientTicked = true;
     }
 
     @Override
@@ -157,7 +206,8 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     @Override
     public void setRemoved() {
         super.setRemoved();
-        // Unloading chunks remove block entities too, but the machine was saved and continues once loaded again.
+        // Unloading chunks remove block entities too, but the machine was saved and continues once
+        // loaded again.
         if (machine != null && !unloading) {
             machine.stop();
         }
@@ -357,11 +407,16 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity implements Ca
     public Map<String, String> getDeviceInfo() {
         if (deviceInfo == null) {
             deviceInfo = Map.of(
-                    DeviceAttribute.Class, DeviceClass.System,
-                    DeviceAttribute.Description, "Computer",
-                    DeviceAttribute.Vendor, Constants.DeviceInfo.DEFAULT_VENDOR,
-                    DeviceAttribute.Product, "Blocker",
-                    DeviceAttribute.Capacity, String.valueOf(getContainerSize()));
+                    DeviceAttribute.Class,
+                    DeviceClass.System,
+                    DeviceAttribute.Description,
+                    "Computer",
+                    DeviceAttribute.Vendor,
+                    Constants.DeviceInfo.DEFAULT_VENDOR,
+                    DeviceAttribute.Product,
+                    "Blocker",
+                    DeviceAttribute.Capacity,
+                    String.valueOf(getContainerSize()));
         }
         return deviceInfo;
     }

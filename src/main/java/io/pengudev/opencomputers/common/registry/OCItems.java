@@ -15,6 +15,7 @@ import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
+import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
@@ -210,6 +211,23 @@ public class OCItems {
             p -> new ContainerItem(p, Slot.OCSlot.Upgrade, 1), "Upgrade Container (Tier 2)", Rarity.UNCOMMON);
     public static final ItemEntry<ContainerItem> UPGRADE_CONTAINER_2 = item("upgrade_container_2",
             p -> new ContainerItem(p, Slot.OCSlot.Upgrade, 2), "Upgrade Container (Tier 3)", Rarity.RARE);
+    public static final ItemEntry<Item> INVENTORY_UPGRADE = item("inventory_upgrade", "Inventory Upgrade",
+            Rarity.COMMON);
+    public static final ItemEntry<Item> TANK_UPGRADE = item("tank_upgrade", "Tank Upgrade", Rarity.COMMON);
+    public static final ItemEntry<Item> ANGEL_UPGRADE = item("angel_upgrade", "Angel Upgrade", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> CRAFTING_UPGRADE = item("crafting_upgrade", "Crafting Upgrade",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<Item> EXPERIENCE_UPGRADE = item("experience_upgrade", "Experience Upgrade",
+            Rarity.RARE);
+    public static final ItemEntry<Item> GENERATOR_UPGRADE = item("generator_upgrade", "Generator Upgrade",
+            Rarity.UNCOMMON);
+    public static final ItemEntry<HoverUpgradeItem> HOVER_UPGRADE_0 = item("hover_upgrade_0",
+            p -> new HoverUpgradeItem(p, 0), "Hover Upgrade (Tier 1)", Rarity.COMMON);
+    public static final ItemEntry<HoverUpgradeItem> HOVER_UPGRADE_1 = item("hover_upgrade_1",
+            p -> new HoverUpgradeItem(p, 1), "Hover Upgrade (Tier 2)", Rarity.UNCOMMON);
+    public static final ItemEntry<Item> LEASH_UPGRADE = item("leash_upgrade", "Leash Upgrade", Rarity.COMMON);
+    public static final ItemEntry<Item> TRADING_UPGRADE = item("trading_upgrade", "Trading Upgrade",
+            Rarity.UNCOMMON);
     public static final ItemEntry<Item> SIGN_UPGRADE = item("sign_upgrade", "Sign I/O Upgrade", Rarity.COMMON);
     public static final ItemEntry<DatabaseUpgradeItem> DATABASE_UPGRADE_0 = item("database_upgrade_0",
             p -> new DatabaseUpgradeItem(p, 0), "Database Upgrade (Tier 1)", Rarity.COMMON);

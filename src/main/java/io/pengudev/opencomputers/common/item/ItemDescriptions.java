@@ -132,6 +132,12 @@ public final class ItemDescriptions {
         add("Can be used to determine the position and orientation of a device. The position is relative to the " +
                 "center of the map that was used to craft this upgrade.", "navigation_upgrade");
         add("Allows reading text on and writing text to signs.", "sign_upgrade");
+        add("Provides inventory space to robots and drones. Without one of these, they will not be able to store " +
+                "items internally.", "inventory_upgrade");
+        add("Allows robots and drones to store fluids. Without one of these, they will not be able to store fluids " +
+                "internally.", "tank_upgrade");
+        add("This is one of those robots. Your trusty steed. It'll even work if you give it some power. Assemble it " +
+                "in the assembler from a computer case.", "robot");
         add("This container upgrade allows dynamically installing and removing a card from an assembled device.",
                 "card_container_0", "card_container_1", "card_container_2");
         add("This container upgrade allows dynamically installing and removing another upgrade from an assembled " +
@@ -161,6 +167,20 @@ public final class ItemDescriptions {
         add("Allows reading and writing floppies. Can be installed in robots to allow inserting floppies later on.",
                 "disk_drive");
         add("Can be attached to screens to allow typing on them.", "keyboard");
+        add("Allows robots to place blocks in thin air, even if there is no point of reference.", "angel_upgrade");
+        add("Enables robots to use the top left area of their inventory for crafting objects. Items have to be " +
+                "aligned as they would be in a crafting table.", "crafting_upgrade");
+        add("This upgrade allows robots to accumulate experience by performing various operations. The more " +
+                "experience they have, the more energy they can store, the faster they can harvest blocks and the " +
+                "more efficiently they can use tools.", "experience_upgrade");
+        add("Can be used to generate energy from fuel on the go. Burns items to generate energy over time, based " +
+                "on their fuel value.", "generator_upgrade");
+        add("This upgrade allows robots to fly higher above the ground without having to climb walls.",
+                "hover_upgrade_0", "hover_upgrade_1");
+        add("Allows some devices, such as drones, to bind Isaa- excuse me... *chatter* My apologies. I'm just " +
+                "being told this is actually used to put animals on a leash. Multiple animals, even. Odd.",
+                "leash_upgrade");
+        add("Allows robots and drones to trade with villagers.", "trading_upgrade");
     }
 
     private ItemDescriptions() {}

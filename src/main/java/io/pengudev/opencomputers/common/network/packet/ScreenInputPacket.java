@@ -1,8 +1,15 @@
 package io.pengudev.opencomputers.common.network.packet;
 
+import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
+import io.pengudev.opencomputers.common.item.TabletItem;
+import io.pengudev.opencomputers.common.menu.RobotMenu;
 import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.common.robot.RobotScreens;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
+import io.pengudev.opencomputers.server.component.TerminalServer;
+import io.pengudev.opencomputers.server.tablet.TabletWrapper;
+import io.pengudev.opencomputers.server.tablet.Tablets;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,7 +21,9 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
                                 int button, String text)
         implements NetworkService.NetPacket {
 
-    /** The maximum distance from which players may use a screen, squared. Generous, to allow for lag. */
+    /**
+     * The maximum distance from which players may use a screen, squared. Generous, to allow for lag.
+     */
     private static final double MAX_DISTANCE_SQUARED = 16 * 16;
 
     private static final int MAX_CLIPBOARD_LENGTH = 32 * 1024;
@@ -69,22 +78,25 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
     @Override
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
-        if (player != null && slot == io.pengudev.opencomputers.common.item.TabletItem.SCREEN_SLOT) {
-            // The screen of the tablet in the player's hand.
-            io.pengudev.opencomputers.server.tablet.TabletWrapper tablet = io.pengudev.opencomputers.server.tablet.Tablets
-                    .viewed(player);
+        if (player != null && slot == RobotScreens.SCREEN_SLOT) {
+            if (player.containerMenu instanceof RobotMenu menu &&
+                    menu.stillValid(player) && menu.robot() != null && menu.robot().screen() != null) {
+                apply(menu.robot().screen(), player);
+            }
+            return;
+        }
+        if (player != null && slot == TabletItem.SCREEN_SLOT) {
+            TabletWrapper tablet = Tablets.viewed(player);
             if (tablet != null && tablet.buffer() != null) {
                 apply(tablet.buffer(), player);
             }
             return;
         }
         if (player != null && slot >= 0) {
-            // A terminal server, used remotely: only by players viewing it with a bound terminal.
             if (player.level().isLoaded(pos) &&
                     player.level().getBlockEntity(
-                            pos) instanceof io.pengudev.opencomputers.common.blockentity.RackBlockEntity rack &&
-                    rack.getMountable(slot) instanceof io.pengudev.opencomputers.server.component.TerminalServer term &&
-                    term.isViewer(player)) {
+                            pos) instanceof RackBlockEntity rack &&
+                    rack.getMountable(slot) instanceof TerminalServer term && term.isViewer(player)) {
                 apply(term.buffer(), player);
             }
             return;

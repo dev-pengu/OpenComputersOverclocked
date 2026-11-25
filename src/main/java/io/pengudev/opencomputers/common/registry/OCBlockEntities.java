@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.client.render.MicrocontrollerRenderer;
 import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
 import io.pengudev.opencomputers.client.render.RackRenderer;
 import io.pengudev.opencomputers.client.render.RelayRenderer;
+import io.pengudev.opencomputers.client.render.RobotRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
 import io.pengudev.opencomputers.client.render.TransposerRenderer;
 import io.pengudev.opencomputers.common.blockentity.AdapterBlockEntity;
@@ -27,6 +28,7 @@ import io.pengudev.opencomputers.common.blockentity.PowerDistributorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.RobotBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
@@ -137,6 +139,12 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<AssemblerBlockEntity> ASSEMBLER = OCRegistration.REGISTRATE
             .<AssemblerBlockEntity>blockEntity("assembler", (type, pos, state) -> new AssemblerBlockEntity(pos, state))
             .validBlocks(OCBlocks.ASSEMBLER)
+            .register();
+
+    public static final BlockEntityEntry<RobotBlockEntity> ROBOT = OCRegistration.REGISTRATE
+            .<RobotBlockEntity>blockEntity("robot", (type, pos, state) -> new RobotBlockEntity(pos, state))
+            .validBlocks(OCBlocks.ROBOT)
+            .renderer(() -> RobotRenderer::new)
             .register();
 
     public static final BlockEntityEntry<MicrocontrollerBlockEntity> MICROCONTROLLER = OCRegistration.REGISTRATE

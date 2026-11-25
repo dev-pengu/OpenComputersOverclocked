@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.block;
 import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,7 +29,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The electronics assembler, see {@link AssemblerBlockEntity}. It doesn't connect on its top. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class AssemblerBlock extends BaseEntityBlock implements NetworkBlock {
 
     public static final BooleanProperty ASSEMBLING = BooleanProperty.create("assembling");

@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.blockentity.NetSplitterBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -24,10 +25,14 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The net splitter, see {@link NetSplitterBlockEntity}. Its state shows which sides are open, after inverting;
  * wrenches toggle the clicked side, or the opposite one while sneaking.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class NetSplitterBlock extends BaseEntityBlock implements NetworkBlock {
 
     public NetSplitterBlock(Properties properties) {

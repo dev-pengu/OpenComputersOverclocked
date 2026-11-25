@@ -10,6 +10,7 @@ import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.menu.ChargerMenu;
+import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
@@ -26,8 +27,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -111,16 +115,30 @@ public class ChargerBlockEntity extends ComponentInventoryBlockEntity implements
         super.serverTick();
         updateComponents();
         PowerConfig power = ConfigModules.get(PowerConfig.class);
+        if (level.getGameTime() % 20 == 0) {
+            checkRedstone();
+        }
+        double robotCharge = power.chargerChargeRate * chargeSpeed();
+        boolean canChargeRobots = robotCharge > 0 && (power.ignorePower ||
+                (node instanceof Connector connector && connector.globalBuffer() > 0));
+        boolean chargedRobot = false;
+        if (canChargeRobots && node instanceof Connector source) {
+            for (Direction side : Direction.values()) {
+                if (level.getBlockEntity(worldPosition.relative(side)) instanceof RobotBlockEntity proxy &&
+                        proxy.robot().bot() != null && proxy.robot().bot().node() instanceof Connector robot) {
+                    source.changeBuffer(robot.changeBuffer(robotCharge + source.changeBuffer(-robotCharge)));
+                    chargedRobot = true;
+                }
+            }
+        }
         long frequency = (long) power.tickFrequency;
         if (level.getGameTime() % frequency != 0) {
             return;
         }
-        if (level.getGameTime() % 20 == 0) {
-            checkRedstone();
-        }
         double charge = power.chargerChargeRateTablet * chargeSpeed() * frequency;
         boolean canCharge = charge > 0 && (power.ignorePower ||
-                (node instanceof Connector connector && connector.globalBuffer() >= charge * 0.5));
+                (node instanceof Connector connector && connector.globalBuffer() > 0));
+        canCharge |= chargedRobot;
         if (canCharge) {
             if (!getItem(0).isEmpty()) {
                 chargeStack(getItem(0), charge);
@@ -145,6 +163,26 @@ public class ChargerBlockEntity extends ComponentInventoryBlockEntity implements
         double offered = charge + connector.changeBuffer(-charge);
         double surplus = chargeItem(stack, offered);
         connector.changeBuffer(surplus);
+    }
+
+    private final RfAcceptor rfAcceptor = new RfAcceptor(side -> node, this::getLevel,
+            () -> ConfigModules.get(PowerConfig.class).chargerRate);
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
+        if (side != facing()) {
+            LazyOptional<T> energy = rfAcceptor.capability(capability, side);
+            if (energy != null) {
+                return energy;
+            }
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        rfAcceptor.invalidate();
     }
 
     public static boolean canChargeItem(ItemStack stack) {

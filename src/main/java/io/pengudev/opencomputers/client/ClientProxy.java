@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
 import io.pengudev.opencomputers.common.CommonProxy;
 import io.pengudev.opencomputers.common.block.CableBlock;
@@ -25,6 +26,7 @@ public class ClientProxy extends CommonProxy {
     public ClientProxy() {
         super();
         MinecraftForge.EVENT_BUS.register(ClientEvents.class);
+        MinecraftForge.EVENT_BUS.register(RunningSounds.class);
     }
 
     @SubscribeEvent

@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.block;
 import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -14,7 +15,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The creative RF generator, see {@link CreativeRfGeneratorBlockEntity}. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class CreativeRfGeneratorBlock extends BaseEntityBlock {
 
     public CreativeRfGeneratorBlock(Properties properties) {

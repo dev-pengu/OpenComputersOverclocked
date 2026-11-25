@@ -15,6 +15,7 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Packet;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.common.menu.RackMenu;
+import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -42,8 +43,11 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -85,6 +89,27 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
             }
         }
     });
+
+    private final RfAcceptor rfAcceptor = new RfAcceptor(
+            side -> side == null ? null : sidedNode(side), this::getLevel,
+            () -> ConfigModules.get(PowerConfig.class).rackRate);
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
+        if (side == null || side != facing()) {
+            LazyOptional<T> energy = rfAcceptor.capability(capability, side);
+            if (energy != null) {
+                return energy;
+            }
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        rfAcceptor.invalidate();
+    }
 
     public RackBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.RACK.get(), pos, state, SLOTS);
@@ -370,6 +395,24 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     @Override
     public @Nullable RackMountable getMountable(int slot) {
         return component(slot) instanceof RackMountable mountable ? mountable : null;
+    }
+
+    private boolean clientTicked;
+
+    /** The hum while any server in it runs. */
+    public void clientTick() {
+        boolean running = false;
+        for (CompoundTag data : lastData) {
+            running |= data != null && data.getBoolean("isRunning");
+        }
+        if (running) {
+            boolean justLoaded = !clientTicked;
+            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                    () -> () -> io.pengudev.opencomputers.client.audio.RunningSounds.keepAlive(
+                            worldPosition.immutable(), net.minecraft.world.phys.Vec3.atCenterOf(worldPosition),
+                            justLoaded));
+        }
+        clientTicked = true;
     }
 
     @Override

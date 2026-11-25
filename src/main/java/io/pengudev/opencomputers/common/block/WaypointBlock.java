@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,10 +33,14 @@ import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The waypoint, see {@link WaypointBlockEntity}. It can face any direction; navigation upgrades see it at the block
  * in front of it. Using it opens a screen to set its label.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class WaypointBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.network.packet;
 
 import io.pengudev.opencomputers.api.machine.Machine;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
+import io.pengudev.opencomputers.common.menu.RobotMenu;
 import io.pengudev.opencomputers.common.network.NetworkService;
 
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,10 +24,12 @@ public record ComputerPowerPacket(boolean on) implements NetworkService.NetPacke
     @Override
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
-        if (player == null || !(player.containerMenu instanceof CaseMenu menu) || !menu.stillValid(player)) {
+        if (player == null || !player.containerMenu.stillValid(player)) {
             return;
         }
-        Machine machine = menu.computer().machine();
+        Machine machine = player.containerMenu instanceof CaseMenu menu ? menu.computer().machine() :
+                player.containerMenu instanceof RobotMenu robotMenu &&
+                        robotMenu.robot() != null ? robotMenu.robot().machine() : null;
         if (machine == null) {
             return;
         }

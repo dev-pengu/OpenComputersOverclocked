@@ -17,6 +17,7 @@ import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
+import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -42,8 +43,11 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.network.PacketDistributor;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
@@ -75,6 +79,25 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
     private @Nullable String tunnel;
 
     public volatile long lastMessage;
+
+    private final io.pengudev.opencomputers.common.power.RfAcceptor rfAcceptor = new RfAcceptor(
+            side -> side == null ? null : sidedNode(side), this::getLevel,
+            () -> ConfigModules.get(PowerConfig.class).relayRate);
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction side) {
+        LazyOptional<T> energy = rfAcceptor.capability(capability, side);
+        if (energy != null) {
+            return energy;
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        rfAcceptor.invalidate();
+    }
 
     public RelayBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.RELAY.get(), pos, state, 4);

@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -37,10 +38,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The microcontroller, see {@link MicrocontrollerBlockEntity}. Using it turns it on or off; sneak-using it with an
  * EEPROM swaps its EEPROM. It drops as an item with its components, and is only made by the assembler.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class MicrocontrollerBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable, CreativeTabVariants {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

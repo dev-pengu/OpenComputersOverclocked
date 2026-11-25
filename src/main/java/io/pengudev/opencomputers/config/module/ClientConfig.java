@@ -18,4 +18,8 @@ public class ClientConfig {
     })
     @Configurable.DecimalRange(min = 0, max = 2)
     public double soundVolume = 1.0;
+
+    @Configurable
+    @Configurable.Comment("Whether to show robots' names above them.")
+    public boolean robotLabels = true;
 }

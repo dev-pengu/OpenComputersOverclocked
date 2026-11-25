@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -41,6 +42,10 @@ import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class ScreenBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;

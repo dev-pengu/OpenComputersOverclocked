@@ -7,6 +7,8 @@ import io.pengudev.opencomputers.api.internal.Adapter;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.common.robot.Robot;
+import io.pengudev.opencomputers.server.component.RobotInventoryController;
 import io.pengudev.opencomputers.server.component.UpgradeInventoryController;
 
 import net.minecraft.world.item.ItemStack;
@@ -29,12 +31,19 @@ public class DriverInventoryControllerUpgrade extends ItemDriver implements Host
 
     @Override
     public boolean worksWith(ItemStack stack, Class<? extends EnvironmentHost> host) {
-        return worksWith(stack) && Adapter.class.isAssignableFrom(host);
+        return worksWith(stack) && (Adapter.class.isAssignableFrom(host) ||
+                io.pengudev.opencomputers.api.internal.Robot.class.isAssignableFrom(host));
     }
 
     @Override
     public @Nullable ManagedEnvironment createEnvironment(ItemStack stack, EnvironmentHost host) {
-        return isClient(host) || !(host instanceof Adapter) ? null : new UpgradeInventoryController(host);
+        if (isClient(host)) {
+            return null;
+        }
+        if (host instanceof Robot robot) {
+            return new RobotInventoryController(robot);
+        }
+        return host instanceof Adapter ? new UpgradeInventoryController(host) : null;
     }
 
     @Override

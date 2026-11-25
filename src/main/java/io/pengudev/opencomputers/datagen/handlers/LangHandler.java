@@ -48,6 +48,8 @@ public class LangHandler {
         }
         provider.add(io.pengudev.opencomputers.common.block.ChargerBlock.CHARGE_SPEED, "Charge speed: %s");
         provider.add(io.pengudev.opencomputers.common.item.BatteryUpgradeItem.STORED, "Stored: %s");
+        provider.add(io.pengudev.opencomputers.common.item.HoverUpgradeItem.MAX_HEIGHT, "Maximum height: %s");
+        provider.add(io.pengudev.opencomputers.common.item.RobotItem.STORED_ENERGY, "Stored energy: %s");
         provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.MAP, "Map: %s");
         provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.NO_MAP,
                 "No map: craft it with a filled map");

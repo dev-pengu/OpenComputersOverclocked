@@ -56,6 +56,9 @@ public class AnalyzerItem extends Item {
     public static final String TOTAL_ENERGY = PREFIX + "total_energy";
     public static final String USERS = PREFIX + "users";
     public static final String WIRELESS_STRENGTH = PREFIX + "wireless_strength";
+    public static final String ROBOT_NAME = PREFIX + "robot_name";
+    public static final String ROBOT_OWNER = PREFIX + "robot_owner";
+    public static final String ROBOT_XP = PREFIX + "robot_xp";
 
     public static final String[][] ENGLISH = {
             { ADDRESS, "Address: %s" },
@@ -68,6 +71,9 @@ public class AnalyzerItem extends Item {
             { TOTAL_ENERGY, "Total stored energy: %s" },
             { USERS, "Users: %s" },
             { WIRELESS_STRENGTH, "Signal strength: %s" },
+            { ROBOT_NAME, "Name: %s" },
+            { ROBOT_OWNER, "Owner: %s" },
+            { ROBOT_XP, "Experience: %s (Level %s)" },
             { "gui.Error.ComponentOverflow", "Too many components connected to the computer." },
             { "gui.Error.InternalError", "Internal error, please see the log file. This is probably a bug." },
             { "gui.Error.NoCPU", "No CPU is installed in the computer." },
@@ -222,11 +228,14 @@ public class AnalyzerItem extends Item {
         return String.format(Locale.ROOT, "%.2f/%.2f", value, size);
     }
 
-    /** A gold label and a white value, like the original. */
-    private static MutableComponent line(String key, Object value) {
-        Object argument = value instanceof net.minecraft.network.chat.Component component ?
-                component.copy().withStyle(ChatFormatting.WHITE) :
-                net.minecraft.network.chat.Component.literal(String.valueOf(value)).withStyle(ChatFormatting.WHITE);
-        return net.minecraft.network.chat.Component.translatable(key, argument).withStyle(ChatFormatting.GOLD);
+    public static MutableComponent line(String key, Object... values) {
+        Object[] arguments = new Object[values.length];
+        for (int i = 0; i < values.length; i++) {
+            arguments[i] = values[i] instanceof net.minecraft.network.chat.Component component ?
+                    component.copy().withStyle(ChatFormatting.WHITE) :
+                    net.minecraft.network.chat.Component.literal(String.valueOf(values[i]))
+                            .withStyle(ChatFormatting.WHITE);
+        }
+        return net.minecraft.network.chat.Component.translatable(key, arguments).withStyle(ChatFormatting.GOLD);
     }
 }

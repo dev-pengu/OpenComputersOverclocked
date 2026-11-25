@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.blockentity.ChargerBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -33,9 +34,13 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The charger, see {@link ChargerBlockEntity}. Using it with a wrench inverts how it reacts to redstone.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class ChargerBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

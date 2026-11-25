@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
+import io.pengudev.opencomputers.client.gui.RobotScreen;
 import io.pengudev.opencomputers.client.gui.ServerScreen;
 import io.pengudev.opencomputers.client.gui.TabletContainerScreen;
 import io.pengudev.opencomputers.common.menu.AdapterMenu;
@@ -20,6 +21,7 @@ import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
+import io.pengudev.opencomputers.common.menu.RobotMenu;
 import io.pengudev.opencomputers.common.menu.ServerMenu;
 import io.pengudev.opencomputers.common.menu.TabletContainerMenu;
 
@@ -71,6 +73,13 @@ public class OCMenus {
                     (MenuType<DiskDriveMountableMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new DiskDriveMountableMenu(type, id, inventory, buffer),
                     () -> DiskDriveMountableScreen::new)
+            .register();
+
+    public static final MenuEntry<RobotMenu> ROBOT = OCRegistration.REGISTRATE
+            .menu("robot",
+                    (MenuType<RobotMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new RobotMenu(type, id, inventory, buffer),
+                    () -> RobotScreen::new)
             .register();
 
     public static final MenuEntry<TabletContainerMenu> TABLET_CONTAINER = OCRegistration.REGISTRATE

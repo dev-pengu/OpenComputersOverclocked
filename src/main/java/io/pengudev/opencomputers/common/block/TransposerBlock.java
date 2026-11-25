@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.block;
 import io.pengudev.opencomputers.common.blockentity.TransposerBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -14,7 +15,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The transposer, see {@link io.pengudev.opencomputers.server.component.Transposer}. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class TransposerBlock extends BaseEntityBlock implements NetworkBlock {
 
     public TransposerBlock(Properties properties) {

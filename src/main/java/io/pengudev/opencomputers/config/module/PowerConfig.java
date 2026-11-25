@@ -252,7 +252,7 @@ public class PowerConfig {
             "the strongest redstone signal going into the charger: none means no charging, 15 full speed."
     })
     @Configurable.DecimalRange(min = 0, max = 1000000)
-    public double chargerChargeRateTablet = 10;
+    public double chargerChargeRateTablet = 50;
 
     @Configurable
     @Configurable.Comment({
@@ -282,6 +282,11 @@ public class PowerConfig {
     public double solarGeneratorEfficiency = 0.2;
 
     @Configurable
+    @Configurable.Comment("The energy a generator upgrade generates per tick while it burns fuel.")
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double generatorEfficiency = 0.8;
+
+    @Configurable
     @Configurable.Comment("The amount of energy pushing blocks with the piston upgrade costs.")
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double pistonCost = 20;
@@ -297,6 +302,101 @@ public class PowerConfig {
     })
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double mfuCost = 1;
+
+    @Configurable
+    @Configurable.Comment("The amount of energy a robot can store in its internal buffer.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double robotBuffer = 20000;
+
+    @Configurable
+    @Configurable.Comment("The amount of energy a robot consumes per tick while running.")
+    @Configurable.DecimalRange(min = 0, max = 1000)
+    public double robotCost = 0.25;
+
+    @Configurable
+    @Configurable.Comment("The amount of energy it takes a robot to turn.")
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double robotTurnCost = 2.5;
+
+    @Configurable
+    @Configurable.Comment("The amount of energy it takes a robot to move a block.")
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double robotMoveCost = 15;
+
+    @Configurable
+    @Configurable.Comment({
+            "The conversion rate of exhaustion from using items to energy consumed. Exhaustion is what makes",
+            "players hungry, e.g. when breaking blocks."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double robotExhaustionCost = 10;
+
+    @Configurable
+    @Configurable.Comment("The base energy cost for assembling a robot.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double robotAssemblyBase = 50000;
+
+    @Configurable
+    @Configurable.Comment("The additional amount of energy required to assemble a robot for each point of complexity.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double robotAssemblyComplexity = 10000;
+
+    @Configurable
+    @Configurable.Comment({
+            "The most energy a charger accepts from other mods' power (Forge Energy) per tick, converted at",
+            "rfPerEnergy, like the original's chargers accepting power directly."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double chargerRate = 500;
+
+    @Configurable
+    @Configurable.Comment({
+            "The most energy computer cases (tier 1, 2, 3) accept per tick from other mods' power (Forge Energy)",
+            "fed into them directly, converted at rfPerEnergy. Microcontrollers use the tier 1 rate."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double caseRate0 = 5;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double caseRate1 = 10;
+
+    @Configurable
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double caseRate2 = 20;
+
+    @Configurable
+    @Configurable.Comment("The most energy the assembler accepts per tick from other mods' power fed into it.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double assemblerRate = 100;
+
+    @Configurable
+    @Configurable.Comment("The most energy racks accept per tick from other mods' power fed into them.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double rackRate = 50;
+
+    @Configurable
+    @Configurable.Comment("The most energy relays accept per tick from other mods' power fed into them.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double relayRate = 10;
+
+    /** The rate at which computer cases of the tier take power directly. Creative cases make their own. */
+    public double caseRate(int tier) {
+        return switch (tier) {
+            case 0 -> caseRate0;
+            case 1 -> caseRate1;
+            case 2 -> caseRate2;
+            default -> 0;
+        };
+    }
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy a charger transfers into adjacent robots per tick, at full speed. The speed",
+            "depends on the strongest redstone signal going into the charger."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double chargerChargeRate = 500;
 
     public double batteryUpgradeBuffer(int tier) {
         return batteryUpgradeBuffers[Math.max(0, Math.min(batteryUpgradeBuffers.length - 1, tier))];

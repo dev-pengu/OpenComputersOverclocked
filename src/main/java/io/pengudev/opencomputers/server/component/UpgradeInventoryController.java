@@ -16,9 +16,13 @@ import java.util.Map;
 public class UpgradeInventoryController extends WorldInventoryAnalytics implements DeviceInfo {
 
     public UpgradeInventoryController(EnvironmentHost host) {
+        this(host, Visibility.Network);
+    }
+
+    protected UpgradeInventoryController(EnvironmentHost host, Visibility visibility) {
         super(host);
         setNode(NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network)
-                .withComponent("inventory_controller", Visibility.Network)
+                .withComponent("inventory_controller", visibility)
                 .create());
     }
 

@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,11 @@ import org.jetbrains.annotations.Nullable;
 import java.text.DecimalFormat;
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The power acceptor, see {@link PowerAcceptorBlockEntity}. Its tooltip shows the conversion rate. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class PowerAcceptorBlock extends BaseEntityBlock implements NetworkBlock {
 
     public static final String RATE = "tooltip." + Constants.MOD_ID + ".power_acceptor.rate";

@@ -18,11 +18,14 @@ import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.RelayBlock;
+import io.pengudev.opencomputers.common.block.RobotAfterimageBlock;
+import io.pengudev.opencomputers.common.block.RobotBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.block.TransposerBlock;
 import io.pengudev.opencomputers.common.block.WaypointBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.common.item.MicrocontrollerItem;
+import io.pengudev.opencomputers.common.item.RobotItem;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
 
 import net.minecraft.tags.BlockTags;
@@ -222,6 +225,28 @@ public class OCBlocks {
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::assembler)
             .simpleItem()
+            .register();
+
+    /** Only made by the assembler: it drops itself with its parts. Drawn by its renderer. */
+    public static final BlockEntry<RobotBlock> ROBOT = OCRegistration.REGISTRATE
+            .block("robot", RobotBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 10).noLootTable().noOcclusion().dynamicShape())
+            .lang("Robot")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::particleOnly)
+            .item(RobotItem::new)
+            .model((ctx, prov) -> BlockModels.robotItem(ctx, prov))
+            .build()
+            .register();
+
+    /** What a moving robot leaves behind for a moment. */
+    public static final BlockEntry<RobotAfterimageBlock> ROBOT_AFTERIMAGE = OCRegistration.REGISTRATE
+            .block("robot_afterimage", RobotAfterimageBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(-1, 3600000).noLootTable().noOcclusion().noCollission().air())
+            .lang("Robot")
+            .blockstate(BlockModels::particleOnly)
             .register();
 
     /** Only made by the assembler: it drops itself with its components. */

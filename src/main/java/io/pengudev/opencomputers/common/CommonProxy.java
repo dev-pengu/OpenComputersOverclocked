@@ -2,18 +2,24 @@ package io.pengudev.opencomputers.common;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
+import io.pengudev.opencomputers.common.block.RackBlock;
+import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
 import io.pengudev.opencomputers.common.template.MicrocontrollerTemplate;
+import io.pengudev.opencomputers.common.template.RobotTemplate;
+import io.pengudev.opencomputers.common.template.TabletTemplate;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.server.SaveHandler;
+import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
+import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
@@ -22,6 +28,7 @@ import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.machine.MachineExecutor;
 import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
+import io.pengudev.opencomputers.server.tablet.Tablets;
 
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -52,12 +59,13 @@ public class CommonProxy {
 
         MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
-        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets.class);
-        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.server.tablet.Tablets.class);
+        MinecraftForge.EVENT_BUS.register(ChunkloaderTickets.class);
+        MinecraftForge.EVENT_BUS.register(Tablets.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(RobotUpgradeHandlers.class);
         MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
-        MinecraftForge.EVENT_BUS.addListener(io.pengudev.opencomputers.common.block.RackBlock::onRightClickBlock);
-        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.common.blockentity.RackBlockEntity.class);
+        MinecraftForge.EVENT_BUS.addListener(RackBlock::onRightClickBlock);
+        MinecraftForge.EVENT_BUS.register(RackBlockEntity.class);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(
@@ -78,9 +86,10 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
-        e.enqueueWork(io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets::register);
+        e.enqueueWork(ChunkloaderTickets::register);
         MicrocontrollerTemplate.register();
-        io.pengudev.opencomputers.common.template.TabletTemplate.register();
+        TabletTemplate.register();
+        RobotTemplate.register();
         AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(
                 ConfigModules.get(ComputerConfig.class).assemblerBlacklist)
                 .contains(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));

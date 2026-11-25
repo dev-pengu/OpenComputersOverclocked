@@ -1,11 +1,20 @@
 package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
+import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
+import io.pengudev.opencomputers.common.blockentity.ActivityLight;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
+import io.pengudev.opencomputers.common.item.TabletItem;
+import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
+import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
+import io.pengudev.opencomputers.common.robot.RobotScreens;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.MinecraftForge;
@@ -16,9 +25,8 @@ import net.minecraftforge.common.MinecraftForge;
  */
 public class ClientPacketHandler {
 
-    public static void onAnalyze(
-                                 io.pengudev.opencomputers.common.network.packet.AnalyzePacket packet) {
-        if (net.minecraft.client.gui.screens.Screen.hasControlDown()) {
+    public static void onAnalyze(AnalyzePacket packet) {
+        if (Screen.hasControlDown()) {
             Minecraft.getInstance().keyboardHandler.setClipboard(packet.address());
             if (Minecraft.getInstance().player != null) {
                 Minecraft.getInstance().player
@@ -29,17 +37,15 @@ public class ClientPacketHandler {
         }
     }
 
-    public static void onBlockActivity(
-                                       io.pengudev.opencomputers.common.network.packet.BlockActivityPacket packet) {
+    public static void onBlockActivity(BlockActivityPacket packet) {
         Level level = Minecraft.getInstance().level;
         if (level != null && level.getBlockEntity(packet
-                .pos()) instanceof io.pengudev.opencomputers.common.blockentity.ActivityLight light) {
+                .pos()) instanceof ActivityLight light) {
             light.onActivity();
         }
     }
 
-    public static void onClipboard(
-                                   io.pengudev.opencomputers.common.network.packet.ClipboardPacket packet) {
+    public static void onClipboard(ClipboardPacket packet) {
         Minecraft.getInstance().keyboardHandler.setClipboard(packet.text());
     }
 
@@ -57,22 +63,25 @@ public class ClientPacketHandler {
     }
 
     /** Posts the client side network activity event. */
-    public static void onNetworkActivity(
-                                         io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket packet) {
+    public static void onNetworkActivity(NetworkActivityPacket packet) {
         Level level = Minecraft.getInstance().level;
         if (level == null || !level.dimension().location().equals(packet.dimension())) {
             return;
         }
         BlockEntity blockEntity = packet.blockEntity() == null ? null : level.getBlockEntity(packet.blockEntity());
         MinecraftForge.EVENT_BUS.post(blockEntity != null ?
-                new io.pengudev.opencomputers.api.event.NetworkActivityEvent.Client(blockEntity, packet.data()) :
-                new io.pengudev.opencomputers.api.event.NetworkActivityEvent.Client(level, packet.x(), packet.y(),
+                new NetworkActivityEvent.Client(blockEntity, packet.data()) :
+                new NetworkActivityEvent.Client(level, packet.x(), packet.y(),
                         packet.z(), packet.data()));
     }
 
     /** Applies changes to a screen's text buffer. */
     public static void onTextBuffer(TextBufferPacket packet) {
-        if (packet.slot() >= 0 || packet.slot() == io.pengudev.opencomputers.common.item.TabletItem.SCREEN_SLOT) {
+        if (packet.slot() == RobotScreens.SCREEN_SLOT) {
+            io.pengudev.opencomputers.client.gui.RobotScreen.onTextBuffer(packet);
+            return;
+        }
+        if (packet.slot() >= 0 || packet.slot() == TabletItem.SCREEN_SLOT) {
             ClientTerminals.onTextBuffer(packet);
             return;
         }

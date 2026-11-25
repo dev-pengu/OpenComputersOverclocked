@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.block;
 import io.pengudev.opencomputers.common.blockentity.CapacitorBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -16,7 +17,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The capacitor, see {@link CapacitorBlockEntity}. Comparators read how full it is. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class CapacitorBlock extends BaseEntityBlock implements NetworkBlock {
 
     public CapacitorBlock(Properties properties) {

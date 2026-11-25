@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,6 +31,10 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class CaseBlock extends BaseEntityBlock implements NetworkBlock, ToolRotatable {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -129,8 +134,9 @@ public class CaseBlock extends BaseEntityBlock implements NetworkBlock, ToolRota
     @Override
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                             BlockEntityType<T> type) {
-        return level.isClientSide() ? null : createTickerHelper(type, OCBlockEntities.CASE.get(),
-                (l, pos, s, blockEntity) -> blockEntity.serverTick());
+        return level.isClientSide() ?
+                createTickerHelper(type, OCBlockEntities.CASE.get(), (l, pos, s, computer) -> computer.clientTick()) :
+                createTickerHelper(type, OCBlockEntities.CASE.get(), (l, pos, s, computer) -> computer.serverTick());
     }
 
     @Override

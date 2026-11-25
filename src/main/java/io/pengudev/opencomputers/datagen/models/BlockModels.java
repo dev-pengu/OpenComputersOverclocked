@@ -278,6 +278,29 @@ public final class BlockModels {
                 "generic_top" : "power_acceptor_side"));
     }
 
+    /** Blocks drawn by their renderer: just their particle. */
+    public static <T extends Block> void particleOnly(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = prov.models().getBuilder(ctx.getName())
+                .texture("particle", prov.modLoc("block/generic_top"));
+        prov.simpleBlock(ctx.get(), model);
+    }
+
+    /** Robot items are drawn by the robot's item renderer. */
+    public static void robotItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
+                                 com.tterrag.registrate.providers.RegistrateItemModelProvider prov) {
+        prov.getBuilder(ctx.getName()).parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .transforms()
+                .transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0, 0)
+                .scale(0.625f).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25f).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.FIXED).scale(0.5f).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0)
+                .translation(0, 2.5f, 0).scale(0.375f).end()
+                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0)
+                .scale(0.4f).end()
+                .end();
+    }
+
     /** The waypoint, facing any direction. */
     public static void waypoint(DataGenContext<Block, WaypointBlock> ctx, RegistrateBlockstateProvider prov) {
         ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
