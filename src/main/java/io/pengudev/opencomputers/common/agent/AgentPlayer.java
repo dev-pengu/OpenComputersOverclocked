@@ -1,4 +1,4 @@
-package io.pengudev.opencomputers.common.robot;
+package io.pengudev.opencomputers.common.agent;
 
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.event.RobotAttackEntityEvent;
@@ -56,11 +56,11 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
 
 /**
- * The player a robot acts as: it's at the robot's center, looks the way it acts,
- * and holds the robot's tool, or the selected item when placing. Items it ends up with, and those it drops while
- * acting, go into the robot's inventory. Its exhaustion costs the robot energy.
+ * The player an agent (a robot or drone) acts as: it's at the agent, looks the way it acts, and holds the agent's
+ * tool, or the selected item when placing. Items it ends up with, and those it drops while acting, go into the
+ * agent's inventory. Its exhaustion costs the agent energy.
  */
-public final class RobotPlayer extends FakePlayer {
+public final class AgentPlayer extends FakePlayer {
 
     public enum Activation {
         NONE,
@@ -69,23 +69,23 @@ public final class RobotPlayer extends FakePlayer {
         ITEM_USED
     }
 
-    private final Robot robot;
+    private final AgentHost agent;
     private Direction facing = Direction.SOUTH;
     private Direction side = Direction.SOUTH;
 
-    RobotPlayer(ServerLevel level, Robot robot) {
-        super(level, profile(robot));
-        this.robot = robot;
+    public AgentPlayer(ServerLevel level, AgentHost agent) {
+        super(level, profile(agent));
+        this.agent = agent;
     }
 
-    private static GameProfile profile(Robot robot) {
+    private static GameProfile profile(AgentHost agent) {
         RobotConfig config = ConfigModules.get(RobotConfig.class);
-        String name = config.nameFormat.replace("$player$", robot.ownerName())
+        String name = config.nameFormat.replace("$player$", agent.ownerName())
                 .replace("$random$", String.valueOf(ThreadLocalRandom.current().nextInt(0xFFFFFF) + 1));
         UUID uuid;
         try {
             uuid = UUID.fromString(config.uuidFormat.replace("$random$", UUID.randomUUID().toString())
-                    .replace("$player$", robot.ownerUUID().toString()));
+                    .replace("$player$", agent.ownerUUID().toString()));
         } catch (IllegalArgumentException e) {
             OpenComputers.log().warn("Failed determining robot UUID, check the uuidFormat config entry!", e);
             uuid = UUID.randomUUID();
@@ -93,8 +93,8 @@ public final class RobotPlayer extends FakePlayer {
         return new GameProfile(uuid, name.length() > 16 ? name.substring(0, 16) : name);
     }
 
-    public Robot robot() {
-        return robot;
+    public AgentHost agent() {
+        return agent;
     }
 
     public Direction facing() {
@@ -113,19 +113,18 @@ public final class RobotPlayer extends FakePlayer {
         float yaw = (float) Math.toDegrees(-Math.atan2(direction.x, direction.z));
         float pitch = (float) Math.toDegrees(-Math.atan2(direction.y,
                 Math.sqrt(direction.x * direction.x + direction.z * direction.z))) * 0.99f;
-        moveTo(robot.xPosition(), robot.yPosition(), robot.zPosition(), yaw, pitch);
+        moveTo(agent.xPosition(), agent.yPosition(), agent.zPosition(), yaw, pitch);
         setYHeadRot(yaw);
         xRotO = pitch;
         yRotO = yaw;
-        setLevel((ServerLevel) robot.level());
+        setLevel((ServerLevel) agent.level());
     }
 
     // ----------------------------------------------------------------------- //
-    // Acting with an item
 
     private <T> T withItem(boolean tool, int slot, Function<ItemStack, T> action, boolean repair) {
         Set<ItemEntity> itemsBefore = new HashSet<>(nearbyItems());
-        ItemStack stack = tool ? robot.equipment().get(0) : robot.main().get(slot);
+        ItemStack stack = tool ? agent.tool() : agent.inventoryItem(slot);
         ItemStack before = stack.copy();
         getInventory().clearContent();
         getInventory().selected = 0;
@@ -144,14 +143,14 @@ public final class RobotPlayer extends FakePlayer {
                 applyDamageRate(before, after);
             }
             if (tool) {
-                robot.setItem(0, after);
+                agent.setTool(after);
             } else {
-                robot.setItem(Robot.EQUIPMENT_SLOTS + slot, after);
+                agent.setInventoryItem(slot, after);
             }
             for (int i = 0; i < getInventory().getContainerSize(); i++) {
                 ItemStack other = getInventory().getItem(i);
                 if (!other.isEmpty()) {
-                    robot.spawnStack(robot.insert(other), null);
+                    agent.spawnStack(agent.insert(other), null);
                 }
             }
             getInventory().clearContent();
@@ -160,13 +159,13 @@ public final class RobotPlayer extends FakePlayer {
     }
 
     private List<ItemEntity> nearbyItems() {
-        return level().getEntitiesOfClass(ItemEntity.class, new AABB(robot.pos()).inflate(2));
+        return level().getEntitiesOfClass(ItemEntity.class, new AABB(agent.pos()).inflate(2));
     }
 
     private void collectDroppedItems(Set<ItemEntity> before) {
         for (ItemEntity item : nearbyItems()) {
             if (!before.contains(item) && item.isAlive()) {
-                ItemStack rest = robot.insert(item.getItem().copy());
+                ItemStack rest = agent.insert(item.getItem().copy());
                 if (rest.isEmpty()) {
                     item.discard();
                 } else {
@@ -180,7 +179,7 @@ public final class RobotPlayer extends FakePlayer {
         if (!after.isDamageableItem() || before.getItem() != after.getItem()) {
             return;
         }
-        var event = new RobotUsedToolEvent.ComputeDamageRate(robot, before, after,
+        var event = new RobotUsedToolEvent.ComputeDamageRate(agent, before, after,
                 ConfigModules.get(RobotConfig.class).itemDamageRate);
         MinecraftForge.EVENT_BUS.post(event);
         double rate = event.getDamageRate();
@@ -202,7 +201,6 @@ public final class RobotPlayer extends FakePlayer {
     }
 
     // ----------------------------------------------------------------------- //
-    // Actions
 
     public double clickBlock(BlockPos pos, Direction face) {
         return withItem(true, 0, stack -> {
@@ -232,7 +230,7 @@ public final class RobotPlayer extends FakePlayer {
             if (Double.isInfinite(breakTime) || Double.isNaN(breakTime)) {
                 return 0.0;
             }
-            RobotBreakBlockEvent.Pre event = new RobotBreakBlockEvent.Pre(robot, level, pos,
+            RobotBreakBlockEvent.Pre event = new RobotBreakBlockEvent.Pre(agent, level, pos,
                     breakTime * config.harvestRatio);
             if (MinecraftForge.EVENT_BUS.post(event)) {
                 return 0.0;
@@ -241,7 +239,7 @@ public final class RobotPlayer extends FakePlayer {
                 return 0.0;
             }
             double time = Math.max(0.05, event.getBreakTime());
-            robot.startBreaking(pos, (int) (time * 20));
+            agent.breaking().start(pos, (int) (time * 20), getId());
             return time;
         }, false);
     }
@@ -256,7 +254,7 @@ public final class RobotPlayer extends FakePlayer {
             int experience = canHarvest ? state.getExpDrop(level, level.random, pos, fortune, silkTouch) : 0;
             boolean broke = gameMode.destroyBlock(pos);
             if (broke) {
-                MinecraftForge.EVENT_BUS.post(new RobotBreakBlockEvent.Post(robot, experience));
+                MinecraftForge.EVENT_BUS.post(new RobotBreakBlockEvent.Post(agent, experience));
             }
             return broke;
         }, true);
@@ -267,7 +265,7 @@ public final class RobotPlayer extends FakePlayer {
             if (entity instanceof Player target && !canHarmPlayer(target)) {
                 return false;
             }
-            if (MinecraftForge.EVENT_BUS.post(new RobotAttackEntityEvent.Pre(robot, entity))) {
+            if (MinecraftForge.EVENT_BUS.post(new RobotAttackEntityEvent.Pre(agent, entity))) {
                 return false;
             }
             attack(entity);
@@ -276,7 +274,7 @@ public final class RobotPlayer extends FakePlayer {
                     attack(entity);
                 }
             }
-            MinecraftForge.EVENT_BUS.post(new RobotAttackEntityEvent.Post(robot, entity));
+            MinecraftForge.EVENT_BUS.post(new RobotAttackEntityEvent.Post(agent, entity));
             return true;
         }, true);
     }
@@ -354,8 +352,8 @@ public final class RobotPlayer extends FakePlayer {
             stopUsingItem();
         }
         setPos(position);
-        if (robot.machine() != null && heldTicks > 0) {
-            robot.machine().pause(heldTicks / 20.0);
+        if (agent.machine() != null && heldTicks > 0) {
+            agent.machine().pause(heldTicks / 20.0);
         }
         getInventory().items.set(0, after);
         return result.getResult().consumesAction() || !ItemStack.matches(before, after);
@@ -369,12 +367,12 @@ public final class RobotPlayer extends FakePlayer {
                 return false;
             }
             BlockPos target = hit.getBlockPos().relative(hit.getDirection());
-            if (MinecraftForge.EVENT_BUS.post(new RobotPlaceBlockEvent.Pre(robot, stack, level, target))) {
+            if (MinecraftForge.EVENT_BUS.post(new RobotPlaceBlockEvent.Pre(agent, stack, level, target))) {
                 return false;
             }
             boolean placed = stack.useOn(new UseOnContext(this, InteractionHand.MAIN_HAND, hit)).consumesAction();
             if (placed) {
-                MinecraftForge.EVENT_BUS.post(new RobotPlaceBlockEvent.Post(robot, stack, level, target));
+                MinecraftForge.EVENT_BUS.post(new RobotPlaceBlockEvent.Post(agent, stack, level, target));
             }
             return placed;
         }, false);
@@ -386,7 +384,6 @@ public final class RobotPlayer extends FakePlayer {
     }
 
     // ----------------------------------------------------------------------- //
-    // Not a real player
 
     @Override
     public float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
@@ -400,9 +397,9 @@ public final class RobotPlayer extends FakePlayer {
 
     @Override
     public void causeFoodExhaustion(float amount) {
-        MinecraftForge.EVENT_BUS.post(new RobotExhaustionEvent(robot, amount));
+        MinecraftForge.EVENT_BUS.post(new RobotExhaustionEvent(agent, amount));
         double cost = ConfigModules.get(PowerConfig.class).robotExhaustionCost;
-        if (cost > 0 && robot.machine() != null && robot.machine().node() instanceof Connector connector) {
+        if (cost > 0 && agent.machine() != null && agent.machine().node() instanceof Connector connector) {
             connector.changeBuffer(-cost * amount);
         }
     }
@@ -420,7 +417,7 @@ public final class RobotPlayer extends FakePlayer {
 
     @Override
     public ItemEntity drop(ItemStack stack, boolean inPlace, boolean trace) {
-        robot.spawnStack(stack, inPlace ? null : facing);
+        agent.spawnStack(stack, inPlace ? null : facing);
         return null;
     }
 }

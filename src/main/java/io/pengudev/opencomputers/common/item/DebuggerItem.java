@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.api.network.Environment;
 import io.pengudev.opencomputers.api.network.SidedEnvironment;
 import io.pengudev.opencomputers.server.network.NetworkDebugger;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
@@ -13,10 +14,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.util.FakePlayer;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The network debugger: used on a block, it joins its network and logs what happens in it (see
  * {@link NetworkDebugger}); used on anything else, it leaves.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class DebuggerItem extends Item {
 
     public DebuggerItem(Properties properties) {

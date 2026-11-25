@@ -61,7 +61,6 @@ public class OCBlocks {
             .lang("Cable")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::cable)
-            // Broken cables keep their color.
             .loot((loot, block) -> loot.add(block, LootTable.lootTable().withPool(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
                     .add(LootItem.lootTableItem(block)
@@ -184,7 +183,6 @@ public class OCBlocks {
             .simpleItem()
             .register();
 
-    /** Not from the original: unlimited RF, for testing power acceptors without other mods. */
     public static final BlockEntry<CreativeRfGeneratorBlock> CREATIVE_RF_GENERATOR = OCRegistration.REGISTRATE
             .block("creative_rf_generator", CreativeRfGeneratorBlock::new)
             .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -227,7 +225,6 @@ public class OCBlocks {
             .simpleItem()
             .register();
 
-    /** Only made by the assembler: it drops itself with its parts. Drawn by its renderer. */
     public static final BlockEntry<RobotBlock> ROBOT = OCRegistration.REGISTRATE
             .block("robot", RobotBlock::new)
             .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -236,11 +233,10 @@ public class OCBlocks {
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::particleOnly)
             .item(RobotItem::new)
-            .model((ctx, prov) -> BlockModels.robotItem(ctx, prov))
+            .model((ctx, prov) -> BlockModels.rendererItem(ctx, prov))
             .build()
             .register();
 
-    /** What a moving robot leaves behind for a moment. */
     public static final BlockEntry<RobotAfterimageBlock> ROBOT_AFTERIMAGE = OCRegistration.REGISTRATE
             .block("robot_afterimage", RobotAfterimageBlock::new)
             .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -249,7 +245,6 @@ public class OCBlocks {
             .blockstate(BlockModels::particleOnly)
             .register();
 
-    /** Only made by the assembler: it drops itself with its components. */
     public static final BlockEntry<MicrocontrollerBlock> MICROCONTROLLER = OCRegistration.REGISTRATE
             .block("microcontroller", MicrocontrollerBlock::new)
             .initialProperties(() -> Blocks.IRON_BLOCK)

@@ -11,6 +11,9 @@ import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
+import io.pengudev.opencomputers.common.agent.AgentHost;
+import io.pengudev.opencomputers.common.agent.AgentPlayer;
+import io.pengudev.opencomputers.common.agent.BlockBreaking;
 import io.pengudev.opencomputers.common.blockentity.RobotBlockEntity;
 import io.pengudev.opencomputers.common.inventory.ItemComponents;
 import io.pengudev.opencomputers.common.item.data.RobotData;
@@ -69,7 +72,7 @@ import java.util.function.Consumer;
  * Its inventory: slot 0 is the tool, 1-3 what's in its containers, then its main inventory, as
  * large as its inventory upgrades allow (up to 64 slots). Its components are fixed when it's assembled.
  */
-public final class Robot implements io.pengudev.opencomputers.api.internal.Robot, RedstoneAware {
+public final class Robot implements io.pengudev.opencomputers.api.internal.Robot, AgentHost, RedstoneAware {
 
     public static final int EQUIPMENT_SLOTS = 4;
     public static final int MAX_INVENTORY = 64;
@@ -93,11 +96,11 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     private RobotBlockEntity proxy;
     private RobotData data = new RobotData();
 
-    // Server side.
     private @Nullable Machine machine;
     private @Nullable RobotComponent bot;
     private @Nullable ItemComponents components;
-    private @Nullable RobotPlayer player;
+    private @Nullable AgentPlayer player;
+    private final BlockBreaking breaking = new BlockBreaking(this);
     private @Nullable CompoundTag pendingMachineNbt;
     private @Nullable CompoundTag pendingBotNbt;
 
@@ -129,12 +132,12 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     // ----------------------------------------------------------------------- //
-    // Where it is
 
     public RobotBlockEntity proxy() {
         return proxy;
     }
 
+    @Override
     public BlockPos pos() {
         return proxy.getBlockPos();
     }
@@ -193,7 +196,6 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     // ----------------------------------------------------------------------- //
-    // Server side setup
 
     private @Nullable Machine ensureMachine() {
         if (machine == null && isServer()) {
@@ -238,7 +240,6 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     // ----------------------------------------------------------------------- //
-    // Ticking
 
     public void serverTick() {
         animation.tick();
@@ -258,7 +259,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         }
         machine.update();
         components().update();
-        tickBreaking();
+        breaking.tick();
         boolean nowRunning = machine.isRunning();
         boolean nowErrored = machine.lastError() != null;
         if (nowRunning != running || nowErrored != errored) {
@@ -267,53 +268,6 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             sync();
         }
         RobotScreens.update(this);
-    }
-
-    // ----------------------------------------------------------------------- //
-    // Breaking blocks over time, like players do, see RobotPlayer.clickBlock
-
-    private @Nullable BlockPos breaking;
-    private int breakTicks;
-    private int breakTicksTotal;
-    private int lastBreakStage = -1;
-
-    public void startBreaking(BlockPos pos, int ticks) {
-        stopBreaking();
-        breaking = pos;
-        breakTicks = 0;
-        breakTicksTotal = Math.max(1, ticks);
-    }
-
-    private void stopBreaking() {
-        if (breaking != null && player != null) {
-            level().destroyBlockProgress(player.getId(), breaking, -1);
-        }
-        breaking = null;
-        lastBreakStage = -1;
-    }
-
-    private void tickBreaking() {
-        if (breaking == null) {
-            return;
-        }
-        Level level = level();
-        if (!level.isLoaded(breaking) || level.getBlockState(breaking).isAir() || machine == null ||
-                !machine.isRunning()) {
-            stopBreaking();
-            return;
-        }
-        int stage = 10 * breakTicks / breakTicksTotal;
-        if (stage >= 10) {
-            BlockPos pos = breaking;
-            stopBreaking();
-            ((RobotPlayer) player()).breakBlock(pos);
-            return;
-        }
-        breakTicks++;
-        if (stage != lastBreakStage) {
-            lastBreakStage = stage;
-            level.destroyBlockProgress(player().getId(), breaking, stage);
-        }
     }
 
     public void clientTick() {
@@ -344,7 +298,6 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     // ----------------------------------------------------------------------- //
-    // Moving and turning
 
     public boolean move(Direction direction) {
         Level level = level();
@@ -390,6 +343,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         sync();
     }
 
+    @Override
     public void animateSwing(double seconds) {
         if (!equipment.get(0).isEmpty()) {
             animation.swing((int) (seconds * 20));
@@ -434,8 +388,34 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         return main;
     }
 
+    @Override
     public int inventorySize() {
         return inventorySize;
+    }
+
+    @Override
+    public ItemStack tool() {
+        return equipment.get(0);
+    }
+
+    @Override
+    public void setTool(ItemStack stack) {
+        setItem(0, stack);
+    }
+
+    @Override
+    public ItemStack inventoryItem(int slot) {
+        return slot >= 0 && slot < inventorySize ? main.get(slot) : ItemStack.EMPTY;
+    }
+
+    @Override
+    public void setInventoryItem(int slot, ItemStack stack) {
+        setItem(EQUIPMENT_SLOTS + slot, stack.isEmpty() ? ItemStack.EMPTY : stack);
+    }
+
+    @Override
+    public BlockBreaking breaking() {
+        return breaking;
     }
 
     public @Nullable Slot containerSlotType(int slot) {
@@ -543,6 +523,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         markDirty();
     }
 
+    @Override
     public ItemStack insert(ItemStack stack) {
         if (stack.isEmpty() || inventorySize == 0) {
             return stack;
@@ -567,6 +548,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         return stack;
     }
 
+    @Override
     public void spawnStack(ItemStack stack, @Nullable Direction direction) {
         Level level = level();
         if (stack.isEmpty() || level == null) {
@@ -655,7 +637,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     @Override
     public FakePlayer player() {
         if (player == null) {
-            player = new RobotPlayer((ServerLevel) level(), this);
+            player = new AgentPlayer((ServerLevel) level(), this);
         }
         player.updatePosition(facing, facing);
         return player;
@@ -683,9 +665,9 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     public void setOwner(Player placer) {
-        if (placer instanceof RobotPlayer robot) {
-            ownerName = robot.robot().ownerName();
-            ownerUUID = robot.robot().ownerUUID();
+        if (placer instanceof AgentPlayer agent) {
+            ownerName = agent.agent().ownerName();
+            ownerUUID = agent.agent().ownerUUID();
         } else {
             ownerName = placer.getName().getString();
             ownerUUID = placer.getUUID();

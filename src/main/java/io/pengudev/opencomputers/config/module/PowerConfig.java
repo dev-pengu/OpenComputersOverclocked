@@ -232,6 +232,26 @@ public class PowerConfig {
     public double microcontrollerAssemblyComplexity = 10000;
 
     @Configurable
+    @Configurable.Comment("The amount of energy a drone can store in its internal buffer.")
+    @Configurable.DecimalRange(min = 0, max = 1000000)
+    public double droneBuffer = 5000;
+
+    @Configurable
+    @Configurable.Comment("Amount of energy a drone consumes per tick while running.")
+    @Configurable.DecimalRange(min = 0, max = 1000)
+    public double droneCost = 0.4;
+
+    @Configurable
+    @Configurable.Comment("The base energy cost for assembling a drone.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double droneAssemblyBase = 25000;
+
+    @Configurable
+    @Configurable.Comment("The additional amount of energy required to assemble a drone for each point of complexity.")
+    @Configurable.DecimalRange(min = 0, max = 10000000)
+    public double droneAssemblyComplexity = 15000;
+
+    @Configurable
     @Configurable.Comment("The amount a tablet can store in its internal buffer.")
     @Configurable.DecimalRange(min = 0, max = 1000000)
     public double tabletBuffer = 10000;

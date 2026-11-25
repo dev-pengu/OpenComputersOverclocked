@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item;
 import io.pengudev.opencomputers.common.inventory.DatabaseInventory;
 import io.pengudev.opencomputers.common.menu.DatabaseMenu;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -18,9 +19,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The database upgrade: using it opens its entries, where items can be copied in; sneak-using it clears them.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class DatabaseUpgradeItem extends CardItem {
 
     private static final int[] ENTRIES = { 9, 25, 81 };

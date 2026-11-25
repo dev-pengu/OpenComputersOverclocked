@@ -16,6 +16,7 @@ import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.HoverEvent;
@@ -37,10 +38,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The analyzer: shows the address, component name, energy and, for computers, errors, components and users of what
  * it's used on. On a screen's front, sneaking copies the line under it, and using it pastes that line.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class AnalyzerItem extends Item {
 
     public static final String TAG_CLIPBOARD = "oc:clipboard";

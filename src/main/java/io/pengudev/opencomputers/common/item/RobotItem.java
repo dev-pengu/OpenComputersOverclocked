@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item;
 import io.pengudev.opencomputers.common.item.data.RobotData;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +16,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** An assembled robot: its rarity by its tier, and its parts and energy in its tooltip. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class RobotItem extends BlockItem {
 
     public RobotItem(Block block, Properties properties) {

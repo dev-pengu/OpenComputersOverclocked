@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.SidedEnvironment;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
+import io.pengudev.opencomputers.common.entity.DroneEntity;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.menu.ChargerMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
@@ -127,6 +128,13 @@ public class ChargerBlockEntity extends ComponentInventoryBlockEntity implements
                 if (level.getBlockEntity(worldPosition.relative(side)) instanceof RobotBlockEntity proxy &&
                         proxy.robot().bot() != null && proxy.robot().bot().node() instanceof Connector robot) {
                     source.changeBuffer(robot.changeBuffer(robotCharge + source.changeBuffer(-robotCharge)));
+                    chargedRobot = true;
+                }
+            }
+            for (DroneEntity drone : level.getEntitiesOfClass(DroneEntity.class,
+                    new AABB(worldPosition).inflate(1))) {
+                if (drone.control() != null && drone.control().node() instanceof Connector target) {
+                    source.changeBuffer(target.changeBuffer(robotCharge + source.changeBuffer(-robotCharge)));
                     chargedRobot = true;
                 }
             }

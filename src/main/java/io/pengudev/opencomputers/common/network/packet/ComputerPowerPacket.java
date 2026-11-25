@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.network.packet;
 
 import io.pengudev.opencomputers.api.machine.Machine;
 import io.pengudev.opencomputers.common.menu.CaseMenu;
+import io.pengudev.opencomputers.common.menu.DroneMenu;
 import io.pengudev.opencomputers.common.menu.RobotMenu;
 import io.pengudev.opencomputers.common.network.NetworkService;
 
@@ -25,6 +26,16 @@ public record ComputerPowerPacket(boolean on) implements NetworkService.NetPacke
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
         if (player == null || !player.containerMenu.stillValid(player)) {
+            return;
+        }
+        if (player.containerMenu instanceof DroneMenu droneMenu) {
+            if (droneMenu.drone() != null) {
+                if (on) {
+                    droneMenu.drone().start();
+                } else {
+                    droneMenu.drone().stop();
+                }
+            }
             return;
         }
         Machine machine = player.containerMenu instanceof CaseMenu menu ? menu.computer().machine() :

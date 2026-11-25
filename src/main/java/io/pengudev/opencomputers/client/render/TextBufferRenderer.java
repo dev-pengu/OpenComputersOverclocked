@@ -96,6 +96,34 @@ public final class TextBufferRenderer {
         }
     }
 
+    /** Draws a line of text in one color, starting at the origin, like a single buffer row without backgrounds. */
+    public static void renderText(PoseStack pose, MultiBufferSource buffers, String text, int color, int light) {
+        Matrix4f matrix = pose.last().pose();
+        int r = (color >> 16) & 0xFF;
+        int g = (color >> 8) & 0xFF;
+        int b = color & 0xFF;
+        float x0 = 0;
+        for (int i = 0; i < text.length();) {
+            int codePoint = text.codePointAt(i);
+            i += Character.charCount(codePoint);
+            int width = Math.max(0, FontUtils.wcwidth(codePoint)) * CHAR_WIDTH;
+            if (codePoint != ' ' && width > 0 && GlyphAtlas.hasGlyph(codePoint)) {
+                VertexConsumer consumer = buffers.getBuffer(RenderType.text(GlyphAtlas.page(codePoint)));
+                float[] uv = GlyphAtlas.uv(codePoint, width);
+                float x1 = x0 + width;
+                consumer.vertex(matrix, x0, 0, GLYPH_OFFSET).color(r, g, b, 255).uv(uv[0], uv[1]).uv2(light)
+                        .endVertex();
+                consumer.vertex(matrix, x0, CHAR_HEIGHT, GLYPH_OFFSET).color(r, g, b, 255).uv(uv[0], uv[3])
+                        .uv2(light).endVertex();
+                consumer.vertex(matrix, x1, CHAR_HEIGHT, GLYPH_OFFSET).color(r, g, b, 255).uv(uv[2], uv[3])
+                        .uv2(light).endVertex();
+                consumer.vertex(matrix, x1, 0, GLYPH_OFFSET).color(r, g, b, 255).uv(uv[2], uv[1]).uv2(light)
+                        .endVertex();
+            }
+            x0 += width;
+        }
+    }
+
     private static void quad(VertexConsumer consumer, Matrix4f matrix, float x0, float y0, float x1, float y1,
                              float z, int color, int light) {
         int r = (color >> 16) & 0xFF;

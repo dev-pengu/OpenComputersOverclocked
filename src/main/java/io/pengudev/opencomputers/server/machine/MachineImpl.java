@@ -191,8 +191,13 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
     }
 
     /** Where {@link #saveHandler()} stores this machine's state; null if the host isn't in a server level. */
+    /**
+     * Where external state goes, or null to keep it in the machine's NBT. Entities (drones) keep it in their NBT:
+     * they're saved in entity storage, not with their chunk, so the files in their chunk's folder would be deleted
+     * as orphaned whenever the chunk itself saves.
+     */
     protected @Nullable SaveHandler.Location stateLocation() {
-        return SaveHandler.Location.of(host);
+        return host instanceof net.minecraft.world.entity.Entity ? null : SaveHandler.Location.of(host);
     }
 
     // Names of the external state files written by the last save, and by the save in progress.

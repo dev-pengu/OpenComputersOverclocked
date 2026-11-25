@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.server.component.TerminalServer;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,10 +20,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The remote terminal: bound to a terminal server by clicking its front in a rack, using it shows the server's
  * screen, with its keyboard, while in range.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class TerminalItem extends Item {
 
     public static final String TAG_KEY = "oc:key";

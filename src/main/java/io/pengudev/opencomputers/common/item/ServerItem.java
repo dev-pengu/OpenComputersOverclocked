@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.inventory.ServerItemInventory;
 import io.pengudev.opencomputers.common.menu.ServerMenu;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -21,7 +22,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** Servers: computers for racks. Using one in hand opens its components. Tier 3 is creative. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class ServerItem extends CardItem {
 
     public static final String COMPONENTS = "tooltip.open_computers_rebooted.server.components";

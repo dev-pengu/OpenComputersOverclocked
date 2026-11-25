@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item;
 import io.pengudev.opencomputers.server.component.LinkedCard;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -14,6 +15,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class LinkedCardItem extends CardItem {
 
     public LinkedCardItem(Properties properties) {

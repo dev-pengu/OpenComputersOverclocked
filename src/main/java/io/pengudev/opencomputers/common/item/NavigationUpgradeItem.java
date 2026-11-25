@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item;
 import io.pengudev.opencomputers.Constants;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -15,10 +16,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * A navigation upgrade. It works relative to a map, which it's crafted with ({@code oc:data.oc:map}), like in the
  * original.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class NavigationUpgradeItem extends Item {
 
     public static final String TAG_MAP = "oc:map";

@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
+import io.pengudev.opencomputers.common.template.DroneTemplate;
 import io.pengudev.opencomputers.common.template.MicrocontrollerTemplate;
 import io.pengudev.opencomputers.common.template.RobotTemplate;
 import io.pengudev.opencomputers.common.template.TabletTemplate;
@@ -53,6 +54,7 @@ public class CommonProxy {
         OCRecipes.init();
         OCBlocks.init();
         OCBlockEntities.init();
+        OCEntities.init();
         OCMenus.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
@@ -88,6 +90,13 @@ public class CommonProxy {
         ModVanilla.register(DriverRegistry.INSTANCE);
         e.enqueueWork(ChunkloaderTickets::register);
         MicrocontrollerTemplate.register();
+        DroneTemplate.register();
+        DriverRegistry.INSTANCE.blacklistHost(io.pengudev.opencomputers.api.internal.Drone.class,
+                OCBlocks.KEYBOARD.get(), OCBlocks.SCREEN_0.get(), OCBlocks.TRANSPOSER.get(), OCItems.ANALYZER.get(),
+                OCItems.APU0.get(), OCItems.APU1.get(), OCItems.GRAPHICS_CARD_0.get(), OCItems.GRAPHICS_CARD_1.get(),
+                OCItems.GRAPHICS_CARD_2.get(), OCItems.NETWORK_CARD.get(), OCItems.REDSTONE_CARD_0.get(),
+                OCItems.ANGEL_UPGRADE.get(), OCItems.CRAFTING_UPGRADE.get(), OCItems.HOVER_UPGRADE_0.get(),
+                OCItems.HOVER_UPGRADE_1.get());
         TabletTemplate.register();
         RobotTemplate.register();
         AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(

@@ -144,6 +144,43 @@ class SaveHandlerTest {
     }
 
     @Test
+    void filesTheSavedChunkRefersToSurvive() {
+        SaveHandler handler = handler();
+        SaveHandler.Location here = location("minecraft:overworld", 0, 0);
+        CompoundTag owner = new CompoundTag();
+        handler.scheduleSave(here, owner, "server_kernel", data("state"));
+        handler.chunkSaved(here, SaveHandler.referencedNames(owner));
+
+        // Like a rack whose servers don't exist yet: it saves their old NBT without rewriting their files.
+        handler.chunkSaved(here, SaveHandler.referencedNames(owner));
+        handler.awaitPendingSaves();
+
+        assertEquals("state", handler.load(owner, "server_kernel").getString("value"));
+    }
+
+    @Test
+    void referencedNamesAreFoundAtAnyDepth() {
+        SaveHandler handler = handler();
+        SaveHandler.Location here = location("minecraft:overworld", 0, 0);
+        CompoundTag machine = new CompoundTag();
+        handler.scheduleSave(here, machine, "a_kernel", data("1"));
+        handler.scheduleSave(here, machine, "a_tmp", data("2"));
+        handler.scheduleSave(here, machine, "a_tmp", data("3"));
+        CompoundTag item = new CompoundTag();
+        item.put("tag", new CompoundTag());
+        item.getCompound("tag").put("machine", machine);
+        net.minecraft.nbt.ListTag items = new net.minecraft.nbt.ListTag();
+        items.add(item);
+        CompoundTag blockEntity = new CompoundTag();
+        blockEntity.put("Items", items);
+        net.minecraft.nbt.ListTag blockEntities = new net.minecraft.nbt.ListTag();
+        blockEntities.add(blockEntity);
+        handler.awaitPendingSaves();
+
+        assertEquals(java.util.Set.of("a_kernel", "a_tmp"), SaveHandler.referencedNames(blockEntities));
+    }
+
+    @Test
     void retainedFilesSurviveChunkSave() {
         SaveHandler handler = handler();
         SaveHandler.Location here = location("minecraft:overworld", 0, 0);

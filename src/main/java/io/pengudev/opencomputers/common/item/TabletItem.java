@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.server.tablet.TabletWrapper;
 import io.pengudev.opencomputers.server.tablet.Tablets;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -26,16 +27,20 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.UUID;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * A tablet: a computer in an item, made by the assembler. It runs while it's in a player's inventory (see
  * {@link Tablets}); using it starts it and shows its screen, sneak-using it stops it. Chargers charge it.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class TabletItem extends Item implements Chargeable, CreativeTabVariants {
 
     public static final int SCREEN_SLOT = -2;
     public static final String RUNNING_PROPERTY = "running";
 
-    private static final String TAG_ID = "oc:tablet";
+    public static final String TAG_ID = "oc:tablet";
 
     public TabletItem(Properties properties) {
         super(properties.stacksTo(1));

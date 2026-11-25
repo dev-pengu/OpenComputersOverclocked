@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.api.driver.item.Slot;
 import io.pengudev.opencomputers.api.internal.Tablet;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
+import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.server.component.UpgradeTractorBeam;
 
@@ -14,8 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The driver for tractor beam upgrades, a tier 3 upgrade. They need somewhere to put items: for now the player
- * holding a tablet; robots and drones come later.
+ * The driver for tractor beam upgrades, a tier 3 upgrade. They need somewhere to put items: the player holding a
+ * tablet, or a robot's or drone's inventory.
  */
 public class DriverTractorBeamUpgrade extends ItemDriver implements HostAware {
 
@@ -32,15 +33,19 @@ public class DriverTractorBeamUpgrade extends ItemDriver implements HostAware {
 
     @Override
     public boolean worksWith(ItemStack stack, Class<? extends EnvironmentHost> host) {
-        return worksWith(stack) && Tablet.class.isAssignableFrom(host);
+        return worksWith(stack) && (Tablet.class.isAssignableFrom(host) ||
+                io.pengudev.opencomputers.api.internal.Agent.class.isAssignableFrom(host));
     }
 
     @Override
     public @Nullable ManagedEnvironment createEnvironment(ItemStack stack, EnvironmentHost host) {
-        if (isClient(host) || !(host instanceof Tablet tablet)) {
+        if (isClient(host)) {
             return null;
         }
-        return new UpgradeTractorBeam(host, tablet::player);
+        if (host instanceof Tablet tablet) {
+            return new UpgradeTractorBeam(host, tablet::player);
+        }
+        return host instanceof AgentHost agent ? new UpgradeTractorBeam(agent) : null;
     }
 
     @Override

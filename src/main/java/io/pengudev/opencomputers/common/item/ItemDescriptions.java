@@ -72,7 +72,7 @@ public final class ItemDescriptions {
 
         // Cases, servers and devices.
         add("This casing is used to build Drones in the assembler. It has room for a small amount of components " +
-                "and provides endstone-powered levitation.", "drone_case_0", "drone_case_1", "drone_case_2");
+                "and provides endstone-powered levitation.", "drone_case_0", "drone_case_1", "drone_case_3");
         add("Base component for building microcontrollers. Place it into an assembler to add further components " +
                 "and assemble a microcontroller.",
                 "microcontroller_case_0", "microcontroller_case_1", "microcontroller_case_3");

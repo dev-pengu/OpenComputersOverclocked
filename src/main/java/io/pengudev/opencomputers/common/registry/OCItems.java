@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.common.item.ContainerItem;
 import io.pengudev.opencomputers.common.item.DatabaseUpgradeItem;
 import io.pengudev.opencomputers.common.item.DebugCardItem;
 import io.pengudev.opencomputers.common.item.DebuggerItem;
+import io.pengudev.opencomputers.common.item.DroneItem;
 import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
@@ -25,6 +26,7 @@ import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.item.WrenchItem;
 import io.pengudev.opencomputers.common.tool.Wrenches;
+import io.pengudev.opencomputers.datagen.models.BlockModels;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
@@ -239,6 +241,12 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Cases, servers and devices
 
+    /** Only made by the assembler. Drawn by the drone's model. */
+    public static final ItemEntry<DroneItem> DRONE = OCRegistration.REGISTRATE
+            .item("drone", DroneItem::new)
+            .lang("Drone")
+            .model(BlockModels::rendererItem)
+            .register();
     public static final ItemEntry<Item> DRONE_CASE_0 = item("drone_case_0", "Drone Case (Tier 1)", Rarity.COMMON);
     public static final ItemEntry<Item> DRONE_CASE_1 = item("drone_case_1", "Drone Case (Tier 2)", Rarity.UNCOMMON);
     public static final ItemEntry<Item> DRONE_CASE_3 = item("drone_case_3", "Drone Case (Creative)", Rarity.EPIC);

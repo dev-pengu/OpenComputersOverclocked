@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.api.machine.Context;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.prefab.AbstractValue;
 import io.pengudev.opencomputers.common.blockentity.RobotBlockEntity;
+import io.pengudev.opencomputers.common.entity.DroneEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -29,8 +30,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
 
 /**
- * One trade of a merchant, as seen by user code. It finds its robot and merchant again after loading, by the
- * robot's position and the merchant's UUID.
+ * One trade of a merchant, as seen by user code. It finds its robot or drone and merchant again after loading, by
+ * the robot's position or the drone's UUID, and the merchant's UUID.
  */
 public final class Trade extends AbstractValue {
 
@@ -41,6 +42,7 @@ public final class Trade extends AbstractValue {
 
     private @Nullable ResourceKey<Level> dimension;
     private @Nullable BlockPos hostPos;
+    private @Nullable UUID hostUuid;
     private @Nullable UUID merchantUuid;
 
     public Trade() {}
@@ -60,6 +62,9 @@ public final class Trade extends AbstractValue {
         ServerLevel level = server == null ? null : server.getLevel(dimension);
         if (level == null) {
             return;
+        }
+        if (host == null && hostUuid != null && level.getEntity(hostUuid) instanceof DroneEntity drone) {
+            host = drone;
         }
         if (host == null && hostPos != null && level.isLoaded(hostPos) &&
                 level.getBlockEntity(hostPos) instanceof RobotBlockEntity proxy) {
@@ -188,6 +193,9 @@ public final class Trade extends AbstractValue {
         if (nbt.contains("hostPos")) {
             hostPos = NbtUtils.readBlockPos(nbt.getCompound("hostPos"));
         }
+        if (nbt.hasUUID("host")) {
+            hostUuid = nbt.getUUID("host");
+        }
         if (nbt.hasUUID("merchant")) {
             merchantUuid = nbt.getUUID("merchant");
         }
@@ -199,13 +207,20 @@ public final class Trade extends AbstractValue {
     public void save(CompoundTag nbt) {
         super.save(nbt);
         resolve();
-        if (host != null && host.level() != null) {
+        if (host instanceof Entity entity) {
+            nbt.putString("dimension", entity.level().dimension().location().toString());
+            nbt.putUUID("host", entity.getUUID());
+        } else if (host != null && host.level() != null) {
             nbt.putString("dimension", host.level().dimension().location().toString());
             nbt.put("hostPos", NbtUtils.writeBlockPos(BlockPos.containing(host.xPosition(), host.yPosition(),
                     host.zPosition())));
-        } else if (dimension != null && hostPos != null) {
+        } else if (dimension != null && (hostPos != null || hostUuid != null)) {
             nbt.putString("dimension", dimension.location().toString());
-            nbt.put("hostPos", NbtUtils.writeBlockPos(hostPos));
+            if (hostUuid != null) {
+                nbt.putUUID("host", hostUuid);
+            } else {
+                nbt.put("hostPos", NbtUtils.writeBlockPos(hostPos));
+            }
         }
         if (merchant != null) {
             nbt.putUUID("merchant", merchant.getUUID());

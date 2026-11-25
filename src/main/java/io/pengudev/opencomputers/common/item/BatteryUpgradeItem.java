@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -18,10 +19,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * A battery upgrade. Its charge is its component's saved buffer ({@code oc:data.node.buffer}), shown as its bar.
  * Chargers charge it.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class BatteryUpgradeItem extends Item implements Chargeable {
 
     public static final String STORED = "tooltip." + Constants.MOD_ID + ".battery_upgrade.stored";

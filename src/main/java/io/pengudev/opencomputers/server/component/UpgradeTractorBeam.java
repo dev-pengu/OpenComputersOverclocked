@@ -8,21 +8,24 @@ import io.pengudev.opencomputers.api.machine.Context;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
+import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
  * The {@code tractor_beam} component of tractor beam upgrades: picks up a random item within 3 blocks of the device.
- * In tablets, into the inventory of the player holding it.
+ * In tablets, into the inventory of the player holding it; in robots and drones, into their inventory.
  */
 public class UpgradeTractorBeam extends ManagedEnvironment implements DeviceInfo {
 
@@ -30,11 +33,26 @@ public class UpgradeTractorBeam extends ManagedEnvironment implements DeviceInfo
     private static final double SUCK_DELAY = 0.44;
 
     private final EnvironmentHost host;
-    private final Supplier<Player> player;
+    private final Consumer<ItemEntity> collector;
 
     public UpgradeTractorBeam(EnvironmentHost host, Supplier<Player> player) {
+        this(host, item -> item.playerTouch(player.get()));
+    }
+
+    public UpgradeTractorBeam(AgentHost agent) {
+        this(agent, item -> {
+            ItemStack rest = agent.insert(item.getItem().copy());
+            if (rest.isEmpty()) {
+                item.discard();
+            } else {
+                item.setItem(rest);
+            }
+        });
+    }
+
+    public UpgradeTractorBeam(EnvironmentHost host, Consumer<ItemEntity> collector) {
         this.host = host;
-        this.player = player;
+        this.collector = collector;
         setNode(NetworkAPIImpl.INSTANCE.newNode(this, Visibility.Network).withComponent("tractor_beam").create());
     }
 
@@ -62,7 +80,7 @@ public class UpgradeTractorBeam extends ManagedEnvironment implements DeviceInfo
         ItemEntity item = items.get(level.random.nextInt(items.size()));
         int size = item.getItem().getCount();
         BlockPos itemPos = item.blockPosition();
-        item.playerTouch(player.get());
+        collector.accept(item);
         if (item.getItem().getCount() < size || !item.isAlive()) {
             context.pause(SUCK_DELAY);
             level.levelEvent(2003, itemPos, 0);

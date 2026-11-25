@@ -22,6 +22,7 @@ import io.pengudev.opencomputers.common.block.TransposerBlock;
 import io.pengudev.opencomputers.common.block.WaypointBlock;
 
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
@@ -30,6 +31,7 @@ import net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder;
 
 import com.tterrag.registrate.providers.DataGenContext;
 import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.RegistrateItemModelProvider;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -285,18 +287,18 @@ public final class BlockModels {
         prov.simpleBlock(ctx.get(), model);
     }
 
-    /** Robot items are drawn by the robot's item renderer. */
-    public static void robotItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
-                                 com.tterrag.registrate.providers.RegistrateItemModelProvider prov) {
+    /** Items drawn by their own item renderer, like robots and drones. */
+    public static void rendererItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
+                                    RegistrateItemModelProvider prov) {
         prov.getBuilder(ctx.getName()).parent(new ModelFile.UncheckedModelFile("builtin/entity"))
                 .transforms()
-                .transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0, 0)
+                .transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0, 0)
                 .scale(0.625f).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25f).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.FIXED).scale(0.5f).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0)
+                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25f).end()
+                .transform(ItemDisplayContext.FIXED).scale(0.5f).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0)
                 .translation(0, 2.5f, 0).scale(0.375f).end()
-                .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0)
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0)
                 .scale(0.4f).end()
                 .end();
     }

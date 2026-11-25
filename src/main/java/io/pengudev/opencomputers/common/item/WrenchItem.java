@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -11,10 +12,14 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The scrench: rotates blocks around the axis of the clicked face. Sneaking uses the block instead, as other mods
  * expect of wrenches. Other mods recognize it by its tags, see {@link Wrenches}.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class WrenchItem extends Item {
 
     public WrenchItem(Properties properties) {

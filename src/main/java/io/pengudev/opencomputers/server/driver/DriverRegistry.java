@@ -39,6 +39,8 @@ public final class DriverRegistry implements DriverAPI {
     private final List<Converter> converters = new CopyOnWriteArrayList<>();
     private final List<EnvironmentProvider> environmentProviders = new CopyOnWriteArrayList<>();
     private final List<ContainerProvider> containerProviders = new CopyOnWriteArrayList<>();
+    /** Items that don't work in some kinds of hosts, even if their drivers would accept them. */
+    private final Map<Class<? extends EnvironmentHost>, Set<net.minecraft.world.item.Item>> hostBlacklist = new java.util.concurrent.ConcurrentHashMap<>();
 
     private volatile boolean locked;
 
@@ -119,13 +121,32 @@ public final class DriverRegistry implements DriverAPI {
         return matching.isEmpty() ? null : new CompoundBlockDriver(matching);
     }
 
+    /** Keeps the items from working in hosts of the type (and its subtypes), like the original's IMC blacklist. */
+    public void blacklistHost(Class<? extends EnvironmentHost> host, net.minecraft.world.level.ItemLike... items) {
+        Set<net.minecraft.world.item.Item> blacklist = hostBlacklist.computeIfAbsent(host,
+                key -> java.util.concurrent.ConcurrentHashMap.newKeySet());
+        for (net.minecraft.world.level.ItemLike item : items) {
+            blacklist.add(item.asItem());
+        }
+    }
+
+    private boolean isBlacklisted(ItemStack stack, Class<? extends EnvironmentHost> host) {
+        for (Map.Entry<Class<? extends EnvironmentHost>, Set<net.minecraft.world.item.Item>> entry : hostBlacklist
+                .entrySet()) {
+            if (entry.getKey().isAssignableFrom(host) && entry.getValue().contains(stack.getItem())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * The driver for the item in the specified host. If any {@link HostAware} driver works with the item, only
      * those are considered, and the first that accepts the host wins.
      */
     @Override
     public @Nullable Item driverFor(ItemStack stack, Class<? extends EnvironmentHost> host) {
-        if (stack == null || stack.isEmpty()) {
+        if (stack == null || stack.isEmpty() || isBlacklisted(stack, host)) {
             return null;
         }
         boolean anyHostAware = false;

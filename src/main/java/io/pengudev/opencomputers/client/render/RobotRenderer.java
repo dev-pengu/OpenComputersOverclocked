@@ -265,7 +265,7 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
     private static int bodyTint = 0xFFFFFF;
 
     private static void renderLight(PoseStack pose, MultiBufferSource buffers, int color, double offset) {
-        VertexConsumer consumer = buffers.getBuffer(RenderType.eyes(TEXTURE));
+        VertexConsumer consumer = buffers.getBuffer(OCRenderTypes.glow(TEXTURE));
         float size = 0.3f;
         float l = 0.5f - size;
         float h = 0.5f + size;

@@ -1,5 +1,11 @@
 package io.pengudev.opencomputers.common.item;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
+
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class CPUItem extends ProcessorItem {
 
     private final int tier;

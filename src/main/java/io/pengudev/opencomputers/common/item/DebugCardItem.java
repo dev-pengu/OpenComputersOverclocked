@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.server.debug.DebugCardAccess;
 import io.pengudev.opencomputers.server.driver.item.DriverDebugCard;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -19,7 +20,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /** The debug card: sneak-using it binds it to the player, or unbinds it, for the whitelist. */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class DebugCardItem extends Item {
 
     public DebugCardItem(Properties properties) {

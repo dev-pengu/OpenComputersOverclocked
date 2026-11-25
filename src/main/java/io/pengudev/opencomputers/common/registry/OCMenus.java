@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.client.gui.ChargerScreen;
 import io.pengudev.opencomputers.client.gui.DatabaseScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
+import io.pengudev.opencomputers.client.gui.DroneScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.client.gui.RobotScreen;
@@ -19,6 +20,7 @@ import io.pengudev.opencomputers.common.menu.ChargerMenu;
 import io.pengudev.opencomputers.common.menu.DatabaseMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
+import io.pengudev.opencomputers.common.menu.DroneMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
 import io.pengudev.opencomputers.common.menu.RobotMenu;
@@ -80,6 +82,13 @@ public class OCMenus {
                     (MenuType<RobotMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new RobotMenu(type, id, inventory, buffer),
                     () -> RobotScreen::new)
+            .register();
+
+    public static final MenuEntry<DroneMenu> DRONE = OCRegistration.REGISTRATE
+            .menu("drone",
+                    (MenuType<DroneMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new DroneMenu(type, id, inventory, buffer),
+                    () -> DroneScreen::new)
             .register();
 
     public static final MenuEntry<TabletContainerMenu> TABLET_CONTAINER = OCRegistration.REGISTRATE

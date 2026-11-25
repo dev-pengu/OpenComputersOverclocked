@@ -6,7 +6,9 @@ import io.pengudev.opencomputers.server.fs.FileSystemAPIImpl;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -29,6 +31,7 @@ import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.*;
@@ -51,12 +54,14 @@ import java.util.regex.Pattern;
  * Loading waits for a pending write of the same file.
  *
  * <p>
- * Cleanup: owners rewrite their files whenever their chunk is saved, so after a chunk save,
- * files in that chunk's folder that weren't written (or {@link #retain retained}) belong to owners
- * that were destroyed or moved, and are deleted. This assumes owners are saved with their chunk,
- * i.e. are block entities. Owners saved elsewhere (e.g. entities, which have their own storage)
- * must not share these folders. Empty file system folders in the save folder are removed when the
- * world saves.
+ * Cleanup: after a chunk save, files in that chunk's folder that weren't written (or {@link #retain
+ * retained}) since its last save, and that the saved chunk data doesn't refer to, belong to owners
+ * that were destroyed or moved, and are deleted. Owners record the names of their files in their
+ * NBT, so files of owners that saved their NBT without rewriting their files (e.g. servers in a rack
+ * that hasn't ticked yet, so they don't exist) are kept. This assumes owners are saved with their
+ * chunk, i.e. are (in) block entities. Owners saved elsewhere (e.g. entities, which have their own
+ * storage) must not share these folders. Empty file system folders in the save folder are removed
+ * when the world saves.
  */
 public final class SaveHandler {
 
@@ -65,6 +70,7 @@ public final class SaveHandler {
     private static final String TAG_DIMENSION = "dimension";
     private static final String TAG_CHUNK_X = "chunkX";
     private static final String TAG_CHUNK_Z = "chunkZ";
+    private static final String TAG_FILES = "externalStates";
 
     // Names become file names, so keep them to characters that are safe everywhere.
     private static final Pattern SAFE_NAME = Pattern.compile("[A-Za-z0-9_.-]+");
@@ -132,6 +138,11 @@ public final class SaveHandler {
         ownerNbt.putString(TAG_DIMENSION, location.dimension().toString());
         ownerNbt.putInt(TAG_CHUNK_X, location.chunk().x);
         ownerNbt.putInt(TAG_CHUNK_Z, location.chunk().z);
+        ListTag files = ownerNbt.getList(TAG_FILES, Tag.TAG_STRING);
+        if (!files.contains(StringTag.valueOf(name))) {
+            files.add(StringTag.valueOf(name));
+        }
+        ownerNbt.put(TAG_FILES, files);
 
         byte[] bytes;
         try {
@@ -170,8 +181,19 @@ public final class SaveHandler {
      * wrote or retained while it saved.
      */
     public void chunkSaved(Location location) {
+        chunkSaved(location, Set.of());
+    }
+
+    /**
+     * Called after the chunk at the location was saved: deletes the files in its folder that no owner
+     * wrote or retained while it saved, and that the saved data doesn't refer to.
+     */
+    public void chunkSaved(Location location, Set<String> referenced) {
         Set<String> names = live.remove(location);
-        Set<String> keep = names == null ? Set.of() : Set.copyOf(names);
+        Set<String> keep = new HashSet<>(referenced);
+        if (names != null) {
+            keep.addAll(names);
+        }
         Path folder = folder(location);
         if (folder != null) {
             // Queued behind the writes, so files written for this save exist when the sweep runs.
@@ -182,8 +204,36 @@ public final class SaveHandler {
     @SubscribeEvent
     public void onChunkSave(ChunkDataEvent.Save e) {
         if (e.getLevel() instanceof Level level && !level.isClientSide()) {
-            chunkSaved(new Location(level.dimension().location(), e.getChunk().getPos()));
+            chunkSaved(new Location(level.dimension().location(), e.getChunk().getPos()),
+                    referencedNames(e.getData().getList("block_entities", Tag.TAG_COMPOUND)));
         }
+    }
+
+    /** The names of the files the owners in the NBT refer to, at any depth (e.g. in items in items). */
+    static Set<String> referencedNames(Tag nbt) {
+        Set<String> names = new HashSet<>();
+        collectReferencedNames(nbt, names);
+        return names;
+    }
+
+    private static void collectReferencedNames(Tag nbt, Set<String> names) {
+        if (nbt instanceof CompoundTag compound) {
+            for (String key : compound.getAllKeys()) {
+                Tag value = compound.get(key);
+                if (key.equals(TAG_FILES) && value instanceof ListTag files) {
+                    for (int i = 0; i < files.size(); i++) {
+                        names.add(files.getString(i));
+                    }
+                } else if (value instanceof CompoundTag || value instanceof ListTag) {
+                    collectReferencedNames(value, names);
+                }
+            }
+        } else if (nbt instanceof ListTag list &&
+                (list.getElementType() == Tag.TAG_COMPOUND || list.getElementType() == Tag.TAG_LIST)) {
+                    for (Tag element : list) {
+                        collectReferencedNames(element, names);
+                    }
+                }
     }
 
     /** Removes empty file system folders once the world saves. */
@@ -312,6 +362,7 @@ public final class SaveHandler {
         try (DirectoryStream<Path> files = Files.newDirectoryStream(folder)) {
             for (Path file : files) {
                 if (Files.isRegularFile(file) && !keep.contains(file.getFileName().toString())) {
+                    OpenComputers.log().debug("Deleting orphaned state {}.", file);
                     Files.deleteIfExists(file);
                 }
             }

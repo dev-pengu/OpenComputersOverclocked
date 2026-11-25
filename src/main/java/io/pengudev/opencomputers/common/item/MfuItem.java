@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item;
 import io.pengudev.opencomputers.Constants;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -22,10 +23,14 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
 /**
  * The MFU: a remote adapter side. Sneak-using it on a side of a block binds it there; in an adapter nearby, the
  * adapter then acts as if it was next to that side.
  */
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class MfuItem extends Item {
 
     public static final String LINKED = "tooltip." + Constants.MOD_ID + ".mfu.linked";

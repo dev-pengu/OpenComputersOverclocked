@@ -6,8 +6,10 @@ import io.pengudev.opencomputers.api.driver.item.Slot;
 import io.pengudev.opencomputers.api.internal.Adapter;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
+import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.robot.Robot;
+import io.pengudev.opencomputers.server.component.AgentTankController;
 import io.pengudev.opencomputers.server.component.RobotTankController;
 import io.pengudev.opencomputers.server.component.UpgradeTankController;
 
@@ -15,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
-/** The driver for tank controller upgrades, a tier 2 upgrade: for now in adapters, later robots and drones. */
+/** The driver for tank controller upgrades, a tier 2 upgrade: in adapters, robots and drones. */
 public class DriverTankControllerUpgrade extends ItemDriver implements HostAware {
 
     public static final DriverTankControllerUpgrade INSTANCE = new DriverTankControllerUpgrade();
@@ -32,7 +34,7 @@ public class DriverTankControllerUpgrade extends ItemDriver implements HostAware
     @Override
     public boolean worksWith(ItemStack stack, Class<? extends EnvironmentHost> host) {
         return worksWith(stack) && (Adapter.class.isAssignableFrom(host) ||
-                io.pengudev.opencomputers.api.internal.Robot.class.isAssignableFrom(host));
+                io.pengudev.opencomputers.api.internal.Agent.class.isAssignableFrom(host));
     }
 
     @Override
@@ -42,6 +44,9 @@ public class DriverTankControllerUpgrade extends ItemDriver implements HostAware
         }
         if (host instanceof Robot robot) {
             return new RobotTankController(robot);
+        }
+        if (host instanceof AgentHost agent) {
+            return new AgentTankController(agent);
         }
         return host instanceof Adapter ? new UpgradeTankController(host) : null;
     }

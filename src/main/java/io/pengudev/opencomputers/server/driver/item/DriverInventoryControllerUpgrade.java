@@ -6,8 +6,10 @@ import io.pengudev.opencomputers.api.driver.item.Slot;
 import io.pengudev.opencomputers.api.internal.Adapter;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
+import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.robot.Robot;
+import io.pengudev.opencomputers.server.component.AgentInventoryController;
 import io.pengudev.opencomputers.server.component.RobotInventoryController;
 import io.pengudev.opencomputers.server.component.UpgradeInventoryController;
 
@@ -15,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
-/** The driver for inventory controller upgrades, a tier 2 upgrade: for now in adapters, later robots and drones. */
+/** The driver for inventory controller upgrades, a tier 2 upgrade: in adapters, robots and drones. */
 public class DriverInventoryControllerUpgrade extends ItemDriver implements HostAware {
 
     public static final DriverInventoryControllerUpgrade INSTANCE = new DriverInventoryControllerUpgrade();
@@ -32,7 +34,7 @@ public class DriverInventoryControllerUpgrade extends ItemDriver implements Host
     @Override
     public boolean worksWith(ItemStack stack, Class<? extends EnvironmentHost> host) {
         return worksWith(stack) && (Adapter.class.isAssignableFrom(host) ||
-                io.pengudev.opencomputers.api.internal.Robot.class.isAssignableFrom(host));
+                io.pengudev.opencomputers.api.internal.Agent.class.isAssignableFrom(host));
     }
 
     @Override
@@ -42,6 +44,9 @@ public class DriverInventoryControllerUpgrade extends ItemDriver implements Host
         }
         if (host instanceof Robot robot) {
             return new RobotInventoryController(robot);
+        }
+        if (host instanceof AgentHost agent) {
+            return new AgentInventoryController(agent);
         }
         return host instanceof Adapter ? new UpgradeInventoryController(host) : null;
     }
