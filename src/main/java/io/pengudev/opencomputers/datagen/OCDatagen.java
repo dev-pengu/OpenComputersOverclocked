@@ -20,7 +20,7 @@ public class OCDatagen {
         OCRegistration.REGISTRATE.addDataGenerator(ProviderType.LANG, LangHandler::init);
         OCRegistration.REGISTRATE.addDataGenerator(ProviderType.LOOT,
                 prov -> prov.addLootAction(LootContextParamSets.CHEST, LootDiskData::lootTables));
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(LootDiskData::gatherData);
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(DatapackData::gatherData);
         OCRegistration.REGISTRATE.addDataGenerator(ProviderType.RECIPE, prov -> {
             SpecialRecipeBuilder
                     .special(OCRecipes.NAVIGATION_UPGRADE_MAP.get())

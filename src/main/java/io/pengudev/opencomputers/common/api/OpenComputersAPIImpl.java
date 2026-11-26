@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.OpenComputersAPI;
 import io.pengudev.opencomputers.api.internal.OpenComputersAPIHolder;
 import io.pengudev.opencomputers.api.module.*;
+import io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.fs.FileSystemAPIImpl;
@@ -71,7 +72,7 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     @Override
     public NanomachinesAPI nanomachines() {
-        return null;
+        return NanomachinesAPIImpl.INSTANCE;
     }
 
     @Override

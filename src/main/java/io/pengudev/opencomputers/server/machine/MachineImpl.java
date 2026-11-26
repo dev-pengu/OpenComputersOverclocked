@@ -133,7 +133,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 continue;
             }
             stacks.add(stack);
-            var driver = DriverRegistry.INSTANCE.driverFor(stack, host.getClass());
+            var driver = DriverRegistry.INSTANCE.installedDriverFor(stack, host.getClass());
             if (driver instanceof Processor processor) {
                 maxComponents += processor.supportedComponents(stack);
                 if (architectureClass == null && processor.slot(stack) == Slot.OCSlot.CPU) {

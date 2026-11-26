@@ -421,13 +421,18 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     public @Nullable Slot containerSlotType(int slot) {
         ItemStack container = slot >= 1 && slot <= data.containers.size() ? data.containers.get(slot - 1) :
                 ItemStack.EMPTY;
-        return driverFor(container) instanceof Container driver ? driver.providedSlot(container) : null;
+        return installedDriverFor(container) instanceof Container driver ? driver.providedSlot(container) : null;
     }
 
     public int containerSlotTier(int slot) {
         ItemStack container = slot >= 1 && slot <= data.containers.size() ? data.containers.get(slot - 1) :
                 ItemStack.EMPTY;
-        return driverFor(container) instanceof Container driver ? driver.providedTier(container) : -1;
+        return installedDriverFor(container) instanceof Container driver ? driver.providedTier(container) : -1;
+    }
+
+    private static @Nullable Item installedDriverFor(ItemStack stack) {
+        return stack.isEmpty() ? null :
+                DriverRegistry.INSTANCE.installedDriverFor(stack, io.pengudev.opencomputers.api.internal.Robot.class);
     }
 
     private static @Nullable Item driverFor(ItemStack stack) {
@@ -502,7 +507,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         List<ItemStack> parts = new ArrayList<>(equipment.subList(1, EQUIPMENT_SLOTS));
         parts.addAll(data.components);
         for (ItemStack part : parts) {
-            if (driverFor(part) instanceof Inventory driver) {
+            if (installedDriverFor(part) instanceof Inventory driver) {
                 size += driver.inventoryCapacity(part);
             }
         }

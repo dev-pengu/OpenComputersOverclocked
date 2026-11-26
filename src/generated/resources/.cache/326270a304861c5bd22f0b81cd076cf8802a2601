@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-25T19:45:16.169403	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-25T21:03:50.849898	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
@@ -31,8 +31,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
 098fc1173d00712cb19589e7c58128aae78de4ad assets/open_computers_rebooted/blockstates/transposer.json
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
-38b79e6ddd5e7d3e011132db5823959cf89241a7 assets/open_computers_rebooted/lang/en_ud.json
-94c46e8bb19183cd1cfae6794286b27234903b7b assets/open_computers_rebooted/lang/en_us.json
+aab9717194be932c6f2a11374a37d419499a214a assets/open_computers_rebooted/lang/en_ud.json
+bfabba80af9852f8e6ace6761f3e0f7951f546c4 assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -108,6 +108,7 @@ f5815d010c7a448a127c6c7317a7afbb1bd2a06f assets/open_computers_rebooted/models/b
 2615e3288a0d6f481a56cd8157ae2c461582eba1 assets/open_computers_rebooted/models/block/screen_single_single.json
 3e1442213cfad5ecb505bff8c45bad831fec46a8 assets/open_computers_rebooted/models/block/transposer.json
 0c9f00b43ad1127645d6700387460d6276220698 assets/open_computers_rebooted/models/block/waypoint.json
+3aac73d4d66a90a7173085653a24f32940f141f7 assets/open_computers_rebooted/models/item/acid.json
 9952c9e8f4ddd1cc15fb265a41707fb85d6e657d assets/open_computers_rebooted/models/item/adapter.json
 7f5700f9bb98da0c7676b32d160dd867fac71b51 assets/open_computers_rebooted/models/item/alu.json
 242f7ad4a2cf9e39de9435c2cf750f4a93884af6 assets/open_computers_rebooted/models/item/analyzer.json

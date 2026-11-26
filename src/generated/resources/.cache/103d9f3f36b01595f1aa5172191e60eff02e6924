@@ -1,4 +1,6 @@
-// 1.20.1	2026-11-25T18:15:16.500598	Registries
+// 1.20.1	2026-11-25T21:03:50.8517	Registries
+0b7fc73e62878ba60920036bf2754f3b3fd6b780 data/open_computers_rebooted/damage_type/nanomachines_hungry.json
+f9a04c6847a94a5682cecfebbc9fbfbf679c9adc data/open_computers_rebooted/damage_type/nanomachines_overload.json
 b74d6b37878d4e0c909515909b3acd8b2a546159 data/open_computers_rebooted/open_computers_rebooted/loot_disk/builder.json
 08276ec69d0b159748e2076405b0b041e33878a6 data/open_computers_rebooted/open_computers_rebooted/loot_disk/data.json
 71dc44422abe78aa54116ccf9109234a6877f3ba data/open_computers_rebooted/open_computers_rebooted/loot_disk/dig.json

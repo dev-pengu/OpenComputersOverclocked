@@ -8,6 +8,9 @@ import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
+import io.pengudev.opencomputers.common.network.packet.NanomachinesInputsPacket;
+import io.pengudev.opencomputers.common.network.packet.NanomachinesPowerPacket;
+import io.pengudev.opencomputers.common.network.packet.NanomachinesSyncPacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.RackMappingPacket;
 import io.pengudev.opencomputers.common.network.packet.RackRelayPacket;
@@ -106,5 +109,8 @@ public class NetworkService {
         register(TerminalClosePacket.class, TerminalClosePacket::decode, null);
         register(HologramVolumePacket.class, HologramVolumePacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(HologramStatePacket.class, HologramStatePacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(NanomachinesSyncPacket.class, NanomachinesSyncPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(NanomachinesInputsPacket.class, NanomachinesInputsPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(NanomachinesPowerPacket.class, NanomachinesPowerPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

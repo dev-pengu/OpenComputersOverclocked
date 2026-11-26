@@ -6,9 +6,8 @@ import io.pengudev.opencomputers.common.loot.LootDisk;
 import io.pengudev.opencomputers.common.loot.SetLootDiskFunction;
 import io.pengudev.opencomputers.common.registry.OCItems;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -20,15 +19,11 @@ import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
 import net.minecraftforge.common.data.GlobalLootModifierProvider;
 import net.minecraftforge.common.loot.LootTableIdCondition;
-import net.minecraftforge.data.event.GatherDataEvent;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
 /**
@@ -90,16 +85,14 @@ public final class LootDiskData {
         tables.accept(TABLE, LootTable.lootTable().withPool(pool));
     }
 
-    public static void gatherData(GatherDataEvent e) {
-        PackOutput output = e.getGenerator().getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookup = e.getLookupProvider();
-        e.getGenerator().addProvider(e.includeServer(), new DatapackBuiltinEntriesProvider(output, lookup,
-                new RegistrySetBuilder().add(LootDisk.REGISTRY, context -> DISKS.forEach(disk -> context.register(
-                        ResourceKey.create(LootDisk.REGISTRY, Constants.resource(disk.id())),
-                        new LootDisk(Component.translatableWithFallback(disk.nameKey(), disk.name()), disk.color(),
-                                Optional.empty())))),
-                Set.of(Constants.MOD_ID)));
-        e.getGenerator().addProvider(e.includeServer(), new GlobalLootModifierProvider(output, Constants.MOD_ID) {
+    public static void bootstrap(BootstapContext<LootDisk> context) {
+        DISKS.forEach(disk -> context.register(ResourceKey.create(LootDisk.REGISTRY, Constants.resource(disk.id())),
+                new LootDisk(Component.translatableWithFallback(disk.nameKey(), disk.name()), disk.color(),
+                        Optional.empty())));
+    }
+
+    public static GlobalLootModifierProvider lootModifiers(PackOutput output) {
+        return new GlobalLootModifierProvider(output, Constants.MOD_ID) {
 
             @Override
             protected void start() {
@@ -108,6 +101,6 @@ public final class LootDiskData {
                 add("loot_disks", new AddTableLootModifier(new LootItemCondition[] {
                         chests.build(), LootItemRandomChanceCondition.randomChance(CHANCE).build() }, TABLE));
             }
-        });
+        };
     }
 }

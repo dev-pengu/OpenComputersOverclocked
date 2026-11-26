@@ -135,9 +135,20 @@ public final class DriverRegistry implements DriverAPI {
         return false;
     }
 
+    /**
+     * The driver for putting the item into a host: none for items blacklisted for that type of host. Used by slots
+     * and the assembler; components already in a host are created with {@link #installedDriverFor}.
+     */
     @Override
     public @Nullable Item driverFor(ItemStack stack, Class<? extends EnvironmentHost> host) {
         if (stack == null || stack.isEmpty() || isBlacklisted(stack, host)) {
+            return null;
+        }
+        return installedDriverFor(stack, host);
+    }
+
+    public @Nullable Item installedDriverFor(ItemStack stack, Class<? extends EnvironmentHost> host) {
+        if (stack == null || stack.isEmpty()) {
             return null;
         }
         boolean anyHostAware = false;

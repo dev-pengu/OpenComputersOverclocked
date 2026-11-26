@@ -5,10 +5,18 @@ import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
+import io.pengudev.opencomputers.common.item.NanomachinesItem;
 import io.pengudev.opencomputers.common.loot.AddTableLootModifier;
 import io.pengudev.opencomputers.common.loot.LootDisk;
 import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.common.loot.SetLootDiskFunction;
+import io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl;
+import io.pengudev.opencomputers.common.nanomachines.NanomachinesEvents;
+import io.pengudev.opencomputers.common.nanomachines.behavior.DisintegrationProvider;
+import io.pengudev.opencomputers.common.nanomachines.behavior.HungryProvider;
+import io.pengudev.opencomputers.common.nanomachines.behavior.MagnetProvider;
+import io.pengudev.opencomputers.common.nanomachines.behavior.ParticleProvider;
+import io.pengudev.opencomputers.common.nanomachines.behavior.PotionProvider;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
@@ -25,6 +33,7 @@ import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
+import io.pengudev.opencomputers.server.command.NanomachinesCommand;
 import io.pengudev.opencomputers.server.command.PreventDisassemblingCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
@@ -38,7 +47,6 @@ import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 import io.pengudev.opencomputers.server.tablet.Tablets;
 
-import java.util.Arrays;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.AddReloadListenerEvent;
@@ -49,9 +57,11 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import mcjty.theoneprobe.TheOneProbe;
-import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.Arrays;
 
 public class CommonProxy {
 
@@ -70,6 +80,15 @@ public class CommonProxy {
         SetLootDiskFunction.init();
         AddTableLootModifier.init();
         eventBus.addListener(LootDisk::onNewRegistry);
+        eventBus.addListener(NanomachinesEvents::onRegisterCapabilities);
+        MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.entity.Entity.class,
+                NanomachinesEvents::onAttachCapabilities);
+        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onClone);
+        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onStartTracking);
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> NanomachinesCommand
+                .register(e.getDispatcher()));
         OCMenus.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
@@ -110,6 +129,12 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
+        NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new ParticleProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new PotionProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new MagnetProvider());
+        DriverRegistry.INSTANCE.add(NanomachinesItem.CONVERTER);
         e.enqueueWork(ChunkloaderTickets::register);
         MicrocontrollerTemplate.register();
         DroneTemplate.register();

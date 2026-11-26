@@ -90,6 +90,8 @@ public final class ItemDescriptions {
         add("Backend to which Remote Terminals can be connected to provide remote control. Houses a virtual " +
                 "screen and keyboard.", "terminal_server");
         add("Control unit and a bunch of nanomachines for ingestion, if you dare.", "nanomachines");
+        add("A highly toxic pseudo-liquid, usually only consumed by certain pirates. May prove to be useful in " +
+                "other ways, too, however.", "acid");
 
         // Printing.
         add("Used to refill ink in 3D printers. For mysterious reasons it does not have to remain in the printer.",

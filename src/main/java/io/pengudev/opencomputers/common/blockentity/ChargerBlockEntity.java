@@ -131,6 +131,14 @@ public class ChargerBlockEntity extends ComponentInventoryBlockEntity implements
                     chargedRobot = true;
                 }
             }
+            for (Player player : level.getEntitiesOfClass(Player.class, new AABB(worldPosition).inflate(1))) {
+                var nanomachines = io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl.INSTANCE
+                        .getController(player);
+                if (nanomachines != null) {
+                    source.changeBuffer(nanomachines.changeBuffer(robotCharge + source.changeBuffer(-robotCharge)));
+                    chargedRobot = true;
+                }
+            }
             for (DroneEntity drone : level.getEntitiesOfClass(DroneEntity.class,
                     new AABB(worldPosition).inflate(1))) {
                 if (drone.control() != null && drone.control().node() instanceof Connector target) {

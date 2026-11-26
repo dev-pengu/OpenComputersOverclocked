@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.api.driver.item.Slot;
 import io.pengudev.opencomputers.common.item.APUItem;
+import io.pengudev.opencomputers.common.item.AcidItem;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.BatteryUpgradeItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
@@ -20,6 +21,7 @@ import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
+import io.pengudev.opencomputers.common.item.NanomachinesItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
@@ -294,7 +296,9 @@ public class OCItems {
                     .end())
             .register();
     public static final ItemEntry<Item> TERMINAL_SERVER = item("terminal_server", "Terminal Server");
-    public static final ItemEntry<Item> NANOMACHINES = item("nanomachines", "Nanomachines", Rarity.UNCOMMON);
+    public static final ItemEntry<NanomachinesItem> NANOMACHINES = item("nanomachines",
+            p -> new NanomachinesItem(p.stacksTo(64)), "Nanomachines", Rarity.UNCOMMON);
+    public static final ItemEntry<AcidItem> ACID = item("acid", AcidItem::new, "Grog", Rarity.COMMON);
 
     // ----------------------------------------------------------------------- //
     // Printing

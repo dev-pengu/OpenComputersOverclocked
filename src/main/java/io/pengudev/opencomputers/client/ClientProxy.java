@@ -34,6 +34,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     @SubscribeEvent
+    public void registerOverlays(net.minecraftforge.client.event.RegisterGuiOverlaysEvent e) {
+        io.pengudev.opencomputers.client.gui.NanomachinesOverlay.register(e);
+    }
+
+    @SubscribeEvent
     public void clientSetup(FMLClientSetupEvent e) {
         e.enqueueWork(ClientProxy::registerItemProperties);
         GlyphAtlas.preload();

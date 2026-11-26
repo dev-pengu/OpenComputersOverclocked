@@ -76,6 +76,7 @@ public class LangHandler {
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
         LootDiskData.names(provider::add);
+        io.pengudev.opencomputers.datagen.NanomachinesData.names(provider::add);
     }
 
     /**

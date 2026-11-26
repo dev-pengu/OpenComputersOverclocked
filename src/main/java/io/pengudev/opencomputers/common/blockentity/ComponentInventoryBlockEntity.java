@@ -65,6 +65,11 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
         return DriverRegistry.INSTANCE.driverFor(stack, getClass());
     }
 
+    /** The driver for the stack already in this host, which host blacklists don't apply to. */
+    private @Nullable Item installedDriverFor(ItemStack stack) {
+        return DriverRegistry.INSTANCE.installedDriverFor(stack, getClass());
+    }
+
     /** Whether the stack in the slot provides a component (as opposed to e.g. memory, which only has data). */
     protected boolean isComponentSlot(int slot, ItemStack stack) {
         return true;
@@ -99,7 +104,7 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
     }
 
     private @Nullable ManagedEnvironment createComponent(ItemStack stack) {
-        Item driver = driverFor(stack);
+        Item driver = installedDriverFor(stack);
         if (driver == null) {
             return null;
         }
@@ -193,7 +198,7 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
     }
 
     private void saveComponent(ManagedEnvironment component, ItemStack stack) {
-        Item driver = driverFor(stack);
+        Item driver = installedDriverFor(stack);
         if (driver == null) {
             return;
         }

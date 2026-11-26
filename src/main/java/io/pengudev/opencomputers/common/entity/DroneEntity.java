@@ -210,7 +210,8 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     private int computeInventorySize() {
         int size = 0;
         for (ItemStack stack : data.components) {
-            if (!stack.isEmpty() && DriverRegistry.INSTANCE.driverFor(stack, Drone.class) instanceof Inventory driver) {
+            if (!stack.isEmpty() &&
+                    DriverRegistry.INSTANCE.installedDriverFor(stack, Drone.class) instanceof Inventory driver) {
                 size += Math.max(1, driver.inventoryCapacity(stack) / 4);
             }
         }

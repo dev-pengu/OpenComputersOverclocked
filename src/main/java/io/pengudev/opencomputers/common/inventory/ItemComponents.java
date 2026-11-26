@@ -75,7 +75,7 @@ public final class ItemComponents {
     }
 
     public @Nullable Item driverFor(ItemStack stack) {
-        return DriverRegistry.INSTANCE.driverFor(stack, hostClass);
+        return DriverRegistry.INSTANCE.installedDriverFor(stack, hostClass);
     }
 
     public void connect() {

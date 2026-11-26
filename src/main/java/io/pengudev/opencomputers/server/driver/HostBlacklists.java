@@ -10,7 +10,9 @@ import static io.pengudev.opencomputers.common.registry.OCBlocks.*;
 import static io.pengudev.opencomputers.common.registry.OCItems.*;
 
 /**
- * The items that don't work in some types of host, e.g. graphics cards in microcontrollers, which have no screen.
+ * The items that can't be put into some types of host, by the assembler or into their slots, e.g. graphics cards
+ * into microcontrollers, which have no screen. Items already in a host still work, like the screen tablets are built
+ * with, see {@link DriverRegistry#installedDriverFor}.
  */
 public final class HostBlacklists {
 

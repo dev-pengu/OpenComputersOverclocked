@@ -64,6 +64,41 @@ public class ClientPacketHandler {
         }
     }
 
+    private static @org.jetbrains.annotations.Nullable net.minecraft.world.entity.player.Player player(int id) {
+        Level level = Minecraft.getInstance().level;
+        return level != null && level.getEntity(id) instanceof net.minecraft.world.entity.player.Player player ?
+                player : null;
+    }
+
+    public static void onNanomachinesSync(
+                                          io.pengudev.opencomputers.common.network.packet.NanomachinesSyncPacket packet) {
+        var player = player(packet.entityId());
+        if (player != null) {
+            io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl.INSTANCE.applySync(player,
+                    packet.state());
+        }
+    }
+
+    public static void onNanomachinesInputs(
+                                            io.pengudev.opencomputers.common.network.packet.NanomachinesInputsPacket packet) {
+        var player = player(packet.entityId());
+        var controller = player == null ? null :
+                io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl.INSTANCE.getController(player);
+        if (controller != null) {
+            controller.applyTriggers(packet.inputs());
+        }
+    }
+
+    public static void onNanomachinesPower(
+                                           io.pengudev.opencomputers.common.network.packet.NanomachinesPowerPacket packet) {
+        var player = player(packet.entityId());
+        var controller = player == null ? null :
+                io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl.INSTANCE.getController(player);
+        if (controller != null) {
+            controller.applyEnergy(packet.energy());
+        }
+    }
+
     public static void onClipboard(ClipboardPacket packet) {
         Minecraft.getInstance().keyboardHandler.setClipboard(packet.text());
     }
