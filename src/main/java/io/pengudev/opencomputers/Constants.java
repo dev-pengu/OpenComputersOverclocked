@@ -26,6 +26,7 @@ public class Constants {
         public static final String TOP = "theoneprobe";
         public static final String EMI = "emi";
         public static final String REI = "roughlyenoughitems";
+        public static final String PATCHOULI = "patchouli";
 
         public static boolean isModLoaded(String modId) {
             return ModList.get().isLoaded(modId);

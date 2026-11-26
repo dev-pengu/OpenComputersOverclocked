@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-26T00:12:41.909254	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-26T13:54:30.667245	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
@@ -31,8 +31,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
 098fc1173d00712cb19589e7c58128aae78de4ad assets/open_computers_rebooted/blockstates/transposer.json
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
-09106aa3cabe2dffd4723499efab24a134c74bd0 assets/open_computers_rebooted/lang/en_ud.json
-c2fcff99b563aae6d7c97ff83ce872c2ecde2777 assets/open_computers_rebooted/lang/en_us.json
+cf0c26d871542b08d6aa5667cb2e084e554cb39a assets/open_computers_rebooted/lang/en_ud.json
+5e5c2541d6caa6504e1213eb69380661d6bfed29 assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -202,6 +202,7 @@ fa928e98d0c92aa194cb8441a05f149a451f8206 assets/open_computers_rebooted/models/i
 5309792723d66259a7409a5bb4dc282c9b9d0925 assets/open_computers_rebooted/models/item/keyboard.json
 e0ad7064b2117edf35451494dca840179ee4cea2 assets/open_computers_rebooted/models/item/leash_upgrade.json
 c07fdc060520cf8b86ec1e447363a44af050cc88 assets/open_computers_rebooted/models/item/linked_card.json
+b7c5ff3255207a5d32d9b83473492786762274e0 assets/open_computers_rebooted/models/item/manual.json
 7ffcd6b62dea14cbb3d78ef77d2cff0bd14c5703 assets/open_computers_rebooted/models/item/memory_0.json
 edd8fe28c2c1be04a1a5da92cd54f446304ea21a assets/open_computers_rebooted/models/item/memory_1.json
 c71ea43c50769f34666d9c35544edc5f720e144d assets/open_computers_rebooted/models/item/memory_2.json

@@ -32,6 +32,8 @@ public final class ItemDescriptions {
                 "analyzer");
         add("Can be used to output debug information on OC's internal network grid. Only use if so instructed by " +
                 "a dev.", "debugger");
+        add("The in-game manual: everything about the mod's blocks and items. Sneak and use it on a block to " +
+                "read about that block.", "manual");
         add("A hybrid of Screwdriver and Wrench, this tool is easy to learn, but hard to master.", "wrench");
 
         // Processors and memory.

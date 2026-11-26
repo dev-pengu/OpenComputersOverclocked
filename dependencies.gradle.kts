@@ -24,6 +24,7 @@ dependencies {
     "api"(forge.mixinExtras.common)
     "jarJar"(forge.mixinExtras.forge)
 
+    // Patchouli: the in-game manual. Optional; the manual item says it's needed when it's missing.
     "modCompileOnly"(forge.patchouli)
 
     // AE2
@@ -43,6 +44,7 @@ dependencies {
 
     "modLocalRuntime"(forge.ae2)
     "modLocalRuntime"(forge.theoneprobe)
+    "modLocalRuntime"(forge.patchouli)
 
     // Runtime Recipe Viewers - uncomment whichever one you want to use //
     "modLocalRuntime"(forge.emi)
@@ -51,6 +53,7 @@ dependencies {
     // Clean Client
     "modCleanLocalRuntime"(forge.ae2)
     "modCleanLocalRuntime"(forge.theoneprobe)
+    "modCleanLocalRuntime"(forge.patchouli)
     "modCleanLocalRuntime"(forge.emi)
 
     "testImplementation"("org.jetbrains.kotlin:kotlin-stdlib-jdk8")

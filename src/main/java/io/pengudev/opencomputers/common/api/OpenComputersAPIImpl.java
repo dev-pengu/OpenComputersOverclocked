@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.OpenComputersAPI;
 import io.pengudev.opencomputers.api.internal.OpenComputersAPIHolder;
 import io.pengudev.opencomputers.api.module.*;
+import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
 import io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
@@ -67,7 +68,7 @@ public final class OpenComputersAPIImpl implements OpenComputersAPI {
 
     @Override
     public ManualAPI manual() {
-        return null;
+        return ManualAPIImpl.INSTANCE;
     }
 
     @Override

@@ -19,6 +19,7 @@ import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
+import io.pengudev.opencomputers.common.item.ManualItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NanomachinesItem;
@@ -65,6 +66,8 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Tools
 
+    public static final ItemEntry<ManualItem> MANUAL = item("manual", ManualItem::new, "OpenComputers Manual",
+            Rarity.COMMON);
     public static final ItemEntry<AnalyzerItem> ANALYZER = item("analyzer", AnalyzerItem::new, "Analyzer",
             Rarity.COMMON);
     public static final ItemEntry<DebuggerItem> DEBUGGER = item("debugger", DebuggerItem::new, "Network Debugger",

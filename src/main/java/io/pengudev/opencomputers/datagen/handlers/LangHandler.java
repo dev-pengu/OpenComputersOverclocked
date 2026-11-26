@@ -13,6 +13,7 @@ import io.pengudev.opencomputers.common.item.ContainerItem;
 import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.ItemDescriptions;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
+import io.pengudev.opencomputers.common.item.ManualItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
@@ -46,6 +47,9 @@ public class LangHandler {
         }
         ItemDescriptions.english().forEach(provider::add);
         for (String[] entry : RackScreen.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : ManualItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
         for (String[] entry : PocketGeneratorItem.ENGLISH) {

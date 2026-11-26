@@ -91,6 +91,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> NanomachinesCommand
                 .register(e.getDispatcher()));
         OCMenus.init();
+        OCManuals.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
 
