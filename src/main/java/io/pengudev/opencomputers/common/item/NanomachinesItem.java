@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.api.driver.Converter;
 import io.pengudev.opencomputers.common.nanomachines.NanomachineController;
+import io.pengudev.opencomputers.common.nanomachines.NanomachineEnergy;
 import io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl;
 
 import net.minecraft.ChatFormatting;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -95,6 +97,11 @@ public class NanomachinesItem extends Item {
             stack.shrink(1);
         }
         return stack;
+    }
+
+    @Override
+    public @Nullable ICapabilityProvider initCapabilities(ItemStack stack, @Nullable CompoundTag nbt) {
+        return NanomachineEnergy.provider(stack);
     }
 
     @Override

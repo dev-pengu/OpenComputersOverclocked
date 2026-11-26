@@ -92,6 +92,9 @@ public final class ItemDescriptions {
         add("Control unit and a bunch of nanomachines for ingestion, if you dare.", "nanomachines");
         add("A highly toxic pseudo-liquid, usually only consumed by certain pirates. May prove to be useful in " +
                 "other ways, too, however.", "acid");
+        add("Burns furnace fuel for RF while in your inventory, feeding your nanomachines and charging your " +
+                "other items. Wireless chargers can fill it, too. Batteries not included; coal is.",
+                "pocket_generator");
 
         // Printing.
         add("Used to refill ink in 3D printers. For mysterious reasons it does not have to remain in the printer.",

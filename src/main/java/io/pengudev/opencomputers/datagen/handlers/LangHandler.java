@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.datagen.handlers;
 
 import io.pengudev.opencomputers.client.gui.CaseScreen;
+import io.pengudev.opencomputers.client.gui.PocketGeneratorScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
@@ -14,6 +15,7 @@ import io.pengudev.opencomputers.common.item.ItemDescriptions;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
 import io.pengudev.opencomputers.common.item.RobotItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
@@ -44,6 +46,12 @@ public class LangHandler {
         }
         ItemDescriptions.english().forEach(provider::add);
         for (String[] entry : RackScreen.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : PocketGeneratorItem.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : PocketGeneratorScreen.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
         provider.add(ServerItem.COMPONENTS, "Installed components:");

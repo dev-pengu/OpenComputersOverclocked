@@ -305,8 +305,10 @@ public final class NanomachineController implements Controller, WirelessEndpoint
             Object[] data = new Object[answer.length + 1];
             data[0] = "nanomachines";
             System.arraycopy(answer, 0, data, 1, answer.length);
-            NetworkAPIImpl.INSTANCE.sendWirelessPacket(this, range,
-                    NetworkAPIImpl.INSTANCE.newPacket(uuid, null, responsePort, data));
+            Packet packet = NetworkAPIImpl.INSTANCE.newPacket(uuid, null, responsePort, data);
+            for (WirelessEndpoint endpoint : WirelessNetwork.computeWithin(this, player.position(), range)) {
+                endpoint.receivePacket(packet, this);
+            }
         }
     }
 

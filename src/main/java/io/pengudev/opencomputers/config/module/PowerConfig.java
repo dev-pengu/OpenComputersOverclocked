@@ -332,6 +332,44 @@ public class PowerConfig {
     public double generatorEfficiency = 0.8;
 
     @Configurable
+    @Configurable.Comment({
+            "The RF the pocket generator stores. It burns furnace fuel for RF while in a player's inventory, keeps",
+            "their nanomachines topped up and charges their other items. Wireless chargers from other mods can",
+            "fill it too."
+    })
+    @Configurable.Range(min = 1, max = Integer.MAX_VALUE)
+    public int pocketGeneratorCapacity = 100000;
+
+    @Configurable
+    @Configurable.Comment({
+            "The RF the pocket generator makes per tick while burning fuel. Fuel burns as long as it would in a",
+            "furnace, and only while the generator isn't full."
+    })
+    @Configurable.Range(min = 0, max = 1000000)
+    public int pocketGeneratorGeneration = 40;
+
+    @Configurable
+    @Configurable.Comment({
+            "The most RF per tick the pocket generator gives out, to nanomachines and items together, and that",
+            "other mods may take from it."
+    })
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int pocketGeneratorTransferRate = 2000;
+
+    @Configurable
+    @Configurable.Comment("The most RF per tick other mods may charge the pocket generator with, e.g. wireless chargers.")
+    @Configurable.Range(min = 0, max = Integer.MAX_VALUE)
+    public int pocketGeneratorReceiveRate = 2000;
+
+    @Configurable
+    @Configurable.Comment({
+            "How often, in ticks, the pocket generator burns fuel and charges things, doing that many ticks' worth at",
+            "once. Higher is cheaper on servers and the network."
+    })
+    @Configurable.Range(min = 1, max = 100)
+    public int pocketGeneratorUpdateInterval = 10;
+
+    @Configurable
     @Configurable.Comment("The amount of energy pushing blocks with the piston upgrade costs.")
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double pistonCost = 20;

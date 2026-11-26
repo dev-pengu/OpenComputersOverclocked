@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.client.gui.DisassemblerScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.DroneScreen;
+import io.pengudev.opencomputers.client.gui.PocketGeneratorScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.client.gui.RobotScreen;
@@ -23,6 +24,7 @@ import io.pengudev.opencomputers.common.menu.DisassemblerMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.DroneMenu;
+import io.pengudev.opencomputers.common.menu.PocketGeneratorMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
 import io.pengudev.opencomputers.common.menu.RobotMenu;
@@ -49,6 +51,13 @@ public class OCMenus {
                     (MenuType<AdapterMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new AdapterMenu(type, id, inventory, buffer),
                     () -> AdapterScreen::new)
+            .register();
+
+    public static final MenuEntry<PocketGeneratorMenu> POCKET_GENERATOR = OCRegistration.REGISTRATE
+            .menu("pocket_generator",
+                    (MenuType<PocketGeneratorMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new PocketGeneratorMenu(type, id, inventory, buffer),
+                    () -> PocketGeneratorScreen::new)
             .register();
 
     public static final MenuEntry<DatabaseMenu> DATABASE = OCRegistration.REGISTRATE

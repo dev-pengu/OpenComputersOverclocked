@@ -134,6 +134,26 @@ public final class WirelessNetwork {
         return result;
     }
 
+    public static List<WirelessEndpoint> computeWithin(WirelessEndpoint source, Vec3 from, double distance) {
+        List<WirelessEndpoint> candidates;
+        synchronized (WirelessNetwork.class) {
+            Set<WirelessEndpoint> endpoints = DIMENSIONS.get(source.level().dimension());
+            if (endpoints == null) {
+                return List.of();
+            }
+            candidates = new ArrayList<>(endpoints);
+        }
+        double squared = distance * distance;
+        List<WirelessEndpoint> result = new ArrayList<>();
+        for (WirelessEndpoint endpoint : candidates) {
+            if (endpoint != source &&
+                    from.distanceToSqr(endpoint.x() + 0.5, endpoint.y() + 0.5, endpoint.z() + 0.5) <= squared) {
+                result.add(endpoint);
+            }
+        }
+        return result;
+    }
+
     private static boolean isUnobstructed(
                                           WirelessEndpoint reference, WirelessEndpoint endpoint, double distance,
                                           double strength) {

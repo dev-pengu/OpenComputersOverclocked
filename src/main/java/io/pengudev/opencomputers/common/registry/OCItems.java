@@ -23,6 +23,7 @@ import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NanomachinesItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
@@ -68,7 +69,6 @@ public class OCItems {
             Rarity.COMMON);
     public static final ItemEntry<DebuggerItem> DEBUGGER = item("debugger", DebuggerItem::new, "Network Debugger",
             Rarity.COMMON);
-    /** Tagged as a wrench, so other mods recognize it, see {@link Wrenches}. */
     public static final ItemEntry<WrenchItem> WRENCH = OCRegistration.REGISTRATE
             .item("wrench", WrenchItem::new)
             .tag(Wrenches.TOOLS_WRENCH, Wrenches.WRENCHES)
@@ -243,7 +243,6 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Cases, servers and devices
 
-    /** Only made by the assembler. Drawn by the drone's model. */
     public static final ItemEntry<DroneItem> DRONE = OCRegistration.REGISTRATE
             .item("drone", DroneItem::new)
             .lang("Drone")
@@ -272,7 +271,6 @@ public class OCItems {
             "Server (Creative)", Rarity.EPIC);
     public static final ItemEntry<Item> DISK_DRIVE_MOUNTABLE = item("disk_drive_mountable", "Disk Drive",
             p -> p.stacksTo(1));
-    /** Shows as on while running. */
     public static final ItemEntry<TabletItem> TABLET = OCRegistration.REGISTRATE
             .item("tablet", TabletItem::new)
             .lang("Tablet")
@@ -283,8 +281,6 @@ public class OCItems {
                             .texture("layer0", prov.modLoc("item/tablet_on")))
                     .end())
             .register();
-    /** Uses the terminal_on and terminal_off textures when it gets its behavior. */
-    /** Shows as on while bound to a terminal server. */
     public static final ItemEntry<TerminalItem> TERMINAL = OCRegistration.REGISTRATE
             .item("terminal", TerminalItem::new)
             .lang("Remote Terminal")
@@ -299,6 +295,16 @@ public class OCItems {
     public static final ItemEntry<NanomachinesItem> NANOMACHINES = item("nanomachines",
             p -> new NanomachinesItem(p.stacksTo(64)), "Nanomachines", Rarity.UNCOMMON);
     public static final ItemEntry<AcidItem> ACID = item("acid", AcidItem::new, "Grog", Rarity.COMMON);
+    public static final ItemEntry<PocketGeneratorItem> POCKET_GENERATOR = OCRegistration.REGISTRATE
+            .item("pocket_generator", PocketGeneratorItem::new)
+            .lang("Pocket Generator")
+            .model((ctx, prov) -> prov.generated(ctx, prov.modLoc("item/pocket_generator"))
+                    .override()
+                    .predicate(prov.modLoc(PocketGeneratorItem.LIT_PROPERTY), 1)
+                    .model(prov.withExistingParent("pocket_generator_lit", prov.mcLoc("item/generated"))
+                            .texture("layer0", prov.modLoc("item/pocket_generator_lit")))
+                    .end())
+            .register();
 
     // ----------------------------------------------------------------------- //
     // Printing

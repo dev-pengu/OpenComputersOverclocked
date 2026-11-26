@@ -28,6 +28,7 @@ import io.pengudev.opencomputers.common.template.TabletTemplate;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
+import io.pengudev.opencomputers.integration.powah.PowahIntegration;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.server.SaveHandler;
@@ -155,6 +156,9 @@ public class CommonProxy {
             if (Constants.Integrations.isModLoaded(Constants.Integrations.TOP)) {
                 OpenComputers.log().info("TheOneProbe found. Enabling integration...");
                 TheOneProbePlugin.init(TheOneProbe.theOneProbeImp);
+            }
+            if (Constants.Integrations.isModLoaded(PowahIntegration.MOD_ID)) {
+                PowahIntegration.init();
             }
         });
     }

@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "open_computers_rebooted:item/pocket_generator_lit",
+      "predicate": {
+        "open_computers_rebooted:lit": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "open_computers_rebooted:item/pocket_generator"
+  }
+}
