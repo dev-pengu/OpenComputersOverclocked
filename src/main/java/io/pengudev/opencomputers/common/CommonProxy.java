@@ -5,6 +5,10 @@ import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
+import io.pengudev.opencomputers.common.loot.AddTableLootModifier;
+import io.pengudev.opencomputers.common.loot.LootDisk;
+import io.pengudev.opencomputers.common.loot.LootDisks;
+import io.pengudev.opencomputers.common.loot.SetLootDiskFunction;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
@@ -34,7 +38,11 @@ import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
 import io.pengudev.opencomputers.server.tablet.Tablets;
 
+import java.util.Arrays;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -43,6 +51,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import mcjty.theoneprobe.TheOneProbe;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class CommonProxy {
 
@@ -58,6 +67,9 @@ public class CommonProxy {
         OCBlocks.init();
         OCBlockEntities.init();
         OCEntities.init();
+        SetLootDiskFunction.init();
+        AddTableLootModifier.init();
+        eventBus.addListener(LootDisk::onNewRegistry);
         OCMenus.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
@@ -71,13 +83,17 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
         MinecraftForge.EVENT_BUS.addListener(RackBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.register(RackBlockEntity.class);
-        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> DebugWhitelistCommand
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS
-                .addListener((net.minecraftforge.event.RegisterCommandsEvent e) -> PreventDisassemblingCommand
+                .addListener((RegisterCommandsEvent e) -> PreventDisassemblingCommand
                         .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(
                 (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LootDisks.clearCache());
+        MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e
+                .addListener((ResourceManagerReloadListener) manager -> LootDisks
+                        .clearCache()));
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
             // Hard drives and external state save in the background; make sure everything is on disk before the server
@@ -101,9 +117,9 @@ public class CommonProxy {
         TabletTemplate.register();
         RobotTemplate.register();
         DisassemblerTemplates.registerDefaults();
-        AssemblerTemplates.addFilter(stack -> !java.util.Arrays.asList(
+        AssemblerTemplates.addFilter(stack -> !Arrays.asList(
                 ConfigModules.get(ComputerConfig.class).assemblerBlacklist)
-                .contains(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));
+                .contains(ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));
     }
 
     @SubscribeEvent

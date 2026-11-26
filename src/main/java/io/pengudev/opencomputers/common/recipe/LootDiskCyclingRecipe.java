@@ -4,6 +4,8 @@ import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
 import io.pengudev.opencomputers.common.tool.Wrenches;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.ComputerConfig;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.NonNullList;
@@ -51,13 +53,13 @@ public class LootDiskCyclingRecipe extends CustomRecipe {
 
     @Override
     public boolean matches(CraftingContainer container, Level level) {
-        return lootDisk(container) != null;
+        return ConfigModules.get(ComputerConfig.class).lootRecrafting && lootDisk(container) != null;
     }
 
     @Override
     public ItemStack assemble(CraftingContainer container, RegistryAccess access) {
         ItemStack disk = lootDisk(container);
-        List<ItemStack> disks = LootDisks.disksForCycling(OCItems.FLOPPY_DISK.get());
+        List<ItemStack> disks = LootDisks.all(access, OCItems.FLOPPY_DISK.get());
         if (disk == null || disks.isEmpty()) {
             return ItemStack.EMPTY;
         }

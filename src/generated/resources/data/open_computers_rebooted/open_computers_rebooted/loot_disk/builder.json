@@ -1,0 +1,7 @@
+{
+  "color": "yellow",
+  "name": {
+    "fallback": "Builder",
+    "translate": "item.open_computers_rebooted.floppy_disk.builder"
+  }
+}

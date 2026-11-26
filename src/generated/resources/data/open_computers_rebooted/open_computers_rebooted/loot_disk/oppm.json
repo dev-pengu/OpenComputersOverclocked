@@ -1,0 +1,7 @@
+{
+  "color": "cyan",
+  "name": {
+    "fallback": "OPPM (Package Manager)",
+    "translate": "item.open_computers_rebooted.floppy_disk.oppm"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:network",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:plan9k",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:irc",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:openloader",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:builder",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:dig",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "open_computers_rebooted:maze",
+              "function": "open_computers_rebooted:set_loot_disk"
+            }
+          ],
+          "name": "open_computers_rebooted:floppy_disk"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "open_computers_rebooted:chests/loot_disks"
+}

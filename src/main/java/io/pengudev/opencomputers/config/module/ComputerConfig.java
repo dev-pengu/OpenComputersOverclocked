@@ -235,6 +235,10 @@ public class ComputerConfig {
     public String[] disassemblerInputBlacklist = { "minecraft:fire" };
 
     @Configurable
+    @Configurable.Comment("Whether to allow loot disk cycling by crafting them with a wrench.")
+    public boolean lootRecrafting = true;
+
+    @Configurable
     @Configurable.Comment({
             "Dimensions in which chunkloader upgrades may not load chunks, by their ids, e.g.",
             "\"minecraft:the_nether\"."

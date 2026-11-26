@@ -1,0 +1,7 @@
+{
+  "color": "red",
+  "name": {
+    "fallback": "Plan9k (Operating System)",
+    "translate": "item.open_computers_rebooted.floppy_disk.plan9k"
+  }
+}

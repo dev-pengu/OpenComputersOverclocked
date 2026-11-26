@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.item;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -11,4 +12,9 @@ import java.util.List;
 public interface CreativeTabVariants {
 
     List<ItemStack> creativeTabStacks();
+
+    /** The variants, for ones that depend on the world's registries, like loot disks from datapacks. */
+    default List<ItemStack> creativeTabStacks(HolderLookup.Provider holders) {
+        return creativeTabStacks();
+    }
 }

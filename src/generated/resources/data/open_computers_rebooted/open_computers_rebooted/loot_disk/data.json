@@ -1,0 +1,7 @@
+{
+  "color": "pink",
+  "name": {
+    "fallback": "Data Card Software",
+    "translate": "item.open_computers_rebooted.floppy_disk.data"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "color": "orange",
+  "name": {
+    "fallback": "Mazer",
+    "translate": "item.open_computers_rebooted.floppy_disk.maze"
+  }
+}

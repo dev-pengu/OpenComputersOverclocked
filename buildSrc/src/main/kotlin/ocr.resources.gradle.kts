@@ -1,3 +1,6 @@
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+
 plugins {
     java
     id("net.neoforged.moddev.legacyforge")
@@ -59,3 +62,37 @@ sourceSets.main {
 }
 // To avoid having to run "generateModMetadata" manually, make it run on every project reload
 legacyForge.ideSyncTask(generateModMetadata)
+
+// Loot disks: each folder in src/main/lootdisks is zipped into data/<mod>/loot_disks/<folder>.zip, where datapacks
+// provide them. Zips, because datapack paths can't hold every file name the disks have (like upper case letters).
+val lootDisksSource: File = file("src/main/lootdisks")
+val zipLootDisks = tasks.register("zipLootDisks") {
+    val output = layout.buildDirectory.dir("generated/lootDisks")
+    inputs.dir(lootDisksSource)
+    outputs.dir(output)
+    doLast {
+        val target = output.get().asFile.resolve("data/$modId/loot_disks")
+        target.deleteRecursively()
+        target.mkdirs()
+        lootDisksSource.listFiles()!!.filter { it.isDirectory }.forEach { disk ->
+            ZipOutputStream(target.resolve("${disk.name}.zip").outputStream()).use { zip ->
+                disk.walkTopDown()
+                    .filter { it.isFile && it.name != ".DS_Store" }
+                    .map { it.relativeTo(disk).invariantSeparatorsPath to it }
+                    .sortedBy { it.first }
+                    .forEach { (path, file) ->
+                        val entry = ZipEntry(path)
+                        // A fixed time, so the zips only change when the files do.
+                        entry.time = 315532800000L
+                        zip.putNextEntry(entry)
+                        file.inputStream().use { it.copyTo(zip) }
+                        zip.closeEntry()
+                    }
+            }
+        }
+    }
+}
+sourceSets.main {
+    resources.srcDir(zipLootDisks)
+}
+legacyForge.ideSyncTask(zipLootDisks)

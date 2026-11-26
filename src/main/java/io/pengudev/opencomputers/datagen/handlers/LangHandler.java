@@ -1,10 +1,24 @@
 package io.pengudev.opencomputers.datagen.handlers;
 
 import io.pengudev.opencomputers.client.gui.CaseScreen;
+import io.pengudev.opencomputers.client.gui.RackScreen;
+import io.pengudev.opencomputers.client.gui.RelayScreen;
+import io.pengudev.opencomputers.common.block.ChargerBlock;
+import io.pengudev.opencomputers.common.block.DisassemblerBlock;
+import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
+import io.pengudev.opencomputers.common.item.BatteryUpgradeItem;
+import io.pengudev.opencomputers.common.item.ContainerItem;
+import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.ItemDescriptions;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
-import io.pengudev.opencomputers.common.loot.LootDisks;
+import io.pengudev.opencomputers.common.item.MfuItem;
+import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.RobotItem;
+import io.pengudev.opencomputers.common.item.ServerItem;
+import io.pengudev.opencomputers.common.item.TerminalItem;
+import io.pengudev.opencomputers.common.template.ComputerTemplate;
+import io.pengudev.opencomputers.datagen.LootDiskData;
 
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -29,39 +43,39 @@ public class LangHandler {
             provider.add(entry[0], entry[1]);
         }
         ItemDescriptions.english().forEach(provider::add);
-        for (String[] entry : io.pengudev.opencomputers.client.gui.RackScreen.ENGLISH) {
+        for (String[] entry : RackScreen.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
-        provider.add(io.pengudev.opencomputers.common.item.ServerItem.COMPONENTS, "Installed components:");
-        for (String[] entry : io.pengudev.opencomputers.common.item.TerminalItem.ENGLISH) {
+        provider.add(ServerItem.COMPONENTS, "Installed components:");
+        for (String[] entry : TerminalItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
-        for (String[] entry : io.pengudev.opencomputers.client.gui.RelayScreen.ENGLISH) {
+        for (String[] entry : RelayScreen.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
-        provider.add(io.pengudev.opencomputers.common.block.PowerAcceptorBlock.RATE, "Forge Energy (RF): %s:%s");
+        provider.add(PowerAcceptorBlock.RATE, "Forge Energy (RF): %s:%s");
         for (String[] entry : AnalyzerItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
-        for (String[] entry : io.pengudev.opencomputers.common.template.ComputerTemplate.ENGLISH) {
+        for (String[] entry : ComputerTemplate.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
-        provider.add(io.pengudev.opencomputers.common.block.ChargerBlock.CHARGE_SPEED, "Charge speed: %s");
-        provider.add(io.pengudev.opencomputers.common.block.DisassemblerBlock.BREAK_CHANCE,
+        provider.add(ChargerBlock.CHARGE_SPEED, "Charge speed: %s");
+        provider.add(DisassemblerBlock.BREAK_CHANCE,
                 "\u00a7lWarning\u00a77: returned items have a %s chance of breaking in the process!");
-        provider.add(io.pengudev.opencomputers.common.item.BatteryUpgradeItem.STORED, "Stored: %s");
-        provider.add(io.pengudev.opencomputers.common.item.HoverUpgradeItem.MAX_HEIGHT, "Maximum height: %s");
-        provider.add(io.pengudev.opencomputers.common.item.RobotItem.STORED_ENERGY, "Stored energy: %s");
-        provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.MAP, "Map: %s");
-        provider.add(io.pengudev.opencomputers.common.item.NavigationUpgradeItem.NO_MAP,
+        provider.add(BatteryUpgradeItem.STORED, "Stored: %s");
+        provider.add(HoverUpgradeItem.MAX_HEIGHT, "Maximum height: %s");
+        provider.add(RobotItem.STORED_ENERGY, "Stored energy: %s");
+        provider.add(NavigationUpgradeItem.MAP, "Map: %s");
+        provider.add(NavigationUpgradeItem.NO_MAP,
                 "No map: craft it with a filled map");
-        provider.add(io.pengudev.opencomputers.common.item.MfuItem.LINKED, "Connection established");
-        provider.add(io.pengudev.opencomputers.common.item.MfuItem.UNLINKED, "No connection");
-        provider.add(io.pengudev.opencomputers.common.item.MfuItem.BOUND, "MFU bound to this side");
-        provider.add(io.pengudev.opencomputers.common.item.ContainerItem.MAX_TIER, "Maximum Tier: %s");
+        provider.add(MfuItem.LINKED, "Connection established");
+        provider.add(MfuItem.UNLINKED, "No connection");
+        provider.add(MfuItem.BOUND, "MFU bound to this side");
+        provider.add(ContainerItem.MAX_TIER, "Maximum Tier: %s");
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
-        provider.add(LootDisks.OPENOS_NAME, "OpenOS (Operating System)");
+        LootDiskData.names(provider::add);
     }
 
     /**

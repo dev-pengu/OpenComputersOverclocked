@@ -1,0 +1,7 @@
+{
+  "color": "magenta",
+  "name": {
+    "fallback": "OpenLoader (Boot Loader)",
+    "translate": "item.open_computers_rebooted.floppy_disk.openloader"
+  }
+}

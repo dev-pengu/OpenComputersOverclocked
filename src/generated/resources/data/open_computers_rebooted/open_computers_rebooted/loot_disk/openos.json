@@ -1,0 +1,7 @@
+{
+  "color": "green",
+  "name": {
+    "fallback": "OpenOS (Operating System)",
+    "translate": "item.open_computers_rebooted.floppy_disk.openos"
+  }
+}

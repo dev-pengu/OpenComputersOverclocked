@@ -41,7 +41,7 @@ public class OCCreativeModeTabs {
                 if (item == Items.AIR)
                     continue;
                 if (entry.get() instanceof CreativeTabVariants variants) {
-                    variants.creativeTabStacks().forEach(output::accept);
+                    variants.creativeTabStacks(itemDisplayParameters.holders()).forEach(output::accept);
                     continue;
                 }
                 output.accept(item);
@@ -51,7 +51,7 @@ public class OCCreativeModeTabs {
                 if (item instanceof BlockItem)
                     continue;
                 if (item instanceof CreativeTabVariants variants) {
-                    variants.creativeTabStacks().forEach(output::accept);
+                    variants.creativeTabStacks(itemDisplayParameters.holders()).forEach(output::accept);
                     continue;
                 }
                 output.accept(item);

@@ -1,59 +1,97 @@
 package io.pengudev.opencomputers.common.loot;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.fs.FileSystem;
 import io.pengudev.opencomputers.common.item.FileSystemItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
-import io.pengudev.opencomputers.server.fs.FileSystemAPIImpl;
+import io.pengudev.opencomputers.server.fs.ArchiveFileSystem;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Supplier;
 
-/**
- * Floppies with read-only contents from the mod's resources ({@code assets/<mod>/loot/<name>}), like OpenOS. The
- * floppy only stores the name of its factory ({@link #TAG_LOOT_FACTORY}); the file system is created from that.
- * <p>
- * TODO The rest of the original's loot disks, and finding them in dungeon chests.
- */
 public final class LootDisks {
 
     public static final String TAG_LOOT_FACTORY = "oc:lootFactory";
-    public static final String OPENOS_NAME = "item." + Constants.MOD_ID + ".floppy_disk.openos";
 
-    private static final Map<String, Supplier<FileSystem>> FACTORIES = new ConcurrentHashMap<>();
-
-    public static final String OPENOS = register("openos");
+    private static final Map<ResourceLocation, ArchiveFileSystem.Contents> CONTENTS = new ConcurrentHashMap<>();
 
     private LootDisks() {}
 
-    /** Registers a loot disk with the files in {@code assets/<mod>/loot/<folder>}. Returns its factory name. */
-    private static String register(String folder) {
-        String name = Constants.MOD_ID + ":" + folder;
-        FACTORIES.put(name, () -> FileSystemAPIImpl.INSTANCE.fromClass(OpenComputers.class, Constants.MOD_ID,
-                "loot/" + folder));
-        return name;
+    public static ItemStack createItemStack(HolderLookup.Provider holders, ResourceLocation id, Item floppy) {
+        return holders.lookup(LootDisk.REGISTRY)
+                .flatMap(registry -> registry.get(ResourceKey.create(LootDisk.REGISTRY, id)))
+                .map(holder -> createItemStack(id, holder.value(), floppy))
+                .orElse(ItemStack.EMPTY);
     }
 
-    /** The file system of the loot disk with the factory name, or null for unknown loot disks. */
+    private static ItemStack createItemStack(ResourceLocation id, LootDisk disk, Item floppy) {
+        ItemStack stack = new ItemStack(floppy);
+        stack.getOrCreateTag().putString(TAG_LOOT_FACTORY, id.toString());
+        CompoundTag data = new CompoundTag();
+        data.putString(FileSystemItem.TAG_LABEL, id.getPath());
+        stack.getOrCreateTag().put(ItemTooltips.TAG_DATA, data);
+        FloppyDiskItem.setColor(stack, disk.color());
+        stack.setHoverName(disk.name());
+        return stack;
+    }
+
+    public static List<ItemStack> all(HolderLookup.Provider holders, Item floppy) {
+        return holders.lookup(LootDisk.REGISTRY).stream()
+                .flatMap(HolderLookup.RegistryLookup::listElements)
+                .sorted(Comparator.comparing(holder -> holder.key().location()))
+                .map(holder -> createItemStack(holder.key().location(), holder.value(), floppy))
+                .toList();
+    }
+
     public static @Nullable FileSystem create(String factory) {
-        Supplier<FileSystem> supplier = FACTORIES.get(factory);
-        return supplier == null ? null : supplier.get();
+        MinecraftServer server = OpenComputers.getMinecraftServer();
+        ResourceLocation id = ResourceLocation.tryParse(factory);
+        if (server == null || id == null) {
+            return null;
+        }
+        Optional<LootDisk> disk = server.registryAccess().registry(LootDisk.REGISTRY)
+                .flatMap(registry -> registry.getOptional(id));
+        if (disk.isEmpty()) {
+            return null;
+        }
+        ResourceLocation files = disk.get().files(id);
+        ArchiveFileSystem.Contents contents = CONTENTS.computeIfAbsent(files, location -> read(server, location));
+        return contents == null ? null : new ArchiveFileSystem(contents);
     }
 
-    public static List<ItemStack> disksForCycling(Item floppy) {
-        return List.of(openOS(floppy));
+    private static @Nullable ArchiveFileSystem.Contents read(MinecraftServer server, ResourceLocation files) {
+        Optional<Resource> resource = server.getResourceManager().getResource(files);
+        if (resource.isEmpty()) {
+            OpenComputers.log().warn("Missing the files of a loot disk, {}.", files);
+            return null;
+        }
+        try (InputStream stream = resource.get().open()) {
+            return ArchiveFileSystem.read(stream);
+        } catch (IOException e) {
+            OpenComputers.log().warn("Failed reading the files of a loot disk, {}.", files, e);
+            return null;
+        }
+    }
+
+    public static void clearCache() {
+        CONTENTS.clear();
     }
 
     public static String factory(ItemStack stack) {
@@ -62,16 +100,5 @@ public final class LootDisks {
 
     public static boolean isLootDisk(ItemStack stack) {
         return stack.getTag() != null && stack.getTag().contains(TAG_LOOT_FACTORY);
-    }
-
-    public static ItemStack openOS(Item floppy) {
-        ItemStack stack = new ItemStack(floppy);
-        stack.getOrCreateTag().putString(TAG_LOOT_FACTORY, OPENOS);
-        CompoundTag data = new CompoundTag();
-        data.putString(FileSystemItem.TAG_LABEL, "openos");
-        stack.getOrCreateTag().put(ItemTooltips.TAG_DATA, data);
-        FloppyDiskItem.setColor(stack, DyeColor.GREEN);
-        stack.setHoverName(Component.translatable(OPENOS_NAME));
-        return stack;
     }
 }

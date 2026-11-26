@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-25T17:07:39.550347	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-25T18:15:16.498758	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
@@ -29,8 +29,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blockstates/screen_2.json
 098fc1173d00712cb19589e7c58128aae78de4ad assets/open_computers_rebooted/blockstates/transposer.json
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
-92cad6723a68811b6e1f2917bd9e06aaec252fe1 assets/open_computers_rebooted/lang/en_ud.json
-d740f14348e1cbffff298c12c6d32a3745ea8e7a assets/open_computers_rebooted/lang/en_us.json
+15a1c8c824e6036f9c3b4d2e52f2b4a895e6aa91 assets/open_computers_rebooted/lang/en_ud.json
+9ded981c8f83f87f48d2a5ed992724ed01e12c1e assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -286,6 +286,7 @@ da477d3527c6aeb70f97cf79bc7461341b0d3cb7 data/open_computers_rebooted/loot_table
 7efe64d7af99e7c874b3e38688591dd89ea48bcd data/open_computers_rebooted/loot_tables/blocks/screen_2.json
 71678fb5b51ebdaba1cb49a19e49ed554e93e7b0 data/open_computers_rebooted/loot_tables/blocks/transposer.json
 3340c1be8f35086e39a89419065ea3ab8cacb67a data/open_computers_rebooted/loot_tables/blocks/waypoint.json
+1fdb86ef27c1651087141e703f626a85ded900fc data/open_computers_rebooted/loot_tables/chests/loot_disks.json
 ea1b371ed7e5c3f6e934316b4590f373ece70e12 data/open_computers_rebooted/recipes/eeprom_copy.json
 4f901cc7963aa28d8eef8253bf5c99ceb419653c data/open_computers_rebooted/recipes/eeprom_swap.json
 957143521730b0defc293eb5136952a4ff9e1c2e data/open_computers_rebooted/recipes/loot_disk_cycling.json

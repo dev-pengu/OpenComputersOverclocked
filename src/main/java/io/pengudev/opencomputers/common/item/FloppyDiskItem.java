@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -68,9 +69,13 @@ public class FloppyDiskItem extends Item implements CreativeTabVariants, FileSys
 
     @Override
     public List<ItemStack> creativeTabStacks() {
-        List<ItemStack> stacks = new ArrayList<>(
-                Arrays.stream(DyeColor.values()).map(color -> setColor(new ItemStack(this), color)).toList());
-        stacks.add(LootDisks.openOS(this));
+        return Arrays.stream(DyeColor.values()).map(color -> setColor(new ItemStack(this), color)).toList();
+    }
+
+    @Override
+    public List<ItemStack> creativeTabStacks(HolderLookup.Provider holders) {
+        List<ItemStack> stacks = new ArrayList<>(creativeTabStacks());
+        stacks.addAll(LootDisks.all(holders, this));
         return stacks;
     }
 

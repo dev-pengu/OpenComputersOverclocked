@@ -1,0 +1,7 @@
+{
+  "color": "lime",
+  "name": {
+    "fallback": "Network (Network Stack)",
+    "translate": "item.open_computers_rebooted.floppy_disk.network"
+  }
+}

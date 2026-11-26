@@ -1,0 +1,7 @@
+{
+  "color": "light_blue",
+  "name": {
+    "fallback": "OpenIRC (IRC Client)",
+    "translate": "item.open_computers_rebooted.floppy_disk.irc"
+  }
+}
