@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -49,6 +50,14 @@ public final class LootDisks {
     public static @Nullable FileSystem create(String factory) {
         Supplier<FileSystem> supplier = FACTORIES.get(factory);
         return supplier == null ? null : supplier.get();
+    }
+
+    public static List<ItemStack> disksForCycling(Item floppy) {
+        return List.of(openOS(floppy));
+    }
+
+    public static String factory(ItemStack stack) {
+        return stack.getTag() == null ? "" : stack.getTag().getString(TAG_LOOT_FACTORY);
     }
 
     public static boolean isLootDisk(ItemStack stack) {

@@ -26,6 +26,9 @@ public class OCDatagen {
             SpecialRecipeBuilder
                     .special(OCRecipes.EEPROM_COPY.get())
                     .save(prov, Constants.resource("eeprom_copy").toString());
+            SpecialRecipeBuilder
+                    .special(OCRecipes.LOOT_DISK_CYCLING.get())
+                    .save(prov, Constants.resource("loot_disk_cycling").toString());
         });
     }
 }

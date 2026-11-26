@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-25T16:18:31.31453	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-25T17:07:39.550347	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 9eefb390591d774cd56127b97ec5275821ab419e assets/open_computers_rebooted/blockstates/cable.json
@@ -288,4 +288,5 @@ da477d3527c6aeb70f97cf79bc7461341b0d3cb7 data/open_computers_rebooted/loot_table
 3340c1be8f35086e39a89419065ea3ab8cacb67a data/open_computers_rebooted/loot_tables/blocks/waypoint.json
 ea1b371ed7e5c3f6e934316b4590f373ece70e12 data/open_computers_rebooted/recipes/eeprom_copy.json
 4f901cc7963aa28d8eef8253bf5c99ceb419653c data/open_computers_rebooted/recipes/eeprom_swap.json
+957143521730b0defc293eb5136952a4ff9e1c2e data/open_computers_rebooted/recipes/loot_disk_cycling.json
 fcdb3e4bd53661102dfbd81a14ee962739fdc73c data/open_computers_rebooted/recipes/navigation_upgrade_map.json

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.recipe.EepromCopyRecipe;
 import io.pengudev.opencomputers.common.recipe.EepromSwapRecipe;
+import io.pengudev.opencomputers.common.recipe.LootDiskCyclingRecipe;
 import io.pengudev.opencomputers.common.recipe.NavigationUpgradeMapRecipe;
 
 import net.minecraft.core.registries.Registries;
@@ -23,6 +24,10 @@ public class OCRecipes {
     public static final RegistryEntry<RecipeSerializer<EepromCopyRecipe>> EEPROM_COPY = OCRegistration.REGISTRATE
             .simple("eeprom_copy", Registries.RECIPE_SERIALIZER,
                     () -> new SimpleCraftingRecipeSerializer<>(EepromCopyRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<LootDiskCyclingRecipe>> LOOT_DISK_CYCLING = OCRegistration.REGISTRATE
+            .simple("loot_disk_cycling", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(LootDiskCyclingRecipe::new));
 
     public static void init() {}
 }
