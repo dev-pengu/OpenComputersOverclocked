@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.registry;
 import io.pengudev.opencomputers.client.render.CaseRenderer;
 import io.pengudev.opencomputers.client.render.ChargerRenderer;
 import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
+import io.pengudev.opencomputers.client.render.HologramRenderer;
 import io.pengudev.opencomputers.client.render.MicrocontrollerRenderer;
 import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
 import io.pengudev.opencomputers.client.render.RackRenderer;
@@ -21,6 +22,7 @@ import io.pengudev.opencomputers.common.blockentity.CreativeRfGeneratorBlockEnti
 import io.pengudev.opencomputers.common.blockentity.DisassemblerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.GeolyzerBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.HologramBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.KeyboardBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.MicrocontrollerBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
@@ -49,6 +51,12 @@ public class OCBlockEntities {
             .<ScreenBlockEntity>blockEntity("screen", (type, pos, state) -> new ScreenBlockEntity(pos, state))
             .validBlocks(OCBlocks.SCREEN_0, OCBlocks.SCREEN_1, OCBlocks.SCREEN_2)
             .renderer(() -> ScreenRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<HologramBlockEntity> HOLOGRAM = OCRegistration.REGISTRATE
+            .<HologramBlockEntity>blockEntity("hologram", (type, pos, state) -> new HologramBlockEntity(pos, state))
+            .validBlocks(OCBlocks.HOLOGRAM_0, OCBlocks.HOLOGRAM_1)
+            .renderer(() -> HologramRenderer::new)
             .register();
 
     public static final BlockEntityEntry<CableBlockEntity> CABLE = OCRegistration.REGISTRATE

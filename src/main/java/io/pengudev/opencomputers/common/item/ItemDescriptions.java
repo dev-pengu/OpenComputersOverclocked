@@ -111,6 +111,10 @@ public final class ItemDescriptions {
                 "specific tasks, running only a single program that is provided on the EEPROM built into them.\n" +
                 "Can not connect to external components.", "microcontroller");
         add("Stores energy for later use. Can be filled and emptied very quickly.", "capacitor");
+        add("A volumetric display that can be controlled by computers to display arbitrary voxel structures.\n" +
+                "Resolution: 48x32x48\nMaximum scale: 3x\nColor depth: Monochrome", "hologram_0");
+        add("A volumetric display that can be controlled by computers to display arbitrary voxel structures.\n" +
+                "Resolution: 48x32x48\nMaximum scale: 4x\nColor depth: Tricolor", "hologram_1");
         add("Separates items into their original components.", "disassembler");
         add("Stores energy for later use. Can be filled and emptied very quickly. Charges when Sheep, Ocelots or " +
                 "Cats walk on it.", "carpeted_capacitor");

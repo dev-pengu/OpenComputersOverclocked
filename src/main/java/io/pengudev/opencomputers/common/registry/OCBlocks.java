@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
 import io.pengudev.opencomputers.common.block.DisassemblerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
+import io.pengudev.opencomputers.common.block.HologramBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.MicrocontrollerBlock;
 import io.pengudev.opencomputers.common.block.MotionSensorBlock;
@@ -28,6 +29,8 @@ import io.pengudev.opencomputers.common.block.WaypointBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.common.item.MicrocontrollerItem;
 import io.pengudev.opencomputers.common.item.RobotItem;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.HologramConfig;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
 
 import net.minecraft.tags.BlockTags;
@@ -55,6 +58,9 @@ public class OCBlocks {
     public static final BlockEntry<ScreenBlock> SCREEN_0 = screen(0, "Screen (Tier 1)");
     public static final BlockEntry<ScreenBlock> SCREEN_1 = screen(1, "Screen (Tier 2)");
     public static final BlockEntry<ScreenBlock> SCREEN_2 = screen(2, "Screen (Tier 3)");
+
+    public static final BlockEntry<HologramBlock> HOLOGRAM_0 = hologram(0, "Hologram Projector (Tier 1)");
+    public static final BlockEntry<HologramBlock> HOLOGRAM_1 = hologram(1, "Hologram Projector (Tier 2)");
 
     public static final BlockEntry<CableBlock> CABLE = OCRegistration.REGISTRATE
             .block("cable", CableBlock::new)
@@ -324,6 +330,22 @@ public class OCBlocks {
                 .item()
                 .properties(p -> p.rarity(RARITIES[tier]))
                 .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/screen_item")))
+                .build()
+                .register();
+    }
+
+    private static BlockEntry<HologramBlock> hologram(int tier, String displayName) {
+        // Light is part of the block's states, made when it's registered, so the setting needs a restart.
+        boolean light = ConfigModules.get(HologramConfig.class).emitLight;
+        return OCRegistration.REGISTRATE
+                .block("hologram_" + tier, p -> new HologramBlock(p, tier))
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .properties(p -> p.strength(2, 5).noOcclusion().lightLevel(state -> light ? 15 : 0))
+                .lang(displayName)
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .blockstate(BlockModels::hologram)
+                .item()
+                .properties(p -> p.rarity(RARITIES[tier]))
                 .build()
                 .register();
     }

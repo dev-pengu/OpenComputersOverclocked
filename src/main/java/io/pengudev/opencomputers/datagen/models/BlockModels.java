@@ -10,6 +10,7 @@ import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.DisassemblerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.GeolyzerBlock;
+import io.pengudev.opencomputers.common.block.HologramBlock;
 import io.pengudev.opencomputers.common.block.KeyboardBlock;
 import io.pengudev.opencomputers.common.block.MicrocontrollerBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
@@ -344,6 +345,25 @@ public final class BlockModels {
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(ChargerBlock.FACING)))
+                .build());
+    }
+
+    public static void hologram(DataGenContext<Block, HologramBlock> ctx, RegistrateBlockstateProvider prov) {
+        BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/hologram_side"))
+                .texture("side", prov.modLoc("block/hologram_side"))
+                .texture("top", prov.modLoc("block/hologram_top_" + ctx.get().tier()))
+                .texture("bottom", prov.modLoc("block/generic_top"));
+        model.element().from(0, 0, 0).to(16, 8, 16).allFaces((side, face) -> {
+            switch (side) {
+                case UP -> face.texture("#top");
+                case DOWN -> face.texture("#bottom").cullface(Direction.DOWN);
+                default -> face.texture("#side").uvs(0, 8, 16, 16).cullface(side);
+            }
+        }).end();
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(HologramBlock.FACING)))
                 .build());
     }
 

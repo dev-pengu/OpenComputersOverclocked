@@ -3,12 +3,15 @@ package io.pengudev.opencomputers.client;
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
 import io.pengudev.opencomputers.common.blockentity.ActivityLight;
+import io.pengudev.opencomputers.common.blockentity.HologramBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
+import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.robot.RobotScreens;
@@ -42,6 +45,22 @@ public class ClientPacketHandler {
         if (level != null && level.getBlockEntity(packet
                 .pos()) instanceof ActivityLight light) {
             light.onActivity();
+        }
+    }
+
+    public static void onHologramVolume(HologramVolumePacket packet) {
+        Level level = Minecraft.getInstance().level;
+        if (level != null && level.getBlockEntity(
+                packet.pos()) instanceof HologramBlockEntity hologram) {
+            hologram.applyVolume(packet);
+        }
+    }
+
+    public static void onHologramState(HologramStatePacket packet) {
+        Level level = Minecraft.getInstance().level;
+        if (level != null && level.getBlockEntity(
+                packet.pos()) instanceof HologramBlockEntity hologram) {
+            hologram.applyState(packet.state());
         }
     }
 

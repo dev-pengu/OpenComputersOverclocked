@@ -6,6 +6,8 @@ import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
+import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.RackMappingPacket;
 import io.pengudev.opencomputers.common.network.packet.RackRelayPacket;
@@ -14,6 +16,7 @@ import io.pengudev.opencomputers.common.network.packet.ServerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalOpenPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
+import io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -98,11 +101,10 @@ public class NetworkService {
         register(RackMappingPacket.class, RackMappingPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(RackRelayPacket.class, RackRelayPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(ServerPowerPacket.class, ServerPowerPacket::decode, NetworkDirection.PLAY_TO_SERVER);
-        register(io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket.class,
-                io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket::decode,
-                NetworkDirection.PLAY_TO_SERVER);
+        register(WaypointLabelPacket.class, WaypointLabelPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(TerminalOpenPacket.class, TerminalOpenPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
-        // Both ways: closed by the player, or by the server.
         register(TerminalClosePacket.class, TerminalClosePacket::decode, null);
+        register(HologramVolumePacket.class, HologramVolumePacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(HologramStatePacket.class, HologramStatePacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     }
 }
