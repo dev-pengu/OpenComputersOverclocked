@@ -149,7 +149,9 @@ public final class ComponentsPages {
                                 "meaning $(#0a6e6e)runCommand$() will be performed using your permission levels instead of " +
                                 "the default OpenComputers ones.$(br2)A debug card can receive messages similar to a " +
                                 "$(l:cards/linked_card)linked card$(/l), firing a $(#0a6e6e)debug_message$() event.")
-                        .text("You can send such a message using another debug card's $(#0a6e6e)sendToDebugCard$()."))
+                        .text("You can send such a message using either another debug card's " +
+                                "$(#0a6e6e)sendToDebugCard$() or the Minecraft command " +
+                                "$(#0a6e6e)/oc_sendDebugMessage$() (or $(#0a6e6e)/oc_sdbg$())."))
                 .entry("graphics_card", "Graphics Card", entry -> entry
                         .spotlight(OCItems.GRAPHICS_CARD_0, "The graphics card is an essential part for most " +
                                 "$(l:getting_started/computers)computers$(/l) and allows the " +

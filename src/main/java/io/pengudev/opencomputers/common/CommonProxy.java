@@ -37,6 +37,7 @@ import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
 import io.pengudev.opencomputers.server.command.NanomachinesCommand;
 import io.pengudev.opencomputers.server.command.PreventDisassemblingCommand;
+import io.pengudev.opencomputers.server.command.SendDebugMessageCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.HostBlacklists;
@@ -112,6 +113,8 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS
                 .addListener((RegisterCommandsEvent e) -> PreventDisassemblingCommand
                         .register(e.getDispatcher()));
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SendDebugMessageCommand
+                .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener(
                 (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LootDisks.clearCache());
