@@ -22,4 +22,8 @@ public class ClientConfig {
     @Configurable
     @Configurable.Comment("Whether to show robots' names above them.")
     public boolean robotLabels = true;
+
+    @Configurable
+    @Configurable.Comment("Whether to not show your special thinger (if you have one you know it).")
+    public boolean hideOwnPet = false;
 }

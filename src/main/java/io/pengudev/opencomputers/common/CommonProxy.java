@@ -126,6 +126,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> WirelessRenderingCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.register(WirelessNetworkDebug.class);
+        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.server.PetVisibility.class);
         MinecraftForge.EVENT_BUS.addListener(
                 (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LootDisks.clearCache());

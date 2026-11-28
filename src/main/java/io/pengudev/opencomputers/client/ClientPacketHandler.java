@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
+import io.pengudev.opencomputers.client.render.PetRenderer;
 import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.blockentity.ActivityLight;
 import io.pengudev.opencomputers.common.blockentity.HologramBlockEntity;
@@ -15,6 +16,7 @@ import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.PetVisibilityPacket;
 import io.pengudev.opencomputers.common.network.packet.RecipeSetPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.network.packet.WirelessNetworkDebugPacket;
@@ -42,6 +44,10 @@ public class ClientPacketHandler {
                                         io.pengudev.opencomputers.common.item.AnalyzerItem.ADDRESS_COPIED));
             }
         }
+    }
+
+    public static void onPetVisibility(PetVisibilityPacket packet) {
+        PetRenderer.onVisibility(packet);
     }
 
     public static void onWirelessNetworkDebug(WirelessNetworkDebugPacket packet) {

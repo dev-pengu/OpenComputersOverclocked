@@ -83,7 +83,7 @@ legacyForge {
             sourceSet = sourceSets["extra"]
             ideName = "Client 2"
 
-            programArguments.addAll("--username", "cmdrGentoo")
+            programArguments.addAll("--username", "cmdrGentoo", "--uuid", "391e507c-1694-45f3-87de-452a6b9f9b65")
             systemProperty("forge.enabledGameTestNamespaces", modId)
         }
 
