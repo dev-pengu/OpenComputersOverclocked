@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
+import io.pengudev.opencomputers.common.item.HoverBootsEvents;
 import io.pengudev.opencomputers.common.item.NanomachinesItem;
 import io.pengudev.opencomputers.common.loot.AddTableLootModifier;
 import io.pengudev.opencomputers.common.loot.LootDisk;
@@ -20,6 +21,7 @@ import io.pengudev.opencomputers.common.nanomachines.behavior.PotionProvider;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.recipe.RecipeSetEvents;
 import io.pengudev.opencomputers.common.registry.*;
+import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
 import io.pengudev.opencomputers.common.template.DisassemblerTemplates;
 import io.pengudev.opencomputers.common.template.DroneTemplate;
@@ -93,6 +95,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.entity.Entity.class,
                 NanomachinesEvents::onAttachCapabilities);
         MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onPlayerTick);
+        MinecraftForge.EVENT_BUS.register(HoverBootsEvents.class);
         MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onClone);
         MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onStartTracking);
@@ -156,6 +159,7 @@ public class CommonProxy {
         NanomachinesAPIImpl.INSTANCE.addProvider(new MagnetProvider());
         DriverRegistry.INSTANCE.add(NanomachinesItem.CONVERTER);
         e.enqueueWork(ChunkloaderTickets::register);
+        e.enqueueWork(() -> HoverBootsEvents.registerCauldronWashing(OCItems.HOVER_BOOTS.get()));
         MicrocontrollerTemplate.register();
         DroneTemplate.register();
         HostBlacklists.register(DriverRegistry.INSTANCE);

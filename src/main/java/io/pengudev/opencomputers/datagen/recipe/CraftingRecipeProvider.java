@@ -574,6 +574,16 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .pattern("NLN")
                 .pattern("FPF")
                 .save(consumer);
+        shaped(OCItems.HOVER_BOOTS, 1, OCItems.DRONE_CASE_0)
+                .define('N', IRON_NUGGET)
+                .define('H', OCItems.HOVER_UPGRADE_1)
+                .define('L', Tags.Items.LEATHER)
+                .define('D', OCItems.DRONE_CASE_0)
+                .define('C', OCBlocks.CAPACITOR)
+                .pattern("NHN")
+                .pattern("LDL")
+                .pattern("NCN")
+                .save(consumer);
         shaped(OCItems.HOVER_UPGRADE_1, 1, OCItems.MICROCHIP_1)
                 .define('E', END_STONE)
                 .define('M', OCItems.MICROCHIP_1)
@@ -1150,6 +1160,7 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         special(consumer, OCRecipes.EEPROM_COPY.get(), "eeprom_copy");
         special(consumer, OCRecipes.LOOT_DISK_CYCLING.get(), "loot_disk_cycling");
         special(consumer, OCRecipes.FLOPPY_DYE.get(), "floppy_dye");
+        special(consumer, OCRecipes.HOVER_BOOTS_DYE.get(), "hover_boots_dye");
         special(consumer, OCRecipes.FORMAT.get(), "format");
         special(consumer, OCRecipes.LINKED_CARD_PAIR.get(), "linked_card_pair");
     }

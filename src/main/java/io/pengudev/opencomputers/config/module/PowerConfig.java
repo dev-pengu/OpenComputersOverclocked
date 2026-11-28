@@ -370,6 +370,35 @@ public class PowerConfig {
     public int pocketGeneratorUpdateInterval = 10;
 
     @Configurable
+    @Configurable.Comment("The amount of energy hover boots store.")
+    @Configurable.DecimalRange(min = 1, max = 1000000)
+    public double hoverBootsBuffer = 15000;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy consumed when jumping with the hover boots. Only applies when the jump boost is",
+            "applied, i.e. when not sneaking."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double hoverBootJump = 10;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy consumed when the hover boots absorb some fall velocity (i.e. when falling from",
+            "something higher than three blocks)."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double hoverBootAbsorb = 10;
+
+    @Configurable
+    @Configurable.Comment({
+            "The amount of energy consumed every tickFrequency ticks while walking around with the hover boots, to",
+            "pay for the step assist, which doesn't cost energy per use. Standing still or moving slowly is free."
+    })
+    @Configurable.DecimalRange(min = 0, max = 100000)
+    public double hoverBootMove = 1;
+
+    @Configurable
     @Configurable.Comment("The amount of energy pushing blocks with the piston upgrade costs.")
     @Configurable.DecimalRange(min = 0, max = 100000)
     public double pistonCost = 20;

@@ -18,6 +18,7 @@ import io.pengudev.opencomputers.common.item.EEPROMItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
+import io.pengudev.opencomputers.common.item.HoverBootsItem;
 import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
 import io.pengudev.opencomputers.common.item.ManualItem;
@@ -312,6 +313,13 @@ public class OCItems {
                     .model(prov.withExistingParent("pocket_generator_lit", prov.mcLoc("item/generated"))
                             .texture("layer0", prov.modLoc("item/pocket_generator_lit")))
                     .end())
+            .register();
+    public static final ItemEntry<HoverBootsItem> HOVER_BOOTS = OCRegistration.REGISTRATE
+            .item("hover_boots", HoverBootsItem::new)
+            .properties(p -> p.rarity(Rarity.UNCOMMON))
+            .lang("Hover Boots")
+            .model((ctx, prov) -> prov.generated(ctx, prov.modLoc("item/hover_boots"),
+                    prov.modLoc("item/hover_boots_light")))
             .register();
 
     // ----------------------------------------------------------------------- //

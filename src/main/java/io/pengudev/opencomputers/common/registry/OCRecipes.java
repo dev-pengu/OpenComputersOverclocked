@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.common.recipe.EepromCopyRecipe;
 import io.pengudev.opencomputers.common.recipe.EepromSwapRecipe;
 import io.pengudev.opencomputers.common.recipe.FloppyDyeRecipe;
 import io.pengudev.opencomputers.common.recipe.FormatRecipe;
+import io.pengudev.opencomputers.common.recipe.HoverBootsDyeRecipe;
 import io.pengudev.opencomputers.common.recipe.LinkedCardPairRecipe;
 import io.pengudev.opencomputers.common.recipe.LinkedCardRecipe;
 import io.pengudev.opencomputers.common.recipe.LootDiskCyclingRecipe;
@@ -40,6 +41,10 @@ public class OCRecipes {
     public static final RegistryEntry<RecipeSerializer<FloppyDyeRecipe>> FLOPPY_DYE = OCRegistration.REGISTRATE
             .simple("floppy_dye", Registries.RECIPE_SERIALIZER,
                     () -> new SimpleCraftingRecipeSerializer<>(FloppyDyeRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<HoverBootsDyeRecipe>> HOVER_BOOTS_DYE = OCRegistration.REGISTRATE
+            .simple("hover_boots_dye", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(HoverBootsDyeRecipe::new));
 
     public static final RegistryEntry<RecipeSerializer<FormatRecipe>> FORMAT = OCRegistration.REGISTRATE
             .simple("format", Registries.RECIPE_SERIALIZER,

@@ -82,6 +82,22 @@ public final class OtherPages {
                         .text("One of the main uses, however, is to remove $(l:other/nanomachines)nanomachines$(/l) from " +
                                 "your system, if you no longer want them in you. Drinking this is the only way of getting " +
                                 "rid of them!"))
+                .entry("hover_boots", "Hover Boots", entry -> entry
+                        .spotlight(OCItems.HOVER_BOOTS,
+                                "If you can't be bothered to program $(l:computers/drone)drones$(/l), here's an alternative " +
+                                        "use for them: stepping stones! Or glorified inline skates. Something like that.")
+                        .crafting(OCItems.HOVER_BOOTS)
+                        .text("As long as they have power, these boots let you jump higher, and absorb some of the shock " +
+                                "when landing after a particularly high jump: they let you jump up to four blocks high and " +
+                                "cut the impact of falls down to a third.$(br2)Being in kind of a hovering state anyway, they " +
+                                "also let you walk up steps of up to one block, which costs a little energy as you walk.")
+                        .text("Sneak to switch them off. When they run out of power they get rather heavy, slowing you " +
+                                "down, and taking damage drains their power instead of wearing them down.$(br2)Recharge them " +
+                                "in a $(l:power/charger)charger$(/l), or with any other mod's RF charger.")
+                        .text("You can change the color of their lights by crafting them with any dye. Akin to leather " +
+                                "armor, multiple dyes can be applied at once or in succession to create a large variety of " +
+                                "colors. Wash the dye off by crafting them with a water bucket, or using them on a water " +
+                                "cauldron."))
                 .entry("chamelium", "Chamelium", entry -> entry
                         .spotlight(OCItems.CHAMELIUM,
                                 "From Chameleon, in case you were wondering. Chamelium is a shape-shifting material. On " +

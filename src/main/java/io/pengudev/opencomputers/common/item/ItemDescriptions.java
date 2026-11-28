@@ -111,6 +111,8 @@ public final class ItemDescriptions {
         add("Burns furnace fuel for RF while in your inventory, feeding your nanomachines and charging your " +
                 "other items. Wireless chargers can fill it, too. Batteries not included; coal is.",
                 "pocket_generator");
+        add("Jump higher, fall deeper, walk better. This and more, with the new and patented Hover Boots (TM).",
+                "hover_boots");
 
         // Printing.
         add("Used to refill ink in 3D printers. For mysterious reasons it does not have to remain in the printer.",

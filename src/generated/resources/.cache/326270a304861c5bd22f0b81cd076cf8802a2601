@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-27T23:41:54.53589	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-28T17:07:11.715583	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/black_chamelium_block.json
@@ -48,8 +48,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/white_chamelium_block.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/yellow_chamelium_block.json
-a06a3bcf35b0cede5ba126916baad070dedbb9c4 assets/open_computers_rebooted/lang/en_ud.json
-07a456ad4849c573569292cac188d4c55d69c6d5 assets/open_computers_rebooted/lang/en_us.json
+021e488f1f6d8e3bc7e1ca81efb607b996a475f3 assets/open_computers_rebooted/lang/en_ud.json
+df144113d757ea7c649685120e384f24377689c8 assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -219,6 +219,7 @@ f72bd3e7b30e2ace5188d3fb4fddcb88b26698ad assets/open_computers_rebooted/models/i
 122f204cbcb662ec4303fc6edbdedf9be86f07b4 assets/open_computers_rebooted/models/item/hard_disk_drive_2.json
 352fc63052863bf4931feac5503e7f60dac7bd3d assets/open_computers_rebooted/models/item/hologram_0.json
 042ca29326e2ef5ca0e47df1ce08d64e9518de99 assets/open_computers_rebooted/models/item/hologram_1.json
+a9e38aec51908286139216fd27cb083f84a6fbd2 assets/open_computers_rebooted/models/item/hover_boots.json
 1245f5f1f222602286f3240514bdf22eab6f9250 assets/open_computers_rebooted/models/item/hover_upgrade_0.json
 2e2372d2242ba60effb47b392bb542d6bdfa3ae0 assets/open_computers_rebooted/models/item/hover_upgrade_1.json
 1d7a3bc846ad4a0e2789b5421242efc89e81a54c assets/open_computers_rebooted/models/item/ink_cartridge.json

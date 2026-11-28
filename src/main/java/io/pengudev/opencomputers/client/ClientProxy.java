@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
 import io.pengudev.opencomputers.client.render.HologramRenderer;
+import io.pengudev.opencomputers.client.render.HoverBootsLayer;
 import io.pengudev.opencomputers.client.render.PetRenderer;
 import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.CommonProxy;
@@ -12,6 +13,7 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ChameliumBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
+import io.pengudev.opencomputers.common.item.HoverBootsItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
@@ -23,6 +25,7 @@ import io.pengudev.opencomputers.common.registry.OCItems;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -73,7 +76,13 @@ public class ClientProxy extends CommonProxy {
     }
 
     @SubscribeEvent
+    public void addLayers(EntityRenderersEvent.AddLayers e) {
+        HoverBootsLayer.addLayers(e);
+    }
+
+    @SubscribeEvent
     public void registerItemColors(RegisterColorHandlersEvent.Item e) {
+        e.register((stack, tintIndex) -> tintIndex == 1 ? HoverBootsItem.color(stack) : -1, OCItems.HOVER_BOOTS.get());
         e.register((stack, tintIndex) -> {
             if (tintIndex != 0 || !(stack.getItem() instanceof BlockItem item)) {
                 return -1;
