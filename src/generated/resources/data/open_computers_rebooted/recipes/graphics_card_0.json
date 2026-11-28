@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "open_computers_rebooted:alu"
+    },
+    "C": {
+      "item": "open_computers_rebooted:card_base"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_0"
+    },
+    "R": {
+      "item": "open_computers_rebooted:memory_0"
+    }
+  },
+  "pattern": [
+    "MAR",
+    " C "
+  ],
+  "result": {
+    "item": "open_computers_rebooted:graphics_card_0"
+  },
+  "show_notification": true
+}

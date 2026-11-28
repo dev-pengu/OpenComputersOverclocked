@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "open_computers_rebooted:card_base"
+    },
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "R": {
+      "tag": "forge:storage_blocks/redstone"
+    }
+  },
+  "pattern": [
+    "RME",
+    " C "
+  ],
+  "result": {
+    "item": "open_computers_rebooted:redstone_card_1"
+  },
+  "show_notification": true
+}

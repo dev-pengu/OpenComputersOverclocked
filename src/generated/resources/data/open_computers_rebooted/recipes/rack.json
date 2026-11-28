@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "R": {
+      "item": "open_computers_rebooted:relay"
+    },
+    "W": {
+      "item": "open_computers_rebooted:wireless_network_card_1"
+    },
+    "X": {
+      "item": "open_computers_rebooted:power_distributor"
+    }
+  },
+  "pattern": [
+    "DWD",
+    "BCB",
+    "RPX"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:rack"
+  },
+  "show_notification": true
+}

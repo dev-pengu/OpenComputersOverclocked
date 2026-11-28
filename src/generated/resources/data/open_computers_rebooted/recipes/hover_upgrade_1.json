@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "tag": "forge:end_stones"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "N": {
+      "tag": "forge:nuggets/gold"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "EME",
+    "NIN",
+    "EPE"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:hover_upgrade_1"
+  },
+  "show_notification": true
+}

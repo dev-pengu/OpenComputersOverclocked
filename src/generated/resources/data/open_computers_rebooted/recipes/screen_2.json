@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "forge:glass"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "R": {
+      "tag": "forge:dusts/glowstone"
+    }
+  },
+  "pattern": [
+    "ORO",
+    "RMG",
+    "ORO"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:screen_2"
+  },
+  "show_notification": true
+}

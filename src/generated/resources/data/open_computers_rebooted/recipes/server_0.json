@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "open_computers_rebooted:component_bus_0"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_0"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "R": {
+      "item": "open_computers_rebooted:memory_1"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "MBM",
+    "OPO"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:server_0"
+  },
+  "show_notification": true
+}

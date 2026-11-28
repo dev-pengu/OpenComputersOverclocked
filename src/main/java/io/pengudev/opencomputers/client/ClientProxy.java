@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.client.render.HologramRenderer;
 import io.pengudev.opencomputers.common.CommonProxy;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.ChameliumBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
@@ -22,6 +23,8 @@ import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+import java.util.stream.Stream;
 
 public class ClientProxy extends CommonProxy {
 
@@ -68,9 +71,11 @@ public class ClientProxy extends CommonProxy {
     }
 
     private static Block[] blocksWithColor() {
-        return new Block[] { OCBlocks.CASE_0.get(), OCBlocks.CASE_1.get(), OCBlocks.CASE_2.get(),
-                OCBlocks.CASE_3.get(), OCBlocks.SCREEN_0.get(), OCBlocks.SCREEN_1.get(), OCBlocks.SCREEN_2.get(),
-                OCBlocks.CABLE.get() };
+        return Stream.concat(Stream.of(OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2, OCBlocks.CASE_3,
+                OCBlocks.SCREEN_0, OCBlocks.SCREEN_1, OCBlocks.SCREEN_2, OCBlocks.CABLE),
+                OCBlocks.CHAMELIUM_BLOCKS.values().stream())
+                .map(entry -> (Block) entry.get())
+                .toArray(Block[]::new);
     }
 
     private static int color(Block block) {
@@ -79,6 +84,9 @@ public class ClientProxy extends CommonProxy {
         }
         if (block instanceof ScreenBlock screen) {
             return CaseBlock.tierColor(screen.tier());
+        }
+        if (block instanceof ChameliumBlock chamelium) {
+            return chamelium.tint();
         }
         return -1;
     }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "forge:nuggets/gold"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "R": {
+      "item": "minecraft:paper"
+    },
+    "T": {
+      "item": "open_computers_rebooted:transistor"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "GRG",
+    "IPI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:capacitor"
+  },
+  "show_notification": true
+}

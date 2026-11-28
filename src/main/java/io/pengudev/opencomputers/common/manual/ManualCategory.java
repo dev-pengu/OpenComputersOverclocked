@@ -1,10 +1,13 @@
 package io.pengudev.opencomputers.common.manual;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualCategoryBuilder;
 import io.pengudev.opencomputers.api.manual.ManualEntryBuilder;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
+import com.google.gson.JsonObject;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -12,7 +15,8 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /** A category of a manual: a named group of entries on the landing page, or in a parent category. */
-public record ManualCategory(String id, String name, String description, ItemLike icon, int sortnum,
+public record ManualCategory(ResourceLocation bookId, String id, String name, String description, ItemLike icon,
+                             String flag, boolean secret, int sortnum,
                              @Nullable String parent, List<ManualEntry> entries) {
 
     public static final class Builder implements ManualCategoryBuilder {
@@ -22,6 +26,8 @@ public record ManualCategory(String id, String name, String description, ItemLik
         private final List<ManualEntry.Builder> entries = new ArrayList<>();
         private String description = "";
         private @Nullable ItemLike icon;
+        private @Nullable String flag;
+        private boolean secret;
         private int sortnum;
         private @Nullable String parent;
 
@@ -48,6 +54,18 @@ public record ManualCategory(String id, String name, String description, ItemLik
         }
 
         @Override
+        public ManualCategoryBuilder flag(String flagExpression) {
+            this.flag = flagExpression;
+            return this;
+        }
+
+        @Override
+        public ManualCategoryBuilder secret() {
+            this.secret = true;
+            return this;
+        }
+
+        @Override
         public Builder sortnum(int sortnum) {
             this.sortnum = sortnum;
             return this;
@@ -67,15 +85,40 @@ public record ManualCategory(String id, String name, String description, ItemLik
             return this;
         }
 
-        ManualCategory build(List<String> problems) {
+        ManualCategory build(ResourceLocation bookId, List<String> problems) {
             if (description.isBlank()) {
                 problems.add("Category " + id + " has no description");
             }
             if (icon == null) {
                 problems.add("Category " + id + " has no icon");
             }
-            List<ManualEntry> built = entries.stream().map(entry -> entry.build(problems)).toList();
-            return new ManualCategory(id, name, description, icon, sortnum, parent, built);
+            List<ManualEntry> built = entries.stream().map(entry -> entry.build(bookId, problems)).toList();
+            return new ManualCategory(bookId, id, name, description, icon, flag, secret, sortnum, parent, built);
         }
+    }
+
+    /** {@code assets/<namespace>/patchouli_books/<book>/en_us/categories/<category>.json}. */
+    public JsonObject categoryJson(ManualOutput output) {
+        String key = key(id());
+        JsonObject json = new JsonObject();
+        json.addProperty("name", output.translate(key + ".name", name()));
+        json.addProperty("description", output.translate(key + ".description", description()));
+        json.addProperty("icon", ManualPages.itemId(icon()));
+        json.addProperty("sortnum", sortnum());
+        if (parent() != null) {
+            json.addProperty(
+                    "parent", Constants.resource(bookId.getNamespace(), parent()).toString());
+        }
+        if (flag() != null) {
+            json.addProperty("flag", flag());
+        }
+        if (secret()) {
+            json.addProperty("secret", true);
+        }
+        return json;
+    }
+
+    private String key(String suffix) {
+        return "book." + bookId.getNamespace() + "." + bookId.getPath() + ".category." + suffix;
     }
 }

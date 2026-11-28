@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.BatteryUpgradeItem;
 import io.pengudev.opencomputers.common.item.CPUItem;
 import io.pengudev.opencomputers.common.item.CardItem;
+import io.pengudev.opencomputers.common.item.ChameliumItem;
 import io.pengudev.opencomputers.common.item.ComponentBusItem;
 import io.pengudev.opencomputers.common.item.ContainerItem;
 import io.pengudev.opencomputers.common.item.DatabaseUpgradeItem;
@@ -52,6 +53,8 @@ public class OCItems {
     public static final ItemEntry<Item> CARD_BASE = item("card_base", "Card Base");
     public static final ItemEntry<Item> CIRCUIT_BOARD = item("circuit_board", "Circuit Board");
     public static final ItemEntry<Item> CONTROL_UNIT = item("control_unit", "Control Unit (CU)");
+    public static final ItemEntry<Item> CUTTING_WIRE = item("cutting_wire", "Cutting Wire");
+    public static final ItemEntry<Item> DIAMOND_CHIP = item("diamond_chip", "Diamond Chip");
     public static final ItemEntry<Item> DISK = item("disk", "Disk Platter");
     public static final ItemEntry<Item> INTERWEB = item("interweb", "Interweb");
     public static final ItemEntry<Item> MICROCHIP_0 = item("microchip_0", "Microchip (Tier 1)", Rarity.COMMON);
@@ -298,6 +301,8 @@ public class OCItems {
     public static final ItemEntry<NanomachinesItem> NANOMACHINES = item("nanomachines",
             p -> new NanomachinesItem(p.stacksTo(64)), "Nanomachines", Rarity.UNCOMMON);
     public static final ItemEntry<AcidItem> ACID = item("acid", AcidItem::new, "Grog", Rarity.COMMON);
+    public static final ItemEntry<ChameliumItem> CHAMELIUM = item("chamelium", ChameliumItem::new, "Chamelium",
+            Rarity.COMMON);
     public static final ItemEntry<PocketGeneratorItem> POCKET_GENERATOR = OCRegistration.REGISTRATE
             .item("pocket_generator", PocketGeneratorItem::new)
             .lang("Pocket Generator")

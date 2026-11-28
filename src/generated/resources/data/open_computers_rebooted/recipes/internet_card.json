@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "open_computers_rebooted:card_base"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "R": {
+      "item": "minecraft:redstone_torch"
+    },
+    "W": {
+      "item": "open_computers_rebooted:interweb"
+    }
+  },
+  "pattern": [
+    "WMR",
+    " CO"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:internet_card"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "open_computers_rebooted:card_base"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "N": {
+      "tag": "forge:nuggets/gold"
+    },
+    "P": {
+      "item": "open_computers_rebooted:cpu1"
+    }
+  },
+  "pattern": [
+    "NPM",
+    " C "
+  ],
+  "result": {
+    "item": "open_computers_rebooted:data_card_1"
+  },
+  "show_notification": true
+}

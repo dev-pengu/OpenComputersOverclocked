@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "forge:nuggets/iron"
+    },
+    "S": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "pattern": [
+    "SIS"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:cutting_wire"
+  },
+  "show_notification": true
+}

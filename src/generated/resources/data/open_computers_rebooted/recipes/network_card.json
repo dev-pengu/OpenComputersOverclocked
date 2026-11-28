@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "open_computers_rebooted:card_base"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_0"
+    },
+    "X": {
+      "item": "open_computers_rebooted:cable"
+    }
+  },
+  "pattern": [
+    "XM",
+    " C"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:network_card"
+  },
+  "show_notification": true
+}

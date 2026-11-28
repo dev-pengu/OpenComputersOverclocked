@@ -71,7 +71,7 @@ public interface ManualAPI {
      * 
      * <pre>{@code
      * OpenComputersAPI.get().manual().addContent(content -> content
-     *         .extendCategory("items", items -> items
+     *         .extendCategory("upgrades", upgrades -> upgrades
      *                 .entry("my_addon_widget", "Widget", entry -> entry
      *                         .spotlight(MyItems.WIDGET::get, "Does widget things."))));
      * }</pre>

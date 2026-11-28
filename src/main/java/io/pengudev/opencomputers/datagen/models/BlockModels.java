@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CarpetedCapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.ChameliumBlock;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.DisassemblerBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
@@ -256,6 +257,10 @@ public final class BlockModels {
                     .end();
         }
         return model;
+    }
+
+    public static void chameliumBlock(DataGenContext<Block, ChameliumBlock> ctx, RegistrateBlockstateProvider prov) {
+        prov.simpleBlock(ctx.get(), cube(prov, "chamelium_block", side -> "chamelium_block"));
     }
 
     public static void capacitor(DataGenContext<Block, CapacitorBlock> ctx, RegistrateBlockstateProvider prov) {

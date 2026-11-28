@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:dyes/cyan"
+    },
+    {
+      "tag": "forge:dyes/magenta"
+    },
+    {
+      "tag": "forge:dyes/yellow"
+    },
+    {
+      "tag": "forge:dyes/black"
+    },
+    {
+      "item": "open_computers_rebooted:ink_cartridge_empty"
+    }
+  ],
+  "result": {
+    "item": "open_computers_rebooted:ink_cartridge"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "open_computers_rebooted:adapter"
+    },
+    "C": {
+      "item": "open_computers_rebooted:chamelium"
+    },
+    "K": {
+      "item": "open_computers_rebooted:linked_card"
+    },
+    "L": {
+      "tag": "forge:gems/lapis"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "KAK",
+    "CLC"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:mfu"
+  },
+  "show_notification": true
+}

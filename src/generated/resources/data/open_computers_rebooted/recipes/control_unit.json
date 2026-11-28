@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "G": {
+      "tag": "forge:nuggets/gold"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "T": {
+      "item": "open_computers_rebooted:transistor"
+    }
+  },
+  "pattern": [
+    "GRG",
+    "TCT",
+    "GTG"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:control_unit"
+  },
+  "show_notification": true
+}

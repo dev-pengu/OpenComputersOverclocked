@@ -2,8 +2,16 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.recipe.EepromCopyRecipe;
 import io.pengudev.opencomputers.common.recipe.EepromSwapRecipe;
+import io.pengudev.opencomputers.common.recipe.FloppyDyeRecipe;
+import io.pengudev.opencomputers.common.recipe.FormatRecipe;
+import io.pengudev.opencomputers.common.recipe.LinkedCardPairRecipe;
+import io.pengudev.opencomputers.common.recipe.LinkedCardRecipe;
 import io.pengudev.opencomputers.common.recipe.LootDiskCyclingRecipe;
+import io.pengudev.opencomputers.common.recipe.LootDiskRecipe;
+import io.pengudev.opencomputers.common.recipe.LuaBiosRecipe;
 import io.pengudev.opencomputers.common.recipe.NavigationUpgradeMapRecipe;
+import io.pengudev.opencomputers.common.recipe.NavigationUpgradeRecipe;
+import io.pengudev.opencomputers.common.recipe.WrappedRecipeSerializer;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -28,6 +36,36 @@ public class OCRecipes {
     public static final RegistryEntry<RecipeSerializer<LootDiskCyclingRecipe>> LOOT_DISK_CYCLING = OCRegistration.REGISTRATE
             .simple("loot_disk_cycling", Registries.RECIPE_SERIALIZER,
                     () -> new SimpleCraftingRecipeSerializer<>(LootDiskCyclingRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<FloppyDyeRecipe>> FLOPPY_DYE = OCRegistration.REGISTRATE
+            .simple("floppy_dye", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(FloppyDyeRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<FormatRecipe>> FORMAT = OCRegistration.REGISTRATE
+            .simple("format", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(FormatRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<LinkedCardPairRecipe>> LINKED_CARD_PAIR = OCRegistration.REGISTRATE
+            .simple("linked_card_pair", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(LinkedCardPairRecipe::new));
+
+    // Written like vanilla shaped/shapeless recipes, doing more with their results.
+
+    public static final RegistryEntry<RecipeSerializer<LinkedCardRecipe>> LINKED_CARD = OCRegistration.REGISTRATE
+            .simple("linked_card", Registries.RECIPE_SERIALIZER,
+                    () -> new WrappedRecipeSerializer<>(RecipeSerializer.SHAPED_RECIPE, LinkedCardRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<NavigationUpgradeRecipe>> NAVIGATION_UPGRADE = OCRegistration.REGISTRATE
+            .simple("navigation_upgrade", Registries.RECIPE_SERIALIZER,
+                    () -> new WrappedRecipeSerializer<>(RecipeSerializer.SHAPED_RECIPE, NavigationUpgradeRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<LuaBiosRecipe>> LUA_BIOS = OCRegistration.REGISTRATE
+            .simple("lua_bios", Registries.RECIPE_SERIALIZER,
+                    () -> new WrappedRecipeSerializer<>(RecipeSerializer.SHAPELESS_RECIPE, LuaBiosRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<LootDiskRecipe>> LOOT_DISK = OCRegistration.REGISTRATE
+            .simple("loot_disk", Registries.RECIPE_SERIALIZER,
+                    () -> new WrappedRecipeSerializer<>(RecipeSerializer.SHAPELESS_RECIPE, LootDiskRecipe::new));
 
     public static void init() {}
 }

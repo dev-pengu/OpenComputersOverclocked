@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "open_computers_rebooted:disk"
+    },
+    "I": {
+      "tag": "forge:nuggets/iron"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    "ILI",
+    "PDP",
+    "IPI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:floppy_disk"
+  },
+  "show_notification": true
+}

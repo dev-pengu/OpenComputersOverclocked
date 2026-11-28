@@ -2,6 +2,9 @@ package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.Constants;
 
+import net.minecraft.world.item.DyeColor;
+
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -13,6 +16,15 @@ public final class ItemDescriptions {
     static {
         // Crafting materials.
         add("Adds numbers so you don't have to. It might be better this way.", "alu");
+        add("Raw material for 3D prints. Do not swallow: may lead to blindness and temporary lack of presence.",
+                "chamelium");
+        add("Nice and clean. Handy for tinted shapes in 3D prints, or just for having a clean, colored block to " +
+                "decorate your fancy base with.",
+                Arrays.stream(DyeColor.values())
+                        .map(color -> color.getSerializedName() + "_chamelium_block").toArray(String[]::new));
+        add("Used to cut clay blocks into circuit board shape. Breaks after one use, which probably makes it the most " +
+                "inefficient tool ever.", "cutting_wire");
+        add("A small piece of a once radiant diamond. It will never be the same again.", "diamond_chip");
         add("As the name indicates, this is the basic building block for all expansion cards.", "card_base");
         add("Now we're getting somewhere. Can be etched to obtain a printed circuit board.", "circuit_board");
         add("This is the unit that... controls... stuff. You need it to build a CPU. So yeah, totally important.",

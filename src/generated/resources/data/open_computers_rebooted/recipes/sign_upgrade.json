@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "forge:dyes/black"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_0"
+    },
+    "S": {
+      "item": "minecraft:sticky_piston"
+    },
+    "T": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "pattern": [
+    "IDI",
+    "MTM",
+    "ISI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:sign_upgrade"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "open_computers_rebooted:analyzer"
+    },
+    "C": {
+      "item": "open_computers_rebooted:control_unit"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "S": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ]
+  },
+  "pattern": [
+    "CGA",
+    "S O",
+    "ILI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:disassembler"
+  },
+  "show_notification": true
+}

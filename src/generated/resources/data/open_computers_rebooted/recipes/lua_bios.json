@@ -1,0 +1,15 @@
+{
+  "type": "open_computers_rebooted:lua_bios",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "open_computers_rebooted:eeprom"
+    },
+    {
+      "item": "open_computers_rebooted:manual"
+    }
+  ],
+  "result": {
+    "item": "open_computers_rebooted:eeprom"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "G": {
+      "tag": "forge:nuggets/gold"
+    },
+    "I": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "I ",
+    "IB",
+    "IG"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:card_base"
+  },
+  "show_notification": true
+}

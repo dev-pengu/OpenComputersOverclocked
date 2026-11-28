@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "open_computers_rebooted:component_bus_2"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "E": {
+      "tag": "forge:end_stones"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "X": {
+      "item": "open_computers_rebooted:microcontroller_case_1"
+    }
+  },
+  "pattern": [
+    "ECE",
+    "MXM",
+    "EBE"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:drone_case_1"
+  },
+  "show_notification": true
+}

@@ -14,6 +14,12 @@ public interface ManualCategoryBuilder {
 
     ManualCategoryBuilder icon(ItemLike icon);
 
+    /** Allows a patchouli config flag expression to determine whether a category should exist */
+    ManualCategoryBuilder flag(String flagExpression);
+
+    /** Marks the category as a secret and will not display until it has been discovered */
+    ManualCategoryBuilder secret();
+
     /** Where it's listed, lowest first; defaults to the order categories are added in. */
     ManualCategoryBuilder sortnum(int sortnum);
 

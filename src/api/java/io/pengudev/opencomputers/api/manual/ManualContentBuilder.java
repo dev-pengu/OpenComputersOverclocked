@@ -5,8 +5,9 @@ import org.jetbrains.annotations.ApiStatus;
 import java.util.function.Consumer;
 
 /**
- * Adds content to a manual: new categories, and entries in existing ones, e.g. Open Computers' {@code "items"} and
- * {@code "blocks"}. Ids share the book with everyone else's, so start new categories' ids with your mod id.
+ * Adds content to a manual: new categories, and entries in existing ones, e.g. Open Computers' {@code "cards"},
+ * {@code "upgrades"} or {@code "extensions"}. Ids share the book with everyone else's, so start new categories' ids
+ * with your mod id.
  *
  * @see io.pengudev.opencomputers.api.module.ManualAPI#addContent
  */

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "N": {
+      "tag": "forge:nuggets/gold"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "R": {
+      "tag": "forge:storage_blocks/redstone"
+    }
+  },
+  "pattern": [
+    "NMN",
+    "RCR",
+    "NPN"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:microcontroller_case_1"
+  },
+  "show_notification": true
+}

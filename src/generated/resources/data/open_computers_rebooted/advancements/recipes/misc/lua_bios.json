@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_manual": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "open_computers_rebooted:manual"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "open_computers_rebooted:lua_bios"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_manual",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "open_computers_rebooted:lua_bios"
+    ]
+  },
+  "sends_telemetry_event": false
+}

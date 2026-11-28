@@ -1,0 +1,32 @@
+{
+  "type": "open_computers_rebooted:navigation_upgrade",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "F": {
+      "item": "minecraft:filled_map"
+    },
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "W": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:potion",
+      "nbt": "{Potion:\"minecraft:water\"}"
+    }
+  },
+  "pattern": [
+    "GCG",
+    "MFM",
+    "GWG"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:navigation_upgrade"
+  },
+  "show_notification": true
+}

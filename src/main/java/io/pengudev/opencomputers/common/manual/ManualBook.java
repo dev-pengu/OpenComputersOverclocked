@@ -9,13 +9,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -29,10 +29,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * A Patchouli book, written in Java: categories of entries of pages, with English text. {@link ManualFiles} turns it
- * into Patchouli's files, its text into lang keys ({@code book.<namespace>.<book>...}); the game uses it to find the
- * entry for an item, see {@link #locate}. Building it checks it: ids are unique and well formed, entries have pages
- * and icons, and links lead to entries that exist.
+ * A Patchouli book, written in Java: categories of entries of pages, with English text. {@link
+ * ManualFiles} turns it into Patchouli's files, its text into lang keys ({@code
+ * book.<namespace>.<book>...}); the game uses it to find the entry for an item, see {@link
+ * #locate}. Building it checks it: ids are unique and well formed, entries have pages and icons,
+ * and links lead to entries that exist.
  */
 public final class ManualBook {
 
@@ -56,7 +57,8 @@ public final class ManualBook {
         this.settings = Map.copyOf(builder.settings);
         this.categories = categories;
         Map<String, ManualEntry> entries = new LinkedHashMap<>();
-        categories.forEach(category -> category.entries().forEach(entry -> entries.put(entry.id(), entry)));
+        categories.forEach(
+                category -> category.entries().forEach(entry -> entries.put(entry.id(), entry)));
         this.entries = entries;
     }
 
@@ -81,6 +83,14 @@ public final class ManualBook {
     }
 
     public Optional<ManualLocation> locate(ItemLike item) {
+        return Optional.ofNullable(locations().get(item.asItem()));
+    }
+
+    /**
+     * Where items lead: the first page showing them (a spotlight), unless an entry maps them elsewhere. Made on first
+     * use, as items are only resolved once registration is over.
+     */
+    private Map<Item, ManualLocation> locations() {
         Map<Item, ManualLocation> locations = this.locations;
         if (locations == null) {
             Map<Item, ManualLocation> found = new HashMap<>();
@@ -92,12 +102,26 @@ public final class ManualBook {
                 }
             }
             for (ManualEntry entry : entries.values()) {
-                entry.mappings().forEach((mapped, page) -> found.put(mapped.asItem(),
-                        new ManualLocation(id, entryId(entry.id()), page)));
+                entry
+                        .mappings()
+                        .forEach(
+                                (mapped, page) -> found.put(mapped.asItem(),
+                                        new ManualLocation(id, entryId(entry.id()), page)));
             }
             this.locations = locations = Map.copyOf(found);
         }
-        return Optional.ofNullable(locations.get(item.asItem()));
+        return locations;
+    }
+
+    /** The items {@link #locate} leads to the entry, to their page, in the order of the entry's pages. */
+    public Map<Item, Integer> lookupsIn(ManualEntry entry) {
+        ResourceLocation entryId = entryId(entry.id());
+        Map<Item, Integer> lookups = new LinkedHashMap<>();
+        locations().entrySet().stream()
+                .filter(found -> found.getValue().entry().equals(entryId))
+                .sorted(Comparator.comparingInt(found -> found.getValue().page()))
+                .forEach(found -> lookups.put(found.getKey(), found.getValue().page()));
+        return lookups;
     }
 
     // ----------------------------------------------------------------------- //
@@ -111,56 +135,17 @@ public final class ManualBook {
         JsonObject json = new JsonObject();
         json.addProperty("name", output.translate(key("name"), name));
         json.addProperty("landing_text", output.translate(key("landing_text"), landingText));
+        json.addProperty("creative_tab", "open_computers_rebooted");
+        json.addProperty("use_resource_pack", true);
+        json.addProperty("i18n", true);
+        JsonObject macros = new JsonObject();
+        macros.addProperty("$(item)", "$(1)");
+        macros.addProperty("$(thing)", "$(4)");
+        json.add("macros", macros);
         if (subtitle != null) {
             json.addProperty("subtitle", output.translate(key("subtitle"), subtitle));
         }
-        json.addProperty("i18n", true);
-        json.addProperty("use_resource_pack", true);
         settings.forEach(json::add);
-        return json;
-    }
-
-    /** {@code assets/<namespace>/patchouli_books/<book>/en_us/categories/<category>.json}. */
-    public JsonObject categoryJson(ManualCategory category, ManualOutput output) {
-        String key = key("category." + category.id());
-        JsonObject json = new JsonObject();
-        json.addProperty("name", output.translate(key + ".name", category.name()));
-        json.addProperty("description", output.translate(key + ".description", category.description()));
-        json.addProperty("icon", ManualPages.itemId(category.icon()));
-        json.addProperty("sortnum", category.sortnum());
-        if (category.parent() != null) {
-            json.addProperty("parent", Constants.resource(id.getNamespace(), category.parent()).toString());
-        }
-        return json;
-    }
-
-    /** {@code assets/<namespace>/patchouli_books/<book>/en_us/entries/<category>/<entry>.json}. */
-    public JsonObject entryJson(ManualEntry entry, ManualOutput output) {
-        String key = key("entry." + entry.category() + "." + entry.path());
-        JsonObject json = new JsonObject();
-        json.addProperty("name", output.translate(key + ".name", entry.name()));
-        json.addProperty("icon", ManualPages.itemId(entry.icon()));
-        json.addProperty("category", Constants.resource(id.getNamespace(), entry.category()).toString());
-        json.addProperty("sortnum", entry.sortnum());
-        if (entry.priority()) {
-            json.addProperty("priority", true);
-        }
-        if (entry.readByDefault()) {
-            json.addProperty("read_by_default", true);
-        }
-        if (entry.advancement() != null) {
-            json.addProperty("advancement", entry.advancement().toString());
-        }
-        if (!entry.mappings().isEmpty()) {
-            JsonObject mappings = new JsonObject();
-            entry.mappings().forEach((item, page) -> mappings.addProperty(ManualPages.itemId(item), page));
-            json.add("extra_recipe_mappings", mappings);
-        }
-        JsonArray pages = new JsonArray();
-        for (int i = 0; i < entry.pages().size(); i++) {
-            pages.add(ManualPages.toJson(entry.pages().get(i), key + "." + i, output));
-        }
-        json.add("pages", pages);
         return json;
     }
 
@@ -240,12 +225,16 @@ public final class ManualBook {
                 problems.add("The book has no landing text");
             }
             for (Extension extension : extensions) {
-                categories.stream().filter(category -> category.id().equals(extension.category())).findFirst()
-                        .ifPresentOrElse(extension.content(), () -> problems.add("Extending category " +
-                                extension.category() + ", which doesn't exist"));
+                categories.stream()
+                        .filter(category -> category.id().equals(extension.category()))
+                        .findFirst()
+                        .ifPresentOrElse(
+                                extension.content(),
+                                () -> problems.add(
+                                        "Extending category " + extension.category() + ", which doesn't exist"));
             }
             extensions.clear();
-            List<ManualCategory> built = categories.stream().map(category -> category.build(problems)).toList();
+            List<ManualCategory> built = categories.stream().map(category -> category.build(id, problems)).toList();
 
             Set<String> categoryIds = new HashSet<>();
             Set<String> entryIds = new HashSet<>();
@@ -263,8 +252,8 @@ public final class ManualBook {
             }
             for (ManualCategory category : built) {
                 if (category.parent() != null && !categoryIds.contains(category.parent())) {
-                    problems.add("Category " + category.id() + " has parent " + category.parent() +
-                            ", which doesn't exist");
+                    problems.add(
+                            "Category " + category.id() + " has parent " + category.parent() + ", which doesn't exist");
                 }
                 if (category.entries().isEmpty() &&
                         built.stream().noneMatch(other -> category.id().equals(other.parent()))) {
@@ -275,13 +264,20 @@ public final class ManualBook {
             built.forEach(category -> texts.add(category.description()));
             for (ManualCategory category : built) {
                 for (ManualEntry entry : category.entries()) {
-                    entry.pages().forEach(page -> ManualPages.texts(page).forEach(text -> {
-                        for (String link : linkedEntries(text)) {
-                            if (!entryIds.contains(link)) {
-                                problems.add("Entry " + entry.id() + " links to " + link + ", which doesn't exist");
-                            }
-                        }
-                    }));
+                    entry
+                            .pages()
+                            .forEach(
+                                    page -> ManualPages.texts(page)
+                                            .forEach(
+                                                    text -> {
+                                                        for (String link : linkedEntries(text)) {
+                                                            if (!entryIds.contains(link)) {
+                                                                problems.add(
+                                                                        "Entry " + entry.id() + " links to " + link +
+                                                                                ", which doesn't exist");
+                                                            }
+                                                        }
+                                                    }));
                 }
             }
             for (String text : texts) {
@@ -292,8 +288,8 @@ public final class ManualBook {
                 }
             }
             if (!problems.isEmpty()) {
-                throw new IllegalStateException("The " + id + " manual has problems:\n  " +
-                        String.join("\n  ", problems));
+                throw new IllegalStateException(
+                        "The " + id + " manual has problems:\n  " + String.join("\n  ", problems));
             }
             return new ManualBook(this, built);
         }

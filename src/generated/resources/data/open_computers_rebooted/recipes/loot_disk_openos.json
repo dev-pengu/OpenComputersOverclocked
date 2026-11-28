@@ -1,0 +1,16 @@
+{
+  "type": "open_computers_rebooted:loot_disk",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "open_computers_rebooted:floppy_disk"
+    },
+    {
+      "item": "open_computers_rebooted:manual"
+    }
+  ],
+  "result": {
+    "item": "open_computers_rebooted:floppy_disk",
+    "nbt": "{\"oc:lootFactory\":\"open_computers_rebooted:openos\"}"
+  }
+}

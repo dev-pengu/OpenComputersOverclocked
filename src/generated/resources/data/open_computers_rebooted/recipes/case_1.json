@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "I": {
+      "tag": "forge:ingots/gold"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "IMI",
+    "BCB",
+    "IPI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:case_1"
+  },
+  "show_notification": true
+}

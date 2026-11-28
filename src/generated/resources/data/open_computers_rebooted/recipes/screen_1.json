@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "forge:dyes/blue"
+    },
+    "G": {
+      "tag": "forge:dyes/green"
+    },
+    "I": {
+      "tag": "forge:ingots/gold"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "R": {
+      "tag": "forge:dyes/red"
+    },
+    "X": {
+      "tag": "forge:glass"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "GMX",
+    "IBI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:screen_1"
+  },
+  "show_notification": true
+}

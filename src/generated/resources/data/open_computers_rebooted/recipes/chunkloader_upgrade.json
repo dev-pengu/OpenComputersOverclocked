@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "X": {
+      "tag": "forge:glass"
+    }
+  },
+  "pattern": [
+    "GXG",
+    "MEM",
+    "OPO"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:chunkloader_upgrade"
+  },
+  "show_notification": true
+}

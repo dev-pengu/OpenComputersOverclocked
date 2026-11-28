@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "S": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ]
+  },
+  "pattern": [
+    "IMI",
+    "SC ",
+    "IBI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:upgrade_container_1"
+  },
+  "show_notification": true
+}

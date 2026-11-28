@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "open_computers_rebooted:diamond_chip"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "T": {
+      "item": "open_computers_rebooted:transistor"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "RTR",
+    "DDD"
+  ],
+  "result": {
+    "count": 2,
+    "item": "open_computers_rebooted:microchip_2"
+  },
+  "show_notification": true
+}

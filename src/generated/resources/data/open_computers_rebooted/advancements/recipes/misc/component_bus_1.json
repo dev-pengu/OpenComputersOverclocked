@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_control_unit": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "open_computers_rebooted:control_unit"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "open_computers_rebooted:component_bus_1"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_control_unit",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "open_computers_rebooted:component_bus_1"
+    ]
+  },
+  "sends_telemetry_event": false
+}

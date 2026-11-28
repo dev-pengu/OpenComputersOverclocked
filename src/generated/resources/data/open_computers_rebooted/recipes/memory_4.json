@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "X": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "MXM",
+    " P "
+  ],
+  "result": {
+    "item": "open_computers_rebooted:memory_4"
+  },
+  "show_notification": true
+}

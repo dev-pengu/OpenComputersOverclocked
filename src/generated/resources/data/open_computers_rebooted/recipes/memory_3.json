@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "X": {
+      "item": "open_computers_rebooted:microchip_2"
+    }
+  },
+  "pattern": [
+    "MXM",
+    " P "
+  ],
+  "result": {
+    "item": "open_computers_rebooted:memory_3"
+  },
+  "show_notification": true
+}

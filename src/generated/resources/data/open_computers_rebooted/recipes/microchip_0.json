@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "forge:nuggets/iron"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "T": {
+      "item": "open_computers_rebooted:transistor"
+    }
+  },
+  "pattern": [
+    "III",
+    "RTR",
+    "III"
+  ],
+  "result": {
+    "count": 8,
+    "item": "open_computers_rebooted:microchip_0"
+  },
+  "show_notification": true
+}

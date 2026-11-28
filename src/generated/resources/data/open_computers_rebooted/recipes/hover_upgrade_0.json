@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "forge:feathers"
+    },
+    "L": {
+      "tag": "forge:leather"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_0"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "FMF",
+    "NLN",
+    "FPF"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:hover_upgrade_0"
+  },
+  "show_notification": true
+}

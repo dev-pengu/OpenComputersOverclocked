@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "open_computers_rebooted:component_bus_2"
+    },
+    "I": {
+      "tag": "forge:gems/diamond"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "R": {
+      "item": "open_computers_rebooted:memory_5"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "MBM",
+    "OPO"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:server_2"
+  },
+  "show_notification": true
+}

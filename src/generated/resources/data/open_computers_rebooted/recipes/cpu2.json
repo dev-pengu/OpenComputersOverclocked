@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "open_computers_rebooted:alu"
+    },
+    "C": {
+      "item": "open_computers_rebooted:control_unit"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "N": {
+      "item": "open_computers_rebooted:diamond_chip"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "NRN",
+    "MCM",
+    "NAN"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:cpu2"
+  },
+  "show_notification": true
+}

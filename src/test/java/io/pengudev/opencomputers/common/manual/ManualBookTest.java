@@ -1,10 +1,12 @@
 package io.pengudev.opencomputers.common.manual;
 
+import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.api.manual.ManualText;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
+import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 
 import java.util.Set;
@@ -100,5 +102,32 @@ class ManualBookTest {
                 .icon(ICON).entry("thing", "Thing", e -> e.icon(ICON).text(ManualText.link("general/own", "x")))));
         assertEquals(2, manual.get().categories().size());
         assertThrows(IllegalStateException.class, () -> manual.addContent(content -> {}));
+    }
+
+    @Test
+    void smeltingAndEntityPagesBecomeJson() {
+        ManualOutput output = new ManualOutput() {
+
+            @Override
+            public String translate(String key, String english) {
+                return key;
+            }
+
+            @Override
+            public String entryId(String entry) {
+                return entry;
+            }
+        };
+        ResourceLocation recipe = ResourceLocation.fromNamespaceAndPath("test", "thing");
+        JsonObject smelting = ManualPages.toJson(new ManualPage.Smelting(recipe, null, null, "Hot", null, null),
+                "key", output);
+        assertEquals("patchouli:smelting", smelting.get("type").getAsString());
+        assertEquals("test:thing", smelting.get("recipe").getAsString());
+        assertEquals("key.text", smelting.get("text").getAsString());
+        JsonObject entity = ManualPages.toJson(new ManualPage.Entity(recipe, 2f, null, null, null, "Name", null,
+                null, null), "key", output);
+        assertEquals("patchouli:entity", entity.get("type").getAsString());
+        assertEquals(2f, entity.get("scale").getAsFloat());
+        assertEquals("key.name", entity.get("name").getAsString());
     }
 }

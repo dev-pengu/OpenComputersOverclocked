@@ -46,11 +46,11 @@ public record ManualFiles(JsonObject book, Map<ResourceLocation, JsonObject> ass
         Map<ResourceLocation, JsonObject> assets = new LinkedHashMap<>();
         for (ManualCategory category : book.categories()) {
             assets.put(Constants.resource(namespace, root + "categories/" + category.id() + ".json"),
-                    book.categoryJson(category, output));
+                    category.categoryJson(output));
         }
         for (ManualEntry entry : book.entries()) {
             assets.put(Constants.resource(namespace, root + "entries/" + entry.category() + "/" + entry.path() +
-                    ".json"), book.entryJson(entry, output));
+                    ".json"), entry.entryJson(output, book.lookupsIn(entry)));
         }
         JsonObject bookJson = book.bookJson(output);
         return new ManualFiles(bookJson, Map.copyOf(assets), Map.copyOf(translations));

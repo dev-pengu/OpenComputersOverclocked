@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "open_computers_rebooted:capacitor"
+    },
+    "G": {
+      "tag": "forge:nuggets/gold"
+    },
+    "I": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "BGB",
+    "ICI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:battery_upgrade_1"
+  },
+  "show_notification": true
+}

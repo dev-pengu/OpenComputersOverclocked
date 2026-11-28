@@ -1,12 +1,9 @@
 package io.pengudev.opencomputers.datagen;
 
-import io.pengudev.opencomputers.Constants;
-import io.pengudev.opencomputers.common.registry.OCRecipes;
 import io.pengudev.opencomputers.common.registry.OCRegistration;
 import io.pengudev.opencomputers.datagen.handlers.LangHandler;
 import io.pengudev.opencomputers.datagen.handlers.TagsHandler;
 
-import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -21,19 +18,5 @@ public class OCDatagen {
         OCRegistration.REGISTRATE.addDataGenerator(ProviderType.LOOT,
                 prov -> prov.addLootAction(LootContextParamSets.CHEST, LootDiskData::lootTables));
         FMLJavaModLoadingContext.get().getModEventBus().addListener(DatapackData::gatherData);
-        OCRegistration.REGISTRATE.addDataGenerator(ProviderType.RECIPE, prov -> {
-            SpecialRecipeBuilder
-                    .special(OCRecipes.NAVIGATION_UPGRADE_MAP.get())
-                    .save(prov, Constants.resource("navigation_upgrade_map").toString());
-            SpecialRecipeBuilder
-                    .special(OCRecipes.EEPROM_SWAP.get())
-                    .save(prov, Constants.resource("eeprom_swap").toString());
-            SpecialRecipeBuilder
-                    .special(OCRecipes.EEPROM_COPY.get())
-                    .save(prov, Constants.resource("eeprom_copy").toString());
-            SpecialRecipeBuilder
-                    .special(OCRecipes.LOOT_DISK_CYCLING.get())
-                    .save(prov, Constants.resource("loot_disk_cycling").toString());
-        });
     }
 }

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "open_computers_rebooted:diamond_chip"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_1"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "X": {
+      "tag": "forge:dusts/glowstone"
+    }
+  },
+  "pattern": [
+    "MGM",
+    "PDP",
+    "OXO"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:hologram_0"
+  },
+  "show_notification": true
+}

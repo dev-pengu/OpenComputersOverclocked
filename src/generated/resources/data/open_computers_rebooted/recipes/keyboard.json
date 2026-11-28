@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "open_computers_rebooted:arrow_keys"
+    },
+    "B": {
+      "item": "open_computers_rebooted:button_group"
+    },
+    "N": {
+      "item": "open_computers_rebooted:num_pad"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BAN"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:keyboard"
+  },
+  "show_notification": true
+}

@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CapacitorBlock;
 import io.pengudev.opencomputers.common.block.CarpetedCapacitorBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.ChameliumBlock;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.CreativeRfGeneratorBlock;
 import io.pengudev.opencomputers.common.block.DisassemblerBlock;
@@ -34,6 +35,7 @@ import io.pengudev.opencomputers.config.module.HologramConfig;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
 
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -44,7 +46,12 @@ import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
+import com.tterrag.registrate.providers.RegistrateLangProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
+
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 
 public class OCBlocks {
 
@@ -304,6 +311,28 @@ public class OCBlocks {
             .blockstate(BlockModels::keyboard)
             .simpleItem()
             .register();
+
+    public static final Map<DyeColor, BlockEntry<ChameliumBlock>> CHAMELIUM_BLOCKS = chameliumBlocks();
+
+    private static Map<DyeColor, BlockEntry<ChameliumBlock>> chameliumBlocks() {
+        Map<DyeColor, BlockEntry<ChameliumBlock>> blocks = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getSerializedName() + "_chamelium_block";
+            blocks.put(color, OCRegistration.REGISTRATE
+                    .block(name, p -> new ChameliumBlock(p, color))
+                    .initialProperties(() -> Blocks.STONE)
+                    .properties(p -> p.mapColor(color).strength(2, 5))
+                    .lang(RegistrateLangProvider.toEnglishName(name))
+                    .tag(BlockTags.MINEABLE_WITH_PICKAXE, ChameliumBlock.BLOCKS)
+                    .blockstate(BlockModels::chameliumBlock)
+                    .item()
+                    .tag(ChameliumBlock.ITEMS)
+                    .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), prov.modLoc("block/chamelium_block")))
+                    .build()
+                    .register());
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
 
     private static BlockEntry<CaseBlock> computerCase(int tier, String displayName) {
         return OCRegistration.REGISTRATE

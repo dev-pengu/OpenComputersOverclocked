@@ -29,6 +29,22 @@
     "open_computers_rebooted:robot",
     "open_computers_rebooted:microcontroller",
     "open_computers_rebooted:disk_drive",
-    "open_computers_rebooted:keyboard"
+    "open_computers_rebooted:keyboard",
+    "open_computers_rebooted:white_chamelium_block",
+    "open_computers_rebooted:orange_chamelium_block",
+    "open_computers_rebooted:magenta_chamelium_block",
+    "open_computers_rebooted:light_blue_chamelium_block",
+    "open_computers_rebooted:yellow_chamelium_block",
+    "open_computers_rebooted:lime_chamelium_block",
+    "open_computers_rebooted:pink_chamelium_block",
+    "open_computers_rebooted:gray_chamelium_block",
+    "open_computers_rebooted:light_gray_chamelium_block",
+    "open_computers_rebooted:cyan_chamelium_block",
+    "open_computers_rebooted:purple_chamelium_block",
+    "open_computers_rebooted:blue_chamelium_block",
+    "open_computers_rebooted:brown_chamelium_block",
+    "open_computers_rebooted:green_chamelium_block",
+    "open_computers_rebooted:red_chamelium_block",
+    "open_computers_rebooted:black_chamelium_block"
   ]
 }

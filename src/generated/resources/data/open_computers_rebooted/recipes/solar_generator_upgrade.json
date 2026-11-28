@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "forge:glass"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "L": {
+      "tag": "forge:storage_blocks/lapis"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "MLM",
+    "IPI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:solar_generator_upgrade"
+  },
+  "show_notification": true
+}

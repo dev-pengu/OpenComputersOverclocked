@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "open_computers_rebooted:disk"
+    },
+    "I": {
+      "tag": "forge:gems/diamond"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "P": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "S": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ]
+  },
+  "pattern": [
+    "MDI",
+    "PDS",
+    "MDI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:hard_disk_drive_2"
+  },
+  "show_notification": true
+}

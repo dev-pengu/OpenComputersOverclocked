@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "open_computers_rebooted:control_unit"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "L": {
+      "item": "minecraft:lead"
+    }
+  },
+  "pattern": [
+    "ILI",
+    "LCL",
+    "ILI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:leash_upgrade"
+  },
+  "show_notification": true
+}
