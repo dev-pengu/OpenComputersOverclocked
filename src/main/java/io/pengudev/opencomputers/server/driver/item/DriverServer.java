@@ -1,13 +1,17 @@
 package io.pengudev.opencomputers.server.driver.item;
 
+import io.pengudev.opencomputers.api.driver.ContainerProvider;
 import io.pengudev.opencomputers.api.driver.EnvironmentProvider;
 import io.pengudev.opencomputers.api.driver.item.Slot;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
+import io.pengudev.opencomputers.common.inventory.ServerItemInventory;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.server.component.RackServer;
 
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
@@ -18,6 +22,19 @@ public class DriverServer extends ItemDriver {
     public static final DriverServer INSTANCE = new DriverServer();
 
     public static final EnvironmentProvider PROVIDER = stack -> INSTANCE.worksWith(stack) ? RackServer.class : null;
+
+    public static final ContainerProvider CONTAINER_PROVIDER = new ContainerProvider() {
+
+        @Override
+        public boolean worksWith(ItemStack stack, @Nullable Player player) {
+            return INSTANCE.worksWith(stack);
+        }
+
+        @Override
+        public Container getContainer(ItemStack stack, @Nullable Player player) {
+            return new ServerItemInventory(stack);
+        }
+    };
 
     private DriverServer() {}
 

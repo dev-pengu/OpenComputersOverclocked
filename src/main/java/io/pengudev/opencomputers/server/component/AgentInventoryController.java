@@ -8,14 +8,20 @@ import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.RobotConfig;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.util.DatabaseAccess;
 import io.pengudev.opencomputers.util.WorldInventories;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
+
+import org.jetbrains.annotations.Nullable;
 
 /**
  * An inventory controller in an agent (a drone; robots have {@link RobotInventoryController}): the adapter's
@@ -170,5 +176,83 @@ public class AgentInventoryController extends UpgradeInventoryController {
         }
         context.pause(RobotConfig.delay(ConfigModules.get(RobotConfig.class).suckDelay));
         return new Object[] { extracted };
+    }
+
+    // ----------------------------------------------------------------------- //
+
+    /**
+     * The inventory of the item in a slot of the agent's inventory: from a registered container provider (servers,
+     * databases), or else the item's own item handler capability (e.g. backpacks from other mods).
+     */
+    private @Nullable IItemHandler itemInventory(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return null;
+        }
+        Container container = DriverRegistry.INSTANCE.inventoryFor(stack, agent.player());
+        if (container != null) {
+            return new InvWrapper(container);
+        }
+        return stack.getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+    }
+
+    private static int optItemCount(Arguments args, int n) {
+        return args.count() > n && args.checkAny(n) != null ? Math.max(0, Math.min(64, args.checkInteger(n))) : 64;
+    }
+
+    @Callback(doc = "function(slot:number):number -- The size of an item inventory in the specified slot.")
+    public Object[] getItemInventorySize(Context context, Arguments args) {
+        IItemHandler inventory = itemInventory(agent.inventoryItem(checkInternalSlot(args, 0)));
+        return inventory == null ? new Object[] { 0, "no item inventory" } : new Object[] { inventory.getSlots() };
+    }
+
+    @Callback(doc = "function(inventorySlot:number, slot:number[, count:number=64]):number -- Drops an item into the specified slot in the item inventory.")
+    public Object[] dropIntoItemInventory(Context context, Arguments args) {
+        int inventorySlot = checkInternalSlot(args, 0);
+        ItemStack container = agent.inventoryItem(inventorySlot);
+        IItemHandler inventory = itemInventory(container);
+        if (inventory == null) {
+            return new Object[] { 0, "no item inventory" };
+        }
+        int slot = checkSlot(inventory, args, 1, true);
+        int count = optItemCount(args, 2);
+        int selected = agent.selectedSlot();
+        ItemStack stack = agent.inventoryItem(selected);
+        if (selected == inventorySlot || stack.isEmpty() || count == 0) {
+            return new Object[] { 0 };
+        }
+        ItemStack offered = stack.copyWithCount(Math.min(count, stack.getCount()));
+        int moved = offered.getCount() - inventory.insertItem(slot, offered, false).getCount();
+        if (moved > 0) {
+            stack.shrink(moved);
+            agent.setInventoryItem(selected, stack);
+            agent.setInventoryItem(inventorySlot, container);
+        }
+        return new Object[] { moved };
+    }
+
+    @Callback(doc = "function(inventorySlot:number, slot:number[, count:number=64]):number -- Sucks an item out of the specified slot in the item inventory.")
+    public Object[] suckFromItemInventory(Context context, Arguments args) {
+        int inventorySlot = checkInternalSlot(args, 0);
+        ItemStack container = agent.inventoryItem(inventorySlot);
+        IItemHandler inventory = itemInventory(container);
+        if (inventory == null) {
+            return new Object[] { 0, "no item inventory" };
+        }
+        int slot = checkSlot(inventory, args, 1, true);
+        int count = optItemCount(args, 2);
+        if (count == 0) {
+            return new Object[] { 0 };
+        }
+        ItemStack taken = inventory.extractItem(slot, count, false);
+        if (taken.isEmpty()) {
+            return new Object[] { 0 };
+        }
+        int size = taken.getCount();
+        ItemStack rest = agent.insert(taken);
+        if (!rest.isEmpty()) {
+            agent.spawnStack(inventory.insertItem(slot, rest, false), null);
+        }
+        agent.setInventoryItem(inventorySlot, container);
+        return new Object[] { size - rest.getCount() };
     }
 }

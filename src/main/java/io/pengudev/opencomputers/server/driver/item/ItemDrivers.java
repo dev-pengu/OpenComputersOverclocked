@@ -87,5 +87,8 @@ public final class ItemDrivers {
         drivers.add(DriverMfuUpgrade.PROVIDER);
         drivers.add(DriverTankUpgrade.PROVIDER);
         drivers.add(DriverAgentUpgrade.PROVIDER);
+
+        drivers.add(DriverServer.CONTAINER_PROVIDER);
+        drivers.add(DriverDatabaseUpgrade.CONTAINER_PROVIDER);
     }
 }
