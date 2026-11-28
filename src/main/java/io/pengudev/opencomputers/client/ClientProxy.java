@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
 import io.pengudev.opencomputers.client.render.HologramRenderer;
+import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.CommonProxy;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
@@ -37,6 +38,10 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS
                 .addListener(HologramRenderer::onRenderLevelStage);
         MinecraftForge.EVENT_BUS.addListener(HologramRenderer::onLevelUnload);
+        MinecraftForge.EVENT_BUS.addListener(
+                WirelessNetworkDebugRenderer::onRenderLevelStage);
+        MinecraftForge.EVENT_BUS.addListener(
+                WirelessNetworkDebugRenderer::onLoggingOut);
     }
 
     @SubscribeEvent

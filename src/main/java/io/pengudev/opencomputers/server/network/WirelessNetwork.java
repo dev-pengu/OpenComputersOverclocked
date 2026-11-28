@@ -134,6 +134,11 @@ public final class WirelessNetwork {
         return result;
     }
 
+    public static synchronized List<WirelessEndpoint> endpoints(ResourceKey<Level> dimension) {
+        Set<WirelessEndpoint> endpoints = DIMENSIONS.get(dimension);
+        return endpoints == null ? List.of() : new ArrayList<>(endpoints);
+    }
+
     public static List<WirelessEndpoint> computeWithin(WirelessEndpoint source, Vec3 from, double distance) {
         List<WirelessEndpoint> candidates;
         synchronized (WirelessNetwork.class) {

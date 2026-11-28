@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
+import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.blockentity.ActivityLight;
 import io.pengudev.opencomputers.common.blockentity.HologramBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
@@ -16,6 +17,7 @@ import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.RecipeSetPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
+import io.pengudev.opencomputers.common.network.packet.WirelessNetworkDebugPacket;
 import io.pengudev.opencomputers.common.robot.RobotScreens;
 
 import net.minecraft.client.Minecraft;
@@ -40,6 +42,10 @@ public class ClientPacketHandler {
                                         io.pengudev.opencomputers.common.item.AnalyzerItem.ADDRESS_COPIED));
             }
         }
+    }
+
+    public static void onWirelessNetworkDebug(WirelessNetworkDebugPacket packet) {
+        WirelessNetworkDebugRenderer.update(packet);
     }
 
     public static void onBlockActivity(BlockActivityPacket packet) {

@@ -36,8 +36,11 @@ import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
 import io.pengudev.opencomputers.server.command.NanomachinesCommand;
+import io.pengudev.opencomputers.server.command.NetworkProfilingCommand;
 import io.pengudev.opencomputers.server.command.PreventDisassemblingCommand;
 import io.pengudev.opencomputers.server.command.SendDebugMessageCommand;
+import io.pengudev.opencomputers.server.command.SpawnComputerCommand;
+import io.pengudev.opencomputers.server.command.WirelessRenderingCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.HostBlacklists;
@@ -48,6 +51,7 @@ import io.pengudev.opencomputers.server.machine.Callbacks;
 import io.pengudev.opencomputers.server.machine.MachineExecutor;
 import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 import io.pengudev.opencomputers.server.network.WirelessNetwork;
+import io.pengudev.opencomputers.server.network.WirelessNetworkDebug;
 import io.pengudev.opencomputers.server.tablet.Tablets;
 
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -115,6 +119,13 @@ public class CommonProxy {
                         .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SendDebugMessageCommand
                 .register(e.getDispatcher()));
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SpawnComputerCommand
+                .register(e.getDispatcher()));
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> NetworkProfilingCommand
+                .register(e.getDispatcher()));
+        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> WirelessRenderingCommand
+                .register(e.getDispatcher()));
+        MinecraftForge.EVENT_BUS.register(WirelessNetworkDebug.class);
         MinecraftForge.EVENT_BUS.addListener(
                 (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LootDisks.clearCache());

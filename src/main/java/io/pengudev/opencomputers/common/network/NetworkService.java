@@ -21,6 +21,7 @@ import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalOpenPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket;
+import io.pengudev.opencomputers.common.network.packet.WirelessNetworkDebugPacket;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -34,6 +35,10 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
+import io.netty.buffer.Unpooled;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -45,36 +50,72 @@ public class NetworkService {
 
     private static int nextPacketId = 0;
 
+    private static final Logger PROFILING_LOG = LogManager.getLogger(Constants.MOD_ID + "-Packets");
+
+    /** Whether sent packets are logged with their size ({@code /oc_profileNetwork}). */
+    private static volatile boolean profiling;
+
+    public static boolean isProfiling() {
+        return profiling;
+    }
+
+    public static void setProfiling(boolean enabled) {
+        profiling = enabled;
+    }
+
+    /** Logs the packet and its encoded size (before Minecraft's compression), if profiling is on. */
+    private static void profile(NetPacket packet, String target) {
+        if (!profiling) {
+            return;
+        }
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            packet.encode(buffer);
+            PROFILING_LOG.info("Sending: {} @ {} bytes to {}.", packet.getClass().getSimpleName(),
+                    buffer.readableBytes(), target);
+        } finally {
+            buffer.release();
+        }
+    }
+
     public static void sendToServer(NetPacket packet) {
+        profile(packet, "server");
         INSTANCE.sendToServer(packet);
     }
 
     public static void sendToPlayersInLevel(ResourceKey<Level> level, NetPacket packet) {
+        profile(packet, "players in " + level.location());
         INSTANCE.send(PacketDistributor.DIMENSION.with(() -> level), packet);
     }
 
     public static void sendToPlayersNearPoint(PacketDistributor.TargetPoint point, NetPacket packet) {
+        profile(packet, "players near a point");
         INSTANCE.send(PacketDistributor.NEAR.with(() -> point), packet);
     }
 
     public static void sendToAllPlayersTrackingEntity(Entity entity, boolean includeSelf, NetPacket packet) {
+        profile(packet, "players tracking " + entity);
         INSTANCE.send(includeSelf ? PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity) :
                 PacketDistributor.TRACKING_ENTITY.with(() -> entity), packet);
     }
 
     public static void sendToAllPlayersTrackingChunk(LevelChunk chunk, NetPacket packet) {
+        profile(packet, "players tracking chunk " + chunk.getPos() + " in " + chunk.getLevel().dimension().location());
         INSTANCE.send(PacketDistributor.TRACKING_CHUNK.with(() -> chunk), packet);
     }
 
     public static void sendToAll(NetPacket packet) {
+        profile(packet, "all players");
         INSTANCE.send(PacketDistributor.ALL.noArg(), packet);
     }
 
     public static void sendToPlayer(ServerPlayer player, NetPacket packet) {
+        profile(packet, player.getScoreboardName());
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), packet);
     }
 
     public static void reply(NetworkEvent.Context context, NetPacket packet) {
+        profile(packet, "reply");
         INSTANCE.reply(packet, context);
     }
 
@@ -114,5 +155,7 @@ public class NetworkService {
         register(NanomachinesInputsPacket.class, NanomachinesInputsPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(NanomachinesPowerPacket.class, NanomachinesPowerPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(RecipeSetPacket.class, RecipeSetPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(WirelessNetworkDebugPacket.class, WirelessNetworkDebugPacket::decode,
+                NetworkDirection.PLAY_TO_CLIENT);
     }
 }
