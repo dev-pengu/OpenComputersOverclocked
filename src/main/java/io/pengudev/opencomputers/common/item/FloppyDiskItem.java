@@ -1,20 +1,24 @@
 package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -106,5 +110,11 @@ public class FloppyDiskItem extends Item implements CreativeTabVariants, FileSys
     /** The value of the color item property for the color, as used in the model's overrides. */
     public static float colorProperty(DyeColor color) {
         return color.getId() / 16f;
+    }
+
+    /** Sneak-using a disk drive with a floppy swaps it in (see {@code DiskDriveBlock}), so the block gets the use. */
+    @Override
+    public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player) {
+        return level.getBlockEntity(pos) instanceof DiskDriveBlockEntity;
     }
 }

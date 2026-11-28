@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
+import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
@@ -11,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -90,8 +92,32 @@ public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock, Too
         if (Wrenches.rotateWithHeldWrench(level, pos, player, player.getItemInHand(hand), hit.getDirection())) {
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
+        if (player.isShiftKeyDown()) {
+            return swapDisk(level, pos, player, hand);
+        }
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
             BlockUtil.openMenu(serverPlayer, level.getBlockEntity(pos));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    private static InteractionResult swapDisk(Level level, BlockPos pos, Player player, InteractionHand hand) {
+        if (!(level.getBlockEntity(pos) instanceof DiskDriveBlockEntity drive)) {
+            return InteractionResult.PASS;
+        }
+        ItemStack held = player.getItemInHand(hand);
+        boolean hasDisk = !drive.disk().isEmpty();
+        boolean holdingDisk = held.getItem() instanceof FloppyDiskItem;
+        if (!hasDisk && !holdingDisk) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
+            if (hasDisk) {
+                drive.ejectDisk(0);
+            }
+            if (holdingDisk && drive.canPlaceItem(0, held)) {
+                drive.setItem(0, held.split(1));
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

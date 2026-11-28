@@ -78,18 +78,21 @@ public class DiskDriveBlockEntity extends ComponentInventoryBlockEntity implemen
 
     @Callback(doc = "function([velocity:number]):boolean -- Eject the currently present medium from the drive.")
     public Object[] eject(Context context, Arguments args) {
-        double velocity = Math.max(0, Math.min(1, args.optDouble(0, 0)));
-        ItemStack stack = removeItem(0, 1);
-        if (stack.isEmpty() || level == null) {
-            return new Object[] { false };
+        return new Object[] { ejectDisk(Math.max(0, Math.min(1, args.optDouble(0, 0)))) };
+    }
+
+    public boolean ejectDisk(double velocity) {
+        if (level == null || disk().isEmpty()) {
+            return false;
         }
+        ItemStack stack = removeItem(0, 1);
         Direction facing = facing();
         ItemEntity entity = new ItemEntity(level, xPosition() + facing.getStepX() * 0.75, yPosition(),
                 zPosition() + facing.getStepZ() * 0.75, stack);
         entity.setDeltaMovement(facing.getStepX() * velocity, facing.getStepY() * velocity,
                 facing.getStepZ() * velocity);
         level.addFreshEntity(entity);
-        return new Object[] { true };
+        return true;
     }
 
     @Callback(doc = "function(): string -- Return the internal floppy disk address")

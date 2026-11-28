@@ -87,7 +87,10 @@ public final class InputOutputPages {
                                 "$(l:computers/robot)robots$(/l) to allow inserting $(l:parts/floppy_disk)floppy disks$(/l) " +
                                 "into the $(l:computers/robot)robot$(/l). This can be very useful since the only other way " +
                                 "to transfer data to and from a robot is using networking - for example using " +
-                                "$(l:cards/network_card)network cards$(/l)."))
+                                "$(l:cards/network_card)network cards$(/l).")
+                        .text("$(l:parts/floppy_disk)Disks$(/l) can be inserted and removed without opening the disk " +
+                                "drive's GUI by sneak-activating the disk drive (shift-right click) with the floppy disk " +
+                                "in hand."))
                 .entry("raid", "Raid", entry -> entry
                         .spotlight(OCBlocks.RAID,
                                 "40 man instance. The raid block houses three $(l:parts/hard_disk_drive)hard drives$(/l) " +
