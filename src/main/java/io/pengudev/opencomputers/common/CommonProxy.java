@@ -18,6 +18,7 @@ import io.pengudev.opencomputers.common.nanomachines.behavior.MagnetProvider;
 import io.pengudev.opencomputers.common.nanomachines.behavior.ParticleProvider;
 import io.pengudev.opencomputers.common.nanomachines.behavior.PotionProvider;
 import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.common.recipe.RecipeSetEvents;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
 import io.pengudev.opencomputers.common.template.DisassemblerTemplates;
@@ -81,6 +82,8 @@ public class CommonProxy {
         SetLootDiskFunction.init();
         AddTableLootModifier.init();
         eventBus.addListener(LootDisk::onNewRegistry);
+        eventBus.addListener(RecipeSetEvents::onRegister);
+        MinecraftForge.EVENT_BUS.addListener(RecipeSetEvents::onDatapackSync);
         eventBus.addListener(NanomachinesEvents::onRegisterCapabilities);
         MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.entity.Entity.class,
                 NanomachinesEvents::onAttachCapabilities);

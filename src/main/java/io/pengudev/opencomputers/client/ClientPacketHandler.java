@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.blockentity.ActivityLight;
 import io.pengudev.opencomputers.common.blockentity.HologramBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.item.TabletItem;
+import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
 import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
@@ -13,6 +14,7 @@ import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.RecipeSetPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
 import io.pengudev.opencomputers.common.robot.RobotScreens;
 
@@ -97,6 +99,11 @@ public class ClientPacketHandler {
         if (controller != null) {
             controller.applyEnergy(packet.energy());
         }
+    }
+
+    /** The server's recipe set: the manual shows the pages for it. */
+    public static void onRecipeSet(RecipeSetPacket packet) {
+        ManualAPIImpl.INSTANCE.setRecipeSet(packet.set());
     }
 
     public static void onClipboard(ClipboardPacket packet) {

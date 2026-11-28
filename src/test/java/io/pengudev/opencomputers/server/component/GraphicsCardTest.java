@@ -5,7 +5,7 @@ import io.pengudev.opencomputers.api.machine.LimitReachedException;
 import io.pengudev.opencomputers.api.network.Component;
 import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
-import io.pengudev.opencomputers.config.module.GraphicsCardConfig;
+import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.component.gpu.GraphicsCard;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
@@ -155,7 +155,7 @@ class GraphicsCardTest {
     @Test
     void videoMemoryIsLimited() throws Exception {
         double total = (double) call("totalMemory")[0];
-        assertEquals(80 * 25 * ServerSideExtension.config(GraphicsCardConfig.class).vramSize(1), total);
+        assertEquals(80 * 25 * ServerSideExtension.config(ComputerConfig.class).vramSize(1), total);
 
         assertEquals(1, call("allocateBuffer")[0]);
         assertEquals(2, call("allocateBuffer", 10, 10)[0]);
@@ -181,7 +181,7 @@ class GraphicsCardTest {
 
     @Test
     void largeDirtyBitbltsFailOnceThenPause() throws Exception {
-        ServerSideExtension.config(GraphicsCardConfig.class).bitbltCost = 100;
+        ServerSideExtension.config(ComputerConfig.class).bitbltCost = 100;
         bind();
         int buffer = (int) call("allocateBuffer")[0];
 

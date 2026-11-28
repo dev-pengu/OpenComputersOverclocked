@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.datagen.recipe;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.block.ChameliumBlock;
 import io.pengudev.opencomputers.common.loot.LootDisks;
+import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
@@ -10,6 +11,8 @@ import io.pengudev.opencomputers.common.registry.OCRecipes;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.ItemTags;
@@ -22,45 +25,31 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.crafting.PartialNBTIngredient;
 
 import java.util.function.Consumer;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+import static io.pengudev.opencomputers.datagen.recipe.RecipeIngredients.*;
+
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
-
-    private static final TagKey<Item> IRON = Tags.Items.INGOTS_IRON;
-    private static final TagKey<Item> GOLD = Tags.Items.INGOTS_GOLD;
-    private static final TagKey<Item> DIAMOND = Tags.Items.GEMS_DIAMOND;
-    private static final TagKey<Item> EMERALD = Tags.Items.GEMS_EMERALD;
-    private static final TagKey<Item> LAPIS = Tags.Items.GEMS_LAPIS;
-    private static final TagKey<Item> IRON_NUGGET = Tags.Items.NUGGETS_IRON;
-    private static final TagKey<Item> GOLD_NUGGET = Tags.Items.NUGGETS_GOLD;
-    private static final TagKey<Item> REDSTONE = Tags.Items.DUSTS_REDSTONE;
-    private static final TagKey<Item> REDSTONE_BLOCK = Tags.Items.STORAGE_BLOCKS_REDSTONE;
-    private static final TagKey<Item> LAPIS_BLOCK = Tags.Items.STORAGE_BLOCKS_LAPIS;
-    private static final TagKey<Item> GLOWSTONE_DUST = Tags.Items.DUSTS_GLOWSTONE;
-    private static final TagKey<Item> OBSIDIAN = Tags.Items.OBSIDIAN;
-    private static final TagKey<Item> GLASS = Tags.Items.GLASS;
-    private static final TagKey<Item> GLASS_PANE = Tags.Items.GLASS_PANES;
-    private static final TagKey<Item> CHEST = Tags.Items.CHESTS_WOODEN;
-    private static final TagKey<Item> STICK = Tags.Items.RODS_WOODEN;
-    private static final TagKey<Item> ENDER_PEARL = Tags.Items.ENDER_PEARLS;
-    private static final TagKey<Item> END_STONE = Tags.Items.END_STONES;
-    private static final TagKey<Item> PLANKS = ItemTags.PLANKS;
-    private static final TagKey<Item> BUTTON = ItemTags.BUTTONS;
-
-    private static final Ingredient PISTON = Ingredient.of(Items.PISTON, Items.STICKY_PISTON);
 
     public CraftingRecipeProvider(PackOutput packOutput) {
         super(packOutput);
     }
 
     @Override
-    protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
+    protected void buildRecipes(Consumer<FinishedRecipe> output) {
+        RecipeSets sets = new RecipeSets();
+        registerDefaultRecipes(sets.of(RecipeSet.DEFAULT));
+        HardModeRecipes.register(sets.of(RecipeSet.HARD));
+        PeacefulRecipes.register(sets.of(RecipeSet.PEACEFUL));
+        sets.write(output);
+    }
+
+    private void registerDefaultRecipes(Consumer<FinishedRecipe> consumer) {
         registerCraftingMaterials(consumer);
         registerComponentRecipes(consumer);
         registerCardRecipes(consumer);
@@ -70,6 +59,10 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         registerBlockRecipes(consumer);
         registerChameliumRecipes(consumer);
         registerSpecialRecipes(consumer);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(OCItems.RAW_CIRCUIT_BOARD), RecipeCategory.MISC,
+                OCItems.PRINTED_CIRCUIT_BOARD, 0.1f, 200)
+                .unlockedBy("has_raw_circuit_board", has(OCItems.RAW_CIRCUIT_BOARD))
+                .save(consumer);
     }
 
     private void registerChameliumRecipes(Consumer<FinishedRecipe> consumer) {
@@ -409,7 +402,7 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .save(consumer);
         shaped(OCItems.DATA_CARD_1, 1, OCItems.CARD_BASE)
                 .define('N', GOLD_NUGGET)
-                .define('P', OCItems.CPU1)
+                .define('P', OCItems.CPU0)
                 .define('M', OCItems.MICROCHIP_2)
                 .define('C', OCItems.CARD_BASE)
                 .pattern("NPM")
@@ -417,7 +410,7 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .save(consumer);
         shaped(OCItems.DATA_CARD_2, 1, OCItems.CARD_BASE)
                 .define('D', OCItems.DIAMOND_CHIP)
-                .define('P', OCItems.CPU2)
+                .define('P', OCItems.CPU1)
                 .define('R', OCItems.MEMORY_4)
                 .define('C', OCItems.CARD_BASE)
                 .pattern("DPR")
@@ -1164,13 +1157,6 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
     private void special(Consumer<FinishedRecipe> consumer, RecipeSerializer<? extends CraftingRecipe> serializer,
                          String name) {
         SpecialRecipeBuilder.special(serializer).save(consumer, Constants.resource(name).toString());
-    }
-
-    /** A water bottle, the original's {@code potion} (damage 0). */
-    private static Ingredient waterBottle() {
-        CompoundTag tag = new CompoundTag();
-        tag.putString("Potion", "minecraft:water");
-        return PartialNBTIngredient.of(Items.POTION, tag);
     }
 
     @Override

@@ -1,27 +1,83 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "D": {
-      "item": "open_computers_rebooted:disk"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "open_computers_rebooted:disk"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "L": {
+            "item": "minecraft:lever"
+          },
+          "P": {
+            "item": "minecraft:paper"
+          }
+        },
+        "pattern": [
+          "ILI",
+          "PDP",
+          "IPI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:floppy_disk"
+        },
+        "show_notification": true
+      }
     },
-    "I": {
-      "tag": "forge:nuggets/iron"
-    },
-    "L": {
-      "item": "minecraft:lever"
-    },
-    "P": {
-      "item": "minecraft:paper"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:circuit_board"
+          },
+          "D": {
+            "item": "open_computers_rebooted:disk"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "L": {
+            "item": "minecraft:lever"
+          },
+          "P": {
+            "item": "minecraft:paper"
+          }
+        },
+        "pattern": [
+          "ILI",
+          "CDC",
+          "IPI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:floppy_disk"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "ILI",
-    "PDP",
-    "IPI"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:floppy_disk"
-  },
-  "show_notification": true
+  ]
 }

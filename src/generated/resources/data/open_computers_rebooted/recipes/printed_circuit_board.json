@@ -1,10 +1,54 @@
 {
-  "type": "minecraft:smelting",
-  "category": "misc",
-  "cookingtime": 200,
-  "experience": 0.1,
-  "ingredient": {
-    "item": "open_computers_rebooted:raw_circuit_board"
-  },
-  "result": "open_computers_rebooted:printed_circuit_board"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smelting",
+        "category": "misc",
+        "cookingtime": 200,
+        "experience": 0.1,
+        "ingredient": {
+          "item": "open_computers_rebooted:raw_circuit_board"
+        },
+        "result": "open_computers_rebooted:printed_circuit_board"
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "open_computers_rebooted:circuit_board"
+          },
+          {
+            "tag": "forge:nuggets/gold"
+          },
+          {
+            "item": "open_computers_rebooted:acid"
+          }
+        ],
+        "result": {
+          "item": "open_computers_rebooted:printed_circuit_board"
+        }
+      }
+    }
+  ]
 }

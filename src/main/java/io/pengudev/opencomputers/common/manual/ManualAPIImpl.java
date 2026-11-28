@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
 import io.pengudev.opencomputers.api.module.ManualAPI;
+import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCManuals;
 import io.pengudev.opencomputers.integration.patchouli.PatchouliIntegration;
 
@@ -110,6 +111,16 @@ public final class ManualAPIImpl implements ManualAPI {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * The recipe set the manual shows pages for: the server's, on clients (see {@code RecipeSetPacket}). Not part of
+     * the API: only Open Computers' manual depends on it.
+     */
+    public void setRecipeSet(RecipeSet set) {
+        if (isAvailable()) {
+            PatchouliIntegration.setRecipeFlags(set);
+        }
     }
 
     @Override

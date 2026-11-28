@@ -1,27 +1,86 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "G": {
-      "tag": "forge:glass"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "R": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "ORO",
+          "RMG",
+          "ORO"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:screen_2"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_2"
-    },
-    "O": {
-      "tag": "forge:obsidian"
-    },
-    "R": {
-      "tag": "forge:dusts/glowstone"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "tag": "forge:rods/blaze"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "Q": {
+            "tag": "forge:gems/quartz"
+          },
+          "S": {
+            "item": "open_computers_rebooted:screen_1"
+          }
+        },
+        "pattern": [
+          "OPM",
+          "BQS",
+          "OPM"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:screen_2"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "ORO",
-    "RMG",
-    "ORO"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:screen_2"
-  },
-  "show_notification": true
+  ]
 }

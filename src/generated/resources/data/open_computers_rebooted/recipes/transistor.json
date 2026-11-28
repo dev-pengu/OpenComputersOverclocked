@@ -1,28 +1,81 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "G": {
-      "tag": "forge:nuggets/gold"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "P": {
+            "item": "minecraft:paper"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "III",
+          "GPG",
+          " R "
+        ],
+        "result": {
+          "count": 8,
+          "item": "open_computers_rebooted:transistor"
+        },
+        "show_notification": true
+      }
     },
-    "I": {
-      "tag": "forge:ingots/iron"
-    },
-    "P": {
-      "item": "minecraft:paper"
-    },
-    "R": {
-      "tag": "forge:dusts/redstone"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "P": {
+            "item": "minecraft:paper"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "III",
+          "GPG",
+          " R "
+        ],
+        "result": {
+          "item": "open_computers_rebooted:transistor"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "III",
-    "GPG",
-    " R "
-  ],
-  "result": {
-    "count": 8,
-    "item": "open_computers_rebooted:transistor"
-  },
-  "show_notification": true
+  ]
 }

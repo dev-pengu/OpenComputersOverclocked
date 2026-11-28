@@ -1,30 +1,83 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:iron_bars"
+          },
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "I": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "IMI",
+          "BCB",
+          "IPI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:case_2"
+        },
+        "show_notification": true
+      }
     },
-    "C": {
-      "tag": "forge:chests/wooden"
-    },
-    "I": {
-      "tag": "forge:gems/diamond"
-    },
-    "M": {
-      "item": "open_computers_rebooted:microchip_2"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:case_1"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "DMD",
+          "MCM",
+          "DPD"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:case_2"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "IMI",
-    "BCB",
-    "IPI"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:case_2"
-  },
-  "show_notification": true
+  ]
 }

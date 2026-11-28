@@ -1,23 +1,104 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "open_computers_rebooted:card_base"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:card_base"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          }
+        },
+        "pattern": [
+          "DM",
+          " C"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_1"
+        },
+        "show_notification": true
+      }
     },
-    "E": {
-      "tag": "forge:ender_pearls"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:card_base"
+          },
+          "E": {
+            "tag": "forge:ender_pearls"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          }
+        },
+        "pattern": [
+          "EM",
+          " C"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_1"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_1"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:network_card"
+          },
+          "E": {
+            "tag": "forge:ender_pearls"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          }
+        },
+        "pattern": [
+          "EM",
+          " C"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_1"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "EM",
-    " C"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:wireless_network_card_1"
-  },
-  "show_notification": true
+  ]
 }

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.manual.content;
 
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualPage;
+import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCItems;
 
 /** The manual's crafting materials. */
@@ -36,10 +37,13 @@ public final class CraftingPages {
                                         "$(l:cards/graphics_card)graphics cards$(/l), $(l:cards/network_card)network cards$(/l), " +
                                         "etc).")
                         .crafting(OCItems.CARD_BASE))
+                // Only hard mode has circuit boards.
                 .entry("circuit_board", "Circuit Board", entry -> entry
+                        .flag(RecipeSet.HARD.manualFlag())
                         .spotlight(OCItems.CIRCUIT_BOARD,
                                 "Intermediate crafting item made from $(l:crafting/raw_circuit_board)raw circuit boards$(/l) " +
-                                        "and used to make $(l:crafting/printed_circuit_board)printed circuit boards$(/l)."))
+                                        "and used to make $(l:crafting/printed_circuit_board)printed circuit boards$(/l).")
+                        .smelting(ManualPage.recipe(OCItems.CIRCUIT_BOARD), null))
                 .entry("control_unit", "Control Unit", entry -> entry
                         .spotlight(OCItems.CONTROL_UNIT,
                                 "Higher tier crafting item used in more advanced circuitry, such as $(l:parts/cpu)CPUs$(/l).")
@@ -84,11 +88,18 @@ public final class CraftingPages {
                                 "The printed circuit board is, next to the $(l:crafting/transistor)transistor$(/l), one of " +
                                         "the most basic crafting materials in OpenComputers. It is used as a basis for many " +
                                         "components, such as $(l:crafting/card_base)cards$(/l) and a large number of blocks.")
-                        .smelting(ManualPage.recipe(OCItems.PRINTED_CIRCUIT_BOARD), null))
+                        // Smelted from raw circuit boards, except in hard mode, where circuit boards are etched.
+                        .page(new ManualPage.Smelting(ManualPage.recipe(OCItems.PRINTED_CIRCUIT_BOARD), null, null,
+                                null, null, "!" + RecipeSet.HARD.manualFlag()))
+                        .page(new ManualPage.Crafting(ManualPage.recipe(OCItems.PRINTED_CIRCUIT_BOARD), null,
+                                "Raw circuit boards are smelted into $(l:crafting/circuit_board)circuit boards$(/l) " +
+                                        "first, which are then etched with $(l:other/grog)grog$(/l).",
+                                null, null,
+                                RecipeSet.HARD.manualFlag())))
                 .entry("raw_circuit_board", "Raw Circuit Board", entry -> entry
                         .spotlight(OCItems.RAW_CIRCUIT_BOARD,
-                                "Intermediary crafting material, smelted into $(l:crafting/printed_circuit_board)printed " +
-                                        "circuit boards$(/l).")
+                                "Intermediary crafting material, smelted on the way to " +
+                                        "$(l:crafting/printed_circuit_board)printed circuit boards$(/l).")
                         .crafting(OCItems.RAW_CIRCUIT_BOARD))
                 .entry("transistor", "Transistor", entry -> entry
                         .spotlight(OCItems.TRANSISTOR,

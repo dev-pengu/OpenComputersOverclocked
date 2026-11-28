@@ -13,6 +13,8 @@ import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
+import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
+import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 
@@ -45,6 +47,8 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void clientSetup(FMLClientSetupEvent e) {
         e.enqueueWork(ClientProxy::registerItemProperties);
+        // Until a server says otherwise, so the manual's pages for it have their flags from the start.
+        e.enqueueWork(() -> ManualAPIImpl.INSTANCE.setRecipeSet(RecipeSet.DEFAULT));
         GlyphAtlas.preload();
     }
 

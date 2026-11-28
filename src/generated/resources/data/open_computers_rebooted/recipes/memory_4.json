@@ -1,23 +1,72 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "M": {
-      "item": "open_computers_rebooted:microchip_2"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "MXM",
+          " P "
+        ],
+        "result": {
+          "item": "open_computers_rebooted:memory_4"
+        },
+        "show_notification": true
+      }
     },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "X": {
-      "tag": "forge:nuggets/iron"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:memory_3"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "RPR"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:memory_4"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "MXM",
-    " P "
-  ],
-  "result": {
-    "item": "open_computers_rebooted:memory_4"
-  },
-  "show_notification": true
+  ]
 }

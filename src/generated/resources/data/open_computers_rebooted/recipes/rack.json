@@ -1,36 +1,98 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "B": {
-      "item": "minecraft:iron_bars"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:iron_bars"
+          },
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:relay"
+          },
+          "W": {
+            "item": "open_computers_rebooted:wireless_network_card_1"
+          },
+          "X": {
+            "item": "open_computers_rebooted:power_distributor"
+          }
+        },
+        "pattern": [
+          "DWD",
+          "BCB",
+          "RPX"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:rack"
+        },
+        "show_notification": true
+      }
     },
-    "C": {
-      "tag": "forge:chests/wooden"
-    },
-    "D": {
-      "tag": "forge:gems/diamond"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "R": {
-      "item": "open_computers_rebooted:relay"
-    },
-    "W": {
-      "item": "open_computers_rebooted:wireless_network_card_1"
-    },
-    "X": {
-      "item": "open_computers_rebooted:power_distributor"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:iron_bars"
+          },
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:relay"
+          },
+          "W": {
+            "item": "open_computers_rebooted:wireless_network_card_1"
+          },
+          "X": {
+            "item": "open_computers_rebooted:power_distributor"
+          }
+        },
+        "pattern": [
+          "MWM",
+          "BCB",
+          "RPX"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:rack"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "DWD",
-    "BCB",
-    "RPX"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:rack"
-  },
-  "show_notification": true
+  ]
 }

@@ -1,19 +1,63 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "category": "misc",
-  "ingredients": [
+  "type": "forge:conditional",
+  "recipes": [
     {
-      "tag": "forge:ingots/gold"
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "tag": "forge:ingots/gold"
+          },
+          {
+            "item": "minecraft:clay"
+          },
+          {
+            "tag": "forge:dyes/green"
+          }
+        ],
+        "result": {
+          "count": 8,
+          "item": "open_computers_rebooted:raw_circuit_board"
+        }
+      }
     },
     {
-      "item": "minecraft:clay"
-    },
-    {
-      "tag": "forge:dyes/green"
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "open_computers_rebooted:cutting_wire"
+          },
+          {
+            "item": "minecraft:clay"
+          },
+          {
+            "tag": "forge:dyes/green"
+          }
+        ],
+        "result": {
+          "item": "open_computers_rebooted:raw_circuit_board"
+        }
+      }
     }
-  ],
-  "result": {
-    "count": 8,
-    "item": "open_computers_rebooted:raw_circuit_board"
-  }
+  ]
 }

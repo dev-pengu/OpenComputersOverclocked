@@ -1,35 +1,88 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "D": {
-      "item": "open_computers_rebooted:disk"
-    },
-    "I": {
-      "tag": "forge:ingots/gold"
-    },
-    "M": {
-      "item": "open_computers_rebooted:microchip_1"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "S": [
-      {
-        "item": "minecraft:piston"
-      },
-      {
-        "item": "minecraft:sticky_piston"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "open_computers_rebooted:disk"
+          },
+          "I": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "MDI",
+          "PDS",
+          "MDI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hard_disk_drive_1"
+        },
+        "show_notification": true
       }
-    ]
-  },
-  "pattern": [
-    "MDI",
-    "PDS",
-    "MDI"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:hard_disk_drive_1"
-  },
-  "show_notification": true
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "H": {
+            "item": "open_computers_rebooted:hard_disk_drive_0"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "GHG",
+          "MPM",
+          "GHG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hard_disk_drive_1"
+        },
+        "show_notification": true
+      }
+    }
+  ]
 }

@@ -1,25 +1,75 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "I": {
-      "tag": "forge:nuggets/iron"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "III",
+          "RTR",
+          "III"
+        ],
+        "result": {
+          "count": 8,
+          "item": "open_computers_rebooted:microchip_0"
+        },
+        "show_notification": true
+      }
     },
-    "R": {
-      "tag": "forge:dusts/redstone"
-    },
-    "T": {
-      "item": "open_computers_rebooted:transistor"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "I I",
+          "TGT",
+          "I I"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:microchip_0"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "III",
-    "RTR",
-    "III"
-  ],
-  "result": {
-    "count": 8,
-    "item": "open_computers_rebooted:microchip_0"
-  },
-  "show_notification": true
+  ]
 }

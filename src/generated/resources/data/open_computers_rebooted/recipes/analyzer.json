@@ -1,27 +1,83 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "G": {
-      "tag": "forge:nuggets/gold"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "R ",
+          "TG",
+          "PG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:analyzer"
+        },
+        "show_notification": true
+      }
     },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "R": {
-      "item": "minecraft:redstone_torch"
-    },
-    "T": {
-      "item": "open_computers_rebooted:transistor"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          " R ",
+          "TMG",
+          "TPG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:analyzer"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "R ",
-    "TG",
-    "PG"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:analyzer"
-  },
-  "show_notification": true
+  ]
 }

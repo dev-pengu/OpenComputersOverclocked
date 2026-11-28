@@ -2,11 +2,14 @@ package io.pengudev.opencomputers.integration.patchouli;
 
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.common.manual.RegisteredManual;
+import io.pengudev.opencomputers.common.recipe.RecipeSet;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
 import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.patchouli.client.book.ClientBookRegistry;
 import vazkii.patchouli.common.book.BookRegistry;
 import vazkii.patchouli.xplat.IXplatAbstractions;
 
@@ -33,6 +36,23 @@ public final class PatchouliIntegration {
 
     public static void open(ServerPlayer player, ManualLocation location) {
         PatchouliAPI.get().openBookEntry(player, location.book(), location.entry(), location.page());
+    }
+
+    /**
+     * Sets the manual's flags for the recipe set (see {@link RecipeSet#manualFlag}) and, if books are loaded (in a
+     * world) and the flags changed, reloads them so pages depending on them show or hide. Client only.
+     */
+    public static void setRecipeFlags(RecipeSet active) {
+        boolean changed = false;
+        for (RecipeSet set : RecipeSet.values()) {
+            boolean value = set == active;
+            changed |= PatchouliAPI.get().getConfigFlag(set.manualFlag()) != value;
+            PatchouliAPI.get().setConfigFlag(set.manualFlag(), value);
+        }
+        // Patchouli has no API for reloading books.
+        if (changed && Minecraft.getInstance().level != null) {
+            ClientBookRegistry.INSTANCE.reload();
+        }
     }
 
     /** Opens a book on the client, for the local player. */

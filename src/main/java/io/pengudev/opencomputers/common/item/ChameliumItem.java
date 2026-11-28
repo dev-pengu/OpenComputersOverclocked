@@ -1,7 +1,7 @@
 package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.config.ConfigModules;
-import io.pengudev.opencomputers.config.module.PrinterConfig;
+import io.pengudev.opencomputers.config.module.GameplayConfig;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.world.InteractionHand;
@@ -28,7 +28,7 @@ public class ChameliumItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (!ConfigModules.get(PrinterConfig.class).chameliumEdible) {
+        if (!ConfigModules.get(GameplayConfig.class).chameliumEdible) {
             return InteractionResultHolder.pass(player.getItemInHand(hand));
         }
         return ItemUtils.startUsingInstantly(level, player, hand);

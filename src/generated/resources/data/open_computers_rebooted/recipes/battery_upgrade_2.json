@@ -1,24 +1,80 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "open_computers_rebooted:capacitor"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:capacitor"
+          },
+          "D": {
+            "item": "open_computers_rebooted:diamond_chip"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "ICI",
+          "CDC",
+          "ICI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:battery_upgrade_2"
+        },
+        "show_notification": true
+      }
     },
-    "D": {
-      "item": "open_computers_rebooted:diamond_chip"
-    },
-    "I": {
-      "tag": "forge:nuggets/iron"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:capacitor"
+          },
+          "E": {
+            "item": "open_computers_rebooted:capacitor"
+          },
+          "I": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "open_computers_rebooted:capacitor"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "IEI",
+          "TMT",
+          "IBI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:battery_upgrade_2"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "ICI",
-    "CDC",
-    "ICI"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:battery_upgrade_2"
-  },
-  "show_notification": true
+  ]
 }

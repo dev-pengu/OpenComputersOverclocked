@@ -1,25 +1,78 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "D": {
-      "item": "open_computers_rebooted:diamond_chip"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "open_computers_rebooted:diamond_chip"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "DDD",
+          "RTR",
+          "DDD"
+        ],
+        "result": {
+          "count": 2,
+          "item": "open_computers_rebooted:microchip_2"
+        },
+        "show_notification": true
+      }
     },
-    "R": {
-      "tag": "forge:dusts/redstone"
-    },
-    "T": {
-      "item": "open_computers_rebooted:transistor"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:comparator"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "tag": "forge:dusts/glowstone"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          }
+        },
+        "pattern": [
+          "GCG",
+          "MDM",
+          "GCG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:microchip_2"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "DDD",
-    "RTR",
-    "DDD"
-  ],
-  "result": {
-    "count": 2,
-    "item": "open_computers_rebooted:microchip_2"
-  },
-  "show_notification": true
+  ]
 }

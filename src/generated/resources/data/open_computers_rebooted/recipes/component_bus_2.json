@@ -1,30 +1,86 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "open_computers_rebooted:control_unit"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:control_unit"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "N": {
+            "item": "open_computers_rebooted:diamond_chip"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "NRN",
+          "MC ",
+          "NPN"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:component_bus_2"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_2"
-    },
-    "N": {
-      "item": "open_computers_rebooted:diamond_chip"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "R": {
-      "tag": "forge:dusts/redstone"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:component_bus_1"
+          },
+          "E": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:memory_4"
+          }
+        },
+        "pattern": [
+          "ERE",
+          "MB ",
+          "EPE"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:component_bus_2"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "NRN",
-    "MC ",
-    "NPN"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:component_bus_2"
-  },
-  "show_notification": true
+  ]
 }

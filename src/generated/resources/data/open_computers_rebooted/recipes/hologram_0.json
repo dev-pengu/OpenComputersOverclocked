@@ -1,33 +1,92 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "D": {
-      "item": "open_computers_rebooted:diamond_chip"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "open_computers_rebooted:diamond_chip"
+          },
+          "G": {
+            "tag": "forge:glass_panes"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hologram_0"
+        },
+        "show_notification": true
+      }
     },
-    "G": {
-      "tag": "forge:glass_panes"
-    },
-    "M": {
-      "item": "open_computers_rebooted:microchip_1"
-    },
-    "O": {
-      "tag": "forge:obsidian"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "X": {
-      "tag": "forge:dusts/glowstone"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "tag": "forge:glass_panes"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hologram_0"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "MGM",
-    "PDP",
-    "OXO"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:hologram_0"
-  },
-  "show_notification": true
+  ]
 }

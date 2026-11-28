@@ -1,30 +1,86 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "B": {
-      "item": "open_computers_rebooted:component_bus_1"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:component_bus_1"
+          },
+          "C": {
+            "item": "open_computers_rebooted:cpu2"
+          },
+          "G": {
+            "item": "open_computers_rebooted:graphics_card_1"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "N": {
+            "item": "open_computers_rebooted:diamond_chip"
+          }
+        },
+        "pattern": [
+          "NMN",
+          "CBG",
+          "NMN"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:apu1"
+        },
+        "show_notification": true
+      }
     },
-    "C": {
-      "item": "open_computers_rebooted:cpu2"
-    },
-    "G": {
-      "item": "open_computers_rebooted:graphics_card_1"
-    },
-    "M": {
-      "item": "open_computers_rebooted:microchip_1"
-    },
-    "N": {
-      "item": "open_computers_rebooted:diamond_chip"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:component_bus_1"
+          },
+          "C": {
+            "item": "open_computers_rebooted:cpu2"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "item": "open_computers_rebooted:graphics_card_1"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          }
+        },
+        "pattern": [
+          "DMD",
+          "CBG",
+          "DMD"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:apu1"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "NMN",
-    "CBG",
-    "NMN"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:apu1"
-  },
-  "show_notification": true
+  ]
 }

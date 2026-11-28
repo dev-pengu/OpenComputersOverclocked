@@ -14,6 +14,7 @@ import io.pengudev.opencomputers.common.network.packet.NanomachinesSyncPacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.RackMappingPacket;
 import io.pengudev.opencomputers.common.network.packet.RackRelayPacket;
+import io.pengudev.opencomputers.common.network.packet.RecipeSetPacket;
 import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
 import io.pengudev.opencomputers.common.network.packet.ServerPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
@@ -112,5 +113,6 @@ public class NetworkService {
         register(NanomachinesSyncPacket.class, NanomachinesSyncPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(NanomachinesInputsPacket.class, NanomachinesInputsPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(NanomachinesPowerPacket.class, NanomachinesPowerPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(RecipeSetPacket.class, RecipeSetPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

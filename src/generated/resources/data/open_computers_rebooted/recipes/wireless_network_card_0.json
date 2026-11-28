@@ -1,23 +1,72 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "open_computers_rebooted:card_base"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:card_base"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          }
+        },
+        "pattern": [
+          "RMR",
+          " C "
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_0"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_0"
-    },
-    "R": {
-      "item": "minecraft:redstone_torch"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:network_card"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          }
+        },
+        "pattern": [
+          "RMR",
+          " C "
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_0"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "RMR",
-    " C "
-  ],
-  "result": {
-    "item": "open_computers_rebooted:wireless_network_card_0"
-  },
-  "show_notification": true
+  ]
 }

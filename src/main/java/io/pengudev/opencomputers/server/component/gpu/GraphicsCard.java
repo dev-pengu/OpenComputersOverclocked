@@ -15,7 +15,7 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
 import io.pengudev.opencomputers.config.ConfigModules;
-import io.pengudev.opencomputers.config.module.GraphicsCardConfig;
+import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 import io.pengudev.opencomputers.util.PackedColor;
@@ -177,11 +177,11 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
     }
 
     private double totalVideoRam() {
-        return maxWidth * maxHeight * ConfigModules.get(GraphicsCardConfig.class).vramSize(tier);
+        return maxWidth * maxHeight * ConfigModules.get(ComputerConfig.class).vramSize(tier);
     }
 
     private double bitbltCost() {
-        return ConfigModules.get(GraphicsCardConfig.class).bitbltCost * Math.pow(2, tier);
+        return ConfigModules.get(ComputerConfig.class).bitbltCost * Math.pow(2, tier);
     }
 
     private ColorDepth supportedDepth(TextBuffer screen) {

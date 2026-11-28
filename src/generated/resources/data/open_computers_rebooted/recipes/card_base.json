@@ -1,24 +1,80 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "B": {
-      "item": "open_computers_rebooted:printed_circuit_board"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "I ",
+          "IB",
+          "IG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:card_base"
+        },
+        "show_notification": true
+      }
     },
-    "G": {
-      "tag": "forge:nuggets/gold"
-    },
-    "I": {
-      "tag": "forge:nuggets/iron"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "IMT",
+          "IPP",
+          "IGG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:card_base"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "I ",
-    "IB",
-    "IG"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:card_base"
-  },
-  "show_notification": true
+  ]
 }

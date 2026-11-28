@@ -1,28 +1,119 @@
 {
-  "type": "open_computers_rebooted:linked_card",
-  "category": "misc",
-  "key": {
-    "E": {
-      "item": "minecraft:ender_eye"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "open_computers_rebooted:linked_card",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "L": {
+            "item": "open_computers_rebooted:network_card"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "W": {
+            "item": "open_computers_rebooted:interweb"
+          }
+        },
+        "pattern": [
+          "D D",
+          "LWL",
+          "M M"
+        ],
+        "result": {
+          "count": 2,
+          "item": "open_computers_rebooted:linked_card"
+        },
+        "show_notification": true
+      }
     },
-    "L": {
-      "item": "open_computers_rebooted:network_card"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "open_computers_rebooted:linked_card",
+        "category": "misc",
+        "key": {
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "L": {
+            "item": "open_computers_rebooted:network_card"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "W": {
+            "item": "open_computers_rebooted:interweb"
+          }
+        },
+        "pattern": [
+          "E E",
+          "LWL",
+          "M M"
+        ],
+        "result": {
+          "count": 2,
+          "item": "open_computers_rebooted:linked_card"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_2"
-    },
-    "W": {
-      "item": "open_computers_rebooted:interweb"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "open_computers_rebooted:linked_card",
+        "category": "misc",
+        "key": {
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "I": {
+            "item": "open_computers_rebooted:interweb"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "W": {
+            "item": "open_computers_rebooted:wireless_network_card_1"
+          }
+        },
+        "pattern": [
+          "E E",
+          "WIW",
+          "M M"
+        ],
+        "result": {
+          "count": 2,
+          "item": "open_computers_rebooted:linked_card"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "E E",
-    "LWL",
-    "M M"
-  ],
-  "result": {
-    "count": 2,
-    "item": "open_computers_rebooted:linked_card"
-  },
-  "show_notification": true
+  ]
 }

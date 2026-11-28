@@ -1,23 +1,72 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "open_computers_rebooted:microchip_1"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "CPC"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:memory_5"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_2"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:memory_4"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "RPR"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:memory_5"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "MMM",
-    "CPC"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:memory_5"
-  },
-  "show_notification": true
+  ]
 }

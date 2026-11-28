@@ -1,21 +1,101 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "P": {
-      "tag": "forge:ender_pearls"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "W": {
+            "item": "minecraft:cyan_wool"
+          }
+        },
+        "pattern": [
+          "RWR",
+          "WDW",
+          "RWR"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:interweb"
+        },
+        "show_notification": true
+      }
     },
-    "S": {
-      "tag": "forge:string"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "P": {
+            "tag": "forge:ender_pearls"
+          },
+          "S": {
+            "tag": "forge:string"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "SPS",
+          "SSS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:interweb"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "E": {
+            "tag": "forge:ender_pearls"
+          },
+          "S": {
+            "tag": "forge:string"
+          }
+        },
+        "pattern": [
+          "SES",
+          "ESE",
+          "SES"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:interweb"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "SSS",
-    "SPS",
-    "SSS"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:interweb"
-  },
-  "show_notification": true
+  ]
 }
