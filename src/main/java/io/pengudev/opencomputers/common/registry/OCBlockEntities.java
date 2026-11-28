@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.client.render.HologramRenderer;
 import io.pengudev.opencomputers.client.render.MicrocontrollerRenderer;
 import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
 import io.pengudev.opencomputers.client.render.RackRenderer;
+import io.pengudev.opencomputers.client.render.RaidRenderer;
 import io.pengudev.opencomputers.client.render.RelayRenderer;
 import io.pengudev.opencomputers.client.render.RobotRenderer;
 import io.pengudev.opencomputers.client.render.ScreenRenderer;
@@ -30,6 +31,7 @@ import io.pengudev.opencomputers.common.blockentity.NetSplitterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PowerAcceptorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PowerDistributorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.RaidBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RobotBlockEntity;
@@ -180,6 +182,12 @@ public class OCBlockEntities {
             .<DiskDriveBlockEntity>blockEntity("disk_drive", (type, pos, state) -> new DiskDriveBlockEntity(pos, state))
             .validBlocks(OCBlocks.DISK_DRIVE)
             .renderer(() -> DiskDriveRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<RaidBlockEntity> RAID = OCRegistration.REGISTRATE
+            .<RaidBlockEntity>blockEntity("raid", (type, pos, state) -> new RaidBlockEntity(pos, state))
+            .validBlocks(OCBlocks.RAID)
+            .renderer(() -> RaidRenderer::new)
             .register();
 
     public static final BlockEntityEntry<KeyboardBlockEntity> KEYBOARD = OCRegistration.REGISTRATE

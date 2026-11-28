@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.datagen.handlers;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.client.gui.PocketGeneratorScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
+import io.pengudev.opencomputers.client.gui.RaidScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.common.block.ChargerBlock;
 import io.pengudev.opencomputers.common.block.DisassemblerBlock;
@@ -63,6 +64,9 @@ public class LangHandler {
             provider.add(entry[0], entry[1]);
         }
         for (String[] entry : RelayScreen.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : RaidScreen.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
         provider.add(PowerAcceptorBlock.RATE, "Forge Energy (RF): %s:%s");

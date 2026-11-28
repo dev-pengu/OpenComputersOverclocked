@@ -87,6 +87,22 @@ public final class InputOutputPages {
                                 "$(l:computers/robot)robots$(/l) to allow inserting $(l:parts/floppy_disk)floppy disks$(/l) " +
                                 "into the $(l:computers/robot)robot$(/l). This can be very useful since the only other way " +
                                 "to transfer data to and from a robot is using networking - for example using " +
-                                "$(l:cards/network_card)network cards$(/l).")));
+                                "$(l:cards/network_card)network cards$(/l)."))
+                .entry("raid", "Raid", entry -> entry
+                        .spotlight(OCBlocks.RAID,
+                                "40 man instance. The raid block houses three $(l:parts/hard_disk_drive)hard drives$(/l) " +
+                                        "which will be combined into a single file system. This combined file system has the " +
+                                        "size of the sum of the capacities of the individual hard drives and is available to " +
+                                        "all $(l:getting_started/computers)computers$(/l) connected to the raid.")
+                        .crafting(OCBlocks.RAID)
+                        .text("The raid only works (and shows up as a file system) when three " +
+                                "$(l:parts/hard_disk_drive)hard drives$(/l) are present. The hard drives may differ in " +
+                                "size.$(br2)Beware that adding a hard drive to the raid block will wipe it of its " +
+                                "contents. Removing a single hard drive from a complete raid will wipe the entire raid. " +
+                                "Adding the disk back in will $(o)not$() restore the old files; the raid will be " +
+                                "re-initialized as an empty file system.")
+                        .text("Breaking a raid block will retain its contents, so it can be safely relocated without " +
+                                "losing any data.$(br2)A comparator next to it gives a full signal while all three " +
+                                "drives are in.")));
     }
 }

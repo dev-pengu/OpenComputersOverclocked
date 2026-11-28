@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.DroneScreen;
 import io.pengudev.opencomputers.client.gui.PocketGeneratorScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
+import io.pengudev.opencomputers.client.gui.RaidScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
 import io.pengudev.opencomputers.client.gui.RobotScreen;
 import io.pengudev.opencomputers.client.gui.ServerScreen;
@@ -26,6 +27,7 @@ import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.DroneMenu;
 import io.pengudev.opencomputers.common.menu.PocketGeneratorMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
+import io.pengudev.opencomputers.common.menu.RaidMenu;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
 import io.pengudev.opencomputers.common.menu.RobotMenu;
 import io.pengudev.opencomputers.common.menu.ServerMenu;
@@ -135,6 +137,13 @@ public class OCMenus {
                     (MenuType<RelayMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new RelayMenu(type, id, inventory, buffer),
                     () -> RelayScreen::new)
+            .register();
+
+    public static final MenuEntry<RaidMenu> RAID = OCRegistration.REGISTRATE
+            .menu("raid",
+                    (MenuType<RaidMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new RaidMenu(type, id, inventory, buffer),
+                    () -> RaidScreen::new)
             .register();
 
     public static final MenuEntry<DiskDriveMenu> DISK_DRIVE = OCRegistration.REGISTRATE

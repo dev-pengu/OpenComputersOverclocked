@@ -18,6 +18,7 @@ import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
 import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
+import io.pengudev.opencomputers.common.block.RaidBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
@@ -473,6 +474,18 @@ public final class BlockModels {
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(DiskDriveBlock.FACING)))
+                .build());
+    }
+
+    public static void raid(DataGenContext<Block, RaidBlock> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+            case UP, DOWN -> "generic_top";
+            case NORTH -> "raid_front";
+            default -> "raid_side";
+        });
+        prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(model)
+                .rotationY(yRotation(state.getValue(RaidBlock.FACING)))
                 .build());
     }
 

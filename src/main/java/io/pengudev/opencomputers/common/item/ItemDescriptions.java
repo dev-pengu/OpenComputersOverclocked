@@ -16,6 +16,8 @@ public final class ItemDescriptions {
     static {
         // Crafting materials.
         add("Adds numbers so you don't have to. It might be better this way.", "alu");
+        add("Allows combining three hard drives into one larger file system that can be used by all connected " +
+                "computers.", "raid");
         add("Raw material for 3D prints. Do not swallow: may lead to blindness and temporary lack of presence.",
                 "chamelium");
         add("Nice and clean. Handy for tinted shapes in 3D prints, or just for having a clean, colored block to " +

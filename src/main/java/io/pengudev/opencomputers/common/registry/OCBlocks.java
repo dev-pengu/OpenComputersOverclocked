@@ -20,6 +20,7 @@ import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
 import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
+import io.pengudev.opencomputers.common.block.RaidBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
 import io.pengudev.opencomputers.common.block.RelayBlock;
 import io.pengudev.opencomputers.common.block.RobotAfterimageBlock;
@@ -29,6 +30,7 @@ import io.pengudev.opencomputers.common.block.TransposerBlock;
 import io.pengudev.opencomputers.common.block.WaypointBlock;
 import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.common.item.MicrocontrollerItem;
+import io.pengudev.opencomputers.common.item.RaidItem;
 import io.pengudev.opencomputers.common.item.RobotItem;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.HologramConfig;
@@ -300,6 +302,17 @@ public class OCBlocks {
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::diskDrive)
             .simpleItem()
+            .register();
+
+    public static final BlockEntry<RaidBlock> RAID = OCRegistration.REGISTRATE
+            .block("raid", RaidBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noLootTable())
+            .lang("Raid")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::raid)
+            .item(RaidItem::new)
+            .build()
             .register();
 
     public static final BlockEntry<KeyboardBlock> KEYBOARD = OCRegistration.REGISTRATE

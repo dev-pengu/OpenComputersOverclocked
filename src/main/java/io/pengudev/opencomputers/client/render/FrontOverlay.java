@@ -79,6 +79,23 @@ final class FrontOverlay {
         consumer.vertex(matrix, 16, top, 0).color(255, 255, 255, 255).uv(sprite.getU1(), v0).uv2(light).endVertex();
     }
 
+    /**
+     * Draws the columns from {@code left} to {@code right} (in pixels) of the texture over the same part of the face.
+     */
+    static void drawColumns(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, float left,
+                            float right) {
+        Matrix4f matrix = pose.last().pose();
+        int light = LightTexture.FULL_BRIGHT;
+        TextureAtlasSprite sprite = sprite(texture);
+        float u0 = sprite.getU(left);
+        float u1 = sprite.getU(right);
+        VertexConsumer consumer = buffers.getBuffer(RenderType.text(InventoryMenu.BLOCK_ATLAS));
+        consumer.vertex(matrix, left, 0, 0).color(255, 255, 255, 255).uv(u0, sprite.getV0()).uv2(light).endVertex();
+        consumer.vertex(matrix, left, 16, 0).color(255, 255, 255, 255).uv(u0, sprite.getV1()).uv2(light).endVertex();
+        consumer.vertex(matrix, right, 16, 0).color(255, 255, 255, 255).uv(u1, sprite.getV1()).uv2(light).endVertex();
+        consumer.vertex(matrix, right, 0, 0).color(255, 255, 255, 255).uv(u1, sprite.getV0()).uv2(light).endVertex();
+    }
+
     /** The block atlas sprite of a block texture, given by its file, like {@code ns:textures/block/name.png}. */
     private static TextureAtlasSprite sprite(ResourceLocation texture) {
         String path = texture.getPath();

@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-27T21:59:35.097208	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-27T23:41:54.53589	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/black_chamelium_block.json
@@ -35,6 +35,7 @@ f27c47c77709ba6a259368f31eb4c39ba9472ec2 assets/open_computers_rebooted/blocksta
 5c1aa52569149c55a915e66cb6285bc9f6f4b466 assets/open_computers_rebooted/blockstates/power_distributor.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/purple_chamelium_block.json
 aa34aec4d8605e8b0082e8a7e87fe2cc0ae2532c assets/open_computers_rebooted/blockstates/rack.json
+566f4104c80da4ebe330cfa42377ccfcce89a821 assets/open_computers_rebooted/blockstates/raid.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/red_chamelium_block.json
 660c2e73ce69f416b373f312b293747255dbb556 assets/open_computers_rebooted/blockstates/redstone_io.json
 7f91dec80a3b213b38e2cc2cba39e6cb9e7bf10e assets/open_computers_rebooted/blockstates/relay.json
@@ -47,8 +48,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/white_chamelium_block.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/yellow_chamelium_block.json
-3d4279c0281ca6e5dd59c7c0e5d26877f7fde269 assets/open_computers_rebooted/lang/en_ud.json
-6d8d00c2b95004114826a8d56c3839aa181893e9 assets/open_computers_rebooted/lang/en_us.json
+a06a3bcf35b0cede5ba126916baad070dedbb9c4 assets/open_computers_rebooted/lang/en_ud.json
+07a456ad4849c573569292cac188d4c55d69c6d5 assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json
@@ -102,6 +103,7 @@ b2d3b8965d2e9a4ea4b189a1e6a7e8ff4ef50bfc assets/open_computers_rebooted/models/b
 92c7a44045a4b877f5c2a086466b7880386cc002 assets/open_computers_rebooted/models/block/power_acceptor.json
 6031f47e978c4070f3368abd5fd16bb026ec7b60 assets/open_computers_rebooted/models/block/power_distributor.json
 0211f23487a315f4c517583fc0d012ba9e682a1e assets/open_computers_rebooted/models/block/rack.json
+54ce6b7a589ebedef7aeaded3d938e96ec095e4c assets/open_computers_rebooted/models/block/raid.json
 2acd9087f37074535457d70a2e51f6a0c4d372bd assets/open_computers_rebooted/models/block/redstone_io.json
 f62c6fba849b82e2801b9d2d1e58629b7b7471d1 assets/open_computers_rebooted/models/block/relay.json
 cdbde4c23b88251383c2a5418d665636f6ca8539 assets/open_computers_rebooted/models/block/robot.json
@@ -263,6 +265,7 @@ af670acb1381ae53fc65a55c9d78768a78ca06fa assets/open_computers_rebooted/models/i
 517030f2281cdf91e286c5c65731aea04c9a5a1c assets/open_computers_rebooted/models/item/printed_circuit_board.json
 8bdc20558a00599c4fbf7775605c8266adbfc618 assets/open_computers_rebooted/models/item/purple_chamelium_block.json
 b0761ecc56522ee2d69db798f02791202d34f4dc assets/open_computers_rebooted/models/item/rack.json
+c8f743cac885e1eaf6fe3a1004d4d3f3e0ce9e73 assets/open_computers_rebooted/models/item/raid.json
 6fb136dec2164f49b6c5d9429dd91c8f9d842c3a assets/open_computers_rebooted/models/item/raw_circuit_board.json
 8bdc20558a00599c4fbf7775605c8266adbfc618 assets/open_computers_rebooted/models/item/red_chamelium_block.json
 a41e379a2d403fe4670eed7739190f0d1b6aea96 assets/open_computers_rebooted/models/item/redstone_card_0.json
@@ -305,7 +308,7 @@ abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/i
 8bdc20558a00599c4fbf7775605c8266adbfc618 assets/open_computers_rebooted/models/item/yellow_chamelium_block.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/tools/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/wrenches.json
-c636969c9c692b963a56400641e85e5a95fc1998 data/minecraft/tags/blocks/mineable/pickaxe.json
+fdb10b4384efd99771630e8775a5e6010695a299 data/minecraft/tags/blocks/mineable/pickaxe.json
 84d20b635d802111d94ce864d4d8357d5ae3db22 data/open_computers_rebooted/loot_tables/blocks/adapter.json
 3817b3a724757a9972d981d5f6e60d98aec859e7 data/open_computers_rebooted/loot_tables/blocks/assembler.json
 b9d7bfe44bdb45465309efb6722f9fdf708c838f data/open_computers_rebooted/loot_tables/blocks/black_chamelium_block.json

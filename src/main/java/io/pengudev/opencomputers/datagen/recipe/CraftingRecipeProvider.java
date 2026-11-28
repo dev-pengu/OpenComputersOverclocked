@@ -1042,6 +1042,16 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .pattern("ST ")
                 .pattern("IPI")
                 .save(consumer);
+        shaped(OCBlocks.RAID, 1, OCBlocks.DISK_DRIVE)
+                .define('N', IRON_NUGGET)
+                .define('C', OCItems.CPU2)
+                .define('R', OCItems.MEMORY_0)
+                .define('D', OCBlocks.DISK_DRIVE)
+                .define('M', OCItems.MICROCHIP_1)
+                .pattern("NCN")
+                .pattern("RDR")
+                .pattern("NMN")
+                .save(consumer);
         shaped(OCBlocks.GEOLYZER, 1, OCItems.MICROCHIP_1)
                 .define('G', GOLD)
                 .define('C', Items.COMPASS)

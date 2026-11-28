@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.RaidBlockEntity;
 import io.pengudev.opencomputers.common.item.ItemDescriptions;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -78,11 +79,13 @@ public final class ClientEvents {
         SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getOptional(e.getSound())
                 .orElseGet(() -> SoundEvent.createVariableRangeEvent(e.getSound()));
         e.getLevel().playLocalSound(e.getX(), e.getY(), e.getZ(), sound, SoundSource.BLOCKS, volume, 1, false);
-        // Flash the activity lights. TODO RAIDs, servers in racks.
+        // Flash the activity lights.
         if (e.getBlockEntity() instanceof CaseBlockEntity computer) {
             computer.lastFileSystemAccess = System.currentTimeMillis();
         } else if (e.getBlockEntity() instanceof DiskDriveBlockEntity drive) {
             drive.lastAccess = System.currentTimeMillis();
+        } else if (e.getBlockEntity() instanceof RaidBlockEntity raid) {
+            raid.lastAccess = System.currentTimeMillis();
         }
     }
 }

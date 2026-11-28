@@ -29,6 +29,7 @@
     "open_computers_rebooted:robot",
     "open_computers_rebooted:microcontroller",
     "open_computers_rebooted:disk_drive",
+    "open_computers_rebooted:raid",
     "open_computers_rebooted:keyboard",
     "open_computers_rebooted:white_chamelium_block",
     "open_computers_rebooted:orange_chamelium_block",
