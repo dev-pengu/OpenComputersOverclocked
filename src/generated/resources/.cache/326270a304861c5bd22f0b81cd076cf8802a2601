@@ -1,4 +1,4 @@
-// 1.20.1	2026-11-28T20:57:24.677325	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-11-28T23:25:20.632774	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 d1dc163e810a03cc0160247d27017bac4d7dd230 assets/open_computers_rebooted/blockstates/beacon_print.json
@@ -51,8 +51,8 @@ eb5b37ad7bc2602e6d476629a3a8abf7d107dfe0 assets/open_computers_rebooted/blocksta
 1256d03efc452c738936832e8a161cd371d8ae72 assets/open_computers_rebooted/blockstates/waypoint.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/white_chamelium_block.json
 adf5312ed26de2b2312e343ed1a779ab38870e82 assets/open_computers_rebooted/blockstates/yellow_chamelium_block.json
-dd24692fd52f44f4a50884eb3f94afc4fc56cdc1 assets/open_computers_rebooted/lang/en_ud.json
-2f0aa3dd73c36c217aa05543a9cd80ebcd1ef219 assets/open_computers_rebooted/lang/en_us.json
+890f44d849547ba070b9728163ffc47f74af0dd9 assets/open_computers_rebooted/lang/en_ud.json
+5ac4b1b7bad1bbe5f8ec98901a6ee775344b9f58 assets/open_computers_rebooted/lang/en_us.json
 88ea8739459e97ced9bf0c916ad2da8374334b63 assets/open_computers_rebooted/models/block/adapter.json
 ade28a3b422ea0e4a661c94e8e3f39af2d8d3372 assets/open_computers_rebooted/models/block/adapter_open_down.json
 4adf79413a0fd37d54f86f5bd17d154e41110900 assets/open_computers_rebooted/models/block/adapter_open_east.json

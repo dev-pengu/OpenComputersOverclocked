@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.recipe;
 
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
+import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
 
@@ -11,17 +12,20 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class FormatRecipe extends CustomRecipe {
+public class FormatRecipe extends CustomRecipe implements ExampleRecipes {
 
     public FormatRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -68,6 +72,19 @@ public class FormatRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 1;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        ExampleRecipes.Builder examples = ExampleRecipes.examplesOf(this);
+        examples.add("eeprom", new ItemStack(OCItems.EEPROM.get()), OCItems.EEPROM.get().luaBios());
+        List<ItemStack> disks = LootDisks.all(access, OCItems.FLOPPY_DISK.get());
+        if (!disks.isEmpty()) {
+            ItemStack disk = disks.get(0);
+            examples.add("floppy",
+                    FloppyDiskItem.setColor(new ItemStack(disk.getItem()), FloppyDiskItem.getColor(disk)), disk);
+        }
+        return examples.build();
     }
 
     @Override

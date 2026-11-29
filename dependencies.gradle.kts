@@ -34,6 +34,9 @@ dependencies {
     // Recipe Viewers
     "modCompileOnly"(forge.bundles.jei)
     "modCompileOnly"(forge.bundles.rei)
+    // REI's API uses Cloth's Point/Rectangle and overloads on Architectury's FluidStack.
+    "compileOnly"(forge.rei.math)
+    "modCompileOnly"(forge.architectury)
     "modCompileOnly"(forge.emi)
 
     // WAILA-likes

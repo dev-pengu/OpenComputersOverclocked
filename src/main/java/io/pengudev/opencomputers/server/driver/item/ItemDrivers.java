@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.driver.item;
 
 import io.pengudev.opencomputers.api.module.DriverAPI;
+import io.pengudev.opencomputers.server.driver.BlockItemEnvironments;
 
 /** Registers the drivers for the mod's own items. */
 public final class ItemDrivers {
@@ -87,6 +88,7 @@ public final class ItemDrivers {
         drivers.add(DriverMfuUpgrade.PROVIDER);
         drivers.add(DriverTankUpgrade.PROVIDER);
         drivers.add(DriverAgentUpgrade.PROVIDER);
+        drivers.add(BlockItemEnvironments.INSTANCE);
 
         drivers.add(DriverServer.CONTAINER_PROVIDER);
         drivers.add(DriverDatabaseUpgrade.CONTAINER_PROVIDER);

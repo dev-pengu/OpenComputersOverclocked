@@ -14,9 +14,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.crafting.CompoundIngredient;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -26,7 +29,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class LootDiskCyclingRecipe extends CustomRecipe {
+public class LootDiskCyclingRecipe extends CustomRecipe implements ExampleRecipes {
 
     public LootDiskCyclingRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -85,6 +88,21 @@ public class LootDiskCyclingRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        if (!ConfigModules.get(ComputerConfig.class).lootRecrafting) {
+            return List.of();
+        }
+        List<ItemStack> disks = LootDisks.all(access, OCItems.FLOPPY_DISK.get());
+        Ingredient wrench = CompoundIngredient.of(Ingredient.of(OCItems.WRENCH.get()),
+                Ingredient.of(Wrenches.TOOLS_WRENCH), Ingredient.of(Wrenches.WRENCHES));
+        ExampleRecipes.Builder examples = ExampleRecipes.examplesOf(this);
+        for (int i = 0; disks.size() > 1 && i < disks.size(); i++) {
+            examples.add(String.valueOf(i), disks.get((i + 1) % disks.size()), disks.get(i), wrench);
+        }
+        return examples.build();
     }
 
     @Override

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "open_computers_rebooted:cable"
+    },
+    "X": {
+      "tag": "forge:dyes/blue"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CXC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "item": "open_computers_rebooted:cable",
+    "nbt": "{BlockStateTag:{color:\"blue\"}}"
+  },
+  "show_notification": true
+}

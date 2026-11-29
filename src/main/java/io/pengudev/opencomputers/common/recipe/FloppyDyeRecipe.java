@@ -11,17 +11,20 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 import javax.annotation.ParametersAreNonnullByDefault;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class FloppyDyeRecipe extends CustomRecipe {
+public class FloppyDyeRecipe extends CustomRecipe implements ExampleRecipes {
 
     public FloppyDyeRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -64,6 +67,19 @@ public class FloppyDyeRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        ItemStack floppy = new ItemStack(OCItems.FLOPPY_DISK.get());
+        ExampleRecipes.Builder examples = ExampleRecipes.examplesOf(this);
+        for (DyeColor color : DyeColor.values()) {
+            if (color != FloppyDiskItem.DEFAULT_COLOR) {
+                examples.add(color.getSerializedName(), FloppyDiskItem.setColor(floppy.copy(), color), floppy,
+                        color.getTag());
+            }
+        }
+        return examples.build();
     }
 
     @Override

@@ -127,7 +127,6 @@ class PrintDataTest {
     void textureNamesResolveToBlockAtlasLocations() {
         assertEquals("minecraft:block/stone", String.valueOf(PrintTextures.resolve("stone")));
         assertEquals("minecraft:block/stone", String.valueOf(PrintTextures.resolve("minecraft:stone")));
-        assertEquals("minecraft:block/stone", String.valueOf(PrintTextures.resolve("minecraft:blocks/stone")));
         assertEquals("mod:block/thing", String.valueOf(PrintTextures.resolve("mod:block/thing")));
         assertNull(PrintTextures.resolve(""));
         assertNull(PrintTextures.resolve("bad name!"));

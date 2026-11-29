@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.recipe;
 
 import io.pengudev.opencomputers.common.item.HoverBootsItem;
+import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -11,6 +12,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -28,7 +30,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class HoverBootsDyeRecipe extends CustomRecipe {
+public class HoverBootsDyeRecipe extends CustomRecipe implements ExampleRecipes {
 
     public HoverBootsDyeRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -110,6 +112,20 @@ public class HoverBootsDyeRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        ItemStack boots = new ItemStack(OCItems.HOVER_BOOTS.get());
+        ExampleRecipes.Builder examples = ExampleRecipes.examplesOf(this);
+        for (DyeColor color : DyeColor.values()) {
+            ItemStack dyed = boots.copy();
+            HoverBootsItem.setColor(dyed, mix(boots, List.of(color)));
+            examples.add(color.getSerializedName(), dyed, boots, color.getTag());
+        }
+        ItemStack dyed = boots.copy();
+        HoverBootsItem.setColor(dyed, mix(boots, List.of(DyeColor.RED)));
+        return examples.add("wash", boots, dyed, Items.WATER_BUCKET).build();
     }
 
     @Override

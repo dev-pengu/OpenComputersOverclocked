@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.manual.content;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 
@@ -22,7 +23,11 @@ public final class NetworkingPages {
                                 "cables.$(br2)Cables can be colored using any kind of dye.")
                         .text("Colored cables will only connect to cables of the same color and to light gray colored " +
                                 "cables - the default color. This can be useful for running cables for multiple subnetworks " +
-                                "in parallel, without using covers."))
+                                "in parallel, without using covers.")
+                        .text("To color many cables at once, surround a dye with eight cables of any color in a " +
+                                "crafting grid. Surround a water bucket with them instead to wash the color off, back to " +
+                                "the default light gray.")
+                        .crafting(Constants.resource("dye_red_cables"), Constants.resource("wash_cables"), null))
                 .entry("net_splitter", "Net Splitter", entry -> entry
                         .spotlight(OCBlocks.NET_SPLITTER,
                                 "The net splitter is a device that allows controlling connectivity between subnetworks. " +

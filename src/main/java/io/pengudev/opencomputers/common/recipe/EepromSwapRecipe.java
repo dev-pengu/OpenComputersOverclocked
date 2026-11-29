@@ -16,9 +16,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +34,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class EepromSwapRecipe extends CustomRecipe {
+public class EepromSwapRecipe extends CustomRecipe implements ExampleRecipes {
 
     public EepromSwapRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -170,6 +172,20 @@ public class EepromSwapRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        ItemStack bios = OCItems.EEPROM.get().luaBios();
+        ExampleRecipes.Builder examples = ExampleRecipes.examplesOf(this);
+        List<ItemStack> drones = OCItems.DRONE.get().creativeTabStacks();
+        for (ItemStack device : List.of(drones.isEmpty() ? new ItemStack(OCItems.DRONE.get()) : drones.get(0),
+                new ItemStack(OCBlocks.MICROCONTROLLER.get()), new ItemStack(OCBlocks.ROBOT.get()),
+                new ItemStack(OCItems.TABLET.get()))) {
+            String name = ForgeRegistries.ITEMS.getKey(device.getItem()).getPath();
+            examples.addCrafted(name, access, device, bios);
+        }
+        return examples.build();
     }
 
     @Override

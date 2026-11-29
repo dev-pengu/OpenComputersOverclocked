@@ -1054,6 +1054,10 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .pattern("IRI")
                 .pattern(" I ")
                 .save(consumer);
+        for (DyeColor color : DyeColor.values()) {
+            cables(consumer, color, Ingredient.of(color.getTag()), "dye_" + color.getSerializedName() + "_cables");
+        }
+        cables(consumer, DyeColor.LIGHT_GRAY, Ingredient.of(Items.WATER_BUCKET), "wash_cables");
         shaped(OCBlocks.DISASSEMBLER, 1, OCItems.ANALYZER)
                 .define('C', OCItems.CONTROL_UNIT)
                 .define('G', GLASS_PANE)
@@ -1190,7 +1194,18 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         special(consumer, OCRecipes.LINKED_CARD_PAIR.get(), "linked_card_pair");
     }
 
-    /** A floppy and {@code item}: the loot disk {@code disk}. */
+    private void cables(Consumer<FinishedRecipe> consumer, DyeColor color, Ingredient center, String name) {
+        CompoundTag tag = OCBlocks.CABLE.get().stack(color).getTag();
+        shaped(OCBlocks.CABLE, 8, OCBlocks.CABLE)
+                .define('C', OCBlocks.CABLE)
+                .define('X', center)
+                .pattern("CCC")
+                .pattern("CXC")
+                .pattern("CCC")
+                .save(tag == null ? consumer : as(consumer, RecipeSerializer.SHAPED_RECIPE, tag),
+                        Constants.resource(name));
+    }
+
     private void lootDisk(Consumer<FinishedRecipe> consumer, String disk, ItemLike item) {
         CompoundTag tag = new CompoundTag();
         tag.putString(LootDisks.TAG_LOOT_FACTORY, Constants.resource(disk).toString());

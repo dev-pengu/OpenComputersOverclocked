@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.recipe;
 
 import io.pengudev.opencomputers.common.item.PrintItem;
 import io.pengudev.opencomputers.common.print.PrintData;
+import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -11,11 +12,15 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -26,7 +31,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class PrintUpgradeRecipe extends CustomRecipe {
+public class PrintUpgradeRecipe extends CustomRecipe implements ExampleRecipes {
 
     public PrintUpgradeRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -88,6 +93,25 @@ public class PrintUpgradeRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        ItemStack print = new ItemStack(OCItems.PRINT.get());
+        PrintData data = PrintItem.data(print);
+        return ExampleRecipes.examplesOf(this)
+                .add("glowstone_dust", upgraded(print, data.withLightLevel(1)), print, Items.GLOWSTONE_DUST)
+                .add("glowstone", upgraded(print, data.withLightLevel(4)), print, Items.GLOWSTONE)
+                .add("beacon_base", upgraded(print, data.withBeaconBase(true)), print,
+                        Ingredient.of(Items.IRON_BLOCK, Items.GOLD_BLOCK, Items.EMERALD_BLOCK, Items.DIAMOND_BLOCK,
+                                Items.NETHERITE_BLOCK))
+                .build();
+    }
+
+    private static ItemStack upgraded(ItemStack print, PrintData data) {
+        ItemStack result = print.copy();
+        data.writeTo(result);
+        return result;
     }
 
     @Override

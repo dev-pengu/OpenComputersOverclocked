@@ -1,18 +1,33 @@
 package io.pengudev.opencomputers.integration.jei;
 
 import io.pengudev.opencomputers.Constants;
-import io.pengudev.opencomputers.OpenComputers;
+import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerClient;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.helpers.IJeiHelpers;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import org.jetbrains.annotations.NotNull;
+import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Map;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -21,33 +36,80 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @JeiPlugin
 public class OCJEIPlugin implements IModPlugin {
 
+    private static boolean otherViewer() {
+        return Constants.Integrations.isModLoaded(Constants.Integrations.REI) ||
+                Constants.Integrations.isModLoaded(Constants.Integrations.EMI);
+    }
+
     @Override
-    public @NotNull ResourceLocation getPluginUid() {
+    public ResourceLocation getPluginUid() {
         return Constants.resource("jei_plugin");
     }
 
     @Override
-    public void registerCategories(IRecipeCategoryRegistration registration) {
-        if (Constants.Integrations.isModLoaded(Constants.Integrations.REI) ||
-                Constants.Integrations.isModLoaded(Constants.Integrations.EMI))
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        if (otherViewer()) {
             return;
-        OpenComputers.log().info("JEI compat: category registration");
-        IJeiHelpers jeiHelpers = registration.getJeiHelpers();
+        }
+        RecipeViewerContent.variants(RegistryAccess.EMPTY).keySet().forEach(item -> registration
+                .registerSubtypeInterpreter(item, (stack, context) -> {
+                    List<ItemStack> variants = variants().getOrDefault(stack.getItem(), List.of());
+                    for (int i = 0; i < variants.size(); i++) {
+                        if (ItemStack.isSameItemSameTags(variants.get(i), stack)) {
+                            return "variant" + i;
+                        }
+                    }
+                    return IIngredientSubtypeInterpreter.NONE;
+                }));
+    }
+
+    private static @Nullable RegistryAccess variantsAccess;
+    private static Map<Item, List<ItemStack>> variants = Map.of();
+
+    private static synchronized Map<Item, List<ItemStack>> variants() {
+        RegistryAccess access = RecipeViewerClient.registryAccess();
+        if (access != variantsAccess) {
+            variantsAccess = access;
+            variants = RecipeViewerContent.variants(access);
+        }
+        return variants;
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        if (otherViewer()) {
+            return;
+        }
+        IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
+        registration.addRecipeCategories(new JeiManualCategory(helper), new JeiComponentApiCategory(helper));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        if (Constants.Integrations.isModLoaded(Constants.Integrations.REI) ||
-                Constants.Integrations.isModLoaded(Constants.Integrations.EMI))
+        if (otherViewer()) {
             return;
-        OpenComputers.log().info("JEI compat: catalyst registration");
+        }
+        registration.addRecipeCatalyst(new ItemStack(OCItems.MANUAL.get()), JeiManualCategory.TYPE);
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        if (Constants.Integrations.isModLoaded(Constants.Integrations.REI) ||
-                Constants.Integrations.isModLoaded(Constants.Integrations.EMI))
+        ClientLevel level = Minecraft.getInstance().level;
+        if (otherViewer() || level == null) {
             return;
-        OpenComputers.log().info("JEI compat: recipe registration");
+        }
+        RegistryAccess access = level.registryAccess();
+        registration.addRecipes(RecipeTypes.CRAFTING, RecipeViewerContent.examples(level.getRecipeManager(), access));
+        registration.addRecipes(JeiManualCategory.TYPE, RecipeViewerContent.manualUsages(access));
+        registration.addRecipes(JeiComponentApiCategory.TYPE, RecipeViewerContent.componentDocs(access));
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        if (otherViewer()) {
+            return;
+        }
+        runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,
+                RecipeViewerContent.hidden());
     }
 }

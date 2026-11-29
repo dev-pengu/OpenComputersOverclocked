@@ -12,11 +12,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -27,7 +30,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class EepromCopyRecipe extends CustomRecipe {
+public class EepromCopyRecipe extends CustomRecipe implements ExampleRecipes {
 
     public EepromCopyRecipe(ResourceLocation id, CraftingBookCategory category) {
         super(id, category);
@@ -79,6 +82,14 @@ public class EepromCopyRecipe extends CustomRecipe {
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
+    }
+
+    @Override
+    public List<CraftingRecipe> examples(RegistryAccess access) {
+        ItemStack bios = OCItems.EEPROM.get().luaBios();
+        return ExampleRecipes.examplesOf(this)
+                .add("copy", bios.copyWithCount(2), bios, OCItems.EEPROM.get())
+                .build();
     }
 
     @Override
