@@ -115,12 +115,16 @@ public final class ItemDescriptions {
                 "hover_boots");
 
         // Printing.
+        add("This tool allows showing a string describing a block's surface, for use in 3D printer shape " +
+                "definitions. Totally not texture names, nope. No sir.", "texture_picker");
         add("Used to refill ink in 3D printers. For mysterious reasons it does not have to remain in the printer.",
                 "ink_cartridge");
         add("This ink cartridge has been sucked dry. Refill it using dyes. Or throw it away. See if I care.",
                 "ink_cartridge_empty");
 
         // Blocks.
+        add("Allows printing blocks of user-defined shapes using Chamelium and Ink Cartridges. Must be configured " +
+                "using a computer. Keep away from small children. Because reasons.", "printer");
         add("The Computer Case is the basic building block for computers and houses the computer's §fextension " +
                 "cards§7, §fRAM§7 and §fhard disks§7.", "case_0", "case_1", "case_2", "case_3");
         add("Display text, controlled by a Graphics Card in a Case.", "screen_0", "screen_1", "screen_2");

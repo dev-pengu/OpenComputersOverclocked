@@ -125,7 +125,7 @@ function new(readfs, writefs)
             if writefs.isDirectory(path) then
                 return nil, "Cannot open a directory"
             end
-            local hnd, err= writefs.open(path, mode)
+            local hnd, err = writefs.open(path, mode)
             if not hnd then
                 return hnd, err 
             end

@@ -12,6 +12,7 @@ import io.pengudev.opencomputers.common.recipe.LootDiskRecipe;
 import io.pengudev.opencomputers.common.recipe.LuaBiosRecipe;
 import io.pengudev.opencomputers.common.recipe.NavigationUpgradeMapRecipe;
 import io.pengudev.opencomputers.common.recipe.NavigationUpgradeRecipe;
+import io.pengudev.opencomputers.common.recipe.PrintUpgradeRecipe;
 import io.pengudev.opencomputers.common.recipe.WrappedRecipeSerializer;
 
 import net.minecraft.core.registries.Registries;
@@ -45,6 +46,10 @@ public class OCRecipes {
     public static final RegistryEntry<RecipeSerializer<HoverBootsDyeRecipe>> HOVER_BOOTS_DYE = OCRegistration.REGISTRATE
             .simple("hover_boots_dye", Registries.RECIPE_SERIALIZER,
                     () -> new SimpleCraftingRecipeSerializer<>(HoverBootsDyeRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<PrintUpgradeRecipe>> PRINT_UPGRADE = OCRegistration.REGISTRATE
+            .simple("print_upgrade", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(PrintUpgradeRecipe::new));
 
     public static final RegistryEntry<RecipeSerializer<FormatRecipe>> FORMAT = OCRegistration.REGISTRATE
             .simple("format", Registries.RECIPE_SERIALIZER,

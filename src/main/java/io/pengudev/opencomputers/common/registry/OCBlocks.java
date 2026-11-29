@@ -19,6 +19,8 @@ import io.pengudev.opencomputers.common.block.MotionSensorBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
 import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
+import io.pengudev.opencomputers.common.block.PrintBlock;
+import io.pengudev.opencomputers.common.block.PrinterBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RaidBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
@@ -32,6 +34,7 @@ import io.pengudev.opencomputers.common.item.CableItem;
 import io.pengudev.opencomputers.common.item.MicrocontrollerItem;
 import io.pengudev.opencomputers.common.item.RaidItem;
 import io.pengudev.opencomputers.common.item.RobotItem;
+import io.pengudev.opencomputers.common.print.PrintData;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.HologramConfig;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
@@ -41,11 +44,14 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
+import net.minecraft.world.level.storage.loot.functions.CopyNbtFunction;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import com.tterrag.registrate.providers.RegistrateLangProvider;
@@ -390,6 +396,43 @@ public class OCBlocks {
                 .properties(p -> p.rarity(RARITIES[tier]))
                 .build()
                 .register();
+    }
+
+    // ----------------------------------------------------------------------- //
+    // 3D printing
+
+    public static final BlockEntry<PrinterBlock> PRINTER = OCRegistration.REGISTRATE
+            .block("printer", PrinterBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(2, 5).noOcclusion())
+            .lang("3D Printer")
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .blockstate(BlockModels::printer)
+            .simpleItem()
+            .register();
+
+    public static final BlockEntry<PrintBlock> PRINT = print("print", false);
+
+    public static final BlockEntry<PrintBlock> BEACON_PRINT = print("beacon_print", true);
+
+    private static BlockEntry<PrintBlock> print(String name, boolean beaconBase) {
+        var builder = OCRegistration.REGISTRATE
+                .block(name, PrintBlock::new)
+                .properties(p -> p.mapColor(MapColor.STONE).sound(SoundType.STONE).strength(1).noOcclusion()
+                        .dynamicShape().lightLevel(state -> state.getValue(PrintBlock.LIGHT)))
+                .lang("3D Print")
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .blockstate(BlockModels::print)
+                .loot((loot, block) -> loot.add(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(OCItems.PRINT.get())
+                                .apply(CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
+                                        .copy(PrintData.TAG, PrintData.TAG)))
+                        .when(ExplosionCondition.survivesExplosion()))));
+        if (beaconBase) {
+            builder = builder.tag(BlockTags.BEACON_BASE_BLOCKS);
+        }
+        return builder.register();
     }
 
     public static void init() {}

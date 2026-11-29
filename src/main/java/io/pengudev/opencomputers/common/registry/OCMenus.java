@@ -10,6 +10,7 @@ import io.pengudev.opencomputers.client.gui.DiskDriveMountableScreen;
 import io.pengudev.opencomputers.client.gui.DiskDriveScreen;
 import io.pengudev.opencomputers.client.gui.DroneScreen;
 import io.pengudev.opencomputers.client.gui.PocketGeneratorScreen;
+import io.pengudev.opencomputers.client.gui.PrinterScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
 import io.pengudev.opencomputers.client.gui.RaidScreen;
 import io.pengudev.opencomputers.client.gui.RelayScreen;
@@ -26,6 +27,7 @@ import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.menu.DiskDriveMountableMenu;
 import io.pengudev.opencomputers.common.menu.DroneMenu;
 import io.pengudev.opencomputers.common.menu.PocketGeneratorMenu;
+import io.pengudev.opencomputers.common.menu.PrinterMenu;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.menu.RaidMenu;
 import io.pengudev.opencomputers.common.menu.RelayMenu;
@@ -116,6 +118,13 @@ public class OCMenus {
                     (MenuType<DisassemblerMenu> type, int id, Inventory inventory,
                      FriendlyByteBuf buffer) -> new DisassemblerMenu(type, id, inventory, buffer),
                     () -> DisassemblerScreen::new)
+            .register();
+
+    public static final MenuEntry<PrinterMenu> PRINTER = OCRegistration.REGISTRATE
+            .menu("printer",
+                    (MenuType<PrinterMenu> type, int id, Inventory inventory,
+                     FriendlyByteBuf buffer) -> new PrinterMenu(type, id, inventory, buffer),
+                    () -> PrinterScreen::new)
             .register();
 
     public static final MenuEntry<ChargerMenu> CHARGER = OCRegistration.REGISTRATE

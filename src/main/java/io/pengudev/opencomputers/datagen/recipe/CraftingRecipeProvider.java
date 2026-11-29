@@ -233,6 +233,30 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .pattern("TBT")
                 .pattern("IPI")
                 .save(consumer);
+        shaped(OCBlocks.PRINTER, 1, OCItems.MICROCHIP_2)
+                .define('I', IRON)
+                .define('H', Items.HOPPER)
+                .define('P', PISTON)
+                .define('M', OCItems.MICROCHIP_2)
+                .define('B', OCItems.PRINTED_CIRCUIT_BOARD)
+                .pattern("IHI")
+                .pattern("PMP")
+                .pattern("IBI")
+                .save(consumer);
+        shaped(OCItems.TEXTURE_PICKER, 1, OCItems.ANALYZER)
+                .define('K', Tags.Items.DYES_BLACK)
+                .define('R', Tags.Items.DYES_RED)
+                .define('G', Tags.Items.DYES_GREEN)
+                .define('B', Tags.Items.DYES_BLUE)
+                .define('A', OCItems.ANALYZER)
+                .define('P', Tags.Items.DYES_PURPLE)
+                .define('Y', Tags.Items.DYES_YELLOW)
+                .define('M', Tags.Items.DYES_MAGENTA)
+                .define('W', Tags.Items.DYES_WHITE)
+                .pattern("KRG")
+                .pattern("BAP")
+                .pattern("YMW")
+                .save(consumer);
         shapeless(OCItems.INK_CARTRIDGE, 1, OCItems.INK_CARTRIDGE_EMPTY)
                 .requires(Tags.Items.DYES_CYAN)
                 .requires(Tags.Items.DYES_MAGENTA)
@@ -1161,6 +1185,7 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         special(consumer, OCRecipes.LOOT_DISK_CYCLING.get(), "loot_disk_cycling");
         special(consumer, OCRecipes.FLOPPY_DYE.get(), "floppy_dye");
         special(consumer, OCRecipes.HOVER_BOOTS_DYE.get(), "hover_boots_dye");
+        special(consumer, OCRecipes.PRINT_UPGRADE.get(), "print_upgrade");
         special(consumer, OCRecipes.FORMAT.get(), "format");
         special(consumer, OCRecipes.LINKED_CARD_PAIR.get(), "linked_card_pair");
     }

@@ -102,7 +102,8 @@ public final class OtherPages {
                         .spotlight(OCItems.CHAMELIUM,
                                 "From Chameleon, in case you were wondering. Chamelium is a shape-shifting material. On " +
                                         "its own, it is featureless and therefore very useful for creating simple, plain and " +
-                                        "monochrome areas. It goes into $(l:other/nanomachines)nanomachines$(/l) and the " +
+                                        "monochrome areas. It's what $(l:printing/printer)3D printers$(/l) print with, " +
+                                        "and goes into $(l:other/nanomachines)nanomachines$(/l) and the " +
                                         "$(l:upgrades/mfu)MFU$(/l), and can be combined into " +
                                         "$(l:other/chamelium_block)blocks of chamelium$(/l).")
                         .crafting(ManualPage.recipe(OCItems.CHAMELIUM), Constants.resource("chamelium_from_block"),

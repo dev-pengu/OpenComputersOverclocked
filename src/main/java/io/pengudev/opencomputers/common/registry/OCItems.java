@@ -27,9 +27,11 @@ import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NanomachinesItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
+import io.pengudev.opencomputers.common.item.PrintItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
+import io.pengudev.opencomputers.common.item.TexturePickerItem;
 import io.pengudev.opencomputers.common.item.WrenchItem;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.datagen.models.BlockModels;
@@ -325,6 +327,14 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Printing
 
+    public static final ItemEntry<PrintItem> PRINT = OCRegistration.REGISTRATE
+            .item("print", p -> new PrintItem(OCBlocks.PRINT.get(), p))
+            .setData(com.tterrag.registrate.providers.ProviderType.LANG,
+                    com.tterrag.registrate.util.nullness.NonNullBiConsumer.noop())
+            .model(BlockModels::printItem)
+            .register();
+    public static final ItemEntry<TexturePickerItem> TEXTURE_PICKER = item("texture_picker", TexturePickerItem::new,
+            "Texture Picker", Rarity.COMMON);
     public static final ItemEntry<Item> INK_CARTRIDGE = item("ink_cartridge", "Ink Cartridge", p -> p.stacksTo(1));
     public static final ItemEntry<Item> INK_CARTRIDGE_EMPTY = item("ink_cartridge_empty", "Ink Cartridge (Empty)",
             p -> p.stacksTo(1));

@@ -18,9 +18,11 @@ import io.pengudev.opencomputers.common.item.ManualItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
+import io.pengudev.opencomputers.common.item.PrintItem;
 import io.pengudev.opencomputers.common.item.RobotItem;
 import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
+import io.pengudev.opencomputers.common.item.TexturePickerItem;
 import io.pengudev.opencomputers.common.template.ComputerTemplate;
 import io.pengudev.opencomputers.datagen.LootDiskData;
 
@@ -51,6 +53,12 @@ public class LangHandler {
             provider.add(entry[0], entry[1]);
         }
         for (String[] entry : ManualItem.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : PrintItem.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : TexturePickerItem.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
         for (String[] entry : PocketGeneratorItem.ENGLISH) {

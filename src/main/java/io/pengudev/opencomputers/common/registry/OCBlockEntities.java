@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.client.render.DiskDriveRenderer;
 import io.pengudev.opencomputers.client.render.HologramRenderer;
 import io.pengudev.opencomputers.client.render.MicrocontrollerRenderer;
 import io.pengudev.opencomputers.client.render.PowerDistributorRenderer;
+import io.pengudev.opencomputers.client.render.PrinterRenderer;
 import io.pengudev.opencomputers.client.render.RackRenderer;
 import io.pengudev.opencomputers.client.render.RaidRenderer;
 import io.pengudev.opencomputers.client.render.RelayRenderer;
@@ -30,6 +31,8 @@ import io.pengudev.opencomputers.common.blockentity.MotionSensorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.NetSplitterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PowerAcceptorBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PowerDistributorBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.PrintBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.PrinterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RaidBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
@@ -116,6 +119,17 @@ public class OCBlockEntities {
     public static final BlockEntityEntry<CapacitorBlockEntity> CAPACITOR = OCRegistration.REGISTRATE
             .<CapacitorBlockEntity>blockEntity("capacitor", (type, pos, state) -> new CapacitorBlockEntity(pos, state))
             .validBlocks(OCBlocks.CAPACITOR)
+            .register();
+
+    public static final BlockEntityEntry<PrinterBlockEntity> PRINTER = OCRegistration.REGISTRATE
+            .<PrinterBlockEntity>blockEntity("printer", (type, pos, state) -> new PrinterBlockEntity(pos, state))
+            .validBlocks(OCBlocks.PRINTER)
+            .renderer(() -> PrinterRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<PrintBlockEntity> PRINT = OCRegistration.REGISTRATE
+            .<PrintBlockEntity>blockEntity("print", (type, pos, state) -> new PrintBlockEntity(pos, state))
+            .validBlocks(OCBlocks.PRINT, OCBlocks.BEACON_PRINT)
             .register();
 
     public static final BlockEntityEntry<DisassemblerBlockEntity> DISASSEMBLER = OCRegistration.REGISTRATE

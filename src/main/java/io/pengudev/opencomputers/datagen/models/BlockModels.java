@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.datagen.models;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
@@ -17,6 +18,8 @@ import io.pengudev.opencomputers.common.block.MicrocontrollerBlock;
 import io.pengudev.opencomputers.common.block.NetSplitterBlock;
 import io.pengudev.opencomputers.common.block.PowerAcceptorBlock;
 import io.pengudev.opencomputers.common.block.PowerDistributorBlock;
+import io.pengudev.opencomputers.common.block.PrintBlock;
+import io.pengudev.opencomputers.common.block.PrinterBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.block.RaidBlock;
 import io.pengudev.opencomputers.common.block.RedstoneIOBlock;
@@ -31,6 +34,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
+import net.minecraftforge.client.model.generators.CustomLoaderBuilder;
+import net.minecraftforge.client.model.generators.ModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder;
 
@@ -373,7 +378,49 @@ public final class BlockModels {
                 .build());
     }
 
-    /** The disassembler, with its animated lights over the sides and top while it works. */
+    public static void printer(DataGenContext<Block, PrinterBlock> ctx, RegistrateBlockstateProvider prov) {
+        BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/printer_side"))
+                .texture("top", prov.modLoc("block/printer_top"))
+                .texture("side", prov.modLoc("block/printer_side"))
+                .texture("bottom", prov.modLoc("block/generic_top"));
+        for (int[] box : PrinterBlock.BOXES) {
+            var element = model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5]);
+            for (Direction side : Direction.values()) {
+                var face = element.face(side).texture(switch (side) {
+                    case UP -> "#top";
+                    case DOWN -> "#bottom";
+                    default -> "#side";
+                });
+                boolean onBoundary = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ?
+                        box[side.getAxis().ordinal() + 3] == 16 : box[side.getAxis().ordinal()] == 0;
+                if (onBoundary) {
+                    face.cullface(side);
+                }
+                face.end();
+            }
+            element.end();
+        }
+        prov.simpleBlock(ctx.get(), model);
+    }
+
+    public static void print(DataGenContext<Block, PrintBlock> ctx, RegistrateBlockstateProvider prov) {
+        BlockModelBuilder model = printModel(prov.models().withExistingParent("print", prov.mcLoc("block/block")));
+        prov.getVariantBuilder(ctx.get()).partialState().setModels(new ConfiguredModel(model));
+    }
+
+    public static void printItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
+                                 RegistrateItemModelProvider prov) {
+        printModel(prov.withExistingParent(ctx.getName(), prov.mcLoc("block/block")));
+    }
+
+    private static <T extends ModelBuilder<T>> T printModel(T model) {
+        return model.texture("particle", "open_computers_rebooted:block/generic_top")
+                .customLoader(
+                        (parent, helper) -> new CustomLoaderBuilder<T>(Constants.resource("print"), parent, helper) {})
+                .end();
+    }
+
     public static void disassembler(DataGenContext<Block, DisassemblerBlock> ctx, RegistrateBlockstateProvider prov) {
         ModelFile idle = disassemblerModel(prov, ctx.getName(), false);
         ModelFile active = disassemblerModel(prov, ctx.getName() + "_active", true);

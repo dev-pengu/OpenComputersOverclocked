@@ -46,6 +46,9 @@
     "open_computers_rebooted:brown_chamelium_block",
     "open_computers_rebooted:green_chamelium_block",
     "open_computers_rebooted:red_chamelium_block",
-    "open_computers_rebooted:black_chamelium_block"
+    "open_computers_rebooted:black_chamelium_block",
+    "open_computers_rebooted:printer",
+    "open_computers_rebooted:print",
+    "open_computers_rebooted:beacon_print"
   ]
 }

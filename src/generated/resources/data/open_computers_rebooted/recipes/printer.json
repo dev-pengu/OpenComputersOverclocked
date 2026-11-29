@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "open_computers_rebooted:printed_circuit_board"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "open_computers_rebooted:microchip_2"
+    },
+    "P": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ]
+  },
+  "pattern": [
+    "IHI",
+    "PMP",
+    "IBI"
+  ],
+  "result": {
+    "item": "open_computers_rebooted:printer"
+  },
+  "show_notification": true
+}

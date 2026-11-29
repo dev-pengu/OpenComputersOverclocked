@@ -150,6 +150,3 @@ while true do
 end
 error("System crashed")
 while true do computer.pullSignal() end
-
-
-

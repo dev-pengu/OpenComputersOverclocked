@@ -42,6 +42,7 @@ public final class ManualContent {
         AssemblyPages.define(book);
         ToolsPages.define(book);
         CraftingPages.define(book);
+        PrintingPages.define(book);
         OtherPages.define(book);
     }
 }

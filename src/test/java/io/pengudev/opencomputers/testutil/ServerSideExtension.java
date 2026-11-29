@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.config.module.InternetConfig;
 import io.pengudev.opencomputers.config.module.LuaConfig;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
+import io.pengudev.opencomputers.config.module.PrinterConfig;
 
 import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 
@@ -32,7 +33,7 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class ServerSideExtension implements BeforeEachCallback, InvocationInterceptor {
 
     private static final Class<?>[] CONFIG_MODULES = { PowerConfig.class, NetworkConfig.class, FileSystemConfig.class,
-            ComputerConfig.class, LuaConfig.class, InternetConfig.class };
+            ComputerConfig.class, LuaConfig.class, InternetConfig.class, PrinterConfig.class };
 
     @Override
     public void beforeEach(ExtensionContext context) throws Exception {

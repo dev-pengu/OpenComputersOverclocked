@@ -4,6 +4,8 @@ This will not support FAT32.
 2. Because FAT32's structure is incompatible with FAT12 and FAT16
 --]]
 --local vcomp = require("vcomponent")
+-- most of the code by gamax
+
 local fs = require("filesystem")
 local io = require("io")
 

@@ -1,1 +1,1 @@
-{frontend={mpt={api="http://mpt.magik6k.net/api/"}},cacheDir="/var/lib/mpt/cache/",database="/var/lib/mpt/base.db"}
+{frontend={oppm={index="https://openprogramsmodern.github.io/packages.cfg"}},cacheDir="/var/lib/mpt/cache/",database="/var/lib/mpt/base.db"}
