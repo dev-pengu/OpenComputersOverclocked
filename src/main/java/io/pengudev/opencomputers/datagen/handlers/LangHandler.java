@@ -25,6 +25,8 @@ import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.item.TexturePickerItem;
 import io.pengudev.opencomputers.common.template.ComputerTemplate;
 import io.pengudev.opencomputers.datagen.LootDiskData;
+import io.pengudev.opencomputers.integration.jade.JadeConfig;
+import io.pengudev.opencomputers.integration.probe.BlockProbe;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerText;
 
 import net.minecraft.locale.Language;
@@ -100,6 +102,12 @@ public class LangHandler {
         provider.add(ContainerItem.MAX_TIER, "Maximum Tier: %s");
         provider.add(CaseScreen.TURN_ON, "Turn on");
         provider.add(CaseScreen.TURN_OFF, "Turn off");
+        for (String[] entry : BlockProbe.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
+        for (String[] entry : JadeConfig.ENGLISH) {
+            provider.add(entry[0], entry[1]);
+        }
         for (RecipeViewerText text : RecipeViewerText.values()) {
             provider.add(text.getTranslationKey(), text.getEnglishText());
         }

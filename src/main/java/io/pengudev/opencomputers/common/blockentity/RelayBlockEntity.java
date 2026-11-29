@@ -124,8 +124,12 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
     // ----------------------------------------------------------------------- //
     // Upgrades
 
-    private boolean isWirelessEnabled() {
+    public boolean isWirelessEnabled() {
         return wirelessTier >= 0;
+    }
+
+    public double strength() {
+        return strength;
     }
 
     private boolean isLinkedEnabled() {

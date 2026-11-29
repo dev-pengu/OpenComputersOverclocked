@@ -41,12 +41,17 @@ dependencies {
 
     // WAILA-likes
     "modCompileOnly"(forge.theoneprobe)
+    "modCompileOnly"(forge.jade)
 
     // Curios
     "modCompileOnly"(variantOf(forge.curios) { classifier("api") })
 
     "modLocalRuntime"(forge.ae2)
-    "modLocalRuntime"(forge.theoneprobe)
+
+    // WAILA likes
+//    "modLocalRuntime"(forge.theoneprobe)
+    "modLocalRuntime"(forge.jade)
+
     "modLocalRuntime"(forge.patchouli)
 
     // Runtime Recipe Viewers - uncomment whichever one you want to use //

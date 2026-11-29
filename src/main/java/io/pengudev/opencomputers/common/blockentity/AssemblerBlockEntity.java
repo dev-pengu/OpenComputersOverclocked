@@ -123,6 +123,10 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
         return (int) (requiredEnergy / ConfigModules.get(PowerConfig.class).assemblerTickAmount / 20);
     }
 
+    public ItemStack output() {
+        return output;
+    }
+
     public Optional<AssemblerTemplates.Template> template() {
         return AssemblerTemplates.select(items.get(0));
     }

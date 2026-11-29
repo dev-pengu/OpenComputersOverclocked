@@ -1,7 +1,6 @@
 package io.pengudev.opencomputers.common;
 
 import io.pengudev.opencomputers.Constants;
-import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
@@ -63,12 +62,12 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import mcjty.theoneprobe.TheOneProbe;
 
 import java.util.Arrays;
 
@@ -172,14 +171,17 @@ public class CommonProxy {
     }
 
     @SubscribeEvent
+    public void enqueueIMC(InterModEnqueueEvent e) {
+        if (Constants.Integrations.isModLoaded(Constants.Integrations.TOP)) {
+            InterModComms.sendTo(Constants.Integrations.TOP, TheOneProbePlugin.IMC_METHOD, TheOneProbePlugin::new);
+        }
+    }
+
+    @SubscribeEvent
     public void loadComplete(FMLLoadCompleteEvent e) {
         OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
         DriverRegistry.INSTANCE.lock();
         e.enqueueWork(() -> {
-            if (Constants.Integrations.isModLoaded(Constants.Integrations.TOP)) {
-                OpenComputers.log().info("TheOneProbe found. Enabling integration...");
-                TheOneProbePlugin.init(TheOneProbe.theOneProbeImp);
-            }
             if (Constants.Integrations.isModLoaded(PowahIntegration.MOD_ID)) {
                 PowahIntegration.init();
             }
