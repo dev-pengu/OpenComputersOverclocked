@@ -72,6 +72,11 @@ public class HoverBootsItem extends ArmorItem implements Chargeable, CreativeTab
         }
     }
 
+    /** Whether the boots have energy to work with, or power is switched off in the config. */
+    public static boolean isPowered(ItemStack stack) {
+        return config().ignorePower || charge(stack) > 0;
+    }
+
     public static boolean consume(ItemStack stack, double amount) {
         double charge = charge(stack);
         if (charge < amount) {
@@ -159,6 +164,11 @@ public class HoverBootsItem extends ArmorItem implements Chargeable, CreativeTab
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
         return false;
+    }
+
+    @Override
+    public boolean canWalkOnPowderedSnow(ItemStack stack, net.minecraft.world.entity.LivingEntity wearer) {
+        return isPowered(stack);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.gametest;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.common.block.PrintBlock;
 import io.pengudev.opencomputers.common.blockentity.PrintBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PrinterBlockEntity;
@@ -10,7 +11,6 @@ import io.pengudev.opencomputers.common.print.PrintShape;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.config.ConfigModules;
-import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.config.module.PrinterConfig;
 import io.pengudev.opencomputers.server.machine.ArgumentsImpl;
 
@@ -79,11 +79,10 @@ public final class PrinterGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void printerPrintsCommittedModels(GameTestHelper helper) throws Exception {
-        PowerConfig power = ConfigModules.get(PowerConfig.class);
+        // Game tests run in parallel: don't change shared settings like ignorePower, other tests would see them.
+        // The print speed only matters to printers.
         PrinterConfig config = ConfigModules.get(PrinterConfig.class);
-        boolean ignorePower = power.ignorePower;
         double tickAmount = config.printerTickAmount;
-        power.ignorePower = true;
         config.printerTickAmount = config.printCost;
 
         BlockPos pos = new BlockPos(1, 1, 1);
@@ -96,6 +95,8 @@ public final class PrinterGameTests {
         helper.assertTrue(Boolean.TRUE.equals(committed[0]), "commit failed: " + List.of(committed));
         printer.setItem(PrinterBlockEntity.SLOT_MATERIAL, new ItemStack(OCItems.CHAMELIUM.get(), 8));
         printer.setItem(PrinterBlockEntity.SLOT_INK, new ItemStack(OCItems.INK_CARTRIDGE.get()));
+        // Its energy, once it has joined its network on its first tick.
+        helper.runAfterDelay(2, () -> ((Connector) printer.node()).changeBuffer(1000));
 
         helper.succeedWhen(() -> {
             ItemStack output = printer.getItem(PrinterBlockEntity.SLOT_OUTPUT);
@@ -106,7 +107,6 @@ public final class PrinterGameTests {
             helper.assertTrue(printer.getItem(PrinterBlockEntity.SLOT_INK).is(OCItems.INK_CARTRIDGE_EMPTY.get()),
                     "empty cartridge left behind");
             helper.assertTrue(!printer.isPrinting(), "done after two");
-            power.ignorePower = ignorePower;
             config.printerTickAmount = tickAmount;
         });
     }

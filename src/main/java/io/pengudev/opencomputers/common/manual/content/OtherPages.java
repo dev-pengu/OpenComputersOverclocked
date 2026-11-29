@@ -90,7 +90,9 @@ public final class OtherPages {
                         .text("As long as they have power, these boots let you jump higher, and absorb some of the shock " +
                                 "when landing after a particularly high jump: they let you jump up to four blocks high and " +
                                 "cut the impact of falls down to a third.$(br2)Being in kind of a hovering state anyway, they " +
-                                "also let you walk up steps of up to one block, which costs a little energy as you walk.")
+                                "also let you walk up steps of up to one block, which costs a little energy as you walk. While they " +
+                                "have power, they also keep you from sinking into powder snow, or freezing in it, like " +
+                                "leather boots.")
                         .text("Sneak to switch them off. When they run out of power they get rather heavy, slowing you " +
                                 "down, and taking damage drains their power instead of wearing them down.$(br2)Recharge them " +
                                 "in a $(l:power/charger)charger$(/l), or with any other mod's RF charger.")
