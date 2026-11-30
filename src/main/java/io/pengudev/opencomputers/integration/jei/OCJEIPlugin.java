@@ -36,7 +36,8 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @JeiPlugin
 public class OCJEIPlugin implements IModPlugin {
 
-    private static boolean otherViewer() {
+    /** Whether to skip: REI or EMI is installed, which run JEI plugins like this one too and have their own. */
+    private static boolean inactive() {
         return Constants.Integrations.isModLoaded(Constants.Integrations.REI) ||
                 Constants.Integrations.isModLoaded(Constants.Integrations.EMI);
     }
@@ -48,7 +49,7 @@ public class OCJEIPlugin implements IModPlugin {
 
     @Override
     public void registerItemSubtypes(ISubtypeRegistration registration) {
-        if (otherViewer()) {
+        if (inactive()) {
             return;
         }
         RecipeViewerContent.variants(RegistryAccess.EMPTY).keySet().forEach(item -> registration
@@ -77,7 +78,7 @@ public class OCJEIPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
-        if (otherViewer()) {
+        if (inactive()) {
             return;
         }
         IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
@@ -86,7 +87,7 @@ public class OCJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        if (otherViewer()) {
+        if (inactive()) {
             return;
         }
         registration.addRecipeCatalyst(new ItemStack(OCItems.MANUAL.get()), JeiManualCategory.TYPE);
@@ -95,7 +96,7 @@ public class OCJEIPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         ClientLevel level = Minecraft.getInstance().level;
-        if (otherViewer() || level == null) {
+        if (inactive() || level == null) {
             return;
         }
         RegistryAccess access = level.registryAccess();
@@ -106,7 +107,7 @@ public class OCJEIPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
-        if (otherViewer()) {
+        if (inactive()) {
             return;
         }
         runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,

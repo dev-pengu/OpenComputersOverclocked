@@ -90,4 +90,20 @@ public class IntegrationConfig {
             "tank drivers being disabled above."
     })
     public boolean allowGenericPeripherals = false;
+
+    // ----------------------------------------------------------------------- //
+    // Integrations that can be turned off even when the other mod is installed. The others (recipe viewers, probes,
+    // the manual through Patchouli, Powah's charging) are always on when their mod is.
+
+    @Configurable
+    @Configurable.Comment("Integrate with CC: Tweaked: peripherals through adapters, CC disks, relays as modems.")
+    public boolean enableComputerCraft = true;
+
+    /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
+    public boolean isEnabled(String modId) {
+        return switch (modId) {
+            case Constants.Integrations.COMPUTERCRAFT -> enableComputerCraft;
+            default -> true;
+        };
+    }
 }

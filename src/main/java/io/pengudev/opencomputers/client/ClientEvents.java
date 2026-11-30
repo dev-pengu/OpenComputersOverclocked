@@ -57,7 +57,7 @@ public final class ClientEvents {
                 };
                 lines.add(ItemTooltips.line(ItemTooltips.CASE_SLOTS, slots));
             } else if (item.getBlock() instanceof DiskDriveBlock &&
-                    Constants.Integrations.isModLoaded(Constants.Integrations.COMPUTERCRAFT)) {
+                    Constants.Integrations.isEnabled(Constants.Integrations.COMPUTERCRAFT)) {
                         lines.add(ItemTooltips.line(ItemTooltips.DISK_DRIVE_CC));
                     } else
                 if (item.getBlock() instanceof ScreenBlock screen) {

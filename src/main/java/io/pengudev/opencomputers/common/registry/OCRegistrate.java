@@ -14,7 +14,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import com.tterrag.registrate.AbstractRegistrate;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +33,6 @@ public class OCRegistrate extends AbstractRegistrate<OCRegistrate> {
         super(modId);
     }
 
-    @NotNull
     public static OCRegistrate create(String modId) {
         return new OCRegistrate(modId);
     }
@@ -70,6 +68,7 @@ public class OCRegistrate extends AbstractRegistrate<OCRegistrate> {
         event.enqueueWork(() -> {
             ManualResources.ready();
             if (hasPatchouli()) {
+                PatchouliIntegration.setIntegrationFlags();
                 manuals.forEach(PatchouliIntegration::load);
             }
         });

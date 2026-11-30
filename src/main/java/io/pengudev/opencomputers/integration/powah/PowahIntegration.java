@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.powah;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.nanomachines.NanomachineEnergy;
 
@@ -21,7 +22,7 @@ import java.util.List;
  */
 public final class PowahIntegration {
 
-    public static final String MOD_ID = "powah";
+    public static final String MOD_ID = Constants.Integrations.POWAH;
     private static final String EVENT = "owmii.powah.api.forge.ChargeableItemsEvent";
 
     private PowahIntegration() {}

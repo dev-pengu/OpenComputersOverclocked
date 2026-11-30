@@ -133,7 +133,7 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
 
     @Override
     public @Nullable FileSystem fromComputerCraft(Object mount) {
-        if (!Constants.Integrations.isModLoaded(Constants.Integrations.COMPUTERCRAFT)) {
+        if (!Constants.Integrations.isEnabled(Constants.Integrations.COMPUTERCRAFT)) {
             return null;
         }
         return ComputerCraftFileSystems.from(mount);

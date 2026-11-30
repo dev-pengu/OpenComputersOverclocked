@@ -154,7 +154,7 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
-        if (Constants.Integrations.isModLoaded(Constants.Integrations.COMPUTERCRAFT)) {
+        if (Constants.Integrations.isEnabled(Constants.Integrations.COMPUTERCRAFT)) {
             ModComputerCraft.register(DriverRegistry.INSTANCE);
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
@@ -188,7 +188,7 @@ public class CommonProxy {
         OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
         DriverRegistry.INSTANCE.lock();
         e.enqueueWork(() -> {
-            if (Constants.Integrations.isModLoaded(PowahIntegration.MOD_ID)) {
+            if (Constants.Integrations.isModLoaded(Constants.Integrations.POWAH)) {
                 PowahIntegration.init();
             }
         });

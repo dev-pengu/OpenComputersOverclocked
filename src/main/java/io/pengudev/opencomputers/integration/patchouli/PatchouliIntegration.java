@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.patchouli;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.common.manual.RegisteredManual;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
@@ -15,6 +16,7 @@ import vazkii.patchouli.xplat.IXplatAbstractions;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 public final class PatchouliIntegration {
 
@@ -28,6 +30,13 @@ public final class PatchouliIntegration {
         byte[] json = manual.files().book().toString().getBytes(StandardCharsets.UTF_8);
         BookRegistry.INSTANCE.loadBook(IXplatAbstractions.INSTANCE.getModContainer(manual.id().getNamespace()),
                 manual.id(), new ByteArrayInputStream(json), false);
+    }
+
+    public static void setIntegrationFlags() {
+        for (String modId : List.of(Constants.Integrations.COMPUTERCRAFT)) {
+            PatchouliAPI.get().setConfigFlag(Constants.Integrations.manualFlag(modId),
+                    Constants.Integrations.isEnabled(modId));
+        }
     }
 
     public static void open(ServerPlayer player, ResourceLocation book) {
