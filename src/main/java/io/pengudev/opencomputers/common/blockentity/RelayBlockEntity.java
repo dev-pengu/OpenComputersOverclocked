@@ -50,7 +50,10 @@ import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 
 /**
  * The relay: connects networks, passing only network messages between them, so their components stay separate.
@@ -72,6 +75,7 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
 
     private final Hub hub;
     private final Node[] componentNodes = new Node[6];
+    private final List<Consumer<Packet>> packetListeners = new CopyOnWriteArrayList<>();
 
     private int wirelessTier = -1;
     private double strength;
@@ -132,7 +136,7 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
         return strength;
     }
 
-    private boolean isLinkedEnabled() {
+    public boolean isLinkedEnabled() {
         return tunnel != null;
     }
 
@@ -262,6 +266,7 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
 
     @Override
     public void onPacket(Hub.Plug plug, Packet packet) {
+        notifyListeners(packet);
         hub.tryEnqueue(plug.side, packet);
     }
 
@@ -340,6 +345,7 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
     @Override
     public void receivePacket(Packet packet, WirelessEndpoint sender) {
         if (isWirelessEnabled()) {
+            notifyListeners(packet);
             hub.tryEnqueue(null, packet);
         }
     }
@@ -352,7 +358,29 @@ public class RelayBlockEntity extends ComponentInventoryBlockEntity implements S
     @Override
     public void receivePacket(Packet packet) {
         if (isLinkedEnabled()) {
+            notifyListeners(packet);
             hub.tryEnqueue(null, packet);
+        }
+    }
+
+    // ----------------------------------------------------------------------- //
+
+    public boolean send(Packet packet) {
+        notifyListeners(packet);
+        return hub.tryEnqueue(null, packet);
+    }
+
+    public void addPacketListener(Consumer<Packet> listener) {
+        packetListeners.add(listener);
+    }
+
+    public void removePacketListener(Consumer<Packet> listener) {
+        packetListeners.remove(listener);
+    }
+
+    private void notifyListeners(Packet packet) {
+        for (Consumer<Packet> listener : packetListeners) {
+            listener.accept(packet);
         }
     }
 

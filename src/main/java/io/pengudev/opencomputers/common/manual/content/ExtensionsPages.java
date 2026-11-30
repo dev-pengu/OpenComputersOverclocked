@@ -1,6 +1,8 @@
 package io.pengudev.opencomputers.common.manual.content;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
+import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 
 /** The manual's blocks that let computers sense and act on the world. */
@@ -26,7 +28,15 @@ public final class ExtensionsPages {
                                 "$(l:upgrades/tank_controller_upgrade)tank controller upgrade$(/l) provides similar " +
                                 "functionality for fluid tanks next to the adapter.")
                         .text("Furthermore, you can insert a bound $(l:upgrades/mfu)MFU$(/l) to interact with blocks a few " +
-                                "spaces away."))
+                                "spaces away.")
+                        .page(new ManualPage.Text(
+                                "ComputerCraft peripherals next to the adapter show up as components " +
+                                        "too, named after their peripheral type (e.g. $(o)drive$() or $(o)monitor$()), with the " +
+                                        "same methods as in ComputerCraft. Their events arrive as signals.$(br2)Blocks that are " +
+                                        "OpenComputers components themselves are never shown twice, and ComputerCraft's generic " +
+                                        "inventory and tank peripherals are off unless enabled in the config.",
+                                null, null,
+                                Constants.Integrations.CC_MANUAL_FLAG)))
                 .entry("geolyzer", "Geolyzer", entry -> entry
                         .spotlight(OCBlocks.GEOLYZER,
                                 "The geolyzer can be used by $(l:getting_started/computers)computers$(/l) to scan the " +

@@ -29,6 +29,7 @@ public final class ItemTooltips {
     public static final String DISK_MODE_MANAGED = key("disk.mode_managed");
     public static final String DISK_MODE_UNMANAGED = key("disk.mode_unmanaged");
     public static final String DATABASE_ENTRIES = key("database.entries");
+    public static final String DISK_DRIVE_CC = key("disk_drive.computercraft");
 
     /** The translations, for the datagen. */
     public static final List<String[]> ENGLISH = List.of(
@@ -43,7 +44,8 @@ public final class ItemTooltips {
             new String[] { DISK_LOCKED, "Locked by: %s" },
             new String[] { DISK_MODE_MANAGED, "Mode: Managed" },
             new String[] { DISK_MODE_UNMANAGED, "Mode: Unmanaged" },
-            new String[] { DATABASE_ENTRIES, "Supported entries: %s" });
+            new String[] { DATABASE_ENTRIES, "Supported entries: %s" },
+            new String[] { DISK_DRIVE_CC, "ComputerCraft floppies are §asupported§7." });
 
     /** The tag item component data is stored under, see {@link io.pengudev.opencomputers.api.prefab.DriverItem}. */
     public static final String TAG_DATA = "oc:data";

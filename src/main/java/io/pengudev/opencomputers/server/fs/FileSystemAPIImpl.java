@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.fs;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.fs.FileSystem;
 import io.pengudev.opencomputers.api.fs.Label;
@@ -130,10 +131,12 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
         return new RamFileSystem(capacity);
     }
 
-    // TODO Support CC: Tweaked mounts once that integration exists.
     @Override
     public @Nullable FileSystem fromComputerCraft(Object mount) {
-        return null;
+        if (!Constants.Integrations.isModLoaded(Constants.Integrations.COMPUTERCRAFT)) {
+            return null;
+        }
+        return ComputerCraftFileSystems.from(mount);
     }
 
     @Override

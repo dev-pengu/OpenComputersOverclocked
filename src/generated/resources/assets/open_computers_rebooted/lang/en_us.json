@@ -434,6 +434,7 @@
   "tooltip.open_computers_rebooted.disk.mode_managed": "Mode: Managed",
   "tooltip.open_computers_rebooted.disk.mode_unmanaged": "Mode: Unmanaged",
   "tooltip.open_computers_rebooted.disk.usage": "Disk usage: %s/%s Byte",
+  "tooltip.open_computers_rebooted.disk_drive.computercraft": "ComputerCraft floppies are §asupported§7.",
   "tooltip.open_computers_rebooted.gpu.depth": "Maximum color depth: %s",
   "tooltip.open_computers_rebooted.gpu.operations": "Operations/tick: %s",
   "tooltip.open_computers_rebooted.gpu.resolution": "Maximum resolution: %sx%s",

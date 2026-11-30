@@ -39,6 +39,11 @@ dependencies {
     "modCompileOnly"(forge.architectury)
     "modCompileOnly"(forge.emi)
 
+    // CC: Tweaked
+    "modCompileOnly"(forge.cctweaked.api)
+    "compileOnly"(forge.cctweaked.core.api)
+    "modCompileOnly"(forge.cctweaked)
+
     // WAILA-likes
     "modCompileOnly"(forge.theoneprobe)
     "modCompileOnly"(forge.jade)
@@ -47,12 +52,13 @@ dependencies {
     "modCompileOnly"(variantOf(forge.curios) { classifier("api") })
 
     "modLocalRuntime"(forge.ae2)
+    "modLocalRuntime"(forge.patchouli)
+    "modLocalRuntime"(forge.cctweaked)
 
-    // WAILA likes
+
+    // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)
     "modLocalRuntime"(forge.jade)
-
-    "modLocalRuntime"(forge.patchouli)
 
     // Runtime Recipe Viewers - uncomment whichever one you want to use //
     "modLocalRuntime"(forge.emi)
@@ -66,8 +72,7 @@ dependencies {
 
     "testImplementation"("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 
-    // Lua: LuaJ and JNLua, repackaged by OpenComputers. Compiled against, merged into the mod jars (shade), on the
-    // run and test classpaths. The natives are extracted into the mod's assets by extractLuaNatives.
+    // Lua: LuaJ and JNLua
     for (library in listOf(libs.oc.luaj, libs.oc.jnlua)) {
         "compileOnly"(library)
         "shade"(library)
@@ -76,7 +81,7 @@ dependencies {
     }
     "luaNatives"(libs.oc.jnlua.natives)
 
-    // Unit tests (JUnit 5), run with `gradlew test`. Game tests share the source set but run via gameTestServer.
+    // Unit tests (JUnit 5)
     "testImplementation"(platform(libs.junit.bom))
     "testImplementation"(libs.junit.jupiter)
     "testRuntimeOnly"(libs.junit.platform.launcher)

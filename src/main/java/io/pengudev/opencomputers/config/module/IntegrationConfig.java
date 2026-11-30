@@ -75,4 +75,19 @@ public class IntegrationConfig {
         }
         return new com.mojang.authlib.GameProfile(uuid, fakePlayerName);
     }
+
+    @Configurable
+    @Configurable.Comment({
+            "Blocks (by id) whose ComputerCraft peripherals adapters should NOT make available. Add blocks here",
+            "that cause crashes or deadlocks when used from OpenComputers (and report them, please!)."
+    })
+    public String[] peripheralBlacklist = { "minecraft:command_block" };
+
+    @Configurable
+    @Configurable.Comment({
+            "Whether adapters make ComputerCraft's generic peripherals available: the ones CC offers for any block",
+            "with an inventory, tank or energy storage. Off by default, as they'd work around the inventory and",
+            "tank drivers being disabled above."
+    })
+    public boolean allowGenericPeripherals = false;
 }

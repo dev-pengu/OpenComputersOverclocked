@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.manual.content;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
+import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 
 /** The manual's cables, net splitters and relays. */
@@ -64,6 +65,14 @@ public final class NetworkingPages {
                                 "packet loss. You can upgrade your relays to increase the speed with which they relay " +
                                 "messages, as well as their internal message queue size.")
                         .text("Packets are only re-sent a certain number of times, so chaining an arbitrary number of " +
-                                "relays is not possible. By default, a packet will be re-sent up to five times.")));
+                                "relays is not possible. By default, a packet will be re-sent up to five times.")
+                        .page(new ManualPage.Text(
+                                "ComputerCraft computers next to a relay can use it as a $(o)modem$(): " +
+                                        "messages they transmit are network messages, with the reply channel as the first value, " +
+                                        "and network messages on open channels arrive as $(o)modem_message$() events. Only nil, " +
+                                        "booleans, numbers and strings can be sent.$(br2)Like a wired modem, it also offers the " +
+                                        "components on the relay's network as remote peripherals, e.g. using " +
+                                        "$(o)callRemote$().",
+                                null, null, Constants.Integrations.CC_MANUAL_FLAG))));
     }
 }

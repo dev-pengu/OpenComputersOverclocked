@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.client;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.common.block.CaseBlock;
+import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.ScreenBlock;
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
@@ -55,16 +56,26 @@ public final class ClientEvents {
                     default -> "3/2/3";
                 };
                 lines.add(ItemTooltips.line(ItemTooltips.CASE_SLOTS, slots));
-            } else if (item.getBlock() instanceof ScreenBlock screen) {
-                lines.add(ItemTooltips.line(ItemTooltips.GPU_RESOLUTION, ScreenTiers.maxWidth(screen.tier()),
-                        ScreenTiers.maxHeight(screen.tier())));
-                lines.add(ItemTooltips.line(ItemTooltips.GPU_DEPTH,
-                        PackedColor.bits(ScreenTiers.maxDepth(screen.tier()))));
-            }
+            } else if (item.getBlock() instanceof DiskDriveBlock &&
+                    Constants.Integrations.isModLoaded(Constants.Integrations.COMPUTERCRAFT)) {
+                        lines.add(ItemTooltips.line(ItemTooltips.DISK_DRIVE_CC));
+                    } else
+                if (item.getBlock() instanceof ScreenBlock screen) {
+                    lines.add(
+                            ItemTooltips.line(
+                                    ItemTooltips.GPU_RESOLUTION,
+                                    ScreenTiers.maxWidth(screen.tier()),
+                                    ScreenTiers.maxHeight(screen.tier())));
+                    lines.add(
+                            ItemTooltips.line(
+                                    ItemTooltips.GPU_DEPTH, PackedColor.bits(ScreenTiers.maxDepth(screen.tier()))));
+                }
         } else if (name.getPath().startsWith("component_bus_")) {
             int tier = name.getPath().charAt(name.getPath().length() - 1) - '0';
-            lines.add(ItemTooltips.line(ItemTooltips.CPU_COMPONENTS,
-                    ConfigModules.get(ComputerConfig.class).cpuComponentCount(tier)));
+            lines.add(
+                    ItemTooltips.line(
+                            ItemTooltips.CPU_COMPONENTS,
+                            ConfigModules.get(ComputerConfig.class).cpuComponentCount(tier)));
         }
         e.getToolTip().addAll(Math.min(1, e.getToolTip().size()), lines);
     }
@@ -76,9 +87,11 @@ public final class ClientEvents {
         if (e.getLevel() == null || volume <= 0) {
             return;
         }
-        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getOptional(e.getSound())
+        SoundEvent sound = BuiltInRegistries.SOUND_EVENT
+                .getOptional(e.getSound())
                 .orElseGet(() -> SoundEvent.createVariableRangeEvent(e.getSound()));
-        e.getLevel().playLocalSound(e.getX(), e.getY(), e.getZ(), sound, SoundSource.BLOCKS, volume, 1, false);
+        e.getLevel()
+                .playLocalSound(e.getX(), e.getY(), e.getZ(), sound, SoundSource.BLOCKS, volume, 1, false);
         // Flash the activity lights.
         if (e.getBlockEntity() instanceof CaseBlockEntity computer) {
             computer.lastFileSystemAccess = System.currentTimeMillis();

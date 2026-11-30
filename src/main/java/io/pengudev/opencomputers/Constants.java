@@ -27,6 +27,9 @@ public class Constants {
         public static final String EMI = "emi";
         public static final String REI = "roughlyenoughitems";
         public static final String PATCHOULI = "patchouli";
+        public static final String COMPUTERCRAFT = "computercraft";
+        /** The Patchouli flag of manual pages only shown with CC: Tweaked installed. */
+        public static final String CC_MANUAL_FLAG = "mod:" + COMPUTERCRAFT;
 
         public static boolean isModLoaded(String modId) {
             return ModList.get().isLoaded(modId);

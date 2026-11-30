@@ -1,6 +1,8 @@
 package io.pengudev.opencomputers.common.manual.content;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
+import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 
 /** The manual's input and output: screens, keyboards, hologram projectors and disk drives. */
@@ -90,7 +92,11 @@ public final class InputOutputPages {
                                 "$(l:cards/network_card)network cards$(/l).")
                         .text("$(l:parts/floppy_disk)Disks$(/l) can be inserted and removed without opening the disk " +
                                 "drive's GUI by sneak-activating the disk drive (shift-right click) with the floppy disk " +
-                                "in hand."))
+                                "in hand.")
+                        .page(new ManualPage.Text(
+                                "ComputerCraft floppy disks work in disk drives too (and in any other " +
+                                        "floppy slot): computers see their files as a file system, labeled like in ComputerCraft.",
+                                null, null, Constants.Integrations.CC_MANUAL_FLAG)))
                 .entry("raid", "Raid", entry -> entry
                         .spotlight(OCBlocks.RAID,
                                 "40 man instance. The raid block houses three $(l:parts/hard_disk_drive)hard drives$(/l) " +

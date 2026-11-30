@@ -33,6 +33,10 @@ repositories {
         forRepository { maven { url = uri("https://cursemaven.com") } }
         filter { includeGroup("curse.maven") }
     }
+    exclusiveContent { // SquidDev - CC: Tweaked
+        forRepository { maven { url = uri("https://maven.squiddev.cc") } }
+        filter { includeGroup("cc.tweaked") }
+    }
     exclusiveContent { // terraformers - EMI
         forRepository { maven { url = uri("https://maven.terraformersmc.com/releases/") } }
         filter { includeGroup("dev.emi") }

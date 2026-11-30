@@ -28,6 +28,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.Event;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -107,7 +109,7 @@ public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock, Too
         }
         ItemStack held = player.getItemInHand(hand);
         boolean hasDisk = !drive.disk().isEmpty();
-        boolean holdingDisk = held.getItem() instanceof FloppyDiskItem;
+        boolean holdingDisk = drive.canPlaceItem(0, held);
         if (!hasDisk && !holdingDisk) {
             return InteractionResult.PASS;
         }
@@ -115,11 +117,19 @@ public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock, Too
             if (hasDisk) {
                 drive.ejectDisk(0);
             }
-            if (holdingDisk && drive.canPlaceItem(0, held)) {
+            if (holdingDisk) {
                 drive.setItem(0, held.split(1));
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getEntity().isShiftKeyDown() && !(e.getItemStack().getItem() instanceof FloppyDiskItem) &&
+                e.getLevel().getBlockEntity(e.getPos()) instanceof DiskDriveBlockEntity drive &&
+                drive.canPlaceItem(0, e.getItemStack())) {
+            e.setUseBlock(Event.Result.ALLOW);
+        }
     }
 
     @Override

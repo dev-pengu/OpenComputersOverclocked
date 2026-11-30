@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.AnalyzerItem;
@@ -30,6 +31,7 @@ import io.pengudev.opencomputers.common.template.TabletTemplate;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
+import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
@@ -114,6 +116,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
         MinecraftForge.EVENT_BUS.addListener(RackBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.register(RackBlockEntity.class);
+        MinecraftForge.EVENT_BUS.addListener(DiskDriveBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS
@@ -151,6 +154,9 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
+        if (Constants.Integrations.isModLoaded(Constants.Integrations.COMPUTERCRAFT)) {
+            ModComputerCraft.register(DriverRegistry.INSTANCE);
+        }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new ParticleProvider());
