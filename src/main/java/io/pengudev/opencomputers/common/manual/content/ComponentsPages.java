@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.integration.ModIntegration;
 
 /** The manual's components, and their subcategories: processors and storage, cards, upgrades and rack mountables. */
 public final class ComponentsPages {
@@ -124,116 +125,184 @@ public final class ComponentsPages {
                                 "tiers 2 and 2.5, and tiers 3 and 3.5.$(br2)The values can be changed in the configuration, " +
                                 "if so desired.")));
 
-        book.category("cards", "Cards", category -> category
-                .description("Expansion cards, for computers, servers, robots and other devices.")
-                .icon(OCItems.GRAPHICS_CARD_1)
-                .parent("components")
-                .entry("data_card", "Data Card", entry -> entry
-                        .spotlight(OCItems.DATA_CARD_0,
-                                "The data card is a utility card that provides a couple of algorithms which would be either " +
-                                        "hard to implement on an architecture, or run relatively slowly on them. It provides hashing " +
-                                        "functionalities, as well as basic inflate/deflate.")
-                        .mapping(OCItems.DATA_CARD_1, 0)
-                        .mapping(OCItems.DATA_CARD_2, 0)
-                        .crafting(OCItems.DATA_CARD_0, OCItems.DATA_CARD_1, OCItems.DATA_CARD_2)
-                        .text("Additionally it comes with an embedded file system that provides a number of programs using " +
-                                "the functionality provided by the card, similar to the internet card.$(br2)Keep in mind " +
-                                "that there is a limit to the size of data that can be processed at a time, and that each " +
-                                "operation consumes a bit of energy."))
-                .entry("debug_card", "Debug Card", entry -> entry
-                        .spotlight(OCItems.DEBUG_CARD,
-                                "The debug card is a creative-only item that was originally only intended to make debugging " +
-                                        "things easier, by automating some processes. It has since gotten a bunch more " +
-                                        "functionality, making it quite useful for custom map-making.")
-                        .text("Note that you can use sneak-activate while holding the card to bind it to you or unbind it, " +
-                                "meaning $(#0a6e6e)runCommand$() will be performed using your permission levels instead of " +
-                                "the default OpenComputers ones.$(br2)A debug card can receive messages similar to a " +
-                                "$(l:cards/linked_card)linked card$(/l), firing a $(#0a6e6e)debug_message$() event.")
-                        .text("You can send such a message using either another debug card's " +
-                                "$(#0a6e6e)sendToDebugCard$() or the Minecraft command " +
-                                "$(#0a6e6e)/oc_sendDebugMessage$() (or $(#0a6e6e)/oc_sdbg$())."))
-                .entry("graphics_card", "Graphics Card", entry -> entry
-                        .spotlight(OCItems.GRAPHICS_CARD_0, "The graphics card is an essential part for most " +
-                                "$(l:getting_started/computers)computers$(/l) and allows the " +
-                                "$(l:getting_started/computers)computer$(/l) to display text on a connected " +
-                                "$(l:io/screen)screen$(/l). Graphics cards come in several tiers, and like " +
-                                "$(l:io/screen)screens$(/l), support different resolutions and color depths.")
-                        .mapping(OCItems.GRAPHICS_CARD_1, 0)
-                        .mapping(OCItems.GRAPHICS_CARD_2, 0)
-                        .crafting(OCItems.GRAPHICS_CARD_0, OCItems.GRAPHICS_CARD_1, OCItems.GRAPHICS_CARD_2)
-                        .text("Another noteworthy difference for the different graphics card tiers is the number of " +
-                                "operations a graphics card can perform per tick. The values listed in the graphics cards' " +
-                                "tooltips are representative for a $(l:getting_started/computers)computer$(/l) with a tier " +
-                                "two $(l:parts/cpu)CPU$(/l). Tier one CPUs perform slightly slower, tier three CPUs slightly " +
-                                "faster.")
-                        .text("The numbers listed are for the different operations provided by a GPU: $(#0a6e6e)copy$(), " +
-                                "$(#0a6e6e)fill$(), $(#0a6e6e)set$(), $(#0a6e6e)setBackground$() and " +
-                                "$(#0a6e6e)setForeground$(), respectively."))
-                .entry("internet_card", "Internet Card", entry -> entry
-                        .spotlight(OCItems.INTERNET_CARD,
-                                "The internet card grants $(l:getting_started/computers)computers$(/l) access to the " +
-                                        "internet. It provides ways to perform simple HTTP requests, as well as to open plain TCP " +
-                                        "client sockets that can be read and written to.")
-                        .crafting(OCItems.INTERNET_CARD)
-                        .text("Installing an internet card in a $(l:getting_started/computers)computers$(/l) will also " +
-                                "attach a custom file system that contains a few internet related applications, such as one " +
-                                "for downloading and uploading snippets from/to pastebin as well as a $(#0a6e6e)wget$() " +
-                                "clone that allows downloading data from arbitrary HTTP URLs."))
-                .entry("linked_card", "Linked Card", entry -> entry
-                        .spotlight(OCItems.LINKED_CARD,
-                                "The linked card is a specialized but advanced version of a $(l:cards/network_card)network " +
-                                        "card$(/l). It can only operate in pairs, providing a point-to-point communication between " +
-                                        "the paired cards.")
-                        .crafting(OCItems.LINKED_CARD)
-                        .text("Linked cards can communicate over large (unlimited) distances and across dimensions."))
-                .entry("network_card", "Network Card", entry -> entry
-                        .spotlight(OCItems.NETWORK_CARD,
-                                "The network card allows $(l:getting_started/computers)computers$(/l) to send and receive " +
-                                        "network messages. Messages (or packets) can be broadcasted to all receiving nodes in a " +
-                                        "subnetwork, or sent to a specific node with a specified address.")
-                        .crafting(OCItems.NETWORK_CARD)
-                        .text("$(l:networking/relay)Relays$(/l) can be used to bridge multiple subnetworks by relaying " +
-                                "messages between the subnetworks they are connected to. It is also possible to send a " +
-                                "targeted message if the receiver is in another subnetwork, if the networks are connected " +
-                                "via one or more $(l:networking/relay)relays$(/l)."))
-                .entry("redstone_card", "Redstone Card", entry -> entry
-                        .spotlight(OCItems.REDSTONE_CARD_0,
-                                "The redstone card allows $(l:getting_started/computers)computers$(/l) to read and emit " +
-                                        "analog redstone signal in adjacent blocks. When an incoming signal strength changes, a " +
-                                        "signal is injected into the $(l:getting_started/computers)computer$(/l).")
-                        .mapping(OCItems.REDSTONE_CARD_1, 0)
-                        .crafting(OCItems.REDSTONE_CARD_0, OCItems.REDSTONE_CARD_1)
-                        .text("The second tier card is meant for bundled and wireless redstone from other mods. No such " +
-                                "mods are supported in this version yet, so for now it works like the first tier " +
-                                "card.$(br2)The side provided to the several methods are relative to the orientation of the " +
-                                "$(l:computers/case)computer case$(/l) / $(l:computers/robot)robot$(/l) / " +
-                                "$(l:computers/rack)rack$(/l).")
-                        .text("That means when looking at the front of the computer, $(#0a6e6e)sides.right$() is at your " +
-                                "left and vice versa."))
-                .entry("wireless_network_card", "Wireless Network Card", entry -> entry
-                        .spotlight(OCItems.WIRELESS_NETWORK_CARD_0,
-                                "The wireless network card is an upgraded $(l:cards/network_card)network card$(/l) that can " +
-                                        "send and receive wireless network messages. Tier two cards can also send and receive wired " +
-                                        "messages.")
-                        .mapping(OCItems.WIRELESS_NETWORK_CARD_1, 0)
-                        .crafting(OCItems.WIRELESS_NETWORK_CARD_0, OCItems.WIRELESS_NETWORK_CARD_1)
-                        .text("The signal strength directly controls the distance up to which a sent message can be " +
-                                "received, where the strength is equal to the distance in blocks.$(br2)The higher the signal " +
-                                "strength, the more energy it will take to send a single message.")
-                        .text("The terrain between the sender and receiver also determines whether a message will be " +
-                                "successfully transmitted or not. To penetrate a block, the blocks hardness is subtracted " +
-                                "from the signal strength - with the minimum being one for air blocks. If no strength " +
-                                "remains to reach the receiver, the message will not be received.")
-                        .text("This is not an exact science however - sometimes messages may still reach the target. In " +
-                                "general you will want to make sure the line of sight between the sender and receiver is " +
-                                "clear."))
-                .entry("world_sensor_card", "World Sensor Card", entry -> entry
-                        .spotlight(OCItems.WORLD_SENSOR_CARD,
-                                "The world sensor card allows reading the gravity, atmosphere and wind of the world a device " +
-                                        "is in. This can be useful for $(l:computers/robot)robots$(/l) or " +
-                                        "$(l:computers/drone)drones$(/l) operating in space.")
-                        .text("No space mods are supported in this version yet, so for now every world reports ordinary " +
-                                "conditions.")));
+        book.category(
+                "cards",
+                "Cards",
+                category -> category
+                        .description("Expansion cards, for computers, servers, robots and other devices.")
+                        .icon(OCItems.GRAPHICS_CARD_1)
+                        .parent("components")
+                        .entry(
+                                "data_card",
+                                "Data Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.DATA_CARD_0,
+                                                "The data card is a utility card that provides a couple of algorithms which would be either " +
+                                                        "hard to implement on an architecture, or run relatively slowly on them. It provides hashing " +
+                                                        "functionalities, as well as basic inflate/deflate.")
+                                        .mapping(OCItems.DATA_CARD_1, 0)
+                                        .mapping(OCItems.DATA_CARD_2, 0)
+                                        .crafting(OCItems.DATA_CARD_0, OCItems.DATA_CARD_1, OCItems.DATA_CARD_2)
+                                        .text(
+                                                "Additionally it comes with an embedded file system that provides a number of programs using " +
+                                                        "the functionality provided by the card, similar to the internet card.$(br2)Keep in mind " +
+                                                        "that there is a limit to the size of data that can be processed at a time, and that each " +
+                                                        "operation consumes a bit of energy."))
+                        .entry(
+                                "debug_card",
+                                "Debug Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.DEBUG_CARD,
+                                                "The debug card is a creative-only item that was originally only intended to make debugging " +
+                                                        "things easier, by automating some processes. It has since gotten a bunch more " +
+                                                        "functionality, making it quite useful for custom map-making.")
+                                        .text(
+                                                "Note that you can use sneak-activate while holding the card to bind it to you or unbind it, " +
+                                                        "meaning $(#0a6e6e)runCommand$() will be performed using your permission levels instead of " +
+                                                        "the default OpenComputers ones.$(br2)A debug card can receive messages similar to a " +
+                                                        "$(l:cards/linked_card)linked card$(/l), firing a $(#0a6e6e)debug_message$() event.")
+                                        .text(
+                                                "You can send such a message using either another debug card's " +
+                                                        "$(#0a6e6e)sendToDebugCard$() or the Minecraft command " +
+                                                        "$(#0a6e6e)/oc_sendDebugMessage$() (or $(#0a6e6e)/oc_sdbg$())."))
+                        .entry(
+                                "graphics_card",
+                                "Graphics Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.GRAPHICS_CARD_0,
+                                                "The graphics card is an essential part for most " +
+                                                        "$(l:getting_started/computers)computers$(/l) and allows the " +
+                                                        "$(l:getting_started/computers)computer$(/l) to display text on a connected " +
+                                                        "$(l:io/screen)screen$(/l). Graphics cards come in several tiers, and like " +
+                                                        "$(l:io/screen)screens$(/l), support different resolutions and color depths.")
+                                        .mapping(OCItems.GRAPHICS_CARD_1, 0)
+                                        .mapping(OCItems.GRAPHICS_CARD_2, 0)
+                                        .crafting(
+                                                OCItems.GRAPHICS_CARD_0,
+                                                OCItems.GRAPHICS_CARD_1,
+                                                OCItems.GRAPHICS_CARD_2)
+                                        .text(
+                                                "Another noteworthy difference for the different graphics card tiers is the number of " +
+                                                        "operations a graphics card can perform per tick. The values listed in the graphics cards' " +
+                                                        "tooltips are representative for a $(l:getting_started/computers)computer$(/l) with a tier " +
+                                                        "two $(l:parts/cpu)CPU$(/l). Tier one CPUs perform slightly slower, tier three CPUs slightly " +
+                                                        "faster.")
+                                        .text(
+                                                "The numbers listed are for the different operations provided by a GPU: $(#0a6e6e)copy$(), " +
+                                                        "$(#0a6e6e)fill$(), $(#0a6e6e)set$(), $(#0a6e6e)setBackground$() and " +
+                                                        "$(#0a6e6e)setForeground$(), respectively."))
+                        .entry(
+                                "internet_card",
+                                "Internet Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.INTERNET_CARD,
+                                                "The internet card grants $(l:getting_started/computers)computers$(/l) access to the " +
+                                                        "internet. It provides ways to perform simple HTTP requests, as well as to open plain TCP " +
+                                                        "client sockets that can be read and written to.")
+                                        .crafting(OCItems.INTERNET_CARD)
+                                        .text(
+                                                "Installing an internet card in a $(l:getting_started/computers)computers$(/l) will also " +
+                                                        "attach a custom file system that contains a few internet related applications, such as one " +
+                                                        "for downloading and uploading snippets from/to pastebin as well as a $(#0a6e6e)wget$() " +
+                                                        "clone that allows downloading data from arbitrary HTTP URLs."))
+                        .entry(
+                                "linked_card",
+                                "Linked Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.LINKED_CARD,
+                                                "The linked card is a specialized but advanced version of a $(l:cards/network_card)network " +
+                                                        "card$(/l). It can only operate in pairs, providing a point-to-point communication between " +
+                                                        "the paired cards.")
+                                        .crafting(OCItems.LINKED_CARD)
+                                        .text(
+                                                "Linked cards can communicate over large (unlimited) distances and across dimensions."))
+                        .entry(
+                                "network_card",
+                                "Network Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.NETWORK_CARD,
+                                                "The network card allows $(l:getting_started/computers)computers$(/l) to send and receive " +
+                                                        "network messages. Messages (or packets) can be broadcasted to all receiving nodes in a " +
+                                                        "subnetwork, or sent to a specific node with a specified address.")
+                                        .crafting(OCItems.NETWORK_CARD)
+                                        .text(
+                                                "$(l:networking/relay)Relays$(/l) can be used to bridge multiple subnetworks by relaying " +
+                                                        "messages between the subnetworks they are connected to. It is also possible to send a " +
+                                                        "targeted message if the receiver is in another subnetwork, if the networks are connected " +
+                                                        "via one or more $(l:networking/relay)relays$(/l)."))
+                        .entry(
+                                "redstone_card",
+                                "Redstone Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.REDSTONE_CARD_0,
+                                                "The redstone card allows $(l:getting_started/computers)computers$(/l) to read and emit " +
+                                                        "analog redstone signal in adjacent blocks. When an incoming signal strength changes, a " +
+                                                        "signal is injected into the $(l:getting_started/computers)computer$(/l).")
+                                        .mapping(OCItems.REDSTONE_CARD_1, 0)
+                                        .crafting(OCItems.REDSTONE_CARD_0, OCItems.REDSTONE_CARD_1)
+                                        .text(
+                                                "The second tier card is meant for bundled and wireless redstone from other mods. " +
+                                                        "Without such a mod, it works like the first tier card.$(br2)The side provided to the several methods are relative to the orientation of the " +
+                                                        "$(l:computers/case)computer case$(/l) / $(l:computers/robot)robot$(/l) / " +
+                                                        "$(l:computers/rack)rack$(/l).")
+                                        .text(
+                                                "That means when looking at the front of the computer, $(#0a6e6e)sides.right$() is at your " +
+                                                        "left and vice versa.")
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "With More Red, the second tier card reads and emits bundled redstone through More Red's " +
+                                                                "bundled and colored cables, using $(#0a6e6e)getBundledInput$(), " +
+                                                                "$(#0a6e6e)getBundledOutput$() and $(#0a6e6e)setBundledOutput$(). Colors are numbered " +
+                                                                "like $(#0a6e6e)colors$(), from 0 (white) to 15 (black), and signals go from 0 to " +
+                                                                "15, like plain redstone.$(br2)Signals weaken along cables, by one every two " +
+                                                                "blocks, so a 15 sent may arrive as a little less: check for signals above 0.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.MORERED.getManualFlag())))
+                        .entry(
+                                "wireless_network_card",
+                                "Wireless Network Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.WIRELESS_NETWORK_CARD_0,
+                                                "The wireless network card is an upgraded $(l:cards/network_card)network card$(/l) that can " +
+                                                        "send and receive wireless network messages. Tier two cards can also send and receive wired " +
+                                                        "messages.")
+                                        .mapping(OCItems.WIRELESS_NETWORK_CARD_1, 0)
+                                        .crafting(
+                                                OCItems.WIRELESS_NETWORK_CARD_0, OCItems.WIRELESS_NETWORK_CARD_1)
+                                        .text(
+                                                "The signal strength directly controls the distance up to which a sent message can be " +
+                                                        "received, where the strength is equal to the distance in blocks.$(br2)The higher the signal " +
+                                                        "strength, the more energy it will take to send a single message.")
+                                        .text(
+                                                "The terrain between the sender and receiver also determines whether a message will be " +
+                                                        "successfully transmitted or not. To penetrate a block, the blocks hardness is subtracted " +
+                                                        "from the signal strength - with the minimum being one for air blocks. If no strength " +
+                                                        "remains to reach the receiver, the message will not be received.")
+                                        .text(
+                                                "This is not an exact science however - sometimes messages may still reach the target. In " +
+                                                        "general you will want to make sure the line of sight between the sender and receiver is " +
+                                                        "clear."))
+                        .entry(
+                                "world_sensor_card",
+                                "World Sensor Card",
+                                entry -> entry
+                                        .spotlight(
+                                                OCItems.WORLD_SENSOR_CARD,
+                                                "The world sensor card allows reading the gravity, atmosphere and wind of the world a device " +
+                                                        "is in. This can be useful for $(l:computers/robot)robots$(/l) or " +
+                                                        "$(l:computers/drone)drones$(/l) operating in space.")
+                                        .text(
+                                                "No space mods are supported in this version yet, so for now every world reports ordinary " +
+                                                        "conditions.")));
 
         book.category("upgrades", "Upgrades", category -> category
                 .description("Upgrades, mostly for robots, drones, tablets and microcontrollers.")

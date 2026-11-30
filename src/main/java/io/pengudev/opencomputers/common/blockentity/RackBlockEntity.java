@@ -61,7 +61,7 @@ import java.util.Arrays;
  * Sides in the wiring are local: the front is south and never used.
  */
 public class RackBlockEntity extends ComponentInventoryBlockEntity implements Rack, Analyzable, MenuProvider,
-                             Hub.Owner {
+                             Hub.Owner, RedstoneSides.Holder {
 
     public static final int SLOTS = 4;
     public static final int CONNECTIONS = 4;
@@ -142,6 +142,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         return Rotation.toLocal(facing(), value);
     }
 
+    @Override
     public RedstoneSides redstone() {
         return redstone;
     }

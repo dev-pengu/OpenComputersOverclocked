@@ -1,9 +1,9 @@
 package io.pengudev.opencomputers.integration.patchouli;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.common.manual.RegisteredManual;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
+import io.pengudev.opencomputers.integration.ModIntegration;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
@@ -16,7 +16,6 @@ import vazkii.patchouli.xplat.IXplatAbstractions;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 
 public final class PatchouliIntegration {
 
@@ -33,10 +32,7 @@ public final class PatchouliIntegration {
     }
 
     public static void setIntegrationFlags() {
-        for (String modId : List.of(Constants.Integrations.COMPUTERCRAFT)) {
-            PatchouliAPI.get().setConfigFlag(Constants.Integrations.manualFlag(modId),
-                    Constants.Integrations.isEnabled(modId));
-        }
+        ModIntegration.initManualFlags(i -> PatchouliAPI.get().setConfigFlag(i.getManualFlag(), i.isEnabled()));
     }
 
     public static void open(ServerPlayer player, ResourceLocation book) {

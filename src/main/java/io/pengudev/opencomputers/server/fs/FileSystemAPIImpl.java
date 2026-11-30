@@ -1,12 +1,12 @@
 package io.pengudev.opencomputers.server.fs;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.fs.FileSystem;
 import io.pengudev.opencomputers.api.fs.Label;
 import io.pengudev.opencomputers.api.module.FileSystemAPI;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
+import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.server.component.FileSystemComponent;
 
 import net.minecraft.server.MinecraftServer;
@@ -133,7 +133,7 @@ public final class FileSystemAPIImpl implements FileSystemAPI {
 
     @Override
     public @Nullable FileSystem fromComputerCraft(Object mount) {
-        if (!Constants.Integrations.isEnabled(Constants.Integrations.COMPUTERCRAFT)) {
+        if (!ModIntegration.COMPUTERCRAFT.isEnabled()) {
             return null;
         }
         return ComputerCraftFileSystems.from(mount);

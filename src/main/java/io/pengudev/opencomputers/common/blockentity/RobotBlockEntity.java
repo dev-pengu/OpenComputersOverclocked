@@ -51,7 +51,7 @@ import org.jetbrains.annotations.Nullable;
  * {@link #MOVING} when it's created.
  */
 public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnvironment, WorldlyContainer,
-                              MenuProvider, Analyzable {
+                              MenuProvider, Analyzable, RedstoneSides.Holder {
 
     public static final ThreadLocal<Robot> MOVING = new ThreadLocal<>();
 
@@ -87,6 +87,7 @@ public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnv
         return robot;
     }
 
+    @Override
     public RedstoneSides redstone() {
         return redstone;
     }

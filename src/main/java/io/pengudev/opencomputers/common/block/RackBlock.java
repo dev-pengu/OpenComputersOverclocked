@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.api.component.RackMountable;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
+import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -174,6 +176,12 @@ public class RackBlock extends BaseEntityBlock implements NetworkBlock, ToolRota
     public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos,
                                       @Nullable Direction direction) {
         return level.getBlockEntity(pos) instanceof RackBlockEntity rack && rack.redstone().isOutputEnabled();
+    }
+
+    @Override
+    public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
+        super.onNeighborChange(state, level, pos, neighbor);
+        RedstoneSides.neighborBlockEntityChanged(level, pos);
     }
 
     @Override

@@ -1,8 +1,8 @@
 package io.pengudev.opencomputers.integration.powah;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.nanomachines.NanomachineEnergy;
+import io.pengudev.opencomputers.integration.ModIntegration;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +22,7 @@ import java.util.List;
  */
 public final class PowahIntegration {
 
-    public static final String MOD_ID = Constants.Integrations.POWAH;
+    public static final String MOD_ID = ModIntegration.POWAH.getModId();
     private static final String EVENT = "owmii.powah.api.forge.ChargeableItemsEvent";
 
     private PowahIntegration() {}

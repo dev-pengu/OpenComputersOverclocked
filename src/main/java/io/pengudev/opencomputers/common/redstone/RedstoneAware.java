@@ -20,6 +20,18 @@ public interface RedstoneAware extends EnvironmentHost {
     /** Sets the redstone output on the local side, in [0, 15]. Returns true if it changed. Server thread only. */
     boolean setOutput(Direction side, int value);
 
+    /** The bundled input of the color on the local side, in [0, 15]. See {@link BundledRedstone}. */
+    int getBundledInput(Direction side, int color);
+
+    /** The bundled output of the color on the local side. */
+    int getBundledOutput(Direction side, int color);
+
+    /**
+     * Sets the bundled outputs on the local side, by color, in [0, 15]; negative values leave a color as it is.
+     * Returns true if any changed. Server thread only.
+     */
+    boolean setBundledOutput(Direction side, int[] values);
+
     BlockPos redstonePosition();
 
     /** The global direction of the local side. */

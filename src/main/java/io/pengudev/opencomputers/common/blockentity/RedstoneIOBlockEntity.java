@@ -3,9 +3,11 @@ package io.pengudev.opencomputers.common.blockentity;
 import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.prefab.BlockEntityEnvironment;
+import io.pengudev.opencomputers.common.redstone.BundledRedstone;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
+import io.pengudev.opencomputers.server.component.BundledRedstoneCard;
 import io.pengudev.opencomputers.server.component.RedstoneCard;
 
 import net.minecraft.core.BlockPos;
@@ -14,7 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class RedstoneIOBlockEntity extends BlockEntityEnvironment implements RedstoneAware {
+public class RedstoneIOBlockEntity extends BlockEntityEnvironment implements RedstoneAware, RedstoneSides.Holder {
 
     private static final String TAG_REDSTONE = "oc:redstone";
 
@@ -23,7 +25,7 @@ public class RedstoneIOBlockEntity extends BlockEntityEnvironment implements Red
 
     public RedstoneIOBlockEntity(BlockPos pos, BlockState state) {
         super(OCBlockEntities.REDSTONE_IO.get(), pos, state);
-        component = new RedstoneCard(this, true);
+        component = BundledRedstone.isAvailable() ? new BundledRedstoneCard(this, true) : new RedstoneCard(this, true);
         node = component.node();
         redstone = new RedstoneSides(this, component::onRedstoneChanged);
         redstone.setOutputEnabled(true);
@@ -37,6 +39,11 @@ public class RedstoneIOBlockEntity extends BlockEntityEnvironment implements Red
 
     public void checkRedstoneInputChanged() {
         redstone.checkInputChanged();
+    }
+
+    @Override
+    public RedstoneSides redstone() {
+        return redstone;
     }
 
     public int emittedSignal(Direction side) {
@@ -59,6 +66,21 @@ public class RedstoneIOBlockEntity extends BlockEntityEnvironment implements Red
     @Override
     public boolean setOutput(Direction side, int value) {
         return redstone.setOutput(side, value);
+    }
+
+    @Override
+    public int getBundledInput(Direction side, int color) {
+        return redstone.getBundledInput(side, color);
+    }
+
+    @Override
+    public int getBundledOutput(Direction side, int color) {
+        return redstone.getBundledOutput(side, color);
+    }
+
+    @Override
+    public boolean setBundledOutput(Direction side, int[] values) {
+        return redstone.setBundledOutput(side, values);
     }
 
     @Override

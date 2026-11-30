@@ -9,8 +9,10 @@ import io.pengudev.opencomputers.common.blockentity.NetSplitterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.PrinterBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
+import io.pengudev.opencomputers.common.redstone.BundledRedstone;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.server.component.BundledRedstoneCard;
 import io.pengudev.opencomputers.server.component.DroneComponent;
 import io.pengudev.opencomputers.server.component.RedstoneCard;
 import io.pengudev.opencomputers.server.component.RobotComponent;
@@ -53,7 +55,7 @@ public final class BlockItemEnvironments implements EnvironmentProvider {
             return ScreenTextBuffer.class;
         }
         if (block == OCBlocks.REDSTONE_IO.get()) {
-            return RedstoneCard.class;
+            return BundledRedstone.isAvailable() ? BundledRedstoneCard.class : RedstoneCard.class;
         }
         if (block == OCBlocks.HOLOGRAM_0.get() || block == OCBlocks.HOLOGRAM_1.get()) {
             return HologramBlockEntity.class;

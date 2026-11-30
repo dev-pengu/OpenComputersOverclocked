@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.config.module;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.integration.ModIntegration;
 
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
@@ -99,10 +100,18 @@ public class IntegrationConfig {
     @Configurable.Comment("Integrate with CC: Tweaked: peripherals through adapters, CC disks, relays as modems.")
     public boolean enableComputerCraft = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with More Red: its bundled and colored cables connect to computers, racks, microcontrollers",
+            "and redstone I/O blocks, for bundled redstone through tier two redstone cards and redstone I/O blocks."
+    })
+    public boolean enableMoreRed = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
-    public boolean isEnabled(String modId) {
-        return switch (modId) {
-            case Constants.Integrations.COMPUTERCRAFT -> enableComputerCraft;
+    public boolean isEnabled(ModIntegration integration) {
+        return switch (integration) {
+            case COMPUTERCRAFT -> enableComputerCraft;
+            case MORERED -> enableMoreRed;
             default -> true;
         };
     }

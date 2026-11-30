@@ -46,7 +46,7 @@ import java.util.List;
 import java.util.Map;
 
 public class CaseBlockEntity extends ComponentInventoryBlockEntity
-                             implements Case, DeviceInfo, MenuProvider, RedstoneAware {
+                             implements Case, DeviceInfo, MenuProvider, RedstoneAware, RedstoneSides.Holder {
 
     private static final String TAG_COMPUTER = "oc:computer";
 
@@ -318,6 +318,11 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
         redstone.checkInputChanged();
     }
 
+    @Override
+    public RedstoneSides redstone() {
+        return redstone;
+    }
+
     public boolean isRedstoneOutputEnabled() {
         return redstone.isOutputEnabled();
     }
@@ -339,6 +344,21 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     @Override
     public boolean setOutput(Direction side, int value) {
         return redstone.setOutput(side, value);
+    }
+
+    @Override
+    public int getBundledInput(Direction side, int color) {
+        return redstone.getBundledInput(side, color);
+    }
+
+    @Override
+    public int getBundledOutput(Direction side, int color) {
+        return redstone.getBundledOutput(side, color);
+    }
+
+    @Override
+    public boolean setBundledOutput(Direction side, int[] values) {
+        return redstone.setBundledOutput(side, values);
     }
 
     @Override

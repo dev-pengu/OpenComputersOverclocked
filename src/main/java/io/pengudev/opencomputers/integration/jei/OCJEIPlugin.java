@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.integration.jei;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerClient;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent;
 
@@ -36,10 +37,12 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @JeiPlugin
 public class OCJEIPlugin implements IModPlugin {
 
-    /** Whether to skip: REI or EMI is installed, which run JEI plugins like this one too and have their own. */
+    /**
+     * Whether to skip: REI or EMI is installed, which run JEI plugins like this one too and have
+     * their own.
+     */
     private static boolean inactive() {
-        return Constants.Integrations.isModLoaded(Constants.Integrations.REI) ||
-                Constants.Integrations.isModLoaded(Constants.Integrations.EMI);
+        return ModIntegration.REI.isLoaded() || ModIntegration.EMI.isLoaded();
     }
 
     @Override
@@ -52,16 +55,20 @@ public class OCJEIPlugin implements IModPlugin {
         if (inactive()) {
             return;
         }
-        RecipeViewerContent.variants(RegistryAccess.EMPTY).keySet().forEach(item -> registration
-                .registerSubtypeInterpreter(item, (stack, context) -> {
-                    List<ItemStack> variants = variants().getOrDefault(stack.getItem(), List.of());
-                    for (int i = 0; i < variants.size(); i++) {
-                        if (ItemStack.isSameItemSameTags(variants.get(i), stack)) {
-                            return "variant" + i;
-                        }
-                    }
-                    return IIngredientSubtypeInterpreter.NONE;
-                }));
+        RecipeViewerContent.variants(RegistryAccess.EMPTY)
+                .keySet()
+                .forEach(
+                        item -> registration.registerSubtypeInterpreter(
+                                item,
+                                (stack, context) -> {
+                                    List<ItemStack> variants = variants().getOrDefault(stack.getItem(), List.of());
+                                    for (int i = 0; i < variants.size(); i++) {
+                                        if (ItemStack.isSameItemSameTags(variants.get(i), stack)) {
+                                            return "variant" + i;
+                                        }
+                                    }
+                                    return IIngredientSubtypeInterpreter.NONE;
+                                }));
     }
 
     private static @Nullable RegistryAccess variantsAccess;
@@ -82,7 +89,8 @@ public class OCJEIPlugin implements IModPlugin {
             return;
         }
         IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new JeiManualCategory(helper), new JeiComponentApiCategory(helper));
+        registration.addRecipeCategories(
+                new JeiManualCategory(helper), new JeiComponentApiCategory(helper));
     }
 
     @Override
@@ -100,9 +108,11 @@ public class OCJEIPlugin implements IModPlugin {
             return;
         }
         RegistryAccess access = level.registryAccess();
-        registration.addRecipes(RecipeTypes.CRAFTING, RecipeViewerContent.examples(level.getRecipeManager(), access));
+        registration.addRecipes(
+                RecipeTypes.CRAFTING, RecipeViewerContent.examples(level.getRecipeManager(), access));
         registration.addRecipes(JeiManualCategory.TYPE, RecipeViewerContent.manualUsages(access));
-        registration.addRecipes(JeiComponentApiCategory.TYPE, RecipeViewerContent.componentDocs(access));
+        registration.addRecipes(
+                JeiComponentApiCategory.TYPE, RecipeViewerContent.componentDocs(access));
     }
 
     @Override
@@ -110,7 +120,8 @@ public class OCJEIPlugin implements IModPlugin {
         if (inactive()) {
             return;
         }
-        runtime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK,
-                RecipeViewerContent.hidden());
+        runtime
+                .getIngredientManager()
+                .removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, RecipeViewerContent.hidden());
     }
 }

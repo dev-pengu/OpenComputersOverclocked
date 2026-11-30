@@ -13,6 +13,7 @@ import io.pengudev.opencomputers.common.item.ItemTooltips;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ClientConfig;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
+import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.util.PackedColor;
 import io.pengudev.opencomputers.util.ScreenTiers;
 
@@ -56,10 +57,9 @@ public final class ClientEvents {
                     default -> "3/2/3";
                 };
                 lines.add(ItemTooltips.line(ItemTooltips.CASE_SLOTS, slots));
-            } else if (item.getBlock() instanceof DiskDriveBlock &&
-                    Constants.Integrations.isEnabled(Constants.Integrations.COMPUTERCRAFT)) {
-                        lines.add(ItemTooltips.line(ItemTooltips.DISK_DRIVE_CC));
-                    } else
+            } else if (item.getBlock() instanceof DiskDriveBlock && ModIntegration.COMPUTERCRAFT.isEnabled()) {
+                lines.add(ItemTooltips.line(ItemTooltips.DISK_DRIVE_CC));
+            } else
                 if (item.getBlock() instanceof ScreenBlock screen) {
                     lines.add(
                             ItemTooltips.line(

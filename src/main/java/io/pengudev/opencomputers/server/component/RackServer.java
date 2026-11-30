@@ -414,6 +414,21 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
     }
 
     @Override
+    public int getBundledInput(Direction side, int color) {
+        return rack.redstone().getBundledInput(side, color);
+    }
+
+    @Override
+    public int getBundledOutput(Direction side, int color) {
+        return rack.redstone().getBundledOutput(side, color);
+    }
+
+    @Override
+    public boolean setBundledOutput(Direction side, int[] values) {
+        return rack.redstone().setBundledOutput(side, values);
+    }
+
+    @Override
     public BlockPos redstonePosition() {
         return rack.getBlockPos();
     }

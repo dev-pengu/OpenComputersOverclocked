@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.manual.ManualBook;
 import io.pengudev.opencomputers.common.manual.ManualResources;
 import io.pengudev.opencomputers.common.manual.RegisteredManual;
+import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.patchouli.PatchouliIntegration;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -60,7 +61,7 @@ public class OCRegistrate extends AbstractRegistrate<OCRegistrate> {
     }
 
     private boolean hasPatchouli() {
-        return !manuals.isEmpty() && Constants.Integrations.isModLoaded(Constants.Integrations.PATCHOULI);
+        return !manuals.isEmpty() && ModIntegration.PATCHOULI.isLoaded();
     }
 
     // After every mod's common setup, so their content is in, and items are registered.

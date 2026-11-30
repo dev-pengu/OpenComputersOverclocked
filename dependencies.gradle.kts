@@ -27,22 +27,12 @@ dependencies {
     // Patchouli: the in-game manual. Optional; the manual item says it's needed when it's missing.
     "modCompileOnly"(forge.patchouli)
 
-    // AE2
-    "modCompileOnly"(forge.ae2)
-    "modCompileOnly"(forge.ae2wtlib)
-
     // Recipe Viewers
     "modCompileOnly"(forge.bundles.jei)
     "modCompileOnly"(forge.bundles.rei)
-    // REI's API uses Cloth's Point/Rectangle and overloads on Architectury's FluidStack.
     "compileOnly"(forge.rei.math)
     "modCompileOnly"(forge.architectury)
     "modCompileOnly"(forge.emi)
-
-    // CC: Tweaked
-    "modCompileOnly"(forge.cctweaked.api)
-    "compileOnly"(forge.cctweaked.core.api)
-    "modCompileOnly"(forge.cctweaked)
 
     // WAILA-likes
     "modCompileOnly"(forge.theoneprobe)
@@ -51,10 +41,20 @@ dependencies {
     // Curios
     "modCompileOnly"(variantOf(forge.curios) { classifier("api") })
 
+    // Content Integrations
+    "modCompileOnly"(forge.cctweaked.api)
+    "compileOnly"(forge.cctweaked.core.api)
+    "modCompileOnly"(forge.cctweaked)
+    "modCompileOnly"(forge.morered)
+    "modCompileOnly"(forge.ae2)
+    "modCompileOnly"(forge.ae2wtlib)
+
+
+    // Client Runtime
     "modLocalRuntime"(forge.ae2)
     "modLocalRuntime"(forge.patchouli)
     "modLocalRuntime"(forge.cctweaked)
-
+    "modLocalRuntime"(forge.morered)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

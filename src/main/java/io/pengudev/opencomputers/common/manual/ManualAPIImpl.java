@@ -1,12 +1,12 @@
 package io.pengudev.opencomputers.common.manual;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
 import io.pengudev.opencomputers.api.module.ManualAPI;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCManuals;
+import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.patchouli.PatchouliIntegration;
 
 import net.minecraft.core.BlockPos;
@@ -42,7 +42,7 @@ public final class ManualAPIImpl implements ManualAPI {
 
     @Override
     public boolean isAvailable() {
-        return Constants.Integrations.isModLoaded(Constants.Integrations.PATCHOULI);
+        return ModIntegration.PATCHOULI.isLoaded();
     }
 
     @Override

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.RobotBlockEntity;
 import io.pengudev.opencomputers.common.item.CreativeTabVariants;
+import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.robot.Robot;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -207,6 +209,12 @@ public class RobotBlock extends BaseEntityBlock implements NetworkBlock, Creativ
     public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos,
                                       @Nullable Direction direction) {
         return level.getBlockEntity(pos) instanceof RobotBlockEntity proxy && proxy.redstone().isOutputEnabled();
+    }
+
+    @Override
+    public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
+        super.onNeighborChange(state, level, pos, neighbor);
+        RedstoneSides.neighborBlockEntityChanged(level, pos);
     }
 
     @Override

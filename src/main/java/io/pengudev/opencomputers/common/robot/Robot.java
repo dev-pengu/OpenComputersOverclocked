@@ -801,6 +801,21 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     @Override
+    public int getBundledInput(Direction side, int color) {
+        return proxy.redstone().getBundledInput(side, color);
+    }
+
+    @Override
+    public int getBundledOutput(Direction side, int color) {
+        return proxy.redstone().getBundledOutput(side, color);
+    }
+
+    @Override
+    public boolean setBundledOutput(Direction side, int[] values) {
+        return proxy.redstone().setBundledOutput(side, values);
+    }
+
+    @Override
     public BlockPos redstonePosition() {
         return pos();
     }

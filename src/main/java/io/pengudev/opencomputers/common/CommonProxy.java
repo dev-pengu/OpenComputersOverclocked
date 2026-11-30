@@ -1,6 +1,5 @@
 package io.pengudev.opencomputers.common;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
@@ -31,7 +30,9 @@ import io.pengudev.opencomputers.common.template.TabletTemplate;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
+import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
+import io.pengudev.opencomputers.integration.morered.ModMoreRed;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
@@ -154,8 +155,11 @@ public class CommonProxy {
         e.enqueueWork(LuaArchitectures::register);
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
-        if (Constants.Integrations.isEnabled(Constants.Integrations.COMPUTERCRAFT)) {
+        if (ModIntegration.COMPUTERCRAFT.isEnabled()) {
             ModComputerCraft.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.MORERED.isEnabled()) {
+            ModMoreRed.register();
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
@@ -178,8 +182,9 @@ public class CommonProxy {
 
     @SubscribeEvent
     public void enqueueIMC(InterModEnqueueEvent e) {
-        if (Constants.Integrations.isModLoaded(Constants.Integrations.TOP)) {
-            InterModComms.sendTo(Constants.Integrations.TOP, TheOneProbePlugin.IMC_METHOD, TheOneProbePlugin::new);
+        if (ModIntegration.TOP.isLoaded()) {
+            InterModComms.sendTo(
+                    ModIntegration.TOP.getModId(), TheOneProbePlugin.IMC_METHOD, TheOneProbePlugin::new);
         }
     }
 
@@ -187,10 +192,11 @@ public class CommonProxy {
     public void loadComplete(FMLLoadCompleteEvent e) {
         OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
         DriverRegistry.INSTANCE.lock();
-        e.enqueueWork(() -> {
-            if (Constants.Integrations.isModLoaded(Constants.Integrations.POWAH)) {
-                PowahIntegration.init();
-            }
-        });
+        e.enqueueWork(
+                () -> {
+                    if (ModIntegration.POWAH.isLoaded()) {
+                        PowahIntegration.init();
+                    }
+                });
     }
 }

@@ -57,7 +57,7 @@ import java.util.Map;
  * energy from them into its own buffer. Its front connects to nothing.
  */
 public class MicrocontrollerBlockEntity extends BlockEntity implements Microcontroller, SidedEnvironment,
-                                        Hub.Owner, Analyzable, DeviceInfo, RedstoneAware {
+                                        Hub.Owner, Analyzable, DeviceInfo, RedstoneAware, RedstoneSides.Holder {
 
     private static final String TAG_INFO = "oc:info";
     private static final String TAG_OUTPUTS = "oc:outputs";
@@ -470,6 +470,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     // ----------------------------------------------------------------------- //
     // RedstoneAware, for redstone cards
 
+    @Override
     public RedstoneSides redstone() {
         return redstone;
     }
@@ -487,6 +488,21 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     @Override
     public boolean setOutput(Direction side, int value) {
         return redstone.setOutput(side, value);
+    }
+
+    @Override
+    public int getBundledInput(Direction side, int color) {
+        return redstone.getBundledInput(side, color);
+    }
+
+    @Override
+    public int getBundledOutput(Direction side, int color) {
+        return redstone.getBundledOutput(side, color);
+    }
+
+    @Override
+    public boolean setBundledOutput(Direction side, int[] values) {
+        return redstone.setBundledOutput(side, values);
     }
 
     @Override

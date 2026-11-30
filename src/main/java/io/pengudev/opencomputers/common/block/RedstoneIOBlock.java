@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
+import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -8,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -60,6 +62,12 @@ public class RedstoneIOBlock extends BaseEntityBlock implements NetworkBlock {
     public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos,
                                       @Nullable Direction direction) {
         return true;
+    }
+
+    @Override
+    public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
+        super.onNeighborChange(state, level, pos, neighbor);
+        RedstoneSides.neighborBlockEntityChanged(level, pos);
     }
 
     @Override

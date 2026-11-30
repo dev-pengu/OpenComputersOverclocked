@@ -33,7 +33,9 @@ import java.util.Map;
  * <p>
  * Sides are local to the host, like OpenOS's {@code sides}: 0 bottom, 1 top, 2 back, 3 front, 4 right, 5 left.
  * <p>
- * TODO Bundled and wireless redstone (tier 2), once there are mods to integrate with.
+ * See {@link BundledRedstoneCard} for tier two's bundled redstone.
+ * <p>
+ * TODO Wireless redstone (tier 2), once there are mods to integrate with.
  */
 public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
 
@@ -45,7 +47,7 @@ public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
             DeviceAttribute.Capacity, "16",
             DeviceAttribute.Width, "1");
 
-    private final RedstoneAware redstone;
+    protected final RedstoneAware redstone;
     /** Whether this is the redstone I/O block's, which is a component for, and wakes, the whole network. */
     private final boolean block;
     private int wakeThreshold;
@@ -151,7 +153,7 @@ public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
         return new Object[] { old };
     }
 
-    private static Direction checkSide(Arguments args, int index) {
+    protected static Direction checkSide(Arguments args, int index) {
         int side = args.checkInteger(index);
         if (side < 0 || side > 5) {
             throw new IllegalArgumentException("invalid side");

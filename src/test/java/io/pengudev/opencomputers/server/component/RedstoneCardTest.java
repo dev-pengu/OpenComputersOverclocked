@@ -27,6 +27,8 @@ class RedstoneCardTest {
 
         final int[] input = new int[6];
         final int[] output = new int[6];
+        final int[][] bundledInput = new int[6][16];
+        final int[][] bundledOutput = new int[6][16];
 
         @Override
         public int getInput(Direction side) {
@@ -42,6 +44,28 @@ class RedstoneCardTest {
         public boolean setOutput(Direction side, int value) {
             boolean changed = output[side.get3DDataValue()] != value;
             output[side.get3DDataValue()] = value;
+            return changed;
+        }
+
+        @Override
+        public int getBundledInput(Direction side, int color) {
+            return bundledInput[side.get3DDataValue()][color];
+        }
+
+        @Override
+        public int getBundledOutput(Direction side, int color) {
+            return bundledOutput[side.get3DDataValue()][color];
+        }
+
+        @Override
+        public boolean setBundledOutput(Direction side, int[] values) {
+            boolean changed = false;
+            for (int color = 0; color < values.length; color++) {
+                if (values[color] >= 0 && bundledOutput[side.get3DDataValue()][color] != values[color]) {
+                    bundledOutput[side.get3DDataValue()][color] = values[color];
+                    changed = true;
+                }
+            }
             return changed;
         }
 
@@ -171,6 +195,49 @@ class RedstoneCardTest {
         assertFalse(listener.wasStarted(), "the card only wakes its neighbors");
         block.onRedstoneChanged(new RedstoneChangedEventArgs(Direction.UP, 0, 1, -1));
         assertTrue(listener.wasStarted());
+    }
+
+    @Test
+    void bundledCardsReadInputsBySideAndColor() throws Exception {
+        BundledRedstoneCard bundled = new BundledRedstoneCard(host);
+        computer.node.connect(bundled.node());
+        host.bundledInput[Direction.UP.get3DDataValue()][14] = 12;
+        Component component = (Component) bundled.node();
+
+        assertEquals(12, component.invoke("getBundledInput", computer, 1, 14)[0]);
+        @SuppressWarnings("unchecked")
+        Map<Integer, Integer> colors = (Map<Integer, Integer>) component.invoke("getBundledInput", computer, 1)[0];
+        assertEquals(16, colors.size());
+        assertEquals(12, colors.get(14));
+        @SuppressWarnings("unchecked")
+        Map<Integer, Map<Integer, Integer>> sides = (Map<Integer, Map<Integer, Integer>>) component
+                .invoke("getBundledInput", computer)[0];
+        assertEquals(6, sides.size());
+        assertEquals(12, sides.get(1).get(14));
+        assertThrows(IllegalArgumentException.class, () -> component.invoke("getBundledInput", computer, 1, 16));
+        assertEquals(0, component.invoke("getInput", computer, 1)[0], "and is a plain redstone card too");
+    }
+
+    @Test
+    void bundledCardsSetOutputsAndReturnThePreviousValues() throws Exception {
+        BundledRedstoneCard bundled = new BundledRedstoneCard(host);
+        computer.node.connect(bundled.node());
+        Component component = (Component) bundled.node();
+
+        assertEquals(0, component.invoke("setBundledOutput", computer, 2, 3, 300)[0]);
+        assertEquals(15, host.bundledOutput[2][3], "clamped to 15");
+
+        @SuppressWarnings("unchecked")
+        Map<Integer, Integer> previous = (Map<Integer, Integer>) component.invoke("setBundledOutput", computer, 2,
+                Map.of(0.0, 10.0, 3.0, 0.0))[0];
+        assertEquals(15, previous.get(3));
+        assertEquals(10, host.bundledOutput[2][0]);
+        assertEquals(0, host.bundledOutput[2][3]);
+
+        component.invoke("setBundledOutput", computer, Map.of(4.0, Map.of(15.0, 7.0)));
+        assertEquals(7, host.bundledOutput[4][15]);
+        assertEquals(10, host.bundledOutput[2][0], "sides not in the table stay as they are");
+        assertEquals(7, component.invoke("getBundledOutput", computer, 4, 15)[0]);
     }
 
     private io.pengudev.opencomputers.api.network.Message message(RedstoneChangedEventArgs args) {
