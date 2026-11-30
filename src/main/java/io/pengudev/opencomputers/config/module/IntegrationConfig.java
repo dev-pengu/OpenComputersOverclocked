@@ -107,11 +107,24 @@ public class IntegrationConfig {
     })
     public boolean enableMoreRed = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Wireless Redstone (by Razzokk): tier two redstone cards transmit and receive on its",
+            "frequencies."
+    })
+    public boolean enableWirelessRedstone = true;
+
+    @Configurable
+    @Configurable.Comment("Integrate with Create: tier two redstone cards are redstone links.")
+    public boolean enableCreate = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
             case COMPUTERCRAFT -> enableComputerCraft;
             case MORERED -> enableMoreRed;
+            case WIRELESSREDSTONE -> enableWirelessRedstone;
+            case CREATE -> enableCreate;
             default -> true;
         };
     }

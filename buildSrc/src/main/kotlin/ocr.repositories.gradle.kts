@@ -52,6 +52,14 @@ repositories {
         forRepository { maven { url = uri("https://maven.tterrag.com/") } }
         filter { includeGroup("com.tterrag.registrate") }
     }
+    exclusiveContent { // Create, and its Ponder (with Catnip) and Flywheel
+        forRepository { maven { url = uri("https://maven.createmod.net") } }
+        filter {
+            includeGroup("com.simibubi.create")
+            includeGroup("net.createmod.ponder")
+            includeGroup("dev.engine-room.flywheel")
+        }
+    }
     exclusiveContent { // Curios
         forRepository { maven { url = uri("https://maven.theillusivec4.top/") } }
         filter { includeGroup("top.theillusivec4.curios") }

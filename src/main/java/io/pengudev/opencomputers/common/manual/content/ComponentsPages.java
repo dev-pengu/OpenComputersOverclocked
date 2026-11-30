@@ -265,7 +265,42 @@ public final class ComponentsPages {
                                                                 "blocks, so a 15 sent may arrive as a little less: check for signals above 0.",
                                                         null,
                                                         null,
-                                                        ModIntegration.MORERED.getManualFlag())))
+                                                        ModIntegration.MORERED.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "With Wireless Redstone, the second tier card also transmits and " +
+                                                                "receives on its frequencies (0 to 99999), in the same " +
+                                                                "dimension: $(#0a6e6e)setWirelessFrequency$(), " +
+                                                                "$(#0a6e6e)setWirelessOutput$() and " +
+                                                                "$(#0a6e6e)getWirelessInput$(). Changes of the input are " +
+                                                                "signaled as $(o)redstone_changed$() on side 6.$(br2)The " +
+                                                                "input includes the card's own output, and a card only " +
+                                                                "transmits while its chunk is loaded.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.WIRELESSREDSTONE.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "With Create, the second tier card is also a redstone link, with " +
+                                                                "a frequency of two items given by id (nil for an " +
+                                                                "empty slot): $(#0a6e6e)setLinkFrequency(\"minecraft:" +
+                                                                "redstone\", nil)$(), $(#0a6e6e)setLinkOutput$() " +
+                                                                "(0 to 15) and $(#0a6e6e)getLinkInput$(), the " +
+                                                                "strongest of the other links in range. Changes of the " +
+                                                                "input are signaled as $(o)redstone_changed$() on side " +
+                                                                "7.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.CREATE.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "With ComputerCraft, the second tier card also exchanges bundled " +
+                                                                "redstone with ComputerCraft computers and redstone relays " +
+                                                                "next to it. ComputerCraft's colors are only on or off: " +
+                                                                "outputs above 0 are on, and its signals read as 15.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.COMPUTERCRAFT.getManualFlag())))
                         .entry(
                                 "wireless_network_card",
                                 "Wireless Network Card",

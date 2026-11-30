@@ -25,7 +25,9 @@ public enum ModIntegration {
     JADE("jade", false),
     POWAH("powah", false),
     COMPUTERCRAFT("computercraft", true),
-    MORERED("morered", true);
+    MORERED("morered", true),
+    WIRELESSREDSTONE("wirelessredstone", true),
+    CREATE("create", true);
 
     private final String modId;
     @Nullable

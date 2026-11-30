@@ -199,7 +199,7 @@ class RedstoneCardTest {
 
     @Test
     void bundledCardsReadInputsBySideAndColor() throws Exception {
-        BundledRedstoneCard bundled = new BundledRedstoneCard(host);
+        AdvancedRedstoneCard bundled = new AdvancedRedstoneCard(host, false, true, false, false);
         computer.node.connect(bundled.node());
         host.bundledInput[Direction.UP.get3DDataValue()][14] = 12;
         Component component = (Component) bundled.node();
@@ -220,7 +220,7 @@ class RedstoneCardTest {
 
     @Test
     void bundledCardsSetOutputsAndReturnThePreviousValues() throws Exception {
-        BundledRedstoneCard bundled = new BundledRedstoneCard(host);
+        AdvancedRedstoneCard bundled = new AdvancedRedstoneCard(host, false, true, false, false);
         computer.node.connect(bundled.node());
         Component component = (Component) bundled.node();
 

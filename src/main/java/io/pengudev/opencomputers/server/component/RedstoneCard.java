@@ -33,11 +33,14 @@ import java.util.Map;
  * <p>
  * Sides are local to the host, like OpenOS's {@code sides}: 0 bottom, 1 top, 2 back, 3 front, 4 right, 5 left.
  * <p>
- * See {@link BundledRedstoneCard} for tier two's bundled redstone.
- * <p>
- * TODO Wireless redstone (tier 2), once there are mods to integrate with.
+ * See {@link AdvancedRedstoneCard} for tier two's bundled and wireless redstone and redstone links.
  */
 public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
+
+    /** The side of wireless redstone's changes (the original's {@code ForgeDirection.UNKNOWN}). */
+    public static final int WIRELESS_SIDE = 6;
+    /** The side of redstone links' changes. */
+    public static final int LINK_SIDE = 7;
 
     private static final Map<String, String> DEVICE_INFO = Map.of(
             DeviceAttribute.Class, DeviceClass.Communication,
@@ -177,21 +180,24 @@ public class RedstoneCard extends ManagedEnvironment implements DeviceInfo {
     }
 
     public void onRedstoneChanged(RedstoneChangedEventArgs change) {
+        signalChange(change.side().get3DDataValue(), change.oldValue(), change.newValue(), change.color());
+    }
+
+    public void signalChange(int side, int oldValue, int newValue, int color) {
         Node node = node();
         if (node == null) {
             return;
         }
-        List<Object> signal = new ArrayList<>(List.of("redstone_changed", change.side().get3DDataValue(),
-                change.oldValue(), change.newValue()));
-        if (change.color() >= 0) {
-            signal.add(change.color());
+        List<Object> signal = new ArrayList<>(List.of("redstone_changed", side, oldValue, newValue));
+        if (color >= 0) {
+            signal.add(color);
         }
         node.sendToReachable("computer.signal", signal.toArray());
         int threshold;
         synchronized (this) {
             threshold = wakeThreshold;
         }
-        if (change.oldValue() < threshold && change.newValue() >= threshold) {
+        if (oldValue < threshold && newValue >= threshold) {
             if (block) {
                 node.sendToReachable("computer.start");
             } else {

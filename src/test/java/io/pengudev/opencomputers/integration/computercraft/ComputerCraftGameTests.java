@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Packet;
 import io.pengudev.opencomputers.api.network.WirelessEndpoint;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RelayBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
@@ -140,6 +141,60 @@ public final class ComputerCraftGameTests {
             // CC's LuaException, as a Lua error.
         }
         helper.succeed();
+    }
+
+    /** CC's sides, all of them, so the relay's rotation doesn't matter. */
+    private static final String[] CC_SIDES = { "top", "bottom", "left", "right", "front", "back" };
+
+    @GameTest(template = "empty")
+    public static void bundledRedstoneWithRelay(GameTestHelper helper) throws Exception {
+        BlockPos io = new BlockPos(1, 1, 1);
+        BlockPos relay = new BlockPos(2, 1, 1);
+        helper.setBlock(io, OCBlocks.REDSTONE_IO.get());
+        helper.setBlock(relay, ForgeRegistries.BLOCKS.getValue(new ResourceLocation("computercraft",
+                "redstone_relay")));
+        RedstoneIOBlockEntity block = (RedstoneIOBlockEntity) helper.getBlockEntity(io);
+        PeripheralEnvironment peripheral = (PeripheralEnvironment) DriverPeripheral.INSTANCE.createEnvironment(
+                helper.getLevel(), helper.absolutePos(relay), Direction.WEST);
+        int red = 14;
+
+        // OC to CC: the I/O block's red output is on for CC.
+        int[] values = new int[16];
+        java.util.Arrays.fill(values, -1);
+        values[red] = 15;
+        block.setBundledOutput(Direction.EAST, values);
+
+        helper.startSequence()
+                .thenWaitUntil(() -> {
+                    int input = 0;
+                    for (String side : CC_SIDES) {
+                        input |= ((Number) invoke(peripheral, "getBundledInput", side)[0]).intValue();
+                    }
+                    helper.assertTrue(input == 1 << red, "relay reads " + input);
+                })
+                // CC to OC: the relay's red output reads as 15.
+                .thenExecute(() -> {
+                    for (String side : CC_SIDES) {
+                        invoke(peripheral, "setBundledOutput", side, 1 << red);
+                    }
+                })
+                .thenWaitUntil(() -> {
+                    int input = block.getBundledInput(Direction.EAST, red);
+                    helper.assertTrue(input == 15, "I/O block reads " + input);
+                    helper.assertTrue(block.getBundledInput(Direction.EAST, 0) == 0, "white is off");
+                })
+                .thenSucceed();
+    }
+
+    private static Object[] invoke(PeripheralEnvironment peripheral, String method, Object... args) {
+        Object[] converted = Arrays.stream(args)
+                .map(arg -> arg instanceof String string ? string.getBytes(StandardCharsets.UTF_8) : arg)
+                .toArray();
+        try {
+            return peripheral.invoke(method, NO_NETWORK, new ArgumentsImpl(converted));
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @GameTest(template = "empty")

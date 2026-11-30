@@ -4,47 +4,174 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
+import io.pengudev.opencomputers.api.network.FilteredEnvironment;
+import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.common.redstone.BundledRedstone;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
+import io.pengudev.opencomputers.common.redstone.RedstoneLinks;
+import io.pengudev.opencomputers.common.redstone.WirelessRedstone;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 /**
- * The {@code redstone} component of a tier two redstone card (and the redstone I/O block) with a mod providing
- * {@link BundledRedstone bundled redstone}: a plain redstone card that also reads and sets the 16 colored signals of
- * bundled cables, each in [0, 15]. Colors are numbered like OpenOS's {@code colors} (0 white to 15 black).
+ * The {@code redstone} component of a tier two redstone card: a plain redstone card with, as far as mods provide
+ * them, {@link BundledRedstone bundled redstone} (16 colored signals of bundled cables, each in [0, 15], colors
+ * numbered like OpenOS's {@code colors}), {@link WirelessRedstoneCallbacks wireless redstone} and
+ * {@link RedstoneLinkCallbacks redstone links}. The methods of what isn't there are hidden. The redstone I/O
+ * block's component is one too, with only bundled redstone.
  */
-public class BundledRedstoneCard extends RedstoneCard {
+public class AdvancedRedstoneCard extends RedstoneCard
+                                  implements FilteredEnvironment, WirelessRedstoneCallbacks, RedstoneLinkCallbacks {
 
-    private static final Map<String, String> DEVICE_INFO = Map.of(
-            DeviceAttribute.Class, DeviceClass.Communication,
-            DeviceAttribute.Description, "Advanced redstone controller",
-            DeviceAttribute.Vendor, Constants.DeviceInfo.DEFAULT_VENDOR,
-            DeviceAttribute.Product, "Rb800-M",
-            DeviceAttribute.Capacity, "65536",
-            DeviceAttribute.Width, "16");
+    private static final Map<String, String> BUNDLED_INFO = deviceInfo("Advanced redstone controller", "Rb800-M",
+            "65536", "16");
+    private static final Map<String, String> WIRELESS_INFO = deviceInfo("Wireless redstone controller", "Rw400-M",
+            "1", "1");
+    private static final Map<String, String> COMBINED_INFO = deviceInfo("Combined redstone controller", "Rx900-M",
+            "65536", "16");
+
+    private static final Set<String> BUNDLED_METHODS = Set.of("getBundledInput", "getBundledOutput",
+            "setBundledOutput");
+    private static final Set<String> WIRELESS_METHODS = Set.of("getWirelessInput", "getWirelessOutput",
+            "setWirelessOutput", "getWirelessFrequency", "setWirelessFrequency");
+    private static final Set<String> LINK_METHODS = Set.of("getLinkInput", "getLinkOutput", "setLinkOutput",
+            "getLinkFrequency", "setLinkFrequency");
 
     private static final int COLORS = BundledRedstone.COLORS;
 
-    public BundledRedstoneCard(RedstoneAware redstone) {
-        super(redstone);
+    private final boolean bundled;
+    private final @Nullable WirelessRedstoneState wireless;
+    private final @Nullable RedstoneLinkState link;
+
+    public AdvancedRedstoneCard(RedstoneAware redstone, boolean block, boolean bundled, boolean wireless,
+                                boolean link) {
+        super(redstone, block);
+        this.bundled = bundled;
+        this.wireless = wireless ? new WirelessRedstoneState(redstone, this) : null;
+        this.link = link ? new RedstoneLinkState(redstone, this) : null;
     }
 
-    public BundledRedstoneCard(RedstoneAware redstone, boolean block) {
-        super(redstone, block);
+    public static RedstoneCard forCard(RedstoneAware redstone) {
+        boolean bundled = BundledRedstone.isAvailable();
+        boolean wireless = WirelessRedstone.isAvailable();
+        boolean link = RedstoneLinks.isAvailable();
+        return bundled || wireless || link ? new AdvancedRedstoneCard(redstone, false, bundled, wireless, link) :
+                new RedstoneCard(redstone);
+    }
+
+    public static RedstoneCard forBlock(RedstoneAware redstone) {
+        return BundledRedstone.isAvailable() ? new AdvancedRedstoneCard(redstone, true, true, false, false) :
+                new RedstoneCard(redstone, true);
+    }
+
+    @Override
+    public boolean isCallbackEnabled(String name) {
+        return (bundled || !BUNDLED_METHODS.contains(name)) && (wireless != null || !WIRELESS_METHODS.contains(name)) &&
+                (link != null || !LINK_METHODS.contains(name));
     }
 
     @Override
     public Map<String, String> getDeviceInfo() {
-        return DEVICE_INFO;
+        boolean remote = wireless != null || link != null;
+        return bundled ? remote ? COMBINED_INFO : BUNDLED_INFO : remote ? WIRELESS_INFO : super.getDeviceInfo();
+    }
+
+    private static Map<String, String> deviceInfo(String description, String product, String capacity,
+                                                  String width) {
+        return Map.of(
+                DeviceAttribute.Class, DeviceClass.Communication,
+                DeviceAttribute.Description, description,
+                DeviceAttribute.Vendor, Constants.DeviceInfo.DEFAULT_VENDOR,
+                DeviceAttribute.Product, product,
+                DeviceAttribute.Capacity, capacity,
+                DeviceAttribute.Width, width);
+    }
+
+    @Override
+    public WirelessRedstoneState wireless() {
+        return Objects.requireNonNull(wireless);
+    }
+
+    @Override
+    public RedstoneLinkState link() {
+        return Objects.requireNonNull(link);
+    }
+
+    // ----------------------------------------------------------------------- //
+
+    @Override
+    public boolean canUpdate() {
+        return wireless != null || link != null;
+    }
+
+    @Override
+    public void update() {
+        super.update();
+        if (wireless != null) {
+            wireless.update();
+        }
+        if (link != null) {
+            link.update();
+        }
+    }
+
+    @Override
+    public void onConnect(Node node) {
+        super.onConnect(node);
+        if (node == node()) {
+            if (wireless != null) {
+                wireless.onConnect();
+            }
+            if (link != null) {
+                link.onConnect();
+            }
+        }
+    }
+
+    @Override
+    public void onDisconnect(Node node) {
+        super.onDisconnect(node);
+        if (node == node()) {
+            if (wireless != null) {
+                wireless.onDisconnect();
+            }
+            if (link != null) {
+                link.onDisconnect();
+            }
+        }
+    }
+
+    @Override
+    public synchronized void load(CompoundTag nbt) {
+        super.load(nbt);
+        if (wireless != null) {
+            wireless.load(nbt);
+        }
+        if (link != null) {
+            link.load(nbt);
+        }
+    }
+
+    @Override
+    public synchronized void save(CompoundTag nbt) {
+        super.save(nbt);
+        if (wireless != null) {
+            wireless.save(nbt);
+        }
+        if (link != null) {
+            link.save(nbt);
+        }
     }
 
     // ----------------------------------------------------------------------- //

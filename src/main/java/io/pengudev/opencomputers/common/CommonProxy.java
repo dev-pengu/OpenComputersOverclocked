@@ -32,10 +32,12 @@ import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
+import io.pengudev.opencomputers.integration.create.ModCreate;
 import io.pengudev.opencomputers.integration.morered.ModMoreRed;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
+import io.pengudev.opencomputers.integration.wirelessredstone.ModWirelessRedstone;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
@@ -160,6 +162,12 @@ public class CommonProxy {
         }
         if (ModIntegration.MORERED.isEnabled()) {
             ModMoreRed.register();
+        }
+        if (ModIntegration.WIRELESSREDSTONE.isEnabled()) {
+            ModWirelessRedstone.register();
+        }
+        if (ModIntegration.CREATE.isEnabled()) {
+            ModCreate.register();
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());

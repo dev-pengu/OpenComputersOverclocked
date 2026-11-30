@@ -6,8 +6,10 @@ import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.common.redstone.BundledRedstone;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
+import io.pengudev.opencomputers.common.redstone.RedstoneLinks;
+import io.pengudev.opencomputers.common.redstone.WirelessRedstone;
 import io.pengudev.opencomputers.common.registry.OCItems;
-import io.pengudev.opencomputers.server.component.BundledRedstoneCard;
+import io.pengudev.opencomputers.server.component.AdvancedRedstoneCard;
 import io.pengudev.opencomputers.server.component.RedstoneCard;
 
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +24,7 @@ public class DriverRedstoneCard extends ItemDriver {
     public static final DriverRedstoneCard INSTANCE = new DriverRedstoneCard();
 
     public static final EnvironmentProvider PROVIDER = stack -> !INSTANCE.worksWith(stack) ? null :
-            isBundled(stack) ? BundledRedstoneCard.class : RedstoneCard.class;
+            isAdvanced(stack) ? AdvancedRedstoneCard.class : RedstoneCard.class;
 
     private DriverRedstoneCard() {}
 
@@ -36,11 +38,12 @@ public class DriverRedstoneCard extends ItemDriver {
         if (isClient(host) || !(host instanceof RedstoneAware redstone)) {
             return null;
         }
-        return isBundled(stack) ? new BundledRedstoneCard(redstone) : new RedstoneCard(redstone);
+        return isAdvanced(stack) ? AdvancedRedstoneCard.forCard(redstone) : new RedstoneCard(redstone);
     }
 
-    private static boolean isBundled(ItemStack stack) {
-        return stack.is(OCItems.REDSTONE_CARD_1.get()) && BundledRedstone.isAvailable();
+    private static boolean isAdvanced(ItemStack stack) {
+        return stack.is(OCItems.REDSTONE_CARD_1.get()) &&
+                (BundledRedstone.isAvailable() || WirelessRedstone.isAvailable() || RedstoneLinks.isAvailable());
     }
 
     @Override

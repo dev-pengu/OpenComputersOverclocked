@@ -46,6 +46,13 @@ dependencies {
     "compileOnly"(forge.cctweaked.core.api)
     "modCompileOnly"(forge.cctweaked)
     "modCompileOnly"(forge.morered)
+
+    // Wireless Redstone (by Razzokk)
+    "modCompileOnly"(forge.wirelessredstone)
+
+    // Create (redstone links). Its catnip classes (Couple) come with Ponder.
+    "modCompileOnly"(variantOf(forge.create) { classifier("slim") }) { isTransitive = false }
+    "modCompileOnly"(forge.ponder) { isTransitive = false }
     "modCompileOnly"(forge.ae2)
     "modCompileOnly"(forge.ae2wtlib)
 
@@ -55,6 +62,8 @@ dependencies {
     "modLocalRuntime"(forge.patchouli)
     "modLocalRuntime"(forge.cctweaked)
     "modLocalRuntime"(forge.morered)
+    "modLocalRuntime"(forge.wirelessredstone)
+    "modLocalRuntime"(variantOf(forge.create) { classifier("all") }) { isTransitive = false }
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)
@@ -89,6 +98,8 @@ dependencies {
 
 tasks.named<Test>("test") {
     useJUnitPlatform()
+    // Game tests run in the game test server (runGameTestServer), against mods that aren't all on this classpath.
+    exclude("**/*GameTests.class")
     // Minecraft's logging writes a logs/ folder into the working directory; keep it out of the project root.
     val testRunDir = layout.buildDirectory.dir("test-run").get().asFile
     workingDir = testRunDir

@@ -5,7 +5,7 @@ import io.pengudev.opencomputers.api.machine.Context;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.common.blockentity.RedstoneIOBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
-import io.pengudev.opencomputers.server.component.BundledRedstoneCard;
+import io.pengudev.opencomputers.server.component.AdvancedRedstoneCard;
 import io.pengudev.opencomputers.server.machine.ArgumentsImpl;
 
 import net.minecraft.core.BlockPos;
@@ -99,9 +99,9 @@ public final class MoreRedGameTests {
 
         RedstoneIOBlockEntity sender = (RedstoneIOBlockEntity) helper.getBlockEntity(from);
         RedstoneIOBlockEntity receiver = (RedstoneIOBlockEntity) helper.getBlockEntity(to);
-        helper.assertTrue(sender.node().host() instanceof BundledRedstoneCard,
+        helper.assertTrue(sender.node().host() instanceof AdvancedRedstoneCard,
                 "redstone I/O block's component is " + sender.node().host());
-        BundledRedstoneCard card = (BundledRedstoneCard) sender.node().host();
+        AdvancedRedstoneCard card = (AdvancedRedstoneCard) sender.node().host();
         int east = Direction.EAST.get3DDataValue();
 
         card.setBundledOutput(CONTEXT, new ArgumentsImpl(new Object[] { east, RED, 15 }));
