@@ -118,6 +118,17 @@ public class IntegrationConfig {
     @Configurable.Comment("Integrate with Create: tier two redstone cards are redstone links.")
     public boolean enableCreate = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Applied Energistics 2: adapters next to controllers, interfaces, pattern providers and",
+            "import/export buses access their network and config."
+    })
+    public boolean enableAppliedEnergistics = true;
+
+    @Configurable
+    @Configurable.Comment("Integrate with ExtendedAE (with the AE2 integration on): its tag and mod buses' filters.")
+    public boolean enableExtendedAE = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -125,6 +136,8 @@ public class IntegrationConfig {
             case MORERED -> enableMoreRed;
             case WIRELESSREDSTONE -> enableWirelessRedstone;
             case CREATE -> enableCreate;
+            case AE2 -> enableAppliedEnergistics;
+            case EXTENDEDAE -> enableExtendedAE && enableAppliedEnergistics;
             default -> true;
         };
     }

@@ -24,6 +24,8 @@ patchouli = "1.20.1-84-FORGE"
 
 ## cursemaven ##
 ae2wtlib = "5217955"
+glodium = "5006780"
+extendedae = "5577174"
 
 [libraries]
 ldlib               = { module = "com.lowdragmc.ldlib:ldlib-forge-1.20.1", version.ref = "ldlib" }
@@ -48,22 +50,23 @@ architectury        = { module = "dev.architectury:architectury-forge", version.
 kotlinforforge      = { module = "thedarkcolour:kotlinforforge", version.ref = "kotlinforforge" }
 theoneprobe         = { module = "mcjty.theoneprobe:theoneprobe", version.ref = "theoneprobe" }
 jade                = { module = "maven.modrinth:jade", version.ref = "jade" }
-# The Forge API jar leaves out the core API (peripherals, Lua, mounts).
 cctweaked-core-api  = { module = "cc.tweaked:cc-tweaked-1.20.1-core-api", version.ref = "cctweaked" }
 cctweaked-api       = { module = "cc.tweaked:cc-tweaked-1.20.1-forge-api", version.ref = "cctweaked" }
 cctweaked           = { module = "cc.tweaked:cc-tweaked-1.20.1-forge", version.ref = "cctweaked" }
 morered             = { module = "maven.modrinth:more-red", version.ref = "morered" }
 wirelessredstone    = { module = "maven.modrinth:wirelessredstone", version.ref = "wirelessredstone" }
-# Create's jar with its dependencies (Ponder, Flywheel) inside, to run; compiled against with Ponder for Catnip.
 create              = { module = "com.simibubi.create:create-1.20.1", version.ref = "create" }
 ponder              = { module = "net.createmod.ponder:Ponder-Forge-1.20.1", version.ref = "ponder" }
 curios              = { module = "top.theillusivec4.curios:curios-forge", version.ref = "curios" }
 patchouli           = { module = "vazkii.patchouli:Patchouli", version.ref = "patchouli" }
 
 ae2wtlib            = { module = "curse.maven:ae2wtlib-459929", version.ref = "ae2wtlib" }
+glodium             = { module = "curse.maven:glodium-957920", version.ref = "glodium" }
+extendedae          = { module = "curse.maven:ex-pattern-provider-892005", version.ref = "extendedae" }
 
 
 [bundles]
 jei = ["jei-common-api", "jei-forge-api", "jei-forge-impl"]
 rei = ["rei-plugin", "rei-forge"]
 rei-runtime = ["rei-forge", "architectury", "clothconfig"]
+extendedae-runtime = ["extendedae", "glodium"]

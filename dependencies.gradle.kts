@@ -46,19 +46,17 @@ dependencies {
     "compileOnly"(forge.cctweaked.core.api)
     "modCompileOnly"(forge.cctweaked)
     "modCompileOnly"(forge.morered)
-
-    // Wireless Redstone (by Razzokk)
     "modCompileOnly"(forge.wirelessredstone)
-
-    // Create (redstone links). Its catnip classes (Couple) come with Ponder.
     "modCompileOnly"(variantOf(forge.create) { classifier("slim") }) { isTransitive = false }
     "modCompileOnly"(forge.ponder) { isTransitive = false }
     "modCompileOnly"(forge.ae2)
     "modCompileOnly"(forge.ae2wtlib)
+    "modCompileOnly"(forge.extendedae)
 
 
     // Client Runtime
     "modLocalRuntime"(forge.ae2)
+    "modLocalRuntime"(forge.bundles.extendedae.runtime)
     "modLocalRuntime"(forge.patchouli)
     "modLocalRuntime"(forge.cctweaked)
     "modLocalRuntime"(forge.morered)

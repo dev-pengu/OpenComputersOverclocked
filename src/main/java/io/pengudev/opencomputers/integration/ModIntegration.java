@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 @Getter
 public enum ModIntegration {
 
-    AE2("ae2", false),
+    AE2("ae2", true),
     EMI("emi", false),
     JEI("jei", false),
     REI("roughlyenoughitems", false),
@@ -27,7 +27,8 @@ public enum ModIntegration {
     COMPUTERCRAFT("computercraft", true),
     MORERED("morered", true),
     WIRELESSREDSTONE("wirelessredstone", true),
-    CREATE("create", true);
+    CREATE("create", true),
+    EXTENDEDAE("expatternprovider", true);
 
     private final String modId;
     @Nullable

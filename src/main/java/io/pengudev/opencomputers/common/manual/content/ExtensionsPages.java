@@ -48,7 +48,27 @@ public final class ExtensionsPages {
                                                                 "inventory and tank peripherals are off unless enabled in the config.",
                                                         null,
                                                         null,
-                                                        ModIntegration.COMPUTERCRAFT.getManualFlag())))
+                                                        ModIntegration.COMPUTERCRAFT.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to Applied Energistics 2's ME controllers, interfaces and " +
+                                                                "pattern providers, the adapter gives access to their " +
+                                                                "network: stored items and fluids, CPUs, power, and " +
+                                                                "requesting crafting. Interfaces' stocking config, " +
+                                                                "pattern providers' patterns and import/export buses' " +
+                                                                "config are available too, the buses' by the side of the " +
+                                                                "cable they're on.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.AE2.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "ExtendedAE's extended interfaces, pattern providers and buses " +
+                                                                "work like Applied Energistics 2's. Its tag and mod buses' " +
+                                                                "expressions can be read and set as $(o)me_filter_bus$().",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.EXTENDEDAE.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",
