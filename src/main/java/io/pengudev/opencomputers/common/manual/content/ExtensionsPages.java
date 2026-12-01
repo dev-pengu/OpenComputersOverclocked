@@ -63,6 +63,15 @@ public final class ExtensionsPages {
                                                         ModIntegration.AE2.getManualFlag()))
                                         .page(
                                                 new ManualPage.Text(
+                                                        "All parts on one cable show up as a single component with " +
+                                                                "all of their methods, named after one of them (e.g. " +
+                                                                "$(o)me_exportbus$() for a cable with both an import " +
+                                                                "and an export bus).",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.AE2.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
                                                         "ExtendedAE's extended interfaces, pattern providers and buses " +
                                                                 "work like Applied Energistics 2's. Its tag and mod buses' " +
                                                                 "expressions can be read and set as $(o)me_filter_bus$().",
