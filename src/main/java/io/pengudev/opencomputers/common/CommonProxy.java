@@ -34,6 +34,7 @@ import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.appeng.ModAppEng;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.create.ModCreate;
+import io.pengudev.opencomputers.integration.enderstorage.DriverFrequencyOwner;
 import io.pengudev.opencomputers.integration.extendedae.ModExtendedAE;
 import io.pengudev.opencomputers.integration.forestry.ModForestry;
 import io.pengudev.opencomputers.integration.gregtech.ModGregTech;
@@ -184,6 +185,9 @@ public class CommonProxy {
         }
         if (ModIntegration.FORESTRY.isEnabled()) {
             ModForestry.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.ENDERSTORAGE.isEnabled()) {
+            DriverRegistry.INSTANCE.add(new DriverFrequencyOwner());
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());

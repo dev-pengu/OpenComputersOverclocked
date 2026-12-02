@@ -100,7 +100,19 @@ public final class ExtensionsPages {
                                                                 "their circuits.",
                                                         null,
                                                         null,
-                                                        ModIntegration.FORESTRY.getManualFlag())))
+                                                        ModIntegration.FORESTRY.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to EnderStorage's ender chests and tanks, the adapter " +
+                                                                "reads and sets their frequency ($(o)ender_storage$()): " +
+                                                                "a number from the three colors' wool indices (0 for " +
+                                                                "white to 15 for black), left * 256 + middle * 16 + right. " +
+                                                                "$(o)getFrequencyWithColor$() and " +
+                                                                "$(o)setFrequencyWithColor$() use the three colors " +
+                                                                "directly, as values of the colors API.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.ENDERSTORAGE.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

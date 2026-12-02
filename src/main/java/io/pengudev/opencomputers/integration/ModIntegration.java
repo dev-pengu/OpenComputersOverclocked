@@ -30,7 +30,8 @@ public enum ModIntegration {
     CREATE("create", true),
     EXTENDEDAE("expatternprovider", true),
     GTCEU("gtceu", true),
-    FORESTRY("forestry", true);
+    FORESTRY("forestry", true),
+    ENDERSTORAGE("enderstorage", true);
 
     private final String modId;
     @Nullable

@@ -55,6 +55,8 @@ dependencies {
     "modCompileOnly"(variantOf(forge.gtceu) { classifier("slim") }) { isTransitive = false }
     "modCompileOnly"(forge.ldlib) { isTransitive = false }
     "modCompileOnly"(forge.forestry)
+    "modCompileOnly"(forge.enderstorage)
+    "modCompileOnly"(forge.codechickenlib)
 
 
     // Client Runtime
@@ -67,6 +69,8 @@ dependencies {
     "modLocalRuntime"(variantOf(forge.create) { classifier("all") }) { isTransitive = false }
     "modLocalRuntime"(forge.gtceu) { isTransitive = false }
     "modLocalRuntime"(forge.forestry)
+    "modLocalRuntime"(forge.enderstorage)
+    "modLocalRuntime"(forge.codechickenlib)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

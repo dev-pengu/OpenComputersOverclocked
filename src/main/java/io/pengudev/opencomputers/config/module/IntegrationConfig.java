@@ -144,6 +144,10 @@ public class IntegrationConfig {
     })
     public boolean enableForestry = true;
 
+    @Configurable
+    @Configurable.Comment("Integrate with EnderStorage: adapters next to ender chests and tanks read and set their frequency.")
+    public boolean enableEnderStorage = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -155,6 +159,7 @@ public class IntegrationConfig {
             case EXTENDEDAE -> enableExtendedAE && enableAppliedEnergistics;
             case GTCEU -> enableGregTech;
             case FORESTRY -> enableForestry;
+            case ENDERSTORAGE -> enableEnderStorage;
             default -> true;
         };
     }
