@@ -29,6 +29,7 @@ adastra = "1.15.21"
 resourcefullib = "2.1.23"
 resourcefulconfig = "2.1.2"
 botarium = "2.3.3"
+mekanism = "1.20.1-10.4.16.80"
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -75,6 +76,7 @@ adastra             = { module = "earth.terrarium.adastra:ad_astra-forge-1.20.1"
 resourcefullib      = { module = "com.teamresourceful.resourcefullib:resourcefullib-forge-1.20.1", version.ref = "resourcefullib" }
 resourcefulconfig   = { module = "com.teamresourceful.resourcefulconfig:resourcefulconfig-forge-1.20.1", version.ref = "resourcefulconfig"}
 botarium            = { module = "earth.terrarium.botarium:botarium-forge-1.20.1", version.ref = "botarium" }
+mekanism            = { module = "mekanism:Mekanism", version.ref = "mekanism" }
 
 ae2wtlib            = { module = "curse.maven:ae2wtlib-459929", version.ref = "ae2wtlib" }
 glodium             = { module = "curse.maven:glodium-957920", version.ref = "glodium" }

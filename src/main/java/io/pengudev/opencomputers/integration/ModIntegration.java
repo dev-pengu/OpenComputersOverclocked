@@ -32,7 +32,8 @@ public enum ModIntegration {
     GTCEU("gtceu", true),
     FORESTRY("forestry", true),
     ENDERSTORAGE("enderstorage", true),
-    ADASTRA("ad_astra", true);
+    ADASTRA("ad_astra", true),
+    MEKANISM("mekanism", true);
 
     private final String modId;
     @Nullable

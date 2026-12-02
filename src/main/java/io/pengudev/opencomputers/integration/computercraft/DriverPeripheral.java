@@ -24,7 +24,8 @@ import java.util.Arrays;
 
 /**
  * Makes the ComputerCraft peripherals next to adapters components, unless the block is an OC component already
- * (no duplicates), is blacklisted, or the peripheral is one of CC's generic ones and those aren't allowed.
+ * or driven by another integration ({@link PeripheralExclusions}; no duplicates), is blacklisted, or the peripheral is
+ * one of CC's generic ones and those aren't allowed.
  */
 final class DriverPeripheral implements SidedBlock {
 
@@ -49,7 +50,8 @@ final class DriverPeripheral implements SidedBlock {
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity == null || blockEntity instanceof Environment || blockEntity instanceof SidedEnvironment ||
-                isBlacklisted(blockEntity) || isBlacklisted(level, pos)) {
+                isBlacklisted(blockEntity) || isBlacklisted(level, pos) ||
+                PeripheralExclusions.isExcluded(blockEntity)) {
             return null;
         }
         try {

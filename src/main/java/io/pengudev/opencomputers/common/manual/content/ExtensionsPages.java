@@ -112,7 +112,16 @@ public final class ExtensionsPages {
                                                                 "directly, as values of the colors API.",
                                                         null,
                                                         null,
-                                                        ModIntegration.ENDERSTORAGE.getManualFlag())))
+                                                        ModIntegration.ENDERSTORAGE.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to Mekanism's machines, multiblock ports and " +
+                                                                "transmitters, the adapter gives the same methods Mekanism " +
+                                                                "gives ComputerCraft, named after the block, e.g. " +
+                                                                "$(o)induction_port$(). $(o)help()$() lists them all.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.MEKANISM.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

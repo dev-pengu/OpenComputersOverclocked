@@ -25,6 +25,9 @@ public final class Wrenches {
 
     public static final TagKey<Item> TOOLS_WRENCH = ItemTags.create(new ResourceLocation("forge", "tools/wrench"));
     public static final TagKey<Item> WRENCHES = ItemTags.create(new ResourceLocation("forge", "wrenches"));
+    /** Mekanism's tag for other mods' wrenches, which its blocks then accept as one (rotating, dismantling). */
+    public static final TagKey<Item> MEKANISM_CONFIGURATORS = ItemTags.create(new ResourceLocation("mekanism",
+            "configurators"));
 
     private Wrenches() {}
 

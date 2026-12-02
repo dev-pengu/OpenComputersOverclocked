@@ -80,7 +80,7 @@ public class OCItems {
             Rarity.COMMON);
     public static final ItemEntry<WrenchItem> WRENCH = OCRegistration.REGISTRATE
             .item("wrench", WrenchItem::new)
-            .tag(Wrenches.TOOLS_WRENCH, Wrenches.WRENCHES)
+            .tag(Wrenches.TOOLS_WRENCH, Wrenches.WRENCHES, Wrenches.MEKANISM_CONFIGURATORS)
             .lang("Scrench")
             .register();
 

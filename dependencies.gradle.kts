@@ -58,6 +58,7 @@ dependencies {
     "modCompileOnly"(forge.enderstorage)
     "modCompileOnly"(forge.codechickenlib)
     "modCompileOnly"(forge.bundles.adastra)
+    "modCompileOnly"(forge.mekanism) { isTransitive = false }
 
 
     // Client Runtime
@@ -74,6 +75,7 @@ dependencies {
     "modLocalRuntime"(forge.enderstorage)
     "modLocalRuntime"(forge.codechickenlib)
     "modLocalRuntime"(forge.bundles.adastra.runtime)
+    "modLocalRuntime"(forge.mekanism) { isTransitive = false }
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

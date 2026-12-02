@@ -155,6 +155,13 @@ public class IntegrationConfig {
     })
     public boolean enableAdAstra = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Mekanism: adapters next to its machines, multiblock ports and transmitters get the",
+            "computer methods Mekanism gives ComputerCraft, and item tables show chemical stacks."
+    })
+    public boolean enableMekanism = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -168,6 +175,7 @@ public class IntegrationConfig {
             case FORESTRY -> enableForestry;
             case ENDERSTORAGE -> enableEnderStorage;
             case ADASTRA -> enableAdAstra;
+            case MEKANISM -> enableMekanism;
             default -> true;
         };
     }
