@@ -75,6 +75,7 @@ legacyForge {
             sourceSet = sourceSets["extra"]
             ideName = "Client 1"
 
+            jvmArgument("-Xmx4G")
             systemProperty("forge.enabledGameTestNamespaces", modId)
         }
 
@@ -84,10 +85,11 @@ legacyForge {
             ideName = "Client 2"
 
             programArguments.addAll("--username", "cmdrGentoo", "--uuid", "391e507c-1694-45f3-87de-452a6b9f9b65")
+            jvmArgument("-Xmx4G")
             systemProperty("forge.enabledGameTestNamespaces", modId)
         }
 
-        // Client with only TOP, EMI and AE2. It has its own game directory as opening a Client 1 world here
+        // Client with only TOP and EMI. It has its own game directory as opening a Client 1 world here
         // would delete everything from the mods that are missing.
         create("cleanClient") {
             client()

@@ -29,7 +29,8 @@ public enum ModIntegration {
     WIRELESSREDSTONE("wirelessredstone", true),
     CREATE("create", true),
     EXTENDEDAE("expatternprovider", true),
-    GTCEU("gtceu", true);
+    GTCEU("gtceu", true),
+    FORESTRY("forestry", true);
 
     private final String modId;
     @Nullable

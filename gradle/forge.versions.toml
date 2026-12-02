@@ -22,6 +22,7 @@ ponder = "1.0.91"
 curios = "5.9.1+1.20.1"
 patchouli = "1.20.1-84-FORGE"
 gtceu = "7.5.3"
+forestry = "2.11.2"
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -61,6 +62,7 @@ ponder              = { module = "net.createmod.ponder:Ponder-Forge-1.20.1", ver
 curios              = { module = "top.theillusivec4.curios:curios-forge", version.ref = "curios" }
 patchouli           = { module = "vazkii.patchouli:Patchouli", version.ref = "patchouli" }
 gtceu               = { module = "com.gregtechceu.gtceu:gtceu-1.20.1", version.ref = "gtceu" }
+forestry            = { module = "maven.modrinth:forestry-community-edition", version.ref = "forestry" }
 
 ae2wtlib            = { module = "curse.maven:ae2wtlib-459929", version.ref = "ae2wtlib" }
 glodium             = { module = "curse.maven:glodium-957920", version.ref = "glodium" }

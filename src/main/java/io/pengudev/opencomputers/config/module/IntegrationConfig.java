@@ -137,6 +137,13 @@ public class IntegrationConfig {
     })
     public boolean enableGregTech = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Forestry: adapters next to bee housings and analyzers read their bees and breeding",
+            "data, and item tables show bees', trees' and butterflies' genomes and circuit boards' circuits."
+    })
+    public boolean enableForestry = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -147,6 +154,7 @@ public class IntegrationConfig {
             case AE2 -> enableAppliedEnergistics;
             case EXTENDEDAE -> enableExtendedAE && enableAppliedEnergistics;
             case GTCEU -> enableGregTech;
+            case FORESTRY -> enableForestry;
             default -> true;
         };
     }

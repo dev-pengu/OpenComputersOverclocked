@@ -4,6 +4,8 @@ import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.driver.SidedBlock;
 import io.pengudev.opencomputers.integration.vanilla.ManagedBlockEntityEnvironment;
 
+import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -52,7 +54,7 @@ abstract class MachineEnvironment<T> extends ManagedBlockEntityEnvironment<Block
 
     static <T> @Nullable T find(Level level, BlockPos pos, Capability<T> capability) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity == null) {
+        if (!(blockEntity instanceof IMachineBlockEntity)) {
             return null;
         }
         T value = blockEntity.getCapability(capability, null).resolve().orElse(null);

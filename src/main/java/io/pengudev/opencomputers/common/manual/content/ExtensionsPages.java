@@ -88,7 +88,19 @@ public final class ExtensionsPages {
                                                                 "their research.",
                                                         null,
                                                         null,
-                                                        ModIntegration.GTCEU.getManualFlag())))
+                                                        ModIntegration.GTCEU.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to Forestry bee housings (bee houses, apiaries and " +
+                                                                "alvearies), the adapter reads their queen and drone and " +
+                                                                "the bee breeding data ($(o)bee_housing$()), and next to " +
+                                                                "analyzers, their progress ($(o)forestry_analyzer$()). " +
+                                                                "Item tables of bees, trees and butterflies show their " +
+                                                                "genome once analyzed, and those of circuit boards " +
+                                                                "their circuits.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.FORESTRY.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

@@ -54,6 +54,7 @@ dependencies {
     "modCompileOnly"(forge.extendedae)
     "modCompileOnly"(variantOf(forge.gtceu) { classifier("slim") }) { isTransitive = false }
     "modCompileOnly"(forge.ldlib) { isTransitive = false }
+    "modCompileOnly"(forge.forestry)
 
 
     // Client Runtime
@@ -65,6 +66,7 @@ dependencies {
     "modLocalRuntime"(forge.wirelessredstone)
     "modLocalRuntime"(variantOf(forge.create) { classifier("all") }) { isTransitive = false }
     "modLocalRuntime"(forge.gtceu) { isTransitive = false }
+    "modLocalRuntime"(forge.forestry)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)
@@ -75,7 +77,6 @@ dependencies {
 //    "modLocalRuntime"(forge.jei.forge.impl)
 
     // Clean Client
-    "modCleanLocalRuntime"(forge.ae2)
     "modCleanLocalRuntime"(forge.theoneprobe)
     "modCleanLocalRuntime"(forge.patchouli)
     "modCleanLocalRuntime"(forge.emi)

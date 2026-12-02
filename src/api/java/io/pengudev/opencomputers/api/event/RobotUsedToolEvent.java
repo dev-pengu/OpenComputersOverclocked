@@ -4,8 +4,6 @@ import io.pengudev.opencomputers.api.internal.Agent;
 
 import net.minecraft.world.item.ItemStack;
 
-import lombok.Getter;
-
 public class RobotUsedToolEvent extends RobotEvent {
 
     /**
@@ -13,7 +11,6 @@ public class RobotUsedToolEvent extends RobotEvent {
      */
     public final ItemStack toolBeforeUse, toolAfterUse;
 
-    @Getter
     protected double damageRate;
 
     protected RobotUsedToolEvent(Agent agent, ItemStack toolBeforeUse, ItemStack toolAfterUse, double damageRate) {

@@ -35,6 +35,7 @@ import io.pengudev.opencomputers.integration.appeng.ModAppEng;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.create.ModCreate;
 import io.pengudev.opencomputers.integration.extendedae.ModExtendedAE;
+import io.pengudev.opencomputers.integration.forestry.ModForestry;
 import io.pengudev.opencomputers.integration.gregtech.ModGregTech;
 import io.pengudev.opencomputers.integration.morered.ModMoreRed;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
@@ -180,6 +181,9 @@ public class CommonProxy {
         }
         if (ModIntegration.GTCEU.isEnabled()) {
             ModGregTech.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.FORESTRY.isEnabled()) {
+            ModForestry.register(DriverRegistry.INSTANCE);
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
