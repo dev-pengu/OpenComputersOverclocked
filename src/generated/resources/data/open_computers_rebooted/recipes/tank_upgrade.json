@@ -55,7 +55,8 @@
           "type": "open_computers_rebooted:recipe_set",
           "sets": [
             "default",
-            "hard"
+            "hard",
+            "gregtech"
           ]
         }
       ],

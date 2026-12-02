@@ -77,7 +77,18 @@ public final class ExtensionsPages {
                                                                 "expressions can be read and set as $(o)me_filter_bus$().",
                                                         null,
                                                         null,
-                                                        ModIntegration.EXTENDEDAE.getManualFlag())))
+                                                        ModIntegration.EXTENDEDAE.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to GregTech machines, the adapter reads their energy " +
+                                                                "($(o)gt_energycontainer$()), their progress and turns " +
+                                                                "them on or off ($(o)gt_machine$()), and reads large " +
+                                                                "turbines ($(o)gt_turbine$()). Item tables of electric " +
+                                                                "items show their charge, and those of data sticks " +
+                                                                "their research.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.GTCEU.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

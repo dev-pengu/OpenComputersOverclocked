@@ -81,6 +81,49 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "O": {
+            "item": "open_computers_rebooted:screen_1"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "T": {
+            "tag": "forge:plates/titanium"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "TPW",
+          "MOM",
+          "TPX"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:screen_2"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

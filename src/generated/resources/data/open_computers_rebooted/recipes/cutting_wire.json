@@ -1,19 +1,69 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "I": {
-      "tag": "forge:nuggets/iron"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "S": {
+            "tag": "forge:rods/wooden"
+          }
+        },
+        "pattern": [
+          "SIS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:cutting_wire"
+        },
+        "show_notification": true
+      }
     },
-    "S": {
-      "tag": "forge:rods/wooden"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "S": {
+            "tag": "forge:rods/wooden"
+          },
+          "T": {
+            "tag": "forge:ingots/tin"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wire_cutters"
+          }
+        },
+        "pattern": [
+          "STS",
+          " W "
+        ],
+        "result": {
+          "item": "open_computers_rebooted:cutting_wire"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "SIS"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:cutting_wire"
-  },
-  "show_notification": true
+  ]
 }

@@ -75,6 +75,49 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "tag": "forge:plates/aluminium"
+          },
+          "G": {
+            "tag": "forge:glass_panes"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "AAW",
+          "RTG",
+          "AAX"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:screen_0"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

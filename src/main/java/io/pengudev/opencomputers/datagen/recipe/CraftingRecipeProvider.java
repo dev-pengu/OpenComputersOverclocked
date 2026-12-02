@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
+import io.pengudev.opencomputers.integration.ModIntegration;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.data.PackOutput;
@@ -46,6 +47,10 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         registerDefaultRecipes(sets.of(RecipeSet.DEFAULT));
         HardModeRecipes.register(sets.of(RecipeSet.HARD));
         PeacefulRecipes.register(sets.of(RecipeSet.PEACEFUL));
+        if (!ModIntegration.GTCEU.isLoaded()) {
+            throw new IllegalStateException("The GregTech recipe set needs GregTech CEu loaded in the datagen");
+        }
+        GregTechRecipes.register(sets.of(RecipeSet.GREGTECH));
         sets.write(output);
     }
 

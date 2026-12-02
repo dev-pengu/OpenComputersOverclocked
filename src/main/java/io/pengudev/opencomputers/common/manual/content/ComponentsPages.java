@@ -101,7 +101,7 @@ public final class ComponentsPages {
                         .crafting(OCItems.HARD_DISK_DRIVE_0, OCItems.HARD_DISK_DRIVE_1, OCItems.HARD_DISK_DRIVE_2)
                         .text("There are also some devices that can only use disk drives (although servers could use an " +
                                 "external $(l:io/disk_drive)disk drive$(/l), for example)."))
-                .entry("memory", "Memory", entry -> entry
+                .entry("memory", "Memory", entry -> RecipeSetPages.crafting(entry
                         .spotlight(OCItems.MEMORY_0,
                                 "Memory is, like the $(l:parts/cpu)CPU$(/l), an essential part in all " +
                                         "$(l:getting_started/computers)computers$(/l). Depending on the $(l:parts/cpu)CPU$(/l)'s " +
@@ -111,9 +111,9 @@ public final class ComponentsPages {
                         .mapping(OCItems.MEMORY_2, 0)
                         .mapping(OCItems.MEMORY_3, 0)
                         .mapping(OCItems.MEMORY_4, 0)
-                        .mapping(OCItems.MEMORY_5, 0)
-                        .crafting(OCItems.MEMORY_0, OCItems.MEMORY_1, OCItems.MEMORY_2, OCItems.MEMORY_3,
-                                OCItems.MEMORY_4, OCItems.MEMORY_5)
+                        .mapping(OCItems.MEMORY_5, 0),
+                        "Tier 1 memory is", OCItems.MEMORY_0, OCItems.MEMORY_1, OCItems.MEMORY_2, OCItems.MEMORY_3,
+                        OCItems.MEMORY_4, OCItems.MEMORY_5)
                         .text("For the standard Lua architecture, for example, it controls the actual amount of memory Lua " +
                                 "scripts can use. This means that to run larger and more memory-intensive programs, you will " +
                                 "need more memory.$(br2)RAM is available in multiple tiers with the following capacities, by " +

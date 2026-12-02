@@ -76,6 +76,63 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "gtceu:assembler",
+        "category": "gtceu:assembler",
+        "duration": 500,
+        "inputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "tag": "forge:dusts/redstone"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 3,
+                "ingredient": {
+                  "tag": "forge:rods/iron"
+                }
+              }
+            }
+          ]
+        },
+        "outputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 6,
+                "ingredient": {
+                  "item": "open_computers_rebooted:transistor"
+                }
+              }
+            }
+          ]
+        },
+        "tickInputs": {
+          "eu": [
+            {
+              "content": 16
+            }
+          ]
+        }
+      }
     }
   ]
 }

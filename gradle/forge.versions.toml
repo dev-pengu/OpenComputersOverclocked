@@ -21,6 +21,7 @@ create = "6.0.8-291"
 ponder = "1.0.91"
 curios = "5.9.1+1.20.1"
 patchouli = "1.20.1-84-FORGE"
+gtceu = "7.5.3"
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -59,6 +60,7 @@ create              = { module = "com.simibubi.create:create-1.20.1", version.re
 ponder              = { module = "net.createmod.ponder:Ponder-Forge-1.20.1", version.ref = "ponder" }
 curios              = { module = "top.theillusivec4.curios:curios-forge", version.ref = "curios" }
 patchouli           = { module = "vazkii.patchouli:Patchouli", version.ref = "patchouli" }
+gtceu               = { module = "com.gregtechceu.gtceu:gtceu-1.20.1", version.ref = "gtceu" }
 
 ae2wtlib            = { module = "curse.maven:ae2wtlib-459929", version.ref = "ae2wtlib" }
 glodium             = { module = "curse.maven:glodium-957920", version.ref = "glodium" }

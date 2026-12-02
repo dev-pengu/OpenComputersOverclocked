@@ -1,35 +1,92 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "D": {
-      "item": "open_computers_rebooted:disk"
-    },
-    "I": {
-      "tag": "forge:ingots/iron"
-    },
-    "M": {
-      "item": "open_computers_rebooted:microchip_0"
-    },
-    "P": {
-      "item": "open_computers_rebooted:printed_circuit_board"
-    },
-    "S": [
-      {
-        "item": "minecraft:piston"
-      },
-      {
-        "item": "minecraft:sticky_piston"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "open_computers_rebooted:disk"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "MDI",
+          "PDS",
+          "MDI"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hard_disk_drive_0"
+        },
+        "show_notification": true
       }
-    ]
-  },
-  "pattern": [
-    "MDI",
-    "PDS",
-    "MDI"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:hard_disk_drive_0"
-  },
-  "show_notification": true
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "open_computers_rebooted:disk"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "R": {
+            "item": "open_computers_rebooted:memory_0"
+          },
+          "S": {
+            "tag": "forge:screws/aluminium"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "RDR",
+          "RDR",
+          "SXM"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hard_disk_drive_0"
+        },
+        "show_notification": true
+      }
+    }
+  ]
 }

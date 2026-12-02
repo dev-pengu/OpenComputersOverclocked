@@ -67,6 +67,43 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:memory_0"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "RPR",
+          " W "
+        ],
+        "result": {
+          "item": "open_computers_rebooted:memory_1"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

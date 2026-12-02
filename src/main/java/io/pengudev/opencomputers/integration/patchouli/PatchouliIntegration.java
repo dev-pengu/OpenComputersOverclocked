@@ -50,7 +50,7 @@ public final class PatchouliIntegration {
     public static void setRecipeFlags(RecipeSet active) {
         boolean changed = false;
         for (RecipeSet set : RecipeSet.values()) {
-            boolean value = set == active;
+            boolean value = active.includes(set);
             changed |= PatchouliAPI.get().getConfigFlag(set.manualFlag()) != value;
             PatchouliAPI.get().setConfigFlag(set.manualFlag(), value);
         }

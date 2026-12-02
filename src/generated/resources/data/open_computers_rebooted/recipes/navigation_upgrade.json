@@ -85,6 +85,54 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "open_computers_rebooted:navigation_upgrade",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "gtceu:mv_machine_casing"
+          },
+          "F": {
+            "item": "minecraft:filled_map"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "O": {
+            "item": "minecraft:compass"
+          },
+          "S": {
+            "tag": "forge:screws/stainless_steel"
+          },
+          "W": {
+            "type": "forge:partial_nbt",
+            "item": "minecraft:potion",
+            "nbt": "{Potion:\"minecraft:water\"}"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "COS",
+          "MFM",
+          "SWX"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:navigation_upgrade"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

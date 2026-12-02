@@ -1,23 +1,124 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "A": {
-      "item": "open_computers_rebooted:arrow_keys"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "open_computers_rebooted:arrow_keys"
+          },
+          "B": {
+            "item": "open_computers_rebooted:button_group"
+          },
+          "N": {
+            "item": "open_computers_rebooted:num_pad"
+          }
+        },
+        "pattern": [
+          "BBB",
+          "BAN"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:keyboard"
+        },
+        "show_notification": true
+      }
     },
-    "B": {
-      "item": "open_computers_rebooted:button_group"
-    },
-    "N": {
-      "item": "open_computers_rebooted:num_pad"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "gtceu:assembler",
+        "category": "gtceu:assembler",
+        "duration": 200,
+        "inputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 4,
+                "ingredient": {
+                  "item": "open_computers_rebooted:button_group"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "item": "open_computers_rebooted:num_pad"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "item": "open_computers_rebooted:arrow_keys"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "tag": "gtceu:circuits/lv"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 2,
+                "ingredient": {
+                  "tag": "forge:plates/aluminium"
+                }
+              }
+            }
+          ]
+        },
+        "outputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "item": "open_computers_rebooted:keyboard"
+                }
+              }
+            }
+          ]
+        },
+        "tickInputs": {
+          "eu": [
+            {
+              "content": 120
+            }
+          ]
+        }
+      }
     }
-  },
-  "pattern": [
-    "BBB",
-    "BAN"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:keyboard"
-  },
-  "show_notification": true
+  ]
 }

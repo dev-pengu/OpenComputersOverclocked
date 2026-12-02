@@ -74,6 +74,43 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "P": {
+            "item": "gtceu:solar_panel"
+          },
+          "S": {
+            "tag": "forge:screws/titanium"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "S S",
+          "MPM",
+          "SXS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:solar_generator_upgrade"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

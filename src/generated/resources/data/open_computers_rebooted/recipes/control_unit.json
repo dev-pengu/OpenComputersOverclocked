@@ -78,6 +78,63 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "gtceu:assembler",
+        "category": "gtceu:assembler",
+        "duration": 750,
+        "inputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "tag": "gtceu:circuits/iv"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 6,
+                "ingredient": {
+                  "item": "open_computers_rebooted:transistor"
+                }
+              }
+            }
+          ]
+        },
+        "outputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 3,
+                "ingredient": {
+                  "item": "open_computers_rebooted:control_unit"
+                }
+              }
+            }
+          ]
+        },
+        "tickInputs": {
+          "eu": [
+            {
+              "content": 30
+            }
+          ]
+        }
+      }
     }
   ]
 }

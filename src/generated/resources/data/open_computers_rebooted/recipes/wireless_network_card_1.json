@@ -99,6 +99,49 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:network_card"
+          },
+          "L": {
+            "tag": "forge:ender_pearls"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "R": {
+            "tag": "forge:ender_pearls"
+          },
+          "S": {
+            "tag": "forge:screws/titanium"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "SMS",
+          "LBR",
+          "SXS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_1"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

@@ -129,6 +129,14 @@ public class IntegrationConfig {
     @Configurable.Comment("Integrate with ExtendedAE (with the AE2 integration on): its tag and mod buses' filters.")
     public boolean enableExtendedAE = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with GregTech CEu Modern: adapters next to its machines read their energy, progress and",
+            "turbines and turn them on or off, item tables show electric items' charge and data sticks' research,",
+            "and the GREGTECH recipe set (see the gameplay config) can be used."
+    })
+    public boolean enableGregTech = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -138,6 +146,7 @@ public class IntegrationConfig {
             case CREATE -> enableCreate;
             case AE2 -> enableAppliedEnergistics;
             case EXTENDEDAE -> enableExtendedAE && enableAppliedEnergistics;
+            case GTCEU -> enableGregTech;
             default -> true;
         };
     }

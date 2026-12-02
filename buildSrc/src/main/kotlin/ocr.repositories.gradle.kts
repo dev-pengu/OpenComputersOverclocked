@@ -60,6 +60,10 @@ repositories {
             includeGroup("dev.engine-room.flywheel")
         }
     }
+    exclusiveContent { // GregTech CEu Modern
+        forRepository { maven { url = uri("https://maven.gtceu.com") } }
+        filter { includeGroup("com.gregtechceu.gtceu") }
+    }
     exclusiveContent { // Curios
         forRepository { maven { url = uri("https://maven.theillusivec4.top/") } }
         filter { includeGroup("top.theillusivec4.curios") }

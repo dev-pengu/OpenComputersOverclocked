@@ -67,6 +67,49 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:network_card"
+          },
+          "L": {
+            "item": "minecraft:redstone_torch"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          },
+          "S": {
+            "tag": "forge:screws/aluminium"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "SMS",
+          "LBR",
+          "SXS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:wireless_network_card_0"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

@@ -52,6 +52,8 @@ dependencies {
     "modCompileOnly"(forge.ae2)
     "modCompileOnly"(forge.ae2wtlib)
     "modCompileOnly"(forge.extendedae)
+    "modCompileOnly"(variantOf(forge.gtceu) { classifier("slim") }) { isTransitive = false }
+    "modCompileOnly"(forge.ldlib) { isTransitive = false }
 
 
     // Client Runtime
@@ -62,6 +64,7 @@ dependencies {
     "modLocalRuntime"(forge.morered)
     "modLocalRuntime"(forge.wirelessredstone)
     "modLocalRuntime"(variantOf(forge.create) { classifier("all") }) { isTransitive = false }
+    "modLocalRuntime"(forge.gtceu) { isTransitive = false }
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

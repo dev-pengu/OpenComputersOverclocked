@@ -49,6 +49,39 @@
           "item": "open_computers_rebooted:printed_circuit_board"
         }
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "gtceu:sulfuric_acid_bucket"
+          },
+          "B": {
+            "item": "open_computers_rebooted:circuit_board"
+          },
+          "G": {
+            "tag": "forge:tiny_dusts/gold"
+          }
+        },
+        "pattern": [
+          "GA",
+          "BG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:printed_circuit_board"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

@@ -75,6 +75,49 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "tag": "forge:rods/iron"
+          },
+          "S": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          },
+          "T": {
+            "item": "open_computers_rebooted:transistor"
+          }
+        },
+        "pattern": [
+          "RMT",
+          "RPP",
+          "SGG"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:card_base"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

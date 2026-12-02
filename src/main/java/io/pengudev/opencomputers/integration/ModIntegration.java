@@ -28,7 +28,8 @@ public enum ModIntegration {
     MORERED("morered", true),
     WIRELESSREDSTONE("wirelessredstone", true),
     CREATE("create", true),
-    EXTENDEDAE("expatternprovider", true);
+    EXTENDEDAE("expatternprovider", true),
+    GTCEU("gtceu", true);
 
     private final String modId;
     @Nullable

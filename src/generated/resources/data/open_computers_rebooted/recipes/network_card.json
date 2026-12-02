@@ -1,23 +1,83 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "C": {
-      "item": "open_computers_rebooted:card_base"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:card_base"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "X": {
+            "item": "open_computers_rebooted:cable"
+          }
+        },
+        "pattern": [
+          "XM",
+          " C"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:network_card"
+        },
+        "show_notification": true
+      }
     },
-    "M": {
-      "item": "open_computers_rebooted:microchip_0"
-    },
-    "X": {
-      "item": "open_computers_rebooted:cable"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "open_computers_rebooted:card_base"
+          },
+          "L": {
+            "item": "open_computers_rebooted:cable"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "R": {
+            "item": "open_computers_rebooted:cable"
+          },
+          "S": {
+            "tag": "forge:screws/stainless_steel"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "SMS",
+          "LBR",
+          "SXS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:network_card"
+        },
+        "show_notification": true
+      }
     }
-  },
-  "pattern": [
-    "XM",
-    " C"
-  ],
-  "result": {
-    "item": "open_computers_rebooted:network_card"
-  },
-  "show_notification": true
+  ]
 }

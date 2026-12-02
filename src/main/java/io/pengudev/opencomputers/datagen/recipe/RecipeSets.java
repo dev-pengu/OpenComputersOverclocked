@@ -25,8 +25,9 @@ import java.util.function.Consumer;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 /**
- * Collects the recipes of each {@link RecipeSet}, then writes one file per recipe id. An id whose recipe is the same
- * in every set is written as is; otherwise it's a {@code forge:conditional} recipe picking the variant by
+ * Collects the recipes of each {@link RecipeSet}, then writes one file per recipe id. A set without its own recipe
+ * for an id uses the one of the set it builds on, else the default one. An id whose recipe is the same in every set
+ * is written as is; otherwise it's a {@code forge:conditional} recipe picking the variant by
  * {@link RecipeSetCondition}, and the sets without one don't have the recipe.
  */
 @MethodsReturnNonnullByDefault
@@ -55,7 +56,7 @@ final class RecipeSets {
         for (ResourceLocation id : ids) {
             Map<String, Variant> variants = new LinkedHashMap<>();
             for (RecipeSet set : RecipeSet.values()) {
-                FinishedRecipe recipe = recipes.get(set).getOrDefault(id, recipes.get(RecipeSet.DEFAULT).get(id));
+                FinishedRecipe recipe = recipe(set, id);
                 if (recipe != null) {
                     variants.computeIfAbsent(recipe.serializeRecipe().toString(), json -> new Variant(recipe)).sets
                             .add(set);
@@ -68,6 +69,17 @@ final class RecipeSets {
                 consumer.accept(new Conditional(id, distinct));
             }
         }
+    }
+
+    /** A set's recipe: its own, else the one of the set it builds on, ..., else the default one. */
+    private @Nullable FinishedRecipe recipe(RecipeSet set, ResourceLocation id) {
+        for (RecipeSet current = set; current != null; current = current.parent()) {
+            FinishedRecipe recipe = recipes.get(current).get(id);
+            if (recipe != null) {
+                return recipe;
+            }
+        }
+        return recipes.get(RecipeSet.DEFAULT).get(id);
     }
 
     private static final class Variant {

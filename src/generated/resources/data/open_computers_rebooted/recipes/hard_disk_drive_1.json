@@ -83,6 +83,46 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "H": {
+            "item": "open_computers_rebooted:hard_disk_drive_0"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "S": {
+            "tag": "forge:screws/titanium"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "HPH",
+          "MSM",
+          "SXS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:hard_disk_drive_1"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

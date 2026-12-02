@@ -84,6 +84,52 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:case_2"
+          },
+          "P": {
+            "item": "open_computers_rebooted:printed_circuit_board"
+          },
+          "R": {
+            "item": "open_computers_rebooted:memory_5"
+          },
+          "S": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "T": {
+            "item": "open_computers_rebooted:microchip_2"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "TRT",
+          "SCS",
+          "XPW"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:server_2"
+        },
+        "show_notification": true
+      }
     }
   ]
 }

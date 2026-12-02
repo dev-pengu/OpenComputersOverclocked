@@ -50,7 +50,8 @@
         {
           "type": "open_computers_rebooted:recipe_set",
           "sets": [
-            "hard"
+            "hard",
+            "gregtech"
           ]
         }
       ],

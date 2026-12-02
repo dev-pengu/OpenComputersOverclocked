@@ -1,22 +1,96 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "I": {
-      "tag": "forge:nuggets/iron"
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          " I ",
+          "IRI",
+          " I "
+        ],
+        "result": {
+          "count": 4,
+          "item": "open_computers_rebooted:cable"
+        },
+        "show_notification": true
+      }
     },
-    "R": {
-      "tag": "forge:dusts/redstone"
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "gtceu:assembler",
+        "category": "gtceu:assembler",
+        "duration": 64,
+        "inputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 8,
+                "ingredient": {
+                  "item": "gtceu:copper_single_wire"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "tag": "forge:dusts/emerald"
+                }
+              }
+            }
+          ]
+        },
+        "outputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 8,
+                "ingredient": {
+                  "item": "open_computers_rebooted:cable"
+                }
+              }
+            }
+          ]
+        },
+        "tickInputs": {
+          "eu": [
+            {
+              "content": 30
+            }
+          ]
+        }
+      }
     }
-  },
-  "pattern": [
-    " I ",
-    "IRI",
-    " I "
-  ],
-  "result": {
-    "count": 4,
-    "item": "open_computers_rebooted:cable"
-  },
-  "show_notification": true
+  ]
 }

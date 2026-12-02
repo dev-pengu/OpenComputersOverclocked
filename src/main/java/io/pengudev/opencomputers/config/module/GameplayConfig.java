@@ -16,8 +16,9 @@ public class GameplayConfig {
     @Configurable.Comment({
             "Which crafting recipes to use. DEFAULT are the normal ones. HARD makes most things more expensive and",
             "adds steps, such as etching circuit boards with grog. PEACEFUL replaces mob drops (ender pearls, eyes",
-            "of ender, ...) in the recipes that need them, for worlds without mobs. Applies when data packs load:",
-            "restart, or run /reload."
+            "of ender, ...) in the recipes that need them, for worlds without mobs. GREGTECH is hard mode with",
+            "GregTech CEu Modern's parts, tools and machines (assembler); it's HARD without GregTech. Applies when data",
+            "packs load: restart, or run /reload."
     })
     public RecipeSet recipeSet = RecipeSet.DEFAULT;
 

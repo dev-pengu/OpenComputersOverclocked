@@ -86,6 +86,46 @@
         },
         "show_notification": true
       }
+    },
+    {
+      "conditions": [
+        {
+          "type": "open_computers_rebooted:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:dyes/black"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_0"
+          },
+          "S": {
+            "tag": "forge:screws/aluminium"
+          },
+          "T": {
+            "tag": "forge:rods/wooden"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "SDS",
+          "MTM",
+          "SXS"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:sign_upgrade"
+        },
+        "show_notification": true
+      }
     }
   ]
 }
