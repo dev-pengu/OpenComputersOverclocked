@@ -162,6 +162,10 @@ public class IntegrationConfig {
     })
     public boolean enableMekanism = true;
 
+    @Configurable
+    @Configurable.Comment("Integrate with AgriCraft: item tables of seeds and the geolyzer's analysis of crops show their stats.")
+    public boolean enableAgriCraft = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -176,6 +180,7 @@ public class IntegrationConfig {
             case ENDERSTORAGE -> enableEnderStorage;
             case ADASTRA -> enableAdAstra;
             case MEKANISM -> enableMekanism;
+            case AGRICRAFT -> enableAgriCraft;
             default -> true;
         };
     }

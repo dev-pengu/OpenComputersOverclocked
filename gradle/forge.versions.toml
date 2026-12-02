@@ -30,6 +30,7 @@ resourcefullib = "2.1.23"
 resourcefulconfig = "2.1.2"
 botarium = "2.3.3"
 mekanism = "1.20.1-10.4.16.80"
+agricraft = "qXNjK6M2"
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -77,6 +78,7 @@ resourcefullib      = { module = "com.teamresourceful.resourcefullib:resourceful
 resourcefulconfig   = { module = "com.teamresourceful.resourcefulconfig:resourcefulconfig-forge-1.20.1", version.ref = "resourcefulconfig"}
 botarium            = { module = "earth.terrarium.botarium:botarium-forge-1.20.1", version.ref = "botarium" }
 mekanism            = { module = "mekanism:Mekanism", version.ref = "mekanism" }
+agricraft           = { module = "maven.modrinth:agricraft", version.ref = "agricraft" }
 
 ae2wtlib            = { module = "curse.maven:ae2wtlib-459929", version.ref = "ae2wtlib" }
 glodium             = { module = "curse.maven:glodium-957920", version.ref = "glodium" }

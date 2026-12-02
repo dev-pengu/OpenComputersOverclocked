@@ -59,6 +59,7 @@ dependencies {
     "modCompileOnly"(forge.codechickenlib)
     "modCompileOnly"(forge.bundles.adastra)
     "modCompileOnly"(forge.mekanism) { isTransitive = false }
+    "modCompileOnly"(forge.agricraft)
 
 
     // Client Runtime
@@ -76,6 +77,7 @@ dependencies {
     "modLocalRuntime"(forge.codechickenlib)
     "modLocalRuntime"(forge.bundles.adastra.runtime)
     "modLocalRuntime"(forge.mekanism) { isTransitive = false }
+    "modLocalRuntime"(forge.agricraft)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

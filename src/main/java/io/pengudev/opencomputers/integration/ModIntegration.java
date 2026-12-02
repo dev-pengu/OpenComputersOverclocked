@@ -33,7 +33,8 @@ public enum ModIntegration {
     FORESTRY("forestry", true),
     ENDERSTORAGE("enderstorage", true),
     ADASTRA("ad_astra", true),
-    MEKANISM("mekanism", true);
+    MEKANISM("mekanism", true),
+    AGRICRAFT("agricraft", true);
 
     private final String modId;
     @Nullable

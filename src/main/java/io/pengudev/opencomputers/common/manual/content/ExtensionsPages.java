@@ -141,7 +141,16 @@ public final class ExtensionsPages {
                                                 "The geolyzer can also be installed in $(l:computers/robot)robots$(/l) and " +
                                                         "$(l:computers/tablet)tablets$(/l) as an upgrade to allow them to scan their surroundings. " +
                                                         "Performing a scan will consume some energy, though, so using it excessively will drain the " +
-                                                        "device's batteries."))
+                                                        "device's batteries.")
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Analyzing an AgriCraft crop tells how far it has grown " +
+                                                                "($(o)growth$(), 0 to 1) and, under $(o)agricraft$(), its " +
+                                                                "plant and stats. Item tables of AgriCraft seeds have the " +
+                                                                "same $(o)agricraft$() table.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.AGRICRAFT.getManualFlag())))
                         .entry(
                                 "motion_sensor",
                                 "Motion Sensor",

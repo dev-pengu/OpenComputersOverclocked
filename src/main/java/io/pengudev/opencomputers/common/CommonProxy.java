@@ -32,6 +32,7 @@ import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.adastra.AdAstraWorldConditions;
+import io.pengudev.opencomputers.integration.agricraft.ModAgriCraft;
 import io.pengudev.opencomputers.integration.appeng.ModAppEng;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.create.ModCreate;
@@ -197,6 +198,9 @@ public class CommonProxy {
         }
         if (ModIntegration.MEKANISM.isEnabled()) {
             ModMekanism.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.AGRICRAFT.isEnabled()) {
+            ModAgriCraft.register(DriverRegistry.INSTANCE);
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
