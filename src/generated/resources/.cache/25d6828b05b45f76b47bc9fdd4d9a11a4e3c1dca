@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-01T21:16:36.774361	Open Computers Rebooted crafting recipes
+// 1.20.1	2026-12-01T23:16:49.423275	Open Computers Rebooted crafting recipes
 66fbcbe7db250f2632738b49373548fb6c2cd698 data/open_computers_rebooted/advancements/recipes/misc/acid.json
 6e8a191a9d4b6882c79b462406ce6636a148b80e data/open_computers_rebooted/advancements/recipes/misc/adapter.json
 c655e42d60c2e3a985e020d40a4d514aa9deb7b0 data/open_computers_rebooted/advancements/recipes/misc/alu.json
@@ -167,6 +167,7 @@ c8fd2809573b581d222960ad471416053888c9e1 data/open_computers_rebooted/advancemen
 abd3cc3508cd57be3a64d14b4c037ebadcaa50ea data/open_computers_rebooted/advancements/recipes/misc/waypoint.json
 2c92772baf931d86d4b341684804af3b845bc25b data/open_computers_rebooted/advancements/recipes/misc/wireless_network_card_0.json
 b1538b853500e798679ea262ec2d7e612b41454c data/open_computers_rebooted/advancements/recipes/misc/wireless_network_card_1.json
+639051d7af21698abce5f1710e3700e7ddb4ec16 data/open_computers_rebooted/advancements/recipes/misc/world_sensor_card.json
 7419b4958c42d4c7a794a3afad14128bab630ce2 data/open_computers_rebooted/advancements/recipes/misc/wrench.json
 671efb425cb84ed53c344a868169bb42e21f6478 data/open_computers_rebooted/recipes/acid.json
 2933e35dbe2a05bc49e0047f18b4215ca42d37bb data/open_computers_rebooted/recipes/adapter.json
@@ -345,4 +346,5 @@ dd1017b77056ecef6c4dead86c1682741460c2c8 data/open_computers_rebooted/recipes/wa
 0a5feb3d0ea0a0fd3159377dafc18ea841ff2b4f data/open_computers_rebooted/recipes/waypoint.json
 52e474171c082c3b39b4873996f08a097ef092a9 data/open_computers_rebooted/recipes/wireless_network_card_0.json
 92db5bfb7f897b86be87e1b4a6b597893dae6942 data/open_computers_rebooted/recipes/wireless_network_card_1.json
+102b2f254239a83403c7ef11519dad1e8fc888f6 data/open_computers_rebooted/recipes/world_sensor_card.json
 5ea408adc1bdeaeb0600dfd9d214004b2fc7dd20 data/open_computers_rebooted/recipes/wrench.json

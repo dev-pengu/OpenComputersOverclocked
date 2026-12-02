@@ -57,6 +57,7 @@ dependencies {
     "modCompileOnly"(forge.forestry)
     "modCompileOnly"(forge.enderstorage)
     "modCompileOnly"(forge.codechickenlib)
+    "modCompileOnly"(forge.bundles.adastra)
 
 
     // Client Runtime
@@ -68,9 +69,11 @@ dependencies {
     "modLocalRuntime"(forge.wirelessredstone)
     "modLocalRuntime"(variantOf(forge.create) { classifier("all") }) { isTransitive = false }
     "modLocalRuntime"(forge.gtceu) { isTransitive = false }
-    "modLocalRuntime"(forge.forestry)
+    "modExtraLocalRuntime"(forge.forestry)
+    "modTestLocalRuntime"(forge.forestry)
     "modLocalRuntime"(forge.enderstorage)
     "modLocalRuntime"(forge.codechickenlib)
+    "modLocalRuntime"(forge.bundles.adastra.runtime)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

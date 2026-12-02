@@ -10,12 +10,14 @@ import io.pengudev.opencomputers.common.registry.OCRecipes;
 import io.pengudev.opencomputers.integration.ModIntegration;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
@@ -26,6 +28,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.crafting.ConditionalRecipe;
+import net.minecraftforge.common.crafting.conditions.ModLoadedCondition;
 
 import java.util.function.Consumer;
 
@@ -52,6 +56,26 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         }
         GregTechRecipes.register(sets.of(RecipeSet.GREGTECH));
         sets.write(output);
+        registerAdAstraRecipes(output);
+    }
+
+    /** The world sensor card, made with Ad Astra's TI-69 */
+    private void registerAdAstraRecipes(Consumer<FinishedRecipe> output) {
+        if (!ModIntegration.ADASTRA.isLoaded()) {
+            throw new IllegalStateException("The Ad Astra recipes need Ad Astra loaded in the datagen");
+        }
+        Item sensor = BuiltInRegistries.ITEM.get(new ResourceLocation(ModIntegration.ADASTRA.getModId(), "ti_69"));
+        shaped(OCItems.WORLD_SENSOR_CARD, 1, OCItems.CARD_BASE)
+                .define('S', sensor)
+                .define('M', OCItems.MICROCHIP_1)
+                .define('C', OCItems.CARD_BASE)
+                .pattern("SM")
+                .pattern(" C")
+                .save(recipe -> ConditionalRecipe.builder()
+                        .addCondition(new ModLoadedCondition(ModIntegration.ADASTRA.getModId()))
+                        .addRecipe(recipe)
+                        .generateAdvancement(recipe.getAdvancementId())
+                        .build(output, recipe.getId()));
     }
 
     private void registerDefaultRecipes(Consumer<FinishedRecipe> consumer) {

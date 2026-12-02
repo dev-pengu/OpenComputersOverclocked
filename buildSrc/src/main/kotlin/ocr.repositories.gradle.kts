@@ -84,4 +84,9 @@ repositories {
         }
         filter { includeGroup("li.cil.oc.lua") }
     }
+
+    maven {
+        name = "Team Resourceful Maven"
+        url = uri("https://maven.teamresourceful.com/repository/maven-public/")
+    }
 }

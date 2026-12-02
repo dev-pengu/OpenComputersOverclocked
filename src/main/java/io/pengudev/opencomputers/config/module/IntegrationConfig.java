@@ -148,6 +148,13 @@ public class IntegrationConfig {
     @Configurable.Comment("Integrate with EnderStorage: adapters next to ender chests and tanks read and set their frequency.")
     public boolean enableEnderStorage = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Ad Astra: world sensor cards read its planets' gravity and oxygen, and can be crafted",
+            "with a TI-69."
+    })
+    public boolean enableAdAstra = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -160,6 +167,7 @@ public class IntegrationConfig {
             case GTCEU -> enableGregTech;
             case FORESTRY -> enableForestry;
             case ENDERSTORAGE -> enableEnderStorage;
+            case ADASTRA -> enableAdAstra;
             default -> true;
         };
     }

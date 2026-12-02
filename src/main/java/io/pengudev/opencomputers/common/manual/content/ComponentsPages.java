@@ -335,9 +335,31 @@ public final class ComponentsPages {
                                                 "The world sensor card allows reading the gravity, atmosphere and wind of the world a device " +
                                                         "is in. This can be useful for $(l:computers/robot)robots$(/l) or " +
                                                         "$(l:computers/drone)drones$(/l) operating in space.")
-                                        .text(
-                                                "No space mods are supported in this version yet, so for now every world reports ordinary " +
-                                                        "conditions.")));
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "No space mod is installed, so every world reports ordinary " +
+                                                                "conditions.",
+                                                        null,
+                                                        null,
+                                                        "!" + ModIntegration.ADASTRA.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "With Ad Astra, it reads the gravity and oxygen where the " +
+                                                                "device is, gravity normalizers and oxygen distributors " +
+                                                                "included. Ad Astra knows no other gases or wind, so " +
+                                                                "other gases are only found on Earth-like worlds, and " +
+                                                                "only orbits have no wind.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.ADASTRA.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Crafting(
+                                                        ManualPage.recipe(OCItems.WORLD_SENSOR_CARD),
+                                                        null,
+                                                        null,
+                                                        null,
+                                                        null,
+                                                        ModIntegration.ADASTRA.getManualFlag()))));
 
         book.category("upgrades", "Upgrades", category -> category
                 .description("Upgrades, mostly for robots, drones, tablets and microcontrollers.")

@@ -102,7 +102,7 @@ legacyForge {
 
         create("server") {
             server()
-            sourceSet = sourceSets["main"]
+            sourceSet = sourceSets["extra"]
             ideName = "Server"
 
             gameDirectory = file("run/server")

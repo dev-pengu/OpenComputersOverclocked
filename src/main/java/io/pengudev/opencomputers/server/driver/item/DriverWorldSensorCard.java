@@ -28,7 +28,7 @@ public class DriverWorldSensorCard extends ItemDriver {
 
     @Override
     public @Nullable ManagedEnvironment createEnvironment(ItemStack stack, EnvironmentHost host) {
-        return isClient(host) ? null : new WorldSensorCard();
+        return isClient(host) ? null : new WorldSensorCard(host);
     }
 
     @Override

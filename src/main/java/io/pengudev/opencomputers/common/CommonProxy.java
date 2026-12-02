@@ -31,6 +31,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.ModIntegration;
+import io.pengudev.opencomputers.integration.adastra.AdAstraWorldConditions;
 import io.pengudev.opencomputers.integration.appeng.ModAppEng;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.create.ModCreate;
@@ -53,6 +54,7 @@ import io.pengudev.opencomputers.server.command.SendDebugMessageCommand;
 import io.pengudev.opencomputers.server.command.SpawnComputerCommand;
 import io.pengudev.opencomputers.server.command.WirelessRenderingCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
+import io.pengudev.opencomputers.server.component.WorldSensorCard;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.HostBlacklists;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
@@ -188,6 +190,9 @@ public class CommonProxy {
         }
         if (ModIntegration.ENDERSTORAGE.isEnabled()) {
             DriverRegistry.INSTANCE.add(new DriverFrequencyOwner());
+        }
+        if (ModIntegration.ADASTRA.isEnabled()) {
+            WorldSensorCard.setConditions(new AdAstraWorldConditions());
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());

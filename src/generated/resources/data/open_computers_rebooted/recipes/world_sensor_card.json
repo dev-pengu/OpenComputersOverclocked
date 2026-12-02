@@ -1,0 +1,36 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ad_astra"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "open_computers_rebooted:card_base"
+          },
+          "M": {
+            "item": "open_computers_rebooted:microchip_1"
+          },
+          "S": {
+            "item": "ad_astra:ti_69"
+          }
+        },
+        "pattern": [
+          "SM",
+          " C"
+        ],
+        "result": {
+          "item": "open_computers_rebooted:world_sensor_card"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}
