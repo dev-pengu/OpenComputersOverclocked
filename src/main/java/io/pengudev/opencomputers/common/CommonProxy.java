@@ -46,6 +46,7 @@ import io.pengudev.opencomputers.integration.mekanism.ModMekanism;
 import io.pengudev.opencomputers.integration.morered.ModMoreRed;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
 import io.pengudev.opencomputers.integration.projectred.ModProjectRed;
+import io.pengudev.opencomputers.integration.railcraft.ModRailcraft;
 import io.pengudev.opencomputers.integration.tconstruct.ModTinkersConstruct;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
@@ -214,6 +215,9 @@ public class CommonProxy {
         }
         if (ModIntegration.TCONSTRUCT.isEnabled()) {
             ModTinkersConstruct.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.RAILCRAFT.isEnabled()) {
+            ModRailcraft.register(DriverRegistry.INSTANCE);
         }
         if (ModIntegration.BLOODMAGIC.isEnabled()) {
             ModBloodMagic.register(DriverRegistry.INSTANCE);

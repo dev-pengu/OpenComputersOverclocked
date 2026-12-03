@@ -38,7 +38,8 @@ public enum ModIntegration {
     COFH("cofh_core", true),
     TCONSTRUCT("tconstruct", true),
     BLOODMAGIC("bloodmagic", true),
-    PROJECTRED("projectred_core", true);
+    PROJECTRED("projectred_core", true),
+    RAILCRAFT("railcraft", true);
 
     private final String modId;
     @Nullable

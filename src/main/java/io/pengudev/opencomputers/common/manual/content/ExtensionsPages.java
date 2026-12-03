@@ -144,7 +144,17 @@ public final class ExtensionsPages {
                                                                 "soul network.",
                                                         null,
                                                         null,
-                                                        ModIntegration.BLOODMAGIC.getManualFlag())))
+                                                        ModIntegration.BLOODMAGIC.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to Railcraft's steam boilers, the adapter reads their heat and " +
+                                                                "fire ($(o)boiler_firebox$()); next to steam turbines, their " +
+                                                                "output and rotor ($(o)steam_turbine$()); next to world " +
+                                                                "spikes, their type and owner ($(o)world_spike$()). " +
+                                                                "Railcraft's crowbars also work as wrenches on this mod's blocks.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.RAILCRAFT.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

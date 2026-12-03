@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -59,14 +60,18 @@ public final class Wrenches {
         return false;
     }
 
-    /** A wrench did something to a block or entity: tools that wear with use take damage. Server side. */
-    public static void used(Player player, ItemStack stack) {
+    /**
+     * A wrench in one of the player's hands did something to the block or entity at the position: tools that wear
+     * with use take damage. Server side.
+     */
+    public static void used(Player player, ItemStack stack, BlockPos pos) {
         if (player.level().isClientSide()) {
             return;
         }
+        InteractionHand hand = player.getMainHandItem() == stack ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         for (WrenchType type : TYPES) {
             if (type.isWrench(stack)) {
-                type.used(player, stack);
+                type.used(player, hand, stack, pos);
                 return;
             }
         }
@@ -79,7 +84,7 @@ public final class Wrenches {
     public static boolean rotateWithHeldWrench(Level level, BlockPos pos, Player player, ItemStack held,
                                                Direction face) {
         if (isWrench(held) && !player.isShiftKeyDown() && rotate(level, pos, face)) {
-            used(player, held);
+            used(player, held, pos);
             return true;
         }
         return false;
@@ -118,7 +123,7 @@ public final class Wrenches {
 
         boolean isWrench(ItemStack stack);
 
-        /** The tool was used as a wrench, e.g. to damage it. */
-        default void used(Player player, ItemStack stack) {}
+        /** The tool in the hand was used as a wrench on the position, e.g. to damage it. */
+        default void used(Player player, InteractionHand hand, ItemStack stack, BlockPos pos) {}
     }
 }

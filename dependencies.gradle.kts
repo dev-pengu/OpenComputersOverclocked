@@ -67,6 +67,7 @@ dependencies {
     "modCompileOnly"(forge.projectredcore)
     "modCompileOnly"(forge.projectredtransmission)
     "modCompileOnly"(forge.cbmultipart)
+    "modCompileOnly"(forge.railcraft)
 
 
     // Client Runtime
@@ -92,6 +93,7 @@ dependencies {
     "modLocalRuntime"(forge.projectredcore)
     "modLocalRuntime"(forge.projectredtransmission)
     "modLocalRuntime"(forge.cbmultipart)
+    "modLocalRuntime"(forge.railcraft)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

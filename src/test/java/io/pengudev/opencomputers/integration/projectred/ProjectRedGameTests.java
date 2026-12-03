@@ -158,7 +158,7 @@ public final class ProjectRedGameTests {
         ItemStack screwdriver = item("projectred_core:screwdriver");
         helper.assertTrue(Wrenches.isWrench(screwdriver), "screwdriver is not a wrench");
         FakePlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
-        Wrenches.used(player, screwdriver);
+        Wrenches.used(player, screwdriver, BlockPos.ZERO);
         helper.assertTrue(screwdriver.getDamageValue() == 1, "damage " + screwdriver.getDamageValue());
         helper.assertTrue(!Wrenches.isWrench(new ItemStack(Blocks.STONE)), "stone is a wrench");
         helper.succeed();

@@ -40,6 +40,7 @@ bloodmagic = "1YxwR16I" # 3.3.8-50
 projectredcore = "jhpBRUqn" # 4.21.0
 projectredtransmission = "Gxifp83B" # 4.21.0
 cbmultipart = "fNgu12bx" # 3.3.0.159
+railcraft = "wNOUeJHM" # Railcraft Reborn 1.1.11
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -91,6 +92,7 @@ bloodmagic          = { module = "maven.modrinth:blood-magic", version.ref = "bl
 projectredcore      = { module = "maven.modrinth:project-red-core", version.ref = "projectredcore" }
 projectredtransmission = { module = "maven.modrinth:project-red-transmission", version.ref = "projectredtransmission" }
 cbmultipart         = { module = "maven.modrinth:cb-multipart", version.ref = "cbmultipart" }
+railcraft           = { module = "maven.modrinth:railcraft-reborn", version.ref = "railcraft" }
 cofhcore            = { module = "maven.modrinth:cofh-core", version.ref = "cofhcore" }
 thermalfoundation   = { module = "maven.modrinth:thermal-foundation", version.ref = "thermalfoundation" }
 thermalexpansion    = { module = "maven.modrinth:thermal-expansion", version.ref = "thermalexpansion" }

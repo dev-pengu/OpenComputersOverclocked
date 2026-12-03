@@ -200,6 +200,13 @@ public class IntegrationConfig {
     })
     public boolean enableProjectRed = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Railcraft Reborn: adapters read steam boilers, steam turbines and world spikes, and its",
+            "crowbars work as wrenches on this mod's blocks."
+    })
+    public boolean enableRailcraft = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -219,6 +226,7 @@ public class IntegrationConfig {
             case TCONSTRUCT -> enableTinkersConstruct;
             case BLOODMAGIC -> enableBloodMagic;
             case PROJECTRED -> enableProjectRed;
+            case RAILCRAFT -> enableRailcraft;
             default -> true;
         };
     }

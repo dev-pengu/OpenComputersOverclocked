@@ -83,7 +83,7 @@ public class AdapterBlock extends BaseEntityBlock implements NetworkBlock {
             if (!level.isClientSide()) {
                 Direction side = player.isShiftKeyDown() ? hit.getDirection().getOpposite() : hit.getDirection();
                 setOpen(level, pos, state, side, !isOpen(state, side));
-                Wrenches.used(player, player.getItemInHand(hand));
+                Wrenches.used(player, player.getItemInHand(hand), pos);
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
