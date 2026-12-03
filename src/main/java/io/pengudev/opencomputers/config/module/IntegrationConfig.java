@@ -185,6 +185,13 @@ public class IntegrationConfig {
     @Configurable.DecimalRange(min = 0, max = 1)
     public double tinkersDamageRateMultiplier = 1;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Blood Magic: adapters read blood altars and master ritual stones, and item tables show",
+            "blood orbs and their owner's soul network."
+    })
+    public boolean enableBloodMagic = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -202,6 +209,7 @@ public class IntegrationConfig {
             case AGRICRAFT -> enableAgriCraft;
             case COFH -> enableCoFH;
             case TCONSTRUCT -> enableTinkersConstruct;
+            case BLOODMAGIC -> enableBloodMagic;
             default -> true;
         };
     }

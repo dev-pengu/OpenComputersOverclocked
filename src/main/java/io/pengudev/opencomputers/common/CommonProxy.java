@@ -34,6 +34,7 @@ import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.adastra.AdAstraWorldConditions;
 import io.pengudev.opencomputers.integration.agricraft.ModAgriCraft;
 import io.pengudev.opencomputers.integration.appeng.ModAppEng;
+import io.pengudev.opencomputers.integration.bloodmagic.ModBloodMagic;
 import io.pengudev.opencomputers.integration.cofh.ModCoFH;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.create.ModCreate;
@@ -209,6 +210,9 @@ public class CommonProxy {
         }
         if (ModIntegration.TCONSTRUCT.isEnabled()) {
             ModTinkersConstruct.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.BLOODMAGIC.isEnabled()) {
+            ModBloodMagic.register(DriverRegistry.INSTANCE);
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());

@@ -133,7 +133,18 @@ public final class ExtensionsPages {
                                                                 "and reads their security ($(o)secure_tile$()).",
                                                         null,
                                                         null,
-                                                        ModIntegration.COFH.getManualFlag())))
+                                                        ModIntegration.COFH.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to Blood Magic's blood altars, the adapter reads their " +
+                                                                "blood, tier, crafting progress and rune multipliers " +
+                                                                "($(o)blood_altar$()); next to master ritual stones, their " +
+                                                                "owner, ritual and its state ($(o)master_ritual_stone$()). " +
+                                                                "Item tables of blood orbs show the orb and its owner's " +
+                                                                "soul network.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.BLOODMAGIC.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

@@ -63,6 +63,7 @@ dependencies {
     "modCompileOnly"(forge.cofhcore)
     "modCompileOnly"(forge.tconstruct) { isTransitive = false }
     "modCompileOnly"(forge.mantle) { isTransitive = false }
+    "modCompileOnly"(forge.bloodmagic)
 
 
     // Client Runtime
@@ -84,6 +85,7 @@ dependencies {
     "modLocalRuntime"(forge.bundles.thermal.runtime)
     "modLocalRuntime"(forge.tconstruct) { isTransitive = false }
     "modLocalRuntime"(forge.mantle) { isTransitive = false }
+    "modLocalRuntime"(forge.bloodmagic)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)
