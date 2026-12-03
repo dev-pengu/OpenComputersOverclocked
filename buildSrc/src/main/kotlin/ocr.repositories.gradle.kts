@@ -64,6 +64,10 @@ repositories {
         forRepository { maven { url = uri("https://maven.gtceu.com") } }
         filter { includeGroup("com.gregtechceu.gtceu") }
     }
+    exclusiveContent { // Tinkers' Construct and Mantle
+        forRepository { maven { url = uri("https://dvs1.progwml6.com/files/maven/") } }
+        filter { includeGroupAndSubgroups("slimeknights") }
+    }
     exclusiveContent { // Curios
         forRepository { maven { url = uri("https://maven.theillusivec4.top/") } }
         filter { includeGroup("top.theillusivec4.curios") }

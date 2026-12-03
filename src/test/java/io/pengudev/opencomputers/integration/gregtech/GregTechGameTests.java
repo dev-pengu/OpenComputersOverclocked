@@ -113,7 +113,7 @@ public final class GregTechGameTests {
         GTCapabilityHelper.getElectricItem(before).charge(1000, GTValues.LV, true, false);
         ItemStack after = before.copy();
         GTCapabilityHelper.getElectricItem(after).discharge(500, GTValues.LV, true, false, false);
-        RobotToolWearGregTech.onApplyDamageRate(
+        ModGregTech.onApplyDamageRate(
                 new io.pengudev.opencomputers.api.event.RobotUsedToolEvent.ApplyDamageRate(null, before, after,
                         0.1));
         long charge = GTCapabilityHelper.getElectricItem(after).getCharge();

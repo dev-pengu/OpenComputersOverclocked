@@ -77,6 +77,14 @@ public class IntegrationConfig {
         return new com.mojang.authlib.GameProfile(uuid, fakePlayerName);
     }
 
+    // ----------------------------------------------------------------------- //
+    // Integrations that can be turned off even when the other mod is installed. The others (recipe viewers, probes,
+    // the manual through Patchouli, Powah's charging) are always on when their mod is.
+
+    @Configurable
+    @Configurable.Comment("Integrate with CC: Tweaked: peripherals through adapters, CC disks, relays as modems.")
+    public boolean enableComputerCraft = true;
+
     @Configurable
     @Configurable.Comment({
             "Blocks (by id) whose ComputerCraft peripherals adapters should NOT make available. Add blocks here",
@@ -91,14 +99,6 @@ public class IntegrationConfig {
             "tank drivers being disabled above."
     })
     public boolean allowGenericPeripherals = false;
-
-    // ----------------------------------------------------------------------- //
-    // Integrations that can be turned off even when the other mod is installed. The others (recipe viewers, probes,
-    // the manual through Patchouli, Powah's charging) are always on when their mod is.
-
-    @Configurable
-    @Configurable.Comment("Integrate with CC: Tweaked: peripherals through adapters, CC disks, relays as modems.")
-    public boolean enableComputerCraft = true;
 
     @Configurable
     @Configurable.Comment({
@@ -170,6 +170,21 @@ public class IntegrationConfig {
     @Configurable.Comment("Integrate with CoFH Core (the Thermal series): adapters read and set redstone control and read security.")
     public boolean enableCoFH = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Tinkers' Construct: broken tools report no durability left to robots, and item tables",
+            "show tools' materials, modifiers and stats."
+    })
+    public boolean enableTinkersConstruct = true;
+
+    @Configurable
+    @Configurable.Comment({
+            "How much slower Tinkers' Construct tools wear in robots than other tools, in [0, 1]: multiplies the",
+            "robots' item damage rate for them. 1 like other tools, 0 never."
+    })
+    @Configurable.DecimalRange(min = 0, max = 1)
+    public double tinkersDamageRateMultiplier = 1;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -186,6 +201,7 @@ public class IntegrationConfig {
             case MEKANISM -> enableMekanism;
             case AGRICRAFT -> enableAgriCraft;
             case COFH -> enableCoFH;
+            case TCONSTRUCT -> enableTinkersConstruct;
             default -> true;
         };
     }

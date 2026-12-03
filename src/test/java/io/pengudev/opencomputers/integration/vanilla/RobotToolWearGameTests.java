@@ -23,20 +23,20 @@ public final class RobotToolWearGameTests {
         ItemStack pickaxeBefore = new ItemStack(Items.IRON_PICKAXE);
         ItemStack pickaxeAfter = pickaxeBefore.copy();
         pickaxeAfter.setDamageValue(10);
-        RobotToolWear.onApplyDamageRate(new RobotUsedToolEvent.ApplyDamageRate(null, pickaxeBefore, pickaxeAfter,
+        ModVanilla.onApplyDamageRate(new RobotUsedToolEvent.ApplyDamageRate(null, pickaxeBefore, pickaxeAfter,
                 0.1));
         helper.assertTrue(pickaxeAfter.getDamageValue() == 1, "damage " + pickaxeAfter.getDamageValue());
 
         ItemStack bootsBefore = OCItems.HOVER_BOOTS.asStack();
-        var storageBefore = RobotToolWear.energy(bootsBefore);
+        var storageBefore = ModVanilla.energy(bootsBefore);
         helper.assertTrue(storageBefore != null, "hover boots have no energy");
         storageBefore.receiveEnergy(1000, false);
         int full = storageBefore.getEnergyStored();
         // The use took all of it: the same boots, empty.
         ItemStack bootsAfter = OCItems.HOVER_BOOTS.asStack();
-        helper.assertTrue(full > 0 && RobotToolWear.energy(bootsAfter).getEnergyStored() == 0, "charge " + full);
-        RobotToolWear.onApplyDamageRate(new RobotUsedToolEvent.ApplyDamageRate(null, bootsBefore, bootsAfter, 0.1));
-        int restored = RobotToolWear.energy(bootsAfter).getEnergyStored();
+        helper.assertTrue(full > 0 && ModVanilla.energy(bootsAfter).getEnergyStored() == 0, "charge " + full);
+        ModVanilla.onApplyDamageRate(new RobotUsedToolEvent.ApplyDamageRate(null, bootsBefore, bootsAfter, 0.1));
+        int restored = ModVanilla.energy(bootsAfter).getEnergyStored();
         helper.assertTrue(Math.abs(restored - full * 0.9) <= 1, "used " + full + ", restored " + restored);
         helper.succeed();
     }

@@ -1,8 +1,13 @@
 package io.pengudev.opencomputers.integration.gregtech;
 
+import io.pengudev.opencomputers.api.event.RobotUsedToolEvent;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
+import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
+import com.gregtechceu.gtceu.api.capability.IElectricItem;
+
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * GregTech CEu Modern integration: adapters next to its machines read their energy, recipe progress and large
@@ -22,6 +27,19 @@ public final class ModGregTech {
         drivers.add(new DriverTurbine());
         drivers.add(new ConverterElectricItem());
         drivers.add(new ConverterDataStick());
-        MinecraftForge.EVENT_BUS.register(RobotToolWearGregTech.class);
+        MinecraftForge.EVENT_BUS.register(ModGregTech.class);
+    }
+
+    @SubscribeEvent
+    public static void onApplyDamageRate(RobotUsedToolEvent.ApplyDamageRate e) {
+        IElectricItem before = GTCapabilityHelper.getElectricItem(e.toolBeforeUse);
+        IElectricItem after = GTCapabilityHelper.getElectricItem(e.toolAfterUse);
+        if (before == null || after == null) {
+            return;
+        }
+        long used = before.getCharge() - after.getCharge();
+        if (used > 0) {
+            after.charge(e.toRestore(used), Integer.MAX_VALUE, true, false);
+        }
     }
 }

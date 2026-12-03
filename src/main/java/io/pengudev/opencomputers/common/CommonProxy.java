@@ -44,6 +44,7 @@ import io.pengudev.opencomputers.integration.gregtech.ModGregTech;
 import io.pengudev.opencomputers.integration.mekanism.ModMekanism;
 import io.pengudev.opencomputers.integration.morered.ModMoreRed;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
+import io.pengudev.opencomputers.integration.tconstruct.ModTinkersConstruct;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.integration.wirelessredstone.ModWirelessRedstone;
@@ -205,6 +206,9 @@ public class CommonProxy {
         }
         if (ModIntegration.COFH.isEnabled()) {
             ModCoFH.register(DriverRegistry.INSTANCE);
+        }
+        if (ModIntegration.TCONSTRUCT.isEnabled()) {
+            ModTinkersConstruct.register(DriverRegistry.INSTANCE);
         }
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());

@@ -1,8 +1,10 @@
 package io.pengudev.opencomputers.common.manual.content;
 
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
+import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.integration.ModIntegration;
 
 /** The manual's computers and devices: cases, microcontrollers, racks, robots, drones, servers and tablets. */
 public final class ComputersPages {
@@ -107,7 +109,16 @@ public final class ComputersPages {
                                 "$(l:getting_started/openos)openOS$(/l) to the robot (an alternative is to install " +
                                 "$(l:getting_started/openos)openOS$(/l) to a blank $(l:parts/hard_disk_drive)hard drive$(/l) " +
                                 "using a $(l:getting_started/computers)computer$(/l), and using the pre-installed " +
-                                "$(l:parts/hard_disk_drive)hard drive$(/l) as a component in the robot assembly)."))
+                                "$(l:parts/hard_disk_drive)hard drive$(/l) as a component in the robot assembly).")
+                        .page(new ManualPage.Text(
+                                "Tinkers' Construct tools wear slower in robots like any tool, and the config can slow " +
+                                        "them down further. A broken one stays in " +
+                                        "the robot: $(o)robot.durability()$() then returns 0. Item tables of Tinkers " +
+                                        "tools and parts have a $(o)tconstruct$() table with their materials, modifiers " +
+                                        "and stats.",
+                                null,
+                                null,
+                                ModIntegration.TCONSTRUCT.getManualFlag())))
                 .entry("drone", "Drone", entry -> entry
                         .spotlight(OCItems.DRONE,
                                 "Drones are built using a $(l:assembly/drone_case)drone case$(/l) in the " +

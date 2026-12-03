@@ -35,7 +35,8 @@ public enum ModIntegration {
     ADASTRA("ad_astra", true),
     MEKANISM("mekanism", true),
     AGRICRAFT("agricraft", true),
-    COFH("cofh_core", true);
+    COFH("cofh_core", true),
+    TCONSTRUCT("tconstruct", true);
 
     private final String modId;
     @Nullable

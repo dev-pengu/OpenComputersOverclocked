@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.server.component;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
+import io.pengudev.opencomputers.api.event.RobotToolDurabilityEvent;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -24,6 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 import org.jetbrains.annotations.Nullable;
@@ -118,15 +120,23 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
         if (tool.isEmpty()) {
             return new Object[] { null, "no tool equipped" };
         }
+        var event = new RobotToolDurabilityEvent(robot, tool, defaultDurability(tool));
+        MinecraftForge.EVENT_BUS.post(event);
+        if (Double.isNaN(event.getDurability())) {
+            return new Object[] { null, "tool cannot be damaged" };
+        }
+        return new Object[] { event.getDurability() };
+    }
+
+    /** What's left of a damageable tool's durability, or else of its Forge Energy charge; NaN for neither. */
+    private static double defaultDurability(ItemStack tool) {
         if (tool.isDamageableItem()) {
-            return new Object[] { (tool.getMaxDamage() - tool.getDamageValue()) / (double) tool.getMaxDamage() };
+            return (tool.getMaxDamage() - tool.getDamageValue()) / (double) tool.getMaxDamage();
         }
-        var energy = tool.getCapability(ForgeCapabilities.ENERGY).resolve()
-                .filter(storage -> storage.getMaxEnergyStored() > 0);
-        if (energy.isPresent()) {
-            return new Object[] { energy.get().getEnergyStored() / (double) energy.get().getMaxEnergyStored() };
-        }
-        return new Object[] { null, "tool cannot be damaged" };
+        return tool.getCapability(ForgeCapabilities.ENERGY).resolve()
+                .filter(storage -> storage.getMaxEnergyStored() > 0)
+                .map(storage -> storage.getEnergyStored() / (double) storage.getMaxEnergyStored())
+                .orElse(Double.NaN);
     }
 
     @Callback(doc = "function(direction:number):boolean -- Move in the specified direction.")
