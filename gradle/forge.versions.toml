@@ -41,6 +41,8 @@ projectredcore = "jhpBRUqn" # 4.21.0
 projectredtransmission = "Gxifp83B" # 4.21.0
 cbmultipart = "fNgu12bx" # 3.3.0.159
 railcraft = "wNOUeJHM" # Railcraft Reborn 1.1.11
+tis3d = "9xvcu1ob" # MC1.20.1-forge-1.7.7
+markdownmanual = "oyfNmTsm" # MC1.20.1-forge-1.2.5
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -93,6 +95,8 @@ projectredcore      = { module = "maven.modrinth:project-red-core", version.ref 
 projectredtransmission = { module = "maven.modrinth:project-red-transmission", version.ref = "projectredtransmission" }
 cbmultipart         = { module = "maven.modrinth:cb-multipart", version.ref = "cbmultipart" }
 railcraft           = { module = "maven.modrinth:railcraft-reborn", version.ref = "railcraft" }
+tis3d               = { module = "maven.modrinth:tis3d", version.ref = "tis3d" }
+markdownmanual      = { module = "maven.modrinth:markdownmanual", version.ref = "markdownmanual" }
 cofhcore            = { module = "maven.modrinth:cofh-core", version.ref = "cofhcore" }
 thermalfoundation   = { module = "maven.modrinth:thermal-foundation", version.ref = "thermalfoundation" }
 thermalexpansion    = { module = "maven.modrinth:thermal-expansion", version.ref = "thermalexpansion" }

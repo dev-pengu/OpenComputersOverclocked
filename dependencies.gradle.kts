@@ -68,6 +68,7 @@ dependencies {
     "modCompileOnly"(forge.projectredtransmission)
     "modCompileOnly"(forge.cbmultipart)
     "modCompileOnly"(forge.railcraft)
+    "modCompileOnly"(forge.tis3d) { isTransitive = false }
 
 
     // Client Runtime
@@ -94,6 +95,9 @@ dependencies {
     "modLocalRuntime"(forge.projectredtransmission)
     "modLocalRuntime"(forge.cbmultipart)
     "modLocalRuntime"(forge.railcraft)
+    "modLocalRuntime"(forge.tis3d) { isTransitive = false }
+    "modLocalRuntime"(forge.markdownmanual)
+    "modLocalRuntime"(forge.architectury)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

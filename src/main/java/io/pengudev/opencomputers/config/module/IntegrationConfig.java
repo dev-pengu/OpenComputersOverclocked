@@ -207,6 +207,13 @@ public class IntegrationConfig {
     })
     public boolean enableRailcraft = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with TIS-3D: its serial port modules talk to adapters, which computers read and write as a",
+            "serial_port component. Needs a restart."
+    })
+    public boolean enableTIS3D = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -227,6 +234,7 @@ public class IntegrationConfig {
             case BLOODMAGIC -> enableBloodMagic;
             case PROJECTRED -> enableProjectRed;
             case RAILCRAFT -> enableRailcraft;
+            case TIS3D -> enableTIS3D;
             default -> true;
         };
     }

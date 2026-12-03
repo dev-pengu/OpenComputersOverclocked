@@ -49,6 +49,7 @@ import io.pengudev.opencomputers.integration.projectred.ModProjectRed;
 import io.pengudev.opencomputers.integration.railcraft.ModRailcraft;
 import io.pengudev.opencomputers.integration.tconstruct.ModTinkersConstruct;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
+import io.pengudev.opencomputers.integration.tis3d.ModTIS3D;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.integration.wirelessredstone.ModWirelessRedstone;
 import io.pengudev.opencomputers.server.SaveHandler;
@@ -107,6 +108,9 @@ public class CommonProxy {
         SetLootDiskFunction.init();
         AddTableLootModifier.init();
         eventBus.addListener(LootDisk::onNewRegistry);
+        if (ModIntegration.TIS3D.isLoaded()) {
+            ModTIS3D.init(eventBus);
+        }
         eventBus.addListener(RecipeSetEvents::onRegister);
         MinecraftForge.EVENT_BUS.addListener(RecipeSetEvents::onDatapackSync);
         eventBus.addListener(NanomachinesEvents::onRegisterCapabilities);

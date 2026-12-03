@@ -154,7 +154,18 @@ public final class ExtensionsPages {
                                                                 "Railcraft's crowbars also work as wrenches on this mod's blocks.",
                                                         null,
                                                         null,
-                                                        ModIntegration.RAILCRAFT.getManualFlag())))
+                                                        ModIntegration.RAILCRAFT.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "A TIS-3D serial port module facing an open side of the adapter " +
+                                                                "exchanges values with computers through a " +
+                                                                "$(o)serial_port$() component: $(o)write$() queues values for " +
+                                                                "the module, and $(o)read$() returns values from it once " +
+                                                                "$(o)setReading(true)$() was called. TIS-3D's manual " +
+                                                                "describes it under serial protocols.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.TIS3D.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

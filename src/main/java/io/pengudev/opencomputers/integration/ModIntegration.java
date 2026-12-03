@@ -39,7 +39,8 @@ public enum ModIntegration {
     TCONSTRUCT("tconstruct", true),
     BLOODMAGIC("bloodmagic", true),
     PROJECTRED("projectred_core", true),
-    RAILCRAFT("railcraft", true);
+    RAILCRAFT("railcraft", true),
+    TIS3D("tis3d", true);
 
     private final String modId;
     @Nullable
