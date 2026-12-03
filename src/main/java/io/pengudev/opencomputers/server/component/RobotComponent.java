@@ -24,6 +24,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -117,10 +118,15 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
         if (tool.isEmpty()) {
             return new Object[] { null, "no tool equipped" };
         }
-        if (!tool.isDamageableItem()) {
-            return new Object[] { null, "tool cannot be damaged" };
+        if (tool.isDamageableItem()) {
+            return new Object[] { (tool.getMaxDamage() - tool.getDamageValue()) / (double) tool.getMaxDamage() };
         }
-        return new Object[] { (tool.getMaxDamage() - tool.getDamageValue()) / (double) tool.getMaxDamage() };
+        var energy = tool.getCapability(ForgeCapabilities.ENERGY).resolve()
+                .filter(storage -> storage.getMaxEnergyStored() > 0);
+        if (energy.isPresent()) {
+            return new Object[] { energy.get().getEnergyStored() / (double) energy.get().getMaxEnergyStored() };
+        }
+        return new Object[] { null, "tool cannot be damaged" };
     }
 
     @Callback(doc = "function(direction:number):boolean -- Move in the specified direction.")

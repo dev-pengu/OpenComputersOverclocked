@@ -21,13 +21,16 @@ public final class ModVanilla {
         registry.add(new DriverInventory());
         registry.add(new DriverFluidHandler());
         registry.add(new DriverFluidTank());
+        registry.add(new DriverEnergyHandler());
 
         registry.add(VanillaConverters.ITEM_STACK);
         registry.add(VanillaConverters.FLUID_STACK);
+        registry.add(VanillaConverters.ENERGY_ITEM);
         registry.add(VanillaConverters.FLUID_TANK_INFO);
         registry.add(VanillaConverters.NBT);
         registry.add(VanillaConverters.LEVEL);
 
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(GeolyzerHandler.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(RobotToolWear.class);
     }
 }

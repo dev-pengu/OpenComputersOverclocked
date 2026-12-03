@@ -53,7 +53,8 @@ public final class MekanismGameTests {
                 pos, Direction.UP);
         String name = compound.name();
         // Mekanism's name for a basic energy cube is basicEnergyCube. No ComputerCraft peripheral besides.
-        helper.assertTrue("basic_energy_cube".equals(name) && compound.environments().size() == 1,
+        helper.assertTrue("basic_energy_cube".equals(name) && compound.environments().stream()
+                .noneMatch(environment -> environment.getClass().getSimpleName().equals("PeripheralEnvironment")),
                 "component named " + name + " from " +
                         compound.environments().stream()
                                 .map(e -> e.getClass().getName() +

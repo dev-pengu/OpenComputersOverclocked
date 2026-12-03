@@ -106,4 +106,19 @@ public final class GregTechGameTests {
         helper.assertTrue("gt_turbine".equals(name), "component named " + name);
         helper.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void robotToolWear(GameTestHelper helper) {
+        ItemStack before = GTItems.BATTERY_LV_LITHIUM.asStack();
+        GTCapabilityHelper.getElectricItem(before).charge(1000, GTValues.LV, true, false);
+        ItemStack after = before.copy();
+        GTCapabilityHelper.getElectricItem(after).discharge(500, GTValues.LV, true, false, false);
+        RobotToolWearGregTech.onApplyDamageRate(
+                new io.pengudev.opencomputers.api.event.RobotUsedToolEvent.ApplyDamageRate(null, before, after,
+                        0.1));
+        long charge = GTCapabilityHelper.getElectricItem(after).getCharge();
+        // 500 EU used, a tenth of it kept.
+        helper.assertTrue(charge == 950, "charge " + charge);
+        helper.succeed();
+    }
 }

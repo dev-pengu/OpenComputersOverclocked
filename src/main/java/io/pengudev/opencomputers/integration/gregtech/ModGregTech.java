@@ -2,9 +2,12 @@ package io.pengudev.opencomputers.integration.gregtech;
 
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
+import net.minecraftforge.common.MinecraftForge;
+
 /**
  * GregTech CEu Modern integration: adapters next to its machines read their energy, recipe progress and large
- * turbines and turn them on or off, and item tables show electric items' charge and data sticks' research.
+ * turbines and turn them on or off, item tables show electric items' charge and data sticks' research, and robots'
+ * electric tools use less EU, at the robots' tool damage rate.
  * Its recipe set is {@code RecipeSet.GREGTECH}. Only loaded with GregTech present.
  */
 public final class ModGregTech {
@@ -19,5 +22,6 @@ public final class ModGregTech {
         drivers.add(new DriverTurbine());
         drivers.add(new ConverterElectricItem());
         drivers.add(new ConverterDataStick());
+        MinecraftForge.EVENT_BUS.register(RobotToolWearGregTech.class);
     }
 }

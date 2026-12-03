@@ -34,7 +34,8 @@ public enum ModIntegration {
     ENDERSTORAGE("enderstorage", true),
     ADASTRA("ad_astra", true),
     MEKANISM("mekanism", true),
-    AGRICRAFT("agricraft", true);
+    AGRICRAFT("agricraft", true),
+    COFH("cofh_core", true);
 
     private final String modId;
     @Nullable

@@ -175,23 +175,20 @@ public final class AgentPlayer extends FakePlayer {
         }
     }
 
+    /**
+     * Lets the tool wear at the robots' damage rate: listeners of {@link RobotUsedToolEvent.ApplyDamageRate} give
+     * back part of what it lost (durability, energy...), as in the original.
+     */
     private void applyDamageRate(ItemStack before, ItemStack after) {
-        if (!after.isDamageableItem() || before.getItem() != after.getItem()) {
+        if (before.getItem() != after.getItem()) {
             return;
         }
         var event = new RobotUsedToolEvent.ComputeDamageRate(agent, before, after,
                 ConfigModules.get(RobotConfig.class).itemDamageRate);
         MinecraftForge.EVENT_BUS.post(event);
-        double rate = event.getDamageRate();
-        if (rate >= 1) {
-            return;
-        }
-        int damage = after.getDamageValue() - before.getDamageValue();
-        if (damage > 0) {
-            double actual = damage * rate;
-            int repaired = random.nextDouble() > 0.5 ? damage - (int) Math.floor(actual) :
-                    damage - (int) Math.ceil(actual);
-            after.setDamageValue(after.getDamageValue() - repaired);
+        if (event.getDamageRate() < 1) {
+            MinecraftForge.EVENT_BUS.post(new RobotUsedToolEvent.ApplyDamageRate(agent, before, after,
+                    event.getDamageRate()));
         }
     }
 

@@ -60,6 +60,7 @@ dependencies {
     "modCompileOnly"(forge.bundles.adastra)
     "modCompileOnly"(forge.mekanism) { isTransitive = false }
     "modCompileOnly"(forge.agricraft)
+    "modCompileOnly"(forge.cofhcore)
 
 
     // Client Runtime
@@ -78,6 +79,9 @@ dependencies {
     "modLocalRuntime"(forge.bundles.adastra.runtime)
     "modLocalRuntime"(forge.mekanism) { isTransitive = false }
     "modLocalRuntime"(forge.agricraft)
+    "modLocalRuntime"(forge.cofhcore)
+    "modLocalRuntime"(forge.thermalfoundation)
+    "modLocalRuntime"(forge.thermalexpansion)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

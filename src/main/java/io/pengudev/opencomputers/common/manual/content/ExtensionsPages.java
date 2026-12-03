@@ -39,6 +39,10 @@ public final class ExtensionsPages {
                                         .text(
                                                 "Furthermore, you can insert a bound $(l:upgrades/mfu)MFU$(/l) to interact with blocks a few " +
                                                         "spaces away.")
+                                        .text(
+                                                "Blocks that store Forge Energy get the methods of $(o)energy_handler$(), such as " +
+                                                        "$(o)getEnergyStored$() and $(o)getMaxEnergyStored$(), and item tables of items that " +
+                                                        "do have $(o)energy$() and $(o)maxEnergy$().")
                                         .page(
                                                 new ManualPage.Text(
                                                         "ComputerCraft peripherals next to the adapter show up as components " +
@@ -121,7 +125,15 @@ public final class ExtensionsPages {
                                                                 "$(o)induction_port$(). $(o)help()$() lists them all.",
                                                         null,
                                                         null,
-                                                        ModIntegration.MEKANISM.getManualFlag())))
+                                                        ModIntegration.MEKANISM.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "Next to Thermal's machines, dynamos, devices and cells, the adapter " +
+                                                                "reads and sets their redstone control ($(o)redstone_control$()) " +
+                                                                "and reads their security ($(o)secure_tile$()).",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.COFH.getManualFlag())))
                         .entry(
                                 "geolyzer",
                                 "Geolyzer",

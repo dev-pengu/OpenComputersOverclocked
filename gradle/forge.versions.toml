@@ -31,6 +31,10 @@ resourcefulconfig = "2.1.2"
 botarium = "2.3.3"
 mekanism = "1.20.1-10.4.16.80"
 agricraft = "qXNjK6M2"
+# Modrinth version ids (Forge builds): CoFH Core 11.0.2, Thermal Foundation 11.0.6, Thermal Expansion 11.0.1.
+cofhcore = "kglS53Hd"
+thermalfoundation = "44ilyZbi"
+thermalexpansion = "Ux2Z0ow1"
 
 ## cursemaven ##
 ae2wtlib = "5217955"
@@ -79,6 +83,9 @@ resourcefulconfig   = { module = "com.teamresourceful.resourcefulconfig:resource
 botarium            = { module = "earth.terrarium.botarium:botarium-forge-1.20.1", version.ref = "botarium" }
 mekanism            = { module = "mekanism:Mekanism", version.ref = "mekanism" }
 agricraft           = { module = "maven.modrinth:agricraft", version.ref = "agricraft" }
+cofhcore            = { module = "maven.modrinth:cofh-core", version.ref = "cofhcore" }
+thermalfoundation   = { module = "maven.modrinth:thermal-foundation", version.ref = "thermalfoundation" }
+thermalexpansion    = { module = "maven.modrinth:thermal-expansion", version.ref = "thermalexpansion" }
 
 ae2wtlib            = { module = "curse.maven:ae2wtlib-459929", version.ref = "ae2wtlib" }
 glodium             = { module = "curse.maven:glodium-957920", version.ref = "glodium" }

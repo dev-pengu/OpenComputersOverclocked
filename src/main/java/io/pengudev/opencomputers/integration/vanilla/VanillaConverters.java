@@ -102,6 +102,17 @@ public final class VanillaConverters {
         return output;
     };
 
+    public static final Converter ENERGY_ITEM = value -> {
+        if (!(value instanceof ItemStack stack) || stack.isEmpty()) {
+            return null;
+        }
+        return stack.getCapability(ForgeCapabilities.ENERGY).resolve()
+                .filter(storage -> storage.getMaxEnergyStored() > 0)
+                .<Map<Object, Object>>map(storage -> new HashMap<>(Map.of("energy", storage.getEnergyStored(),
+                        "maxEnergy", storage.getMaxEnergyStored())))
+                .orElse(null);
+    };
+
     public static final Converter FLUID_STACK = value -> value instanceof FluidStack stack ? fluid(stack) : null;
 
     private static Map<Object, Object> fluid(FluidStack stack) {

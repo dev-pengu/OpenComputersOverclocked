@@ -4,6 +4,8 @@ import io.pengudev.opencomputers.api.internal.Agent;
 
 import net.minecraft.world.item.ItemStack;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 public class RobotUsedToolEvent extends RobotEvent {
 
     /**
@@ -62,6 +64,18 @@ public class RobotUsedToolEvent extends RobotEvent {
 
         public ApplyDamageRate(Agent agent, ItemStack toolBeforeUse, ItemStack toolAfterUse, double damageRate) {
             super(agent, toolBeforeUse, toolAfterUse, damageRate);
+        }
+
+        /**
+         * How much of the wear (durability, energy...) the tool took to undo, so that on average only the damage
+         * rate's share of it remains.
+         *
+         * @param wear what the tool lost by the use
+         * @return what to give back to it
+         */
+        public long toRestore(long wear) {
+            double kept = wear * damageRate;
+            return wear - (long) (ThreadLocalRandom.current().nextBoolean() ? Math.floor(kept) : Math.ceil(kept));
         }
     }
 }

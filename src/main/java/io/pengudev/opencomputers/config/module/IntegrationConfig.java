@@ -166,6 +166,10 @@ public class IntegrationConfig {
     @Configurable.Comment("Integrate with AgriCraft: item tables of seeds and the geolyzer's analysis of crops show their stats.")
     public boolean enableAgriCraft = true;
 
+    @Configurable
+    @Configurable.Comment("Integrate with CoFH Core (the Thermal series): adapters read and set redstone control and read security.")
+    public boolean enableCoFH = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -181,6 +185,7 @@ public class IntegrationConfig {
             case ADASTRA -> enableAdAstra;
             case MEKANISM -> enableMekanism;
             case AGRICRAFT -> enableAgriCraft;
+            case COFH -> enableCoFH;
             default -> true;
         };
     }
