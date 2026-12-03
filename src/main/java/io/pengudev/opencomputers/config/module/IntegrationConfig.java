@@ -126,6 +126,14 @@ public class IntegrationConfig {
     public boolean enableAppliedEnergistics = true;
 
     @Configurable
+    @Configurable.Comment({
+            "With the AE2 integration on, use AE2's facades in place of OpenComputers' on cables: OpenComputers'",
+            "facade recipe and creative tab are off, and facades come off cables as AE2 facades. Turn this off to",
+            "have both; AE2 facades go on cables either way, and come off as what they were put on as."
+    })
+    public boolean useAE2Facades = true;
+
+    @Configurable
     @Configurable.Comment("Integrate with ExtendedAE (with the AE2 integration on): its tag and mod buses' filters.")
     public boolean enableExtendedAE = true;
 

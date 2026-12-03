@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.integration.patchouli;
 
 import io.pengudev.opencomputers.api.manual.ManualLocation;
+import io.pengudev.opencomputers.common.facade.Facades;
 import io.pengudev.opencomputers.common.manual.RegisteredManual;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.integration.ModIntegration;
@@ -33,6 +34,7 @@ public final class PatchouliIntegration {
 
     public static void setIntegrationFlags() {
         ModIntegration.initManualFlags(i -> PatchouliAPI.get().setConfigFlag(i.getManualFlag(), i.isEnabled()));
+        PatchouliAPI.get().setConfigFlag(Facades.AE2_MANUAL_FLAG, Facades.ae2Replaces());
     }
 
     public static void open(ServerPlayer player, ResourceLocation book) {

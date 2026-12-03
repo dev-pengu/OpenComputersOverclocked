@@ -95,8 +95,11 @@ dependencies {
     "modLocalRuntime"(forge.projectredtransmission)
     "modLocalRuntime"(forge.cbmultipart)
     "modLocalRuntime"(forge.railcraft)
-    "modLocalRuntime"(forge.tis3d) { isTransitive = false }
-    "modLocalRuntime"(forge.markdownmanual)
+    // TIS-3D's client setup crashes datagen (no Minecraft instance), so it's kept off the data run's runtime.
+    "modExtraLocalRuntime"(forge.tis3d) { isTransitive = false }
+    "modTestLocalRuntime"(forge.tis3d) { isTransitive = false }
+    "modExtraLocalRuntime"(forge.markdownmanual)
+    "modTestLocalRuntime"(forge.markdownmanual)
     "modLocalRuntime"(forge.architectury)
 
     // WAILA likes - uncomment whichever one you want to use //

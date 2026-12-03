@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-01T23:16:49.423275	Open Computers Rebooted crafting recipes
+// 1.20.1	2026-12-03T00:48:04.994664	Open Computers Rebooted crafting recipes
 66fbcbe7db250f2632738b49373548fb6c2cd698 data/open_computers_rebooted/advancements/recipes/misc/acid.json
 6e8a191a9d4b6882c79b462406ce6636a148b80e data/open_computers_rebooted/advancements/recipes/misc/adapter.json
 c655e42d60c2e3a985e020d40a4d514aa9deb7b0 data/open_computers_rebooted/advancements/recipes/misc/alu.json
@@ -256,6 +256,7 @@ addfa039b5c7d73d24a24d020fc15012c0286054 data/open_computers_rebooted/recipes/dy
 ea1b371ed7e5c3f6e934316b4590f373ece70e12 data/open_computers_rebooted/recipes/eeprom_copy.json
 4f901cc7963aa28d8eef8253bf5c99ceb419653c data/open_computers_rebooted/recipes/eeprom_swap.json
 0b53d559687803ea9c0e3f95091ec64d508976df data/open_computers_rebooted/recipes/experience_upgrade.json
+73df5b86beb4fe373c4c751e189d4ba51d475a78 data/open_computers_rebooted/recipes/facade.json
 745cef1908293a846d9a943f59db8dc4d945b31f data/open_computers_rebooted/recipes/floppy_disk.json
 0035919b7a109ec391a9df5cec0454ce7371dd1a data/open_computers_rebooted/recipes/floppy_dye.json
 0d26f3a501f92d1ff77f35fb3ce23977967fd59c data/open_computers_rebooted/recipes/format.json

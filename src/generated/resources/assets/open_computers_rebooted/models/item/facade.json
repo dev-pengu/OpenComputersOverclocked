@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "open_computers_rebooted:facade",
+  "textures": {
+    "particle": "open_computers_rebooted:block/cable_part"
+  }
+}

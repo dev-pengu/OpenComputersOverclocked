@@ -35,6 +35,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.CustomLoaderBuilder;
+import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder;
@@ -412,6 +413,15 @@ public final class BlockModels {
     public static void printItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
                                  RegistrateItemModelProvider prov) {
         printModel(prov.withExistingParent(ctx.getName(), prov.mcLoc("block/block")));
+    }
+
+    public static void facadeItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
+                                  RegistrateItemModelProvider prov) {
+        prov.withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/cable_part"))
+                .customLoader((parent, helper) -> new CustomLoaderBuilder<ItemModelBuilder>(
+                        Constants.resource("facade"), parent, helper) {})
+                .end();
     }
 
     private static <T extends ModelBuilder<T>> T printModel(T model) {

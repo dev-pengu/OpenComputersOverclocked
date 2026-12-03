@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.common.recipe.EepromCopyRecipe;
 import io.pengudev.opencomputers.common.recipe.EepromSwapRecipe;
+import io.pengudev.opencomputers.common.recipe.FacadeRecipe;
 import io.pengudev.opencomputers.common.recipe.FloppyDyeRecipe;
 import io.pengudev.opencomputers.common.recipe.FormatRecipe;
 import io.pengudev.opencomputers.common.recipe.HoverBootsDyeRecipe;
@@ -54,6 +55,10 @@ public class OCRecipes {
     public static final RegistryEntry<RecipeSerializer<FormatRecipe>> FORMAT = OCRegistration.REGISTRATE
             .simple("format", Registries.RECIPE_SERIALIZER,
                     () -> new SimpleCraftingRecipeSerializer<>(FormatRecipe::new));
+
+    public static final RegistryEntry<RecipeSerializer<FacadeRecipe>> FACADE = OCRegistration.REGISTRATE
+            .simple("facade", Registries.RECIPE_SERIALIZER,
+                    () -> new SimpleCraftingRecipeSerializer<>(FacadeRecipe::new));
 
     public static final RegistryEntry<RecipeSerializer<LinkedCardPairRecipe>> LINKED_CARD_PAIR = OCRegistration.REGISTRATE
             .simple("linked_card_pair", Registries.RECIPE_SERIALIZER,

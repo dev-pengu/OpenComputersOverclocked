@@ -2,6 +2,8 @@ package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.audio.RunningSounds;
+import io.pengudev.opencomputers.client.model.FacadeItemModel;
+import io.pengudev.opencomputers.client.model.FacadedCableModel;
 import io.pengudev.opencomputers.client.model.PrintModel;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
 import io.pengudev.opencomputers.client.render.HologramRenderer;
@@ -82,11 +84,19 @@ public class ClientProxy extends CommonProxy {
     @SubscribeEvent
     public void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders e) {
         PrintModel.registerLoader(e);
+        FacadeItemModel.registerLoader(e);
+    }
+
+    @SubscribeEvent
+    public void modifyBakingResult(ModelEvent.ModifyBakingResult e) {
+        FacadedCableModel.install(e);
     }
 
     @SubscribeEvent
     public void onModelsBaked(ModelEvent.BakingCompleted e) {
         PrintModel.onBakingCompleted(e);
+        FacadedCableModel.onBakingCompleted(e);
+        FacadeItemModel.onBakingCompleted(e);
     }
 
     @SubscribeEvent

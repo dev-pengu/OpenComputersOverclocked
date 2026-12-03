@@ -6,7 +6,11 @@ import io.pengudev.opencomputers.api.OpenComputersAPI;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.module.ManualAPI;
 import io.pengudev.opencomputers.common.item.CreativeTabVariants;
+import io.pengudev.opencomputers.common.item.FacadeItem;
 import io.pengudev.opencomputers.common.recipe.ExampleRecipes;
+import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.ClientConfig;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.machine.Callbacks;
 
@@ -19,6 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import org.jetbrains.annotations.Nullable;
@@ -57,6 +63,9 @@ public final class RecipeViewerContent {
     // function(a:number):string -- Description. or function(a:number):string; Description.
     private static final Pattern DOC = Pattern.compile("(?s)^function(\\(.*?\\).*?)(?: -- |; )(.*)$");
 
+    /** The one facade recipe viewers show with the client config's {@code condenseFacades}. */
+    public static final Block CONDENSED_FACADE = Blocks.STONE;
+
     public static List<CraftingRecipe> examples(RecipeManager recipes, RegistryAccess access) {
         List<CraftingRecipe> examples = new ArrayList<>();
         for (CraftingRecipe recipe : recipes.getAllRecipesFor(RecipeType.CRAFTING)) {
@@ -71,6 +80,10 @@ public final class RecipeViewerContent {
         return examples;
     }
 
+    /**
+     * The stacks recipe viewers leave out: our items' plain stacks when only their variants are real items, and all
+     * facades but one with the client config's {@code condenseFacades} (any block can be a facade).
+     */
     public static List<ItemStack> hidden() {
         List<ItemStack> hidden = new ArrayList<>();
         for (Item item : ForgeRegistries.ITEMS) {
@@ -83,6 +96,11 @@ public final class RecipeViewerContent {
             if (variants.creativeTabStacks().stream().noneMatch(stack -> ItemStack.isSameItemSameTags(stack, plain))) {
                 hidden.add(plain);
             }
+        }
+        if (ConfigModules.get(ClientConfig.class).condenseFacades) {
+            ItemStack shown = FacadeItem.stack(CONDENSED_FACADE);
+            OCItems.FACADE.get().creativeTabStacks().stream()
+                    .filter(stack -> !ItemStack.isSameItemSameTags(stack, shown)).forEach(hidden::add);
         }
         return hidden;
     }

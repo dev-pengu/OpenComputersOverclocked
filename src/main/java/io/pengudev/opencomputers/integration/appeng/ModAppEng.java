@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.appeng;
 
+import io.pengudev.opencomputers.common.facade.Facades;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import net.minecraft.world.item.ItemStack;
@@ -10,8 +11,8 @@ import appeng.core.definitions.AEParts;
 /**
  * AE2 integration: adapters next to controllers, interfaces and pattern providers give access to their network
  * (stored things, crafting, power), and to interfaces', pattern providers' and import/export buses' config; storage
- * cells' tables show their contents. ExtendedAE's versions of these work too, as they build on AE2's. Only loaded
- * with AE2 present.
+ * cells' tables show their contents. ExtendedAE's versions of these work too, as they build on AE2's. AE2's facades go
+ * on cables, and by default replace ours (see {@link Facades}). Only loaded with AE2 present.
  */
 public final class ModAppEng {
 
@@ -27,6 +28,7 @@ public final class ModAppEng {
         drivers.add(new DriverImportBus());
         drivers.add(new ConverterCellInventory());
         drivers.add(ModAppEng::environment);
+        Facades.setAE2(new AEFacades());
     }
 
     /** The environments of AE2's blocks and parts, for their items' tooltips and documentation. */

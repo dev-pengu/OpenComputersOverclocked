@@ -1221,6 +1221,7 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
         special(consumer, OCRecipes.PRINT_UPGRADE.get(), "print_upgrade");
         special(consumer, OCRecipes.FORMAT.get(), "format");
         special(consumer, OCRecipes.LINKED_CARD_PAIR.get(), "linked_card_pair");
+        special(consumer, OCRecipes.FACADE.get(), "facade");
     }
 
     private void cables(Consumer<FinishedRecipe> consumer, DyeColor color, Ingredient center, String name) {

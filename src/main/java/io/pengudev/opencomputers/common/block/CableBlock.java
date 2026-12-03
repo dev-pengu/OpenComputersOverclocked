@@ -3,14 +3,19 @@ package io.pengudev.opencomputers.common.block;
 import io.pengudev.opencomputers.api.network.Environment;
 import io.pengudev.opencomputers.api.network.SidedEnvironment;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
+import io.pengudev.opencomputers.common.facade.FacadeSet;
+import io.pengudev.opencomputers.common.facade.Facades;
 import io.pengudev.opencomputers.common.item.CreativeTabVariants;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
+import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +24,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -26,6 +32,7 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -34,16 +41,19 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -86,7 +96,9 @@ public class CableBlock extends BaseEntityBlock implements NetworkBlock, Creativ
             Direction.WEST, Block.box(0, 6, 6, 6, 10, 10),
             Direction.EAST, Block.box(10, 6, 6, 16, 10, 10));
 
-    private final Map<BlockState, VoxelShape> shapes = new HashMap<>();
+    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
+    /** Cable and facade shapes by state, then by facade mask. */
+    private final Map<BlockState, VoxelShape[]> facadeShapes = new ConcurrentHashMap<>();
 
     public CableBlock(Properties properties) {
         super(properties);
@@ -180,6 +192,111 @@ public class CableBlock extends BaseEntityBlock implements NetworkBlock, Creativ
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        FacadeSet facades = facades(level, pos);
+        if (facades.isEmpty()) {
+            return cableShape(state);
+        }
+        VoxelShape[] byMask = facadeShapes.computeIfAbsent(state, s -> new VoxelShape[1 << Facades.SIDES]);
+        VoxelShape shape = byMask[facades.mask()];
+        if (shape == null) {
+            shape = cableShape(state);
+            for (Direction side : Direction.values()) {
+                if (facades.get(side) != null) {
+                    shape = Shapes.or(shape, Facades.shape(side));
+                }
+            }
+            shape = shape.optimize();
+            byMask[facades.mask()] = shape;
+        }
+        return shape;
+    }
+
+    public static FacadeSet facades(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof CableBlockEntity cable ? cable.facades() : FacadeSet.EMPTY;
+    }
+
+    @Override
+    public boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState neighborState,
+                                     Direction dir) {
+        BlockState facade = facades(level, pos).get(dir);
+        return facade != null && (facade.canOcclude() || neighborState.skipRendering(facade, dir.getOpposite()));
+    }
+
+    @Override
+    public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
+                                    @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+        BlockState facade = facades(level, pos).get(side);
+        return facade != null ? facade : state;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos,
+                                       Player player) {
+        if (target instanceof BlockHitResult hit) {
+            FacadeSet facades = facades(level, pos);
+            Direction side = Facades.hitSide(facades, hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)),
+                    hit.getDirection());
+            if (side != null) {
+                return Facades.stack(facades, side);
+            }
+        }
+        return getCloneItemStack(level, pos, state);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide()) {
+            FacadeSet facades = facades(level, pos);
+            for (Direction side : Direction.values()) {
+                if (facades.get(side) != null) {
+                    Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), Facades.stack(facades, side));
+                }
+            }
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
+    }
+
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
+        Player player = event.getEntity();
+        Level level = event.getLevel();
+        BlockPos pos = event.getPos();
+        Facades.Held held = Facades.held(event.getItemStack());
+        if (held != null && held.ae2() && event.getFace() != null) {
+            InteractionResult result = Facades.place(level, pos, event.getFace(), player, event.getItemStack(), held);
+            if (result != InteractionResult.PASS) {
+                event.setCanceled(true);
+                event.setCancellationResult(result);
+            }
+            return;
+        }
+        if (!player.isShiftKeyDown() || !Wrenches.isWrench(event.getItemStack()) ||
+                !(level.getBlockEntity(pos) instanceof CableBlockEntity cable)) {
+            return;
+        }
+        BlockHitResult hit = event.getHitVec();
+        Direction side = Facades.hitSide(cable.facades(), hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)),
+                hit.getDirection());
+        if (side == null) {
+            return;
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));
+        if (level.isClientSide() || !level.mayInteract(player, pos)) {
+            return;
+        }
+        BlockState facade = cable.facades().get(side);
+        ItemStack stack = Facades.stack(cable.facades(), side);
+        cable.setFacade(side, null);
+        if (!player.getInventory().add(stack)) {
+            Block.popResourceFromFace(level, pos, side, stack);
+        }
+        SoundType sound = facade.getSoundType(level, pos, player);
+        level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2,
+                sound.getPitch() * 0.8f);
+        Wrenches.used(player, event.getItemStack(), pos);
+    }
+
+    private VoxelShape cableShape(BlockState state) {
         return shapes.computeIfAbsent(state, s -> {
             VoxelShape shape = CORE;
             for (Map.Entry<Direction, BooleanProperty> entry : CONNECTIONS.entrySet()) {

@@ -1,9 +1,14 @@
 package io.pengudev.opencomputers.gametest;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.facade.Facades;
+import io.pengudev.opencomputers.common.item.FacadeItem;
 import io.pengudev.opencomputers.common.recipe.ExampleRecipes;
+import io.pengudev.opencomputers.common.recipe.FacadeRecipe;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.ClientConfig;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent.ComponentDoc;
 
@@ -18,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -46,7 +52,8 @@ public final class RecipeViewerGameTests {
         };
         TransientCraftingContainer grid = new TransientCraftingContainer(menu, 3, 3);
         for (int i = 0; i < ingredients.size(); i++) {
-            grid.setItem(i, ingredients.get(i).getItems()[0].copy());
+            ItemStack[] items = ingredients.get(i).getItems();
+            grid.setItem(i, items.length == 0 ? ItemStack.EMPTY : items[0].copy());
         }
         return grid;
     }
@@ -69,7 +76,8 @@ public final class RecipeViewerGameTests {
                 continue;
             }
             List<CraftingRecipe> examples = provider.examples(access);
-            if (examples.isEmpty()) {
+            // The facade recipe is off (no examples) while AE2's facades replace ours.
+            if (examples.isEmpty() && !(recipe instanceof FacadeRecipe && Facades.ae2Replaces())) {
                 problems.add(recipe.getId() + ": no examples");
             }
             for (CraftingRecipe example : examples) {
@@ -133,5 +141,31 @@ public final class RecipeViewerGameTests {
                     "hidden: " + stack);
         }
         helper.succeed();
+    }
+
+    /** With condenseFacades, recipe viewers show only the stone facade; otherwise every one. */
+    @GameTest(template = "empty")
+    public static void condensedFacades(GameTestHelper helper) {
+        ClientConfig config = ConfigModules.get(ClientConfig.class);
+        boolean condense = config.condenseFacades;
+        FacadeGameTests.bothFacades(() -> {
+            try {
+                config.condenseFacades = true;
+                List<ItemStack> hidden = RecipeViewerContent.hidden();
+                helper.assertTrue(isHidden(hidden, FacadeItem.stack(Blocks.GLASS)), "glass facade shown");
+                helper.assertTrue(!isHidden(hidden, FacadeItem.stack(RecipeViewerContent.CONDENSED_FACADE)),
+                        "condensed facade hidden");
+                config.condenseFacades = false;
+                helper.assertTrue(!isHidden(RecipeViewerContent.hidden(), FacadeItem.stack(Blocks.GLASS)),
+                        "glass facade hidden without condensing");
+            } finally {
+                config.condenseFacades = condense;
+            }
+        });
+        helper.succeed();
+    }
+
+    private static boolean isHidden(List<ItemStack> hidden, ItemStack stack) {
+        return hidden.stream().anyMatch(h -> ItemStack.isSameItemSameTags(h, stack));
     }
 }

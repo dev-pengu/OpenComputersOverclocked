@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common;
 
+import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
@@ -138,6 +139,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.addListener(RackBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.register(RackBlockEntity.class);
         MinecraftForge.EVENT_BUS.addListener(DiskDriveBlock::onRightClickBlock);
+        MinecraftForge.EVENT_BUS.addListener(CableBlock::onRightClickBlock);
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> DebugWhitelistCommand
                 .register(e.getDispatcher()));
         MinecraftForge.EVENT_BUS

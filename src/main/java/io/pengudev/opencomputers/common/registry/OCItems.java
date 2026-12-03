@@ -15,6 +15,7 @@ import io.pengudev.opencomputers.common.item.DebugCardItem;
 import io.pengudev.opencomputers.common.item.DebuggerItem;
 import io.pengudev.opencomputers.common.item.DroneItem;
 import io.pengudev.opencomputers.common.item.EEPROMItem;
+import io.pengudev.opencomputers.common.item.FacadeItem;
 import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.item.GraphicsCardItem;
 import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
@@ -82,6 +83,12 @@ public class OCItems {
             .item("wrench", WrenchItem::new)
             .tag(Wrenches.TOOLS_WRENCH, Wrenches.WRENCHES, Wrenches.MEKANISM_CONFIGURATORS)
             .lang("Scrench")
+            .register();
+
+    public static final ItemEntry<FacadeItem> FACADE = OCRegistration.REGISTRATE
+            .item("facade", FacadeItem::new)
+            .lang("Facade")
+            .model(BlockModels::facadeItem)
             .register();
 
     // ----------------------------------------------------------------------- //

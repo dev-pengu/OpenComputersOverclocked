@@ -3,11 +3,17 @@ package io.pengudev.opencomputers.common.manual.content;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualPage;
+import io.pengudev.opencomputers.common.facade.Facades;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.integration.ModIntegration;
 
 /** The manual's cables, net splitters and relays. */
 public final class NetworkingPages {
+
+    private static final String FACADES = "To hide cables, cover their sides with facades: surround a block with four " +
+            "iron nuggets (above, below, left and right) to get four facades of it. Use a facade on a placed cable to " +
+            "cover the side you click; each side can have a facade of a different block. Any full block without a " +
+            "block entity works, glass too.";
 
     private NetworkingPages() {}
 
@@ -42,7 +48,33 @@ public final class NetworkingPages {
                                         .crafting(
                                                 Constants.resource("dye_red_cables"),
                                                 Constants.resource("wash_cables"),
-                                                null))
+                                                null)
+                                        .page(
+                                                new ManualPage.Text(
+                                                        FACADES,
+                                                        null,
+                                                        null,
+                                                        "!" + ModIntegration.AE2.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        FACADES + " Applied Energistics 2's facades go on cables too.",
+                                                        null,
+                                                        null,
+                                                        "&" + ModIntegration.AE2.getManualFlag() + ",!" +
+                                                                Facades.AE2_MANUAL_FLAG))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "To hide cables, cover their sides with Applied Energistics 2's facades. Use a " +
+                                                                "facade on a placed cable to cover the side you click; each side can have a " +
+                                                                "facade of a different block. Any full block without a block entity works, glass " +
+                                                                "too.",
+                                                        null,
+                                                        null,
+                                                        Facades.AE2_MANUAL_FLAG))
+                                        .text(
+                                                "Cables still connect through facades on every side. Sneak and use a wrench (e.g. " +
+                                                        "the $(l:tools/wrench)scrench$(/l)) on a facade to take it off; breaking the cable " +
+                                                        "drops it with all of its facades."))
                         .entry(
                                 "net_splitter",
                                 "Net Splitter",

@@ -80,7 +80,7 @@ public class OCBlocks {
     public static final BlockEntry<CableBlock> CABLE = OCRegistration.REGISTRATE
             .block("cable", CableBlock::new)
             .initialProperties(() -> Blocks.IRON_BLOCK)
-            .properties(p -> p.strength(0.5f).noOcclusion().sound(SoundType.METAL))
+            .properties(p -> p.strength(0.5f).noOcclusion().dynamicShape().sound(SoundType.METAL))
             .lang("Cable")
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .blockstate(BlockModels::cable)
