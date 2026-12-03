@@ -45,6 +45,7 @@ import io.pengudev.opencomputers.integration.gregtech.ModGregTech;
 import io.pengudev.opencomputers.integration.mekanism.ModMekanism;
 import io.pengudev.opencomputers.integration.morered.ModMoreRed;
 import io.pengudev.opencomputers.integration.powah.PowahIntegration;
+import io.pengudev.opencomputers.integration.projectred.ModProjectRed;
 import io.pengudev.opencomputers.integration.tconstruct.ModTinkersConstruct;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
@@ -174,6 +175,9 @@ public class CommonProxy {
         }
         if (ModIntegration.MORERED.isEnabled()) {
             ModMoreRed.register();
+        }
+        if (ModIntegration.PROJECTRED.isEnabled()) {
+            ModProjectRed.register();
         }
         if (ModIntegration.WIRELESSREDSTONE.isEnabled()) {
             ModWirelessRedstone.register();

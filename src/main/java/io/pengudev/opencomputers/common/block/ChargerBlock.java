@@ -125,6 +125,7 @@ public class ChargerBlock extends BaseEntityBlock implements NetworkBlock, ToolR
             if (!level.isClientSide()) {
                 charger.checkRedstone();
                 charger.toggleInvert();
+                Wrenches.used(player, player.getItemInHand(hand));
                 player.displayClientMessage(Component.translatable(CHARGE_SPEED,
                         Math.round(charger.chargeSpeed() * 100) + "%"), true);
             }

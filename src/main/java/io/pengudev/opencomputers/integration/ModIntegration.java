@@ -37,7 +37,8 @@ public enum ModIntegration {
     AGRICRAFT("agricraft", true),
     COFH("cofh_core", true),
     TCONSTRUCT("tconstruct", true),
-    BLOODMAGIC("bloodmagic", true);
+    BLOODMAGIC("bloodmagic", true),
+    PROJECTRED("projectred_core", true);
 
     private final String modId;
     @Nullable

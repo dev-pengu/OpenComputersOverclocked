@@ -192,6 +192,14 @@ public class IntegrationConfig {
     })
     public boolean enableBloodMagic = true;
 
+    @Configurable
+    @Configurable.Comment({
+            "Integrate with Project Red: its bundled cables connect to computers, racks, microcontrollers and",
+            "redstone I/O blocks, for bundled redstone through tier two redstone cards and redstone I/O blocks, and",
+            "its screwdriver works as a wrench on this mod's blocks."
+    })
+    public boolean enableProjectRed = true;
+
     /** Whether the integration with the mod (by id) is turned on. Integrations without an option always are. */
     public boolean isEnabled(ModIntegration integration) {
         return switch (integration) {
@@ -210,6 +218,7 @@ public class IntegrationConfig {
             case COFH -> enableCoFH;
             case TCONSTRUCT -> enableTinkersConstruct;
             case BLOODMAGIC -> enableBloodMagic;
+            case PROJECTRED -> enableProjectRed;
             default -> true;
         };
     }

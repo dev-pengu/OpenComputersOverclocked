@@ -485,6 +485,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         if (player.isShiftKeyDown()) {
             if (Wrenches.isWrench(player.getItemInHand(hand))) {
                 if (!level().isClientSide()) {
+                    Wrenches.used(player, player.getItemInHand(hand));
                     kill();
                 }
             } else if (!level().isClientSide() && machine != null && !machine.isRunning()) {

@@ -268,6 +268,17 @@ public final class ComponentsPages {
                                                         ModIntegration.MORERED.getManualFlag()))
                                         .page(
                                                 new ManualPage.Text(
+                                                        "With Project Red, the second tier card reads and emits bundled redstone through Project " +
+                                                                "Red's bundled cables, using $(#0a6e6e)getBundledInput$(), " +
+                                                                "$(#0a6e6e)getBundledOutput$() and $(#0a6e6e)setBundledOutput$(). Colors are numbered " +
+                                                                "like $(#0a6e6e)colors$(), from 0 (white) to 15 (black), and signals go from 0 to " +
+                                                                "15, like plain redstone. A 15 sent arrives as 15 for 17 blocks of cable, then " +
+                                                                "weakens.$(br2)Project Red's screwdriver also works as a wrench on this mod's blocks.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.PROJECTRED.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
                                                         "With Wireless Redstone, the second tier card also transmits and " +
                                                                 "receives on its frequencies (0 to 99999), in the same " +
                                                                 "dimension: $(#0a6e6e)setWirelessFrequency$(), " +

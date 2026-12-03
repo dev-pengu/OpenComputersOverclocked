@@ -86,6 +86,7 @@ public class NetSplitterBlock extends BaseEntityBlock implements NetworkBlock {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof NetSplitterBlockEntity splitter) {
             Direction side = player.isShiftKeyDown() ? hit.getDirection().getOpposite() : hit.getDirection();
             splitter.toggleSide(side);
+            Wrenches.used(player, player.getItemInHand(hand));
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

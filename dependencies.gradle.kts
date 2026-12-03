@@ -64,6 +64,9 @@ dependencies {
     "modCompileOnly"(forge.tconstruct) { isTransitive = false }
     "modCompileOnly"(forge.mantle) { isTransitive = false }
     "modCompileOnly"(forge.bloodmagic)
+    "modCompileOnly"(forge.projectredcore)
+    "modCompileOnly"(forge.projectredtransmission)
+    "modCompileOnly"(forge.cbmultipart)
 
 
     // Client Runtime
@@ -86,6 +89,9 @@ dependencies {
     "modLocalRuntime"(forge.tconstruct) { isTransitive = false }
     "modLocalRuntime"(forge.mantle) { isTransitive = false }
     "modLocalRuntime"(forge.bloodmagic)
+    "modLocalRuntime"(forge.projectredcore)
+    "modLocalRuntime"(forge.projectredtransmission)
+    "modLocalRuntime"(forge.cbmultipart)
 
     // WAILA likes - uncomment whichever one you want to use //
 //    "modLocalRuntime"(forge.theoneprobe)

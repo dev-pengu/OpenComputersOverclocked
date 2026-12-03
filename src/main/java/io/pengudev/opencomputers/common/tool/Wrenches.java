@@ -21,6 +21,9 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
 public final class Wrenches {
 
     public static final TagKey<Item> TOOLS_WRENCH = ItemTags.create(new ResourceLocation("forge", "tools/wrench"));
@@ -29,10 +32,44 @@ public final class Wrenches {
     public static final TagKey<Item> MEKANISM_CONFIGURATORS = ItemTags.create(new ResourceLocation("mekanism",
             "configurators"));
 
+    private static final List<WrenchType> TYPES = new CopyOnWriteArrayList<>();
+
     private Wrenches() {}
 
+    /**
+     * Adds other mods' tools that work as wrenches but aren't in the wrench tags (where adding them would change how
+     * every mod treats them), like Project Red's screwdriver.
+     */
+    public static void addType(WrenchType type) {
+        TYPES.add(type);
+    }
+
     public static boolean isWrench(ItemStack stack) {
-        return !stack.isEmpty() && (stack.is(OCItems.WRENCH.get()) || stack.is(TOOLS_WRENCH) || stack.is(WRENCHES));
+        if (stack.isEmpty()) {
+            return false;
+        }
+        if (stack.is(OCItems.WRENCH.get()) || stack.is(TOOLS_WRENCH) || stack.is(WRENCHES)) {
+            return true;
+        }
+        for (WrenchType type : TYPES) {
+            if (type.isWrench(stack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** A wrench did something to a block or entity: tools that wear with use take damage. Server side. */
+    public static void used(Player player, ItemStack stack) {
+        if (player.level().isClientSide()) {
+            return;
+        }
+        for (WrenchType type : TYPES) {
+            if (type.isWrench(stack)) {
+                type.used(player, stack);
+                return;
+            }
+        }
     }
 
     /**
@@ -41,7 +78,11 @@ public final class Wrenches {
      */
     public static boolean rotateWithHeldWrench(Level level, BlockPos pos, Player player, ItemStack held,
                                                Direction face) {
-        return isWrench(held) && !player.isShiftKeyDown() && rotate(level, pos, face);
+        if (isWrench(held) && !player.isShiftKeyDown() && rotate(level, pos, face)) {
+            used(player, held);
+            return true;
+        }
+        return false;
     }
 
     public static boolean rotate(Level level, BlockPos pos, Direction face) {
@@ -70,5 +111,14 @@ public final class Wrenches {
             return null;
         }
         return state.rotate(level, pos, face == Direction.DOWN ? Rotation.COUNTERCLOCKWISE_90 : Rotation.CLOCKWISE_90);
+    }
+
+    /** Another mod's tool that works as a wrench. */
+    public interface WrenchType {
+
+        boolean isWrench(ItemStack stack);
+
+        /** The tool was used as a wrench, e.g. to damage it. */
+        default void used(Player player, ItemStack stack) {}
     }
 }
