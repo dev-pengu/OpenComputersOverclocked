@@ -552,7 +552,6 @@ public final class CoreComponentDocs {
                             "items between them and its own inventory precisely. Sides are relative to robots' " +
                             "facing; slots are numbered from 1.")
                     .raises(null, "invalid side", "the side isn't 0 to 5.")
-                    .raises(null, "invalid slot", "the slot isn't one of the inventory's.")
                     .raises("dropIntoSlot", "no inventory", "there's no inventory on the side.")
                     .raises("suckFromSlot", "no inventory", "there's no inventory on the side.")
                     .failsWith("dropIntoSlot", "false", "inventory full/invalid slot",
@@ -563,20 +562,10 @@ public final class CoreComponentDocs {
                             "the item in the slot has no inventory of its own.")
                     .failsWith("suckFromItemInventory", "0", "no item inventory",
                             "the item in the slot has no inventory of its own.");
-            for (String method : List.of("getInventorySize", "getSlotStackSize", "getSlotMaxStackSize",
-                    "compareStacks", "compareStackToDatabase", "areStacksEquivalent", "getStackInSlot",
-                    "getAllStacks", "getInventoryName", "store")) {
-                doc.fails(method, "no inventory", "there's no inventory on the side.");
-            }
-            for (String method : List.of("getStackInSlot", "getAllStacks", "getInventoryName",
-                    "getStackInInternalSlot")) {
-                doc.fails(method, "not enabled in config", "the server turned off looking into inventories.");
-            }
-            for (String method : List.of("store", "compareStackToDatabase", "storeInternal",
-                    "compareToDatabase")) {
-                doc.raises(method, "no such component", "there's no component with the address.");
-                doc.raises(method, "not a database", "the component with the address isn't a database.");
-            }
+            inventoryErrors(doc);
+            doc.fails("getStackInInternalSlot", "not enabled in config",
+                    "the server turned off looking into inventories.");
+            databaseErrors(doc, "storeInternal", "compareToDatabase");
             doc.example(
                     "local component = require(\"component\")\n" +
                             "local sides = require(\"sides\")\n" +
@@ -600,20 +589,13 @@ public final class CoreComponentDocs {
                             "tank items in the selected slot and the selected tank. Amounts are in millibuckets; " +
                             "$(code)drain$() and $(code)fill$() return $(code)true$() and how much they moved.")
                     .raises(null, "invalid side", "the side isn't 0 to 5.")
-                    .raises("getTankLevel", "invalid tank index", "the block has no tank with the index.")
-                    .raises("getTankCapacity", "invalid tank index", "the block has no tank with the index.")
-                    .raises("getFluidInTank", "invalid tank index", "the block has no tank with the index.")
-                    .fails("getFluidInTank", "not enabled in config",
-                            "the server turned off looking into tanks.")
                     .fails("getFluidInTankInSlot", "not enabled in config",
                             "the server turned off looking into tanks.")
                     .fails("getFluidInTankInSlot", "no tank", "the item in the slot holds no fluid.")
                     .fails("getFluidInInternalTank", "not enabled in config",
                             "the server turned off looking into tanks.")
                     .fails("getFluidInInternalTank", "no tank", "there's no tank with the index.");
-            for (String method : List.of("getTankLevel", "getTankCapacity", "getFluidInTank", "getTankCount")) {
-                doc.fails(method, "no tank", "there's no block with tanks on the side.");
-            }
+            tankErrors(doc);
             for (String method : List.of("getTankLevelInSlot", "getTankCapacityInSlot", "getFluidInTankInSlot")) {
                 doc.raises(method, "invalid slot", "the slot isn't one of the inventory's.");
             }
@@ -742,34 +724,183 @@ public final class CoreComponentDocs {
 
     private static void blocks() {
         add(BLOCKS, "assembler", doc -> doc.from(AssemblerBlockEntity.class)
-                .summary("An assembler: start assembling what's in it, and how far along it is.")
+                .summary("An assembler: start assembling what's in it, and how far along it is. " +
+                        "$(code)status$() returns $(code)\"busy\"$() and the progress in percent, or " +
+                        "$(code)\"idle\"$() and whether what's in it makes a device; $(code)start$() returns " +
+                        "$(code)false$() when it doesn't, or the assembler is busy.")
+                .example(
+                        "local assembler = require(\"component\").assembler\n" +
+                                "local state, valid = assembler.status()\n" +
+                                "if state == \"idle\" and not valid then\n" +
+                                "  print(\"The parts in it don't make a device\")\n" +
+                                "elseif assembler.start() then\n" +
+                                "  repeat\n" +
+                                "    os.sleep(1)\n" +
+                                "    local _, progress = assembler.status()\n" +
+                                "    print(math.floor(tonumber(progress) or 100) .. \"%\")\n" +
+                                "  until assembler.status() == \"idle\"\n" +
+                                "  print(\"Done\")\n" +
+                                "end")
                 .guide("assembly/assembler"));
         add(BLOCKS, "geolyzer", doc -> doc.from(Geolyzer.class)
                 .summary("Scans the hardness of the blocks around it, and analyzes and stores the blocks next to " +
-                        "it. A block, and an upgrade for robots, drones and tablets.")
+                        "it. A block, and an upgrade for robots, drones and tablets. $(code)scan$() returns " +
+                        "hardness with some noise, more the further away, and 0 for air; without a size it " +
+                        "scans a column of 64 from 32 below the geolyzer. $(code)analyze$() returns the " +
+                        "block's $(code)name$(), $(code)hardness$(), $(code)harvestTool$(), " +
+                        "$(code)harvestLevel$(), $(code)color$() and $(code)properties$(). $(code)detect$() " +
+                        "returns whether the block is in the way, and what it is: $(code)\"entity\"$(), " +
+                        "$(code)\"air\"$(), $(code)\"liquid\"$(), $(code)\"replaceable\"$() or " +
+                        "$(code)\"solid\"$().")
+                .raises(null, "invalid side", "the side isn't 0 to 5.")
+                .raises("scan", "volume too large (maximum is 64)", "the area holds more than 64 blocks.")
+                .raises("scan", "location out of bounds", "part of the area is further away than the " +
+                        "geolyzer's range.")
+                .raises("store", "invalid slot", "the slot isn't one of the database's.")
+                .fails("analyze", "not enabled in config", "the server turned off analyzing blocks.")
+                .fails("scan", "not enough energy", "the computer can't pay for the scan.")
+                .fails("analyze", "not enough energy", "the computer can't pay for the scan.")
+                .fails("store", "not enough energy", "the computer can't pay for the scan.")
+                .fails("scan", "scan was canceled", "another mod, e.g. a claim's, stopped it.")
+                .fails("analyze", "scan was canceled", "another mod, e.g. a claim's, stopped it.")
+                .fails("store", "block has no registered item representation",
+                        "the block has no item, e.g. air or fire.")
+                .raises("store", "no such component", "there's no component with the address.")
+                .raises("store", "not a database", "the component with the address isn't a database.")
+                .example(
+                        "local component = require(\"component\")\n" +
+                                "local sides = require(\"sides\")\n" +
+                                "local geolyzer = component.geolyzer\n" +
+                                "-- The column 2 blocks east: index 33 is the geolyzer's level.\n" +
+                                "local column = geolyzer.scan(2, 0)\n" +
+                                "for i = 1, #column do\n" +
+                                "  if column[i] > 2 then -- harder than dirt and stone, give or take\n" +
+                                "    print(\"Something hard at y offset \" .. (i - 33))\n" +
+                                "  end\n" +
+                                "end\n" +
+                                "local block = geolyzer.analyze(sides.top)\n" +
+                                "print(block.name, block.hardness)")
                 .guide("extensions/geolyzer"));
         add(BLOCKS, "motion_sensor", doc -> doc.from(MotionSensor.class)
-                .summary("Notices living things moving in its sight.")
+                .summary("Notices living things moving in its sight. Its sensitivity is how far they have to " +
+                        "move to be noticed, at least 0.2 blocks.")
                 .signal("motion", "address, x, y, z[, name]", "Something moved, at that position relative " +
-                        "to the sensor.")
+                        "to the sensor. The name is only there if the server's config gives player names.")
+                .example(
+                        "local event = require(\"event\")\n" +
+                                "local sensor = require(\"component\").motion_sensor\n" +
+                                "sensor.setSensitivity(0.5)\n" +
+                                "while true do\n" +
+                                "  local _, _, x, y, z, name = event.pull(\"motion\")\n" +
+                                "  print((name or \"Something\") .. \" moved\", x, y, z)\n" +
+                                "end")
                 .guide("extensions/motion_sensor"));
         add(BLOCKS, "net_splitter", doc -> doc.from(NetSplitterBlockEntity.class)
                 .summary("A net splitter: opens and closes its sides, connecting and separating the networks on " +
-                        "them.")
+                        "them. Sides are tables indexed by side number, 0 to 5; $(code)setSides$() closes sides " +
+                        "the table doesn't open.")
+                .fails("open", "invalid direction", "the side isn't 0 to 5.")
+                .fails("close", "invalid direction", "the side isn't 0 to 5.")
+                .example(
+                        "local splitter = require(\"component\").net_splitter\n" +
+                                "local sides = require(\"sides\")\n" +
+                                "splitter.open(sides.north)\n" +
+                                "splitter.close(sides.south)\n" +
+                                "for side, open in pairs(splitter.getSides()) do\n" +
+                                "  print(sides[side], open and \"open\" or \"closed\")\n" +
+                                "end")
                 .guide("networking/net_splitter"));
         add(BLOCKS, "relay", doc -> doc.from(RelayBlockEntity.class)
                 .summary("A relay, passing network messages between the networks around it: the range it " +
-                        "relays wireless messages with, and whether it repeats them wirelessly.")
+                        "relays wireless messages with, and whether it repeats them wirelessly. Both need a " +
+                        "wireless network card in the relay; the range is capped by the card's.")
+                .example(
+                        "local relay = require(\"component\").relay\n" +
+                                "relay.setStrength(64)\n" +
+                                "relay.setRepeater(true)\n" +
+                                "print(\"Relaying up to \" .. relay.getStrength() .. \" blocks\")")
                 .guide("networking/relay"));
         add(BLOCKS, "robot", doc -> doc.from(RobotBlockEntity.class)
                 .summary("A robot, seen from a computer next to it: start and stop it, and its name. Inside the " +
                         "robot, $(l:api:robot)robot$(/l) is the robot itself.")
+                .fails("setName", "is running", "the robot is running; stop it first.")
+                .example(
+                        "-- On a computer next to the robot.\n" +
+                                "local robot = require(\"component\").robot\n" +
+                                "if robot.isRunning() then\n" +
+                                "  robot.stop()\n" +
+                                "end\n" +
+                                "robot.setName(\"Miner\")\n" +
+                                "robot.start()\n" +
+                                "print(robot.getName() .. \" is running: \" .. tostring(robot.isRunning()))")
                 .guide("computers/robot"));
-        add(BLOCKS, "transposer", doc -> doc.from(Transposer.class)
-                .summary("Moves items and fluids between the inventories and tanks around it, and looks into them.")
-                .guide("extensions/transposer"));
+        add(BLOCKS, "transposer", doc -> {
+            doc.from(Transposer.class)
+                    .summary("Moves items and fluids between the inventories and tanks around it, and looks into " +
+                            "them. Slots are numbered from 1; $(code)transferFluid$()'s source tank from 0. " +
+                            "Transfers return how much they moved.")
+                    .raises(null, "invalid side", "the side isn't 0 to 5.")
+                    .raises("transferItem", "no inventory",
+                            "slots are given, and there's no inventory on one of the sides.")
+                    .fails("transferItem", "no inventory", "there's no inventory on one of the sides.")
+                    .fails("transferItem", "not enough energy", "the computer can't pay for the transfer.")
+                    .fails("transferFluid", "not enough energy", "the computer can't pay for the transfer.");
+            inventoryErrors(doc);
+            tankErrors(doc);
+            doc.example(
+                    "local component = require(\"component\")\n" +
+                            "local sides = require(\"sides\")\n" +
+                            "local transposer = component.transposer\n" +
+                            "-- Up to a stack from the chest on top into the one below.\n" +
+                            "print(\"Moved\", transposer.transferItem(sides.top, sides.bottom))\n" +
+                            "-- Slot 1 of the top chest into slot 5 of the one below.\n" +
+                            "transposer.transferItem(sides.top, sides.bottom, 64, 1, 5)\n" +
+                            "-- A bucket's worth from the tank north into the one south.\n" +
+                            "print(transposer.transferFluid(sides.north, sides.south, 1000))")
+                    .guide("extensions/transposer");
+        });
         add(BLOCKS, "waypoint", doc -> doc.from(WaypointBlockEntity.class)
-                .summary("A waypoint: its label, which navigation upgrades see.")
+                .summary("A waypoint: its label, which $(l:api:navigation)navigation upgrades$(/l) see along " +
+                        "with its position and the redstone it gets.")
+                .example(
+                        "local waypoint = require(\"component\").waypoint\n" +
+                                "waypoint.setLabel(\"Home\")\n" +
+                                "print(waypoint.getLabel())")
                 .guide("extensions/waypoint"));
+    }
+
+    // ----------------------------------------------------------------------- //
+
+    /** The errors of looking into the inventories on the device's sides, besides invalid sides. */
+    private static void inventoryErrors(ComponentDoc.Builder doc) {
+        doc.raises(null, "invalid slot", "the slot isn't one of the inventory's.");
+        for (String method : List.of("getInventorySize", "getSlotStackSize", "getSlotMaxStackSize",
+                "compareStacks", "compareStackToDatabase", "areStacksEquivalent", "getStackInSlot",
+                "getAllStacks", "getInventoryName", "store")) {
+            doc.fails(method, "no inventory", "there's no inventory on the side.");
+        }
+        for (String method : List.of("getStackInSlot", "getAllStacks", "getInventoryName")) {
+            doc.fails(method, "not enabled in config", "the server turned off looking into inventories.");
+        }
+        databaseErrors(doc, "store", "compareStackToDatabase");
+    }
+
+    /** The errors of looking into the tanks on the device's sides, besides invalid sides. */
+    private static void tankErrors(ComponentDoc.Builder doc) {
+        for (String method : List.of("getTankLevel", "getTankCapacity", "getFluidInTank")) {
+            doc.raises(method, "invalid tank index", "the block has no tank with the index.");
+        }
+        for (String method : List.of("getTankLevel", "getTankCapacity", "getFluidInTank", "getTankCount")) {
+            doc.fails(method, "no tank", "there's no block with tanks on the side.");
+        }
+        doc.fails("getFluidInTank", "not enabled in config", "the server turned off looking into tanks.");
+    }
+
+    /** The errors of methods taking a database's address. */
+    private static void databaseErrors(ComponentDoc.Builder doc, String... methods) {
+        for (String method : methods) {
+            doc.raises(method, "no such component", "there's no component with the address.");
+            doc.raises(method, "not a database", "the component with the address isn't a database.");
+        }
     }
 }

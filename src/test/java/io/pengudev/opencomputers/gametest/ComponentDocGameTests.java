@@ -39,7 +39,7 @@ public final class ComponentDocGameTests {
      * summary.
      */
     private static final Set<String> COMPLETE = Set.of(ComponentGroups.COMPUTERS, ComponentGroups.IO,
-            ComponentGroups.CARDS, ComponentGroups.UPGRADES);
+            ComponentGroups.CARDS, ComponentGroups.UPGRADES, ComponentGroups.BLOCKS);
 
     private ComponentDocGameTests() {}
 
