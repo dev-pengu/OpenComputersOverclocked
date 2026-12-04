@@ -55,6 +55,28 @@ public final class ExtensionsPages {
                                                         ModIntegration.COMPUTERCRAFT.getManualFlag()))
                                         .page(
                                                 new ManualPage.Text(
+                                                        "Create's blocks with computer support (gauges, speed " +
+                                                                "controllers, sequenced gearshifts, nixie tubes, " +
+                                                                "display links, train stations and signals, " +
+                                                                "packagers, stock tickers, ...) show up as components " +
+                                                                "named like $(o)create_speedometer$(), with the " +
+                                                                "methods Create gives ComputerCraft. Their events " +
+                                                                "arrive as signals, packages' as their address.",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.CREATE.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
+                                                        "While an adapter is next to one, the block is under " +
+                                                                "computer control, as with ComputerCraft. A display " +
+                                                                "link placed on an adapter, computer case, rack or " +
+                                                                "microcontroller shows the text computers write to " +
+                                                                "it ($(o)write$(), then $(o)update$()).",
+                                                        null,
+                                                        null,
+                                                        ModIntegration.CREATE.getManualFlag()))
+                                        .page(
+                                                new ManualPage.Text(
                                                         "Next to Applied Energistics 2's ME controllers, interfaces and " +
                                                                 "pattern providers, the adapter gives access to their " +
                                                                 "network: stored items and fluids, CPUs, power, and " +

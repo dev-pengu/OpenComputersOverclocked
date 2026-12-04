@@ -190,7 +190,7 @@ public class CommonProxy {
             ModWirelessRedstone.register();
         }
         if (ModIntegration.CREATE.isEnabled()) {
-            ModCreate.register();
+            ModCreate.register(DriverRegistry.INSTANCE);
         }
         if (ModIntegration.AE2.isEnabled()) {
             ModAppEng.register(DriverRegistry.INSTANCE);

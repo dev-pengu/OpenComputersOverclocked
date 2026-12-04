@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-03T00:48:04.991435	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-12-03T20:58:10.566676	Registrate Provider for open_computers_rebooted [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 ab264b84dc9d5d5279d65bb9ad334b8ee94afb5b assets/open_computers_rebooted/blockstates/adapter.json
 238990d7ed2e9851c89e59b5fef3cf8d20fd0125 assets/open_computers_rebooted/blockstates/assembler.json
 d1dc163e810a03cc0160247d27017bac4d7dd230 assets/open_computers_rebooted/blockstates/beacon_print.json
@@ -316,6 +316,7 @@ d5ca425cc9b3a3ad4fbddb7decff433b5d1b898b assets/open_computers_rebooted/models/i
 abafd8936b8985f4b863cdd2d7bfffcfd203f11a assets/open_computers_rebooted/models/item/world_sensor_card.json
 56dfafcc0a9a0e58a1df23da4f89f7d6b9928f8f assets/open_computers_rebooted/models/item/wrench.json
 8bdc20558a00599c4fbf7775605c8266adbfc618 assets/open_computers_rebooted/models/item/yellow_chamelium_block.json
+8fee393bf6edac1e7e39eb038c6ff4e9b226718b data/forge/tags/blocks/relocation_not_supported.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/tools/wrench.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/forge/tags/items/wrenches.json
 1d9d8c63aaa48942ef6a800a9d49f7a4e4f45ad5 data/mekanism/tags/items/configurators.json

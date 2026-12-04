@@ -17,6 +17,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class CustomTags {
 
+    public static final TagKey<Block> RELOCATION_NOT_SUPPORTED = createBlockTag("relocation_not_supported");
+
     public static <T> TagKey<T> optionalTag(Registry<T> registry, ResourceLocation id) {
         return TagKey.create(registry.key(), id);
     }
