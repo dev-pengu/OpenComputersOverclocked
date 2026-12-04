@@ -36,8 +36,8 @@ public final class DataPadGameTests {
         ManualAPIImpl manual = ManualAPIImpl.INSTANCE;
         equal(helper, manual.locate(new ItemStack(OCItems.DATA_PAD.get())),
                 Optional.of(new ManualLocation("getting_started/data_pad")), "Data Pad's page");
-        equal(helper, manual.locate(new ItemStack(OCBlocks.CASE_2.get())).map(ManualLocation::entry),
-                Optional.of("computers/case"), "tier 3 case's page (a mapping)");
+        equal(helper, manual.locate(new ItemStack(OCBlocks.CASE_2.get())),
+                Optional.of(new ManualLocation("computers/case", 1)), "tier 3 case's page (its tab)");
         BlockPos pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, OCBlocks.CAPACITOR.get());
         equal(helper, manual.locate(helper.getLevel(), helper.absolutePos(pos)).map(ManualLocation::entry),

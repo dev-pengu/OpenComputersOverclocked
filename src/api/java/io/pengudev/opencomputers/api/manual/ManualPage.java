@@ -65,6 +65,28 @@ public sealed interface ManualPage {
     }
 
     /**
+     * An item's tiers as tabs: the chosen tier's item, large, its text and its recipe (the one named after the item,
+     * see {@link #recipe}, when the game has it). Leads from each tier's item to this page, with its tab chosen.
+     */
+    record Tiers(List<Tier> tiers, @Nullable String title, @Nullable String anchor, @Nullable String flag)
+            implements ManualPage {
+
+        public Tiers {
+            if (tiers.size() < 2) {
+                throw new IllegalArgumentException("Tiers need at least two tiers");
+            }
+            tiers = List.copyOf(tiers);
+        }
+    }
+
+    /**
+     * A tab of {@link Tiers}.
+     *
+     * @param label the tab's label, e.g. {@code "T1"} or {@code "Creative"}
+     */
+    record Tier(String label, ItemLike item, @Nullable String text) {}
+
+    /**
      * One or two crafting recipes, with text below. Recipes the game doesn't have, e.g. those of other recipe sets,
      * aren't shown.
      */

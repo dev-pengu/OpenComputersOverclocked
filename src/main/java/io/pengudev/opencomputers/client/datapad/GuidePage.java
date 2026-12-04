@@ -103,6 +103,19 @@ final class GuidePage {
         GuidePage page = new GuidePage(0);
         page.add(new GuideBlocks.Title(context, ItemStack.EMPTY, Component.literal(book.bookName()), width));
         page.add(new GuideBlocks.Text(context, book.bookLandingText(), width));
+        List<GuideBlocks.Chips.Chip> bookmarks = new ArrayList<>();
+        for (String target : DataPadBookmarks.all()) {
+            if (DataPadScreen.exists(target)) {
+                bookmarks.add(new GuideBlocks.Chips.Chip(DataPadScreen.icon(target), DataPadScreen.name(target),
+                        () -> context.openEntry(target)));
+            }
+        }
+        if (!bookmarks.isEmpty()) {
+            page.gap(SECTION_GAP + 2);
+            page.add(new GuideBlocks.Heading(context, DataPadText.BOOKMARKS.text(), DataPadTheme.BRIGHT));
+            page.gap(2);
+            page.add(new GuideBlocks.Chips(context, bookmarks, width));
+        }
         page.gap(SECTION_GAP + 2);
         page.add(new GuideBlocks.Heading(context, DataPadText.CATEGORIES.text(), DataPadTheme.BRIGHT));
         page.gap(2);
@@ -174,6 +187,8 @@ final class GuidePage {
                 page.add(new GuideBlocks.Spotlight(context, stack, name));
                 page.gap(2);
                 body(spotlight.text());
+            } else if (manualPage instanceof ManualPage.Tiers tiers) {
+                tiers(tiers);
             } else if (manualPage instanceof ManualPage.Items items) {
                 title(items.title());
                 page.add(new GuideBlocks.Items(context, stacks(items.items()), width));
@@ -216,6 +231,31 @@ final class GuidePage {
             }
         }
 
+        /** Tabs for the tiers, then the chosen one's item, text and recipe. */
+        private void tiers(ManualPage.Tiers tiers) {
+            title(tiers.title());
+            List<ManualPage.Tier> all = tiers.tiers();
+            int chosen = Math.min(context.tier(entry.id(), index), all.size() - 1);
+            List<String> labels = new ArrayList<>();
+            for (int i = 0; i < all.size(); i++) {
+                labels.add(text("tier." + i + ".label", all.get(i).label()));
+            }
+            page.add(new GuideBlocks.Tabs(context, labels, chosen, tier -> context.chooseTier(entry.id(), index,
+                    tier)));
+            page.gap(4);
+            ManualPage.Tier tier = all.get(chosen);
+            ItemStack stack = new ItemStack(tier.item());
+            page.add(new GuideBlocks.Spotlight(context, stack, stack.getHoverName()));
+            if (tier.text() != null) {
+                page.gap(2);
+                page.add(new GuideBlocks.Text(context, text("tier." + chosen + ".text", tier.text()), width));
+            }
+            GuideBlocks.Recipes.of(context, width, ManualPage.recipe(tier.item())).ifPresent(recipes -> {
+                page.gap(6);
+                page.add(recipes);
+            });
+        }
+
         private void recipes(@Nullable String title, @Nullable String text,
                              Optional<GuideBlocks.Recipes> recipes) {
             if (recipes.isEmpty() && text == null) {
@@ -244,6 +284,8 @@ final class GuidePage {
                 items.add(spotlight.item().asItem());
             } else if (manualPage instanceof ManualPage.Items row) {
                 row.items().forEach(item -> items.add(item.asItem()));
+            } else if (manualPage instanceof ManualPage.Tiers tiers) {
+                tiers.tiers().forEach(tier -> items.add(tier.item().asItem()));
             }
         }
         entry.mappings().keySet().forEach(item -> items.add(item.asItem()));

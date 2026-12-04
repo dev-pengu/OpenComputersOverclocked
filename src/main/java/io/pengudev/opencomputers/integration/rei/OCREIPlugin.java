@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerClient.Doc
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent.ComponentDoc;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent.ManualUsage;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewers;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.RegistryAccess;
@@ -17,6 +18,7 @@ import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.client.registry.entry.EntryRegistry;
+import me.shedaniel.rei.api.client.view.ViewSearchBuilder;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import me.shedaniel.rei.api.common.entry.type.VanillaEntryTypes;
@@ -33,6 +35,18 @@ public class OCREIPlugin implements REIClientPlugin {
 
     @Override
     public void registerCategories(CategoryRegistry registry) {
+        RecipeViewers.set(new RecipeViewers.Viewer() {
+
+            @Override
+            public boolean showRecipes(ItemStack stack) {
+                return ViewSearchBuilder.builder().addRecipesFor(EntryStacks.of(stack)).open();
+            }
+
+            @Override
+            public boolean showUses(ItemStack stack) {
+                return ViewSearchBuilder.builder().addUsagesFor(EntryStacks.of(stack)).open();
+            }
+        });
         registry.add(new ReiCategories.Manual(), new ReiCategories.ComponentApi());
         registry.addWorkstations(ReiDisplays.MANUAL, EntryStacks.of(OCItems.DATA_PAD.get()));
     }

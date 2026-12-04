@@ -32,14 +32,20 @@ public final class ManualPages {
         } else if (page instanceof ManualPage.Relations relations) {
             return Stream.concat(nonNull(relations.text(), relations.title()),
                     relations.entries().stream().map(entry -> ManualText.link(entry, "")));
+        } else if (page instanceof ManualPage.Tiers tiers) {
+            return Stream.concat(nonNull(tiers.title()), tiers.tiers().stream().map(ManualPage.Tier::text)
+                    .filter(Objects::nonNull));
         } else if (page instanceof ManualPage.Smelting smelting) {
             return nonNull(smelting.text(), smelting.title());
         }
         return Stream.empty();
     }
 
-    /** Items the page puts in the spotlight, which lead to it from the item. */
+    /** Items the page puts in the spotlight, or its tiers' items, which lead to it from the item. */
     public static Stream<ItemLike> items(ManualPage page) {
+        if (page instanceof ManualPage.Tiers tiers) {
+            return tiers.tiers().stream().map(ManualPage.Tier::item);
+        }
         return page instanceof ManualPage.Spotlight spotlight ? Stream.of(spotlight.item()) : Stream.empty();
     }
 

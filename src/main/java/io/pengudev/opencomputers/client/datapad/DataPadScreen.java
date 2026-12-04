@@ -1,14 +1,18 @@
 package io.pengudev.opencomputers.client.datapad;
 
 import io.pengudev.opencomputers.api.manual.ManualLocation;
+import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
 import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
 import io.pengudev.opencomputers.common.manual.ManualBook;
 import io.pengudev.opencomputers.common.manual.ManualCategory;
 import io.pengudev.opencomputers.common.manual.ManualEntry;
+import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCManuals;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewers;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -30,14 +34,17 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.DoubleConsumer;
 
 /**
  * The Data Pad: a handheld device with two apps, the guide (the manual) and the component API reference. A sidebar
  * lists categories or groups, their entries or components, or search results; the page shows as one scrolling page.
- * Links, items and history (back, forward, across both apps) lead around. Where it was left is kept until the game
- * closes.
+ * Links, items and history (back, forward, across both apps) lead around; pages can be bookmarked. Where it was
+ * left is kept until the game closes, bookmarks for good. Items can be looked up in the recipe viewer, if any.
  */
 public final class DataPadScreen extends Screen implements GuideContext {
 
@@ -73,6 +80,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
     private static int pendingPage = -1;
     /** The anchor to scroll to once the page is laid out, e.g. a method's name, or null. */
     private static @Nullable String pendingAnchor;
+    /** The tabs chosen in tiers pages, by {@code "<entry>#<page>"}. */
+    private static final Map<String, Integer> TIERS = new HashMap<>();
+    /** Whether the sidebar lists the bookmarks. */
+    private static boolean sidebarBookmarks;
 
     private final @Nullable Screen previous;
 
@@ -90,10 +101,39 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     private ItemStack tooltipStack = ItemStack.EMPTY;
     private @Nullable List<Component> tooltipLines;
+    /** The item under the mouse when last drawn, for the recipe viewer's keys. */
+    private ItemStack hoveredStack = ItemStack.EMPTY;
+    private @Nullable DoubleConsumer dragHandler;
+    private @Nullable Runnable dragRelease;
 
     private DataPadScreen(@Nullable Screen previous) {
         super(DataPadText.TITLE.text());
         this.previous = previous;
+    }
+
+    /** Opens the page documenting the item, with the item's tab chosen if it's on a tiers page. */
+    public static void openFor(ItemStack stack) {
+        ManualAPIImpl.INSTANCE.locate(stack).ifPresent(location -> open(location, stack));
+    }
+
+    /** Opens the location, with the item's tab chosen if it's a tiers page with the item. */
+    public static void open(ManualLocation location, ItemStack stack) {
+        chooseTierFor(location, stack);
+        open(location);
+    }
+
+    /** Chooses the item's tab, if the location is a tiers page with it. */
+    private static void chooseTierFor(ManualLocation location, ItemStack stack) {
+        manual().entry(location.entry()).ifPresent(entry -> {
+            if (location.page() >= 0 && location.page() < entry.pages().size() &&
+                    entry.pages().get(location.page()) instanceof ManualPage.Tiers tiers) {
+                for (int i = 0; i < tiers.tiers().size(); i++) {
+                    if (stack.is(tiers.tiers().get(i).item().asItem())) {
+                        TIERS.put(entry.id() + "#" + location.page(), i);
+                    }
+                }
+            }
+        });
     }
 
     public static void open(@Nullable ManualLocation location) {
@@ -266,6 +306,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
     }
 
     private void apiRows() {
+        if (apiQuery.isBlank() && bookmarkRows()) {
+            return;
+        }
         if (!apiQuery.isBlank()) {
             List<ComponentDoc> results = ApiIndex.search(apiQuery);
             rows.add(resultsRow(results.size()));
@@ -275,6 +318,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
         Optional<ComponentDocs.Group> group = sidebarGroup == null ? Optional.empty() :
                 ComponentDocs.group(sidebarGroup);
         if (group.isEmpty()) {
+            bookmarksRow();
             for (ComponentDocs.Group shown : ComponentDocs.groups()) {
                 int count = ComponentDocs.in(shown.id()).size();
                 if (count > 0) {
@@ -299,7 +343,76 @@ public final class DataPadScreen extends Screen implements GuideContext {
                 DataPadText.RESULTS.text(count)).getString(), null, true, false, null);
     }
 
+    /** The row leading to the bookmarks, at the top of either app's list, when there are any. */
+    private void bookmarksRow() {
+        long count = DataPadBookmarks.all().stream().filter(DataPadScreen::exists).count();
+        if (count > 0) {
+            rows.add(new Row(new ItemStack(OCItems.DATA_PAD.get()), DataPadText.BOOKMARKS.text().getString(),
+                    String.valueOf(count), false, false, () -> showBookmarks(true)));
+        }
+    }
+
+    /** Lists the bookmarks, of both apps, if the sidebar shows them; returns whether it does. */
+    private boolean bookmarkRows() {
+        if (!sidebarBookmarks) {
+            return false;
+        }
+        rows.add(new Row(ItemStack.EMPTY, "< " + DataPadText.BOOKMARKS.text().getString(), null, true, false,
+                () -> showBookmarks(false)));
+        for (String target : DataPadBookmarks.all()) {
+            if (exists(target)) {
+                rows.add(new Row(icon(target), name(target), null, false, target.equals(current.target()),
+                        () -> openEntry(target)));
+            }
+        }
+        return true;
+    }
+
+    private void showBookmarks(boolean shown) {
+        sidebarBookmarks = shown;
+        sideScroll = 0;
+        updateRows(false);
+    }
+
+    /** Whether the target is a guide entry or component page there is, e.g. still, for a bookmark. */
+    static boolean exists(String target) {
+        return isApi(target) ? ComponentDocs.byId(target.substring(API.length())).isPresent() :
+                manual().entry(target).isPresent();
+    }
+
+    /** A guide entry's or component page's name. */
+    static String name(String target) {
+        if (isApi(target)) {
+            return ComponentDocs.byId(target.substring(API.length())).map(ComponentDoc::name).orElse(target);
+        }
+        return manual().entry(target).map(entry -> manual().name(entry)).orElse(target);
+    }
+
+    /** A guide entry's or component page's icon. */
+    static ItemStack icon(String target) {
+        if (isApi(target)) {
+            return ComponentDocs.byId(target.substring(API.length())).map(ApiIndex::icon).orElse(ItemStack.EMPTY);
+        }
+        return manual().entry(target).map(entry -> new ItemStack(entry.icon())).orElse(ItemStack.EMPTY);
+    }
+
+    /** The page shown, if it can be bookmarked: a guide entry or a component's page, not a landing page. */
+    private static @Nullable String bookmarkable() {
+        String target = current.target();
+        return target == null || target.equals(API) ? null : target;
+    }
+
+    private void toggleBookmark() {
+        String target = bookmarkable();
+        if (target != null) {
+            click();
+            DataPadBookmarks.toggle(target);
+            updateRows(false);
+        }
+    }
+
     private void showGroup(@Nullable String group) {
+        sidebarBookmarks = false;
         sidebarGroup = group;
         sideScroll = 0;
         updateRows(false);
@@ -307,6 +420,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     private void guideRows() {
         ManualBook book = book();
+        if (guideQuery.isBlank() && bookmarkRows()) {
+            return;
+        }
         if (!guideQuery.isBlank()) {
             List<ManualEntry> results = GuideIndex.search(book, guideQuery);
             rows.add(resultsRow(results.size()));
@@ -317,6 +433,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
             Optional<ManualCategory> category = sidebarCategory == null ? Optional.empty() :
                     book.category(sidebarCategory);
             if (category.isEmpty()) {
+                bookmarksRow();
                 for (ManualCategory child : book.children(null)) {
                     categoryRow(book, child);
                 }
@@ -348,6 +465,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
     }
 
     private void showCategory(@Nullable String category) {
+        sidebarBookmarks = false;
         sidebarCategory = category;
         sideScroll = 0;
         updateRows(false);
@@ -383,7 +501,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
     @Override
     public boolean openItem(ItemStack stack) {
         Optional<ManualLocation> location = ManualAPIImpl.INSTANCE.locate(stack);
-        location.ifPresent(found -> go(found.entry(), found.page(), null));
+        location.ifPresent(found -> {
+            chooseTierFor(found, stack);
+            go(found.entry(), found.page(), null);
+        });
         return location.isPresent();
     }
 
@@ -419,6 +540,24 @@ public final class DataPadScreen extends Screen implements GuideContext {
     @Override
     public void tooltip(List<Component> lines) {
         tooltipLines = lines;
+    }
+
+    @Override
+    public void drag(DoubleConsumer handler, Runnable release) {
+        dragHandler = handler;
+        dragRelease = release;
+    }
+
+    @Override
+    public int tier(String entry, int page) {
+        return TIERS.getOrDefault(entry + "#" + page, 0);
+    }
+
+    @Override
+    public void chooseTier(String entry, int page, int tier) {
+        click();
+        TIERS.put(entry + "#" + page, tier);
+        layOut();
     }
 
     private void go(@Nullable String target, int pageIndex, @Nullable String anchor) {
@@ -487,8 +626,13 @@ public final class DataPadScreen extends Screen implements GuideContext {
         renderSidebar(graphics, mouseX, mouseY);
         renderContent(graphics, mouseX, mouseY);
         super.render(graphics, mouseX, mouseY, partialTick);
+        hoveredStack = tooltipStack;
         if (!tooltipStack.isEmpty()) {
-            graphics.renderTooltip(font, tooltipStack, mouseX, mouseY);
+            List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(minecraft, tooltipStack));
+            if (RecipeViewers.available()) {
+                lines.add(DataPadText.VIEWER_HINT.text().withStyle(ChatFormatting.DARK_GREEN));
+            }
+            graphics.renderTooltip(font, lines, tooltipStack.getTooltipImage(), mouseX, mouseY);
         } else if (tooltipLines != null) {
             graphics.renderComponentTooltip(font, tooltipLines, mouseX, mouseY);
         }
@@ -506,6 +650,17 @@ public final class DataPadScreen extends Screen implements GuideContext {
         String clock = clock();
         int clockX = screenX + screenWidth - 6 - font.width(clock);
         graphics.drawString(font, clock, clockX, y, DataPadTheme.TEXT, false);
+        if (bookmarkable() != null) {
+            clockX = starX();
+            boolean marked = DataPadBookmarks.has(bookmarkable());
+            boolean hovered = overStar(mouseX, mouseY);
+            if (hovered) {
+                graphics.fill(clockX - 2, y - 2, clockX + 10, y + 10, DataPadTheme.SELECTED);
+                tooltip(List.of((marked ? DataPadText.UNBOOKMARK : DataPadText.BOOKMARK).text()));
+            }
+            star(graphics, clockX + 1, y, marked, hovered ? DataPadTheme.BRIGHT : marked ? DataPadTheme.ACCENT :
+                    DataPadTheme.DIM);
+        }
 
         String crumbs = crumbs();
         graphics.drawString(font, font.plainSubstrByWidth(crumbs, clockX - 8 - x), x, y, DataPadTheme.DIM, false);
@@ -526,6 +681,28 @@ public final class DataPadScreen extends Screen implements GuideContext {
         Optional<ManualEntry> entry = target == null ? Optional.empty() : book.entry(target);
         return entry.map(found -> book.category(found.category()).map(book::name).orElse("") + "  >  " +
                 book.name(found)).orElse(book.bookName());
+    }
+
+    private int starX() {
+        return screenX + screenWidth - 6 - font.width(clock()) - 16;
+    }
+
+    private boolean overStar(double mouseX, double mouseY) {
+        return bookmarkable() != null && GuideBlocks.inside(mouseX, mouseY, starX() - 2, screenY + 2, 12, 12);
+    }
+
+    /** A 7x7 star, filled or an outline. */
+    private static void star(GuiGraphics graphics, int x, int y, boolean filled, int color) {
+        String[] shape = { "   #   ", "  ###  ", "#######", " ##### ", "  ###  ", " ## ## ", "##   ##" };
+        String[] outline = { "   #   ", "  # #  ", "##   ##", " #   # ", "  # #  ", " ## ## ", "##   ##" };
+        String[] rows = filled ? shape : outline;
+        for (int row = 0; row < rows.length; row++) {
+            for (int column = 0; column < rows[row].length(); column++) {
+                if (rows[row].charAt(column) == '#') {
+                    graphics.fill(x + column, y + row, x + column + 1, y + row + 1, color);
+                }
+            }
+        }
     }
 
     private int tabWidth(DataPadText name) {
@@ -696,6 +873,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
         } else if (GuideBlocks.inside(mouseX, mouseY, apiTabX, y - 2, tabsEnd - apiTabX, 12)) {
             switchApp(true);
             return true;
+        } else if (overStar(mouseX, mouseY)) {
+            toggleBookmark();
+            return true;
         }
         int listHeight = bodyBottom - listTop;
         if (GuideBlocks.inside(mouseX, mouseY, sideX + sideWidth - 4, listTop, 6, listHeight) &&
@@ -727,6 +907,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (dragHandler != null) {
+            dragHandler.accept(dragX);
+            return true;
+        }
         if (draggingContent) {
             dragContent(mouseY);
             return true;
@@ -740,6 +924,11 @@ public final class DataPadScreen extends Screen implements GuideContext {
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         draggingContent = draggingSide = false;
+        if (dragRelease != null) {
+            dragRelease.run();
+        }
+        dragHandler = null;
+        dragRelease = null;
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
@@ -784,6 +973,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
         }
         boolean alt = (modifiers & GLFW.GLFW_MOD_ALT) != 0;
         boolean control = Screen.hasControlDown();
+        if (viewerKey(key) && !control) {
+            if (key == GLFW.GLFW_KEY_R ? RecipeViewers.showRecipes(hoveredStack) :
+                    RecipeViewers.showUses(hoveredStack)) {
+                return true;
+            }
+        }
         switch (key) {
             case GLFW.GLFW_KEY_BACKSPACE -> back();
             case GLFW.GLFW_KEY_LEFT -> {
@@ -808,6 +1003,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
                 }
                 focusSearch();
             }
+            case GLFW.GLFW_KEY_D -> {
+                if (!control) {
+                    return super.keyPressed(key, scanCode, modifiers);
+                }
+                toggleBookmark();
+            }
             default -> {
                 return super.keyPressed(key, scanCode, modifiers);
             }
@@ -821,6 +1022,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
             return super.charTyped(character, modifiers);
         }
         if (!search.isFocused()) {
+            char lower = Character.toLowerCase(character);
+            if ((lower == 'r' || lower == 'u') && !hoveredStack.isEmpty() && RecipeViewers.available()) {
+                return true;
+            }
             if (!Character.isLetterOrDigit(character)) {
                 return super.charTyped(character, modifiers);
             }
@@ -828,6 +1033,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
             search.setValue("");
         }
         return search.charTyped(character, modifiers);
+    }
+
+    /** Whether the key is one of the recipe viewer's, over an item, with a viewer installed. */
+    private boolean viewerKey(int key) {
+        return (key == GLFW.GLFW_KEY_R || key == GLFW.GLFW_KEY_U) && !hoveredStack.isEmpty() &&
+                RecipeViewers.available();
     }
 
     private void focusSearch() {

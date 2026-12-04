@@ -56,6 +56,16 @@ public interface ManualEntryBuilder {
         return page(new ManualPage.Items(List.of(items), title, null, null, null));
     }
 
+    /** An item's tiers as tabs, each with its item, text and recipe; see {@link ManualPage.Tiers}. */
+    default ManualEntryBuilder tiers(ManualPage.Tier... tiers) {
+        return page(new ManualPage.Tiers(List.of(tiers), null, null, null));
+    }
+
+    /** A tab of {@link #tiers}. */
+    static ManualPage.Tier tier(String label, ItemLike item, @Nullable String text) {
+        return new ManualPage.Tier(label, item, text);
+    }
+
     default ManualEntryBuilder crafting(ResourceLocation recipe, @Nullable String text) {
         return page(new ManualPage.Crafting(recipe, null, text, null, null, null));
     }

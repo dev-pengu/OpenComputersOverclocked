@@ -144,6 +144,19 @@ class ManualBookTest {
     }
 
     @Test
+    void tiersAreCheckedAndNeedTwo() {
+        IllegalStateException e = assertThrows(IllegalStateException.class, () -> book()
+                .category("general", "General", c -> c.description("All of it").icon(ICON)
+                        .entry("first", "First", e2 -> e2.icon(ICON).tiers(
+                                new ManualPage.Tier("T1", ICON, "Fine"),
+                                new ManualPage.Tier("T2", ICON, ManualText.link("general/missing", "x")))))
+                .build());
+        assertTrue(e.getMessage().contains("links to general/missing"), e::getMessage);
+        assertThrows(IllegalArgumentException.class, () -> new ManualPage.Tiers(
+                List.of(new ManualPage.Tier("T1", ICON, null)), null, null, null));
+    }
+
+    @Test
     void anchorsLeadToTheirPage() {
         ManualBook book = book()
                 .category("general", "General", c -> c.description("All of it").icon(ICON)

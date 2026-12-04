@@ -56,6 +56,11 @@ public enum DataPadText {
     ERRORS_TEXT("Besides those of each method, every method may:"),
     RAISES("raises"),
     FAILS("returns"),
+    SHOW_RECIPES("Show recipes"),
+    VIEWER_HINT("R: recipes, U: uses"),
+    BOOKMARKS("Bookmarks"),
+    BOOKMARK("Bookmark (Ctrl+D)"),
+    UNBOOKMARK("Remove bookmark (Ctrl+D)"),
     LOOKUP_KEY("Look up in Data Pad"),
     LOOKUP_HINT("Hold %s for the Data Pad"),
     KEY_CATEGORY("OpenComputers");

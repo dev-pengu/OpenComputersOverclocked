@@ -49,7 +49,9 @@ public class DataPadItem extends Item {
             return InteractionResult.PASS;
         }
         if (context.getLevel().isClientSide()) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DataPadScreen.open(location.get()));
+            var state = context.getLevel().getBlockState(context.getClickedPos());
+            var stack = state.getBlock().getCloneItemStack(context.getLevel(), context.getClickedPos(), state);
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DataPadScreen.open(location.get(), stack));
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
     }

@@ -1,22 +1,30 @@
 package io.pengudev.opencomputers.client.datapad;
 
 import io.pengudev.opencomputers.common.manual.ManualMarkup;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewers;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.common.crafting.IShapedRecipe;
 
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -176,29 +184,155 @@ final class GuideBlocks {
         }
     }
 
-    /** An item, large and framed, with its name next to it. */
-    record Spotlight(GuideContext context, ItemStack item, Component title) implements Block {
+    /**
+     * An item, large and framed, with its name next to it. Blocks and other items with 3D models turn slowly, and
+     * can be turned by dragging them.
+     */
+    static final class Spotlight implements Block {
 
         private static final int BOX = 36;
+        private static final int BOX_3D = 52;
+        private static final float SCALE_3D = 30;
+        /** Degrees a second. */
+        private static final float SPEED = 30;
+
+        private final GuideContext context;
+        private final ItemStack item;
+        private final Component title;
+        private final boolean turning;
+        private float yaw = 45;
+        private long last = -1;
+        private boolean dragging;
+
+        Spotlight(GuideContext context, ItemStack item, Component title) {
+            this.context = context;
+            this.item = item;
+            this.title = title;
+            this.turning = Minecraft.getInstance().getItemRenderer().getModel(item, null, null, 0).isGui3d();
+        }
+
+        private int box() {
+            return turning ? BOX_3D : BOX;
+        }
 
         @Override
         public int height() {
-            return BOX + 4;
+            return box() + 4;
         }
 
         @Override
         public void render(GuiGraphics graphics, int x, int y, int mouseX, int mouseY) {
-            graphics.fill(x, y, x + BOX, y + BOX, DataPadTheme.SLOT);
-            DataPadTheme.frame(graphics, x, y, BOX, BOX, DataPadTheme.RULE);
-            graphics.pose().pushPose();
-            graphics.pose().translate(x + 2, y + 2, 0);
-            graphics.pose().scale(2, 2, 1);
-            graphics.renderItem(item, 0, 0);
-            graphics.pose().popPose();
-            graphics.drawString(context.font(), title, x + BOX + 8, y + (BOX - 8) / 2, DataPadTheme.BRIGHT, false);
-            if (inside(mouseX, mouseY, x, y, BOX, BOX)) {
+            int box = box();
+            boolean hovered = inside(mouseX, mouseY, x, y, box, box);
+            graphics.fill(x, y, x + box, y + box, DataPadTheme.SLOT);
+            DataPadTheme.frame(graphics, x, y, box, box, hovered && turning || dragging ? DataPadTheme.ACCENT :
+                    DataPadTheme.RULE);
+            if (turning) {
+                long now = Util.getMillis();
+                if (last >= 0 && !dragging) {
+                    yaw = (yaw + (now - last) * SPEED / 1000) % 360;
+                }
+                last = now;
+                renderTurned(graphics, item, x + box / 2f, y + box / 2f, SCALE_3D, yaw);
+            } else {
+                graphics.pose().pushPose();
+                graphics.pose().translate(x + 2, y + 2, 0);
+                graphics.pose().scale(2, 2, 1);
+                graphics.renderItem(item, 0, 0);
+                graphics.pose().popPose();
+            }
+            graphics.drawString(context.font(), title, x + box + 8, y + (box - 8) / 2, DataPadTheme.BRIGHT, false);
+            if (hovered && !dragging) {
                 context.tooltip(item);
             }
+        }
+
+        @Override
+        public boolean click(int x, int y, double mouseX, double mouseY) {
+            if (!turning || !inside(mouseX, mouseY, x, y, box(), box())) {
+                return false;
+            }
+            dragging = true;
+            context.drag(dx -> yaw = (float) ((yaw + dx * 2) % 360), () -> dragging = false);
+            return true;
+        }
+
+        /** Draws the item's model centered on x, y, tilted to show its top and turned by yaw. */
+        private static void renderTurned(GuiGraphics graphics, ItemStack stack, float x, float y, float scale,
+                                         float yaw) {
+            Minecraft minecraft = Minecraft.getInstance();
+            BakedModel model = minecraft.getItemRenderer().getModel(stack, minecraft.level, null, 0);
+            PoseStack pose = graphics.pose();
+            pose.pushPose();
+            pose.translate(x, y, 150);
+            pose.scale(scale, -scale, scale);
+            pose.mulPose(Axis.XP.rotationDegrees(30));
+            pose.mulPose(Axis.YP.rotationDegrees(yaw));
+            Lighting.setupFor3DItems();
+            minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, graphics.bufferSource(),
+                    LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, model);
+            graphics.flush();
+            pose.popPose();
+        }
+    }
+
+    /** Tabs, e.g. an item's tiers; choosing one lays the page out again. */
+    static final class Tabs implements Block {
+
+        private static final int HEIGHT = 14;
+
+        private final GuideContext context;
+        private final List<String> labels;
+        private final int chosen;
+        private final java.util.function.IntConsumer choose;
+
+        Tabs(GuideContext context, List<String> labels, int chosen, java.util.function.IntConsumer choose) {
+            this.context = context;
+            this.labels = labels;
+            this.chosen = chosen;
+            this.choose = choose;
+        }
+
+        @Override
+        public int height() {
+            return HEIGHT + 4;
+        }
+
+        private int tabWidth(int index) {
+            return context.font().width(labels.get(index)) + 12;
+        }
+
+        @Override
+        public void render(GuiGraphics graphics, int x, int y, int mouseX, int mouseY) {
+            int tx = x;
+            for (int i = 0; i < labels.size(); i++) {
+                int width = tabWidth(i);
+                boolean active = i == chosen;
+                boolean hovered = !active && inside(mouseX, mouseY, tx, y, width, HEIGHT);
+                graphics.fill(tx, y, tx + width, y + HEIGHT, active ? DataPadTheme.SELECTED : hovered ?
+                        DataPadTheme.HOVER : DataPadTheme.SLOT);
+                DataPadTheme.frame(graphics, tx, y, width, HEIGHT, active ? DataPadTheme.ACCENT : hovered ?
+                        DataPadTheme.RULE : DataPadTheme.FAINT);
+                graphics.drawString(context.font(), labels.get(i), tx + 6, y + 3, active ? DataPadTheme.ACCENT :
+                        hovered ? DataPadTheme.BRIGHT : DataPadTheme.DIM, false);
+                tx += width + 2;
+            }
+        }
+
+        @Override
+        public boolean click(int x, int y, double mouseX, double mouseY) {
+            int tx = x;
+            for (int i = 0; i < labels.size(); i++) {
+                int width = tabWidth(i);
+                if (inside(mouseX, mouseY, tx, y, width, HEIGHT)) {
+                    if (i != chosen) {
+                        choose.accept(i);
+                    }
+                    return true;
+                }
+                tx += width + 2;
+            }
+            return false;
         }
     }
 
@@ -312,13 +446,26 @@ final class GuideBlocks {
             forEachSlot(x, y, (stack, sx, sy) -> {
                 slot(context, graphics, stack, sx, sy, mouseX, mouseY);
                 return false;
-            }, (ax, ay) -> arrow(graphics, ax, ay));
+            }, (ax, ay, result) -> {
+                boolean hovered = overArrow(ax, ay, mouseX, mouseY);
+                arrow(graphics, ax, ay, hovered ? DataPadTheme.ACCENT : DataPadTheme.DIM);
+                if (hovered) {
+                    context.tooltip(List.of(DataPadText.SHOW_RECIPES.text()));
+                }
+                return false;
+            });
         }
 
         @Override
         public boolean click(int x, int y, double mouseX, double mouseY) {
             return forEachSlot(x, y, (stack, sx, sy) -> !stack.isEmpty() &&
-                    inside(mouseX, mouseY, sx, sy, SLOT, SLOT) && context.openItem(stack), (ax, ay) -> {});
+                    inside(mouseX, mouseY, sx, sy, SLOT, SLOT) && context.openItem(stack),
+                    (ax, ay, result) -> overArrow(ax, ay, mouseX, mouseY) && RecipeViewers.showRecipes(result));
+        }
+
+        /** Whether the mouse is on the arrow, which shows the result's recipes in the recipe viewer, if any. */
+        private static boolean overArrow(int x, int y, double mouseX, double mouseY) {
+            return RecipeViewers.available() && inside(mouseX, mouseY, x - 3, y - 6, 18, 13);
         }
 
         private interface SlotVisitor {
@@ -329,7 +476,8 @@ final class GuideBlocks {
 
         private interface ArrowVisitor {
 
-            void visit(int x, int y);
+            /** Returns true to stop. */
+            boolean visit(int x, int y, ItemStack result);
         }
 
         private boolean forEachSlot(int x, int y, SlotVisitor slots, ArrowVisitor arrows) {
@@ -359,9 +507,9 @@ final class GuideBlocks {
                 }
                 int gridSpan = cooking ? SLOT : 3 * SLOT;
                 int middle = ry + height(recipe) / 2;
-                arrows.visit(rx + gridSpan + 6, middle);
-                if (slots.visit(recipe.getResultItem(level.registryAccess()), rx + gridSpan + 28 - 4,
-                        middle - SLOT / 2)) {
+                ItemStack result = recipe.getResultItem(level.registryAccess());
+                if (arrows.visit(rx + gridSpan + 6, middle, result) ||
+                        slots.visit(result, rx + gridSpan + 28 - 4, middle - SLOT / 2)) {
                     return true;
                 }
                 if (sideBySide) {
@@ -378,10 +526,10 @@ final class GuideBlocks {
             return stacks.length == 0 ? ItemStack.EMPTY : stacks[(int) (cycle % stacks.length)];
         }
 
-        private static void arrow(GuiGraphics graphics, int x, int y) {
-            graphics.fill(x, y, x + 11, y + 1, DataPadTheme.DIM);
+        private static void arrow(GuiGraphics graphics, int x, int y, int color) {
+            graphics.fill(x, y, x + 11, y + 1, color);
             for (int i = 1; i <= 3; i++) {
-                graphics.fill(x + 11 - i, y - i, x + 12 - i, y + 1 + i, DataPadTheme.DIM);
+                graphics.fill(x + 11 - i, y - i, x + 12 - i, y + 1 + i, color);
             }
         }
     }

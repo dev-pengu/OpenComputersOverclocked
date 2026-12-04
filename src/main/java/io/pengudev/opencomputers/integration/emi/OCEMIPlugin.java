@@ -8,6 +8,7 @@ import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent.ComponentDoc;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent.ManualUsage;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerText;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewers;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -17,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 
+import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
@@ -37,6 +39,20 @@ public class OCEMIPlugin implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        RecipeViewers.set(new RecipeViewers.Viewer() {
+
+            @Override
+            public boolean showRecipes(ItemStack stack) {
+                EmiApi.displayRecipes(EmiStack.of(stack));
+                return true;
+            }
+
+            @Override
+            public boolean showUses(ItemStack stack) {
+                EmiApi.displayUses(EmiStack.of(stack));
+                return true;
+            }
+        });
         registry.addCategory(MANUAL);
         registry.addCategory(COMPONENT_API);
         registry.addWorkstation(MANUAL, EmiStack.of(OCItems.DATA_PAD.get()));

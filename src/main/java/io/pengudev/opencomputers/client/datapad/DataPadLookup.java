@@ -62,7 +62,7 @@ public final class DataPadLookup {
             ticks = 0;
         }
         if (++ticks == HOLD) {
-            ManualAPIImpl.INSTANCE.locate(hovered).ifPresent(DataPadScreen::open);
+            DataPadScreen.openFor(hovered);
         }
     }
 

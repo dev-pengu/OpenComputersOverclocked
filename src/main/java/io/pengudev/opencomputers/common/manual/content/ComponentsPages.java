@@ -6,6 +6,8 @@ import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.integration.ModIntegration;
 
+import static io.pengudev.opencomputers.api.manual.ManualEntryBuilder.tier;
+
 /** The manual's components, and their subcategories: processors and storage, cards, upgrades and rack mountables. */
 public final class ComponentsPages {
 
@@ -21,52 +23,48 @@ public final class ComponentsPages {
                 .icon(OCItems.CPU1)
                 .parent("components")
                 .entry("apu", "APU", entry -> entry
-                        .spotlight(OCItems.APU0, "These parts are the merry marriage of a $(l:parts/cpu)CPU$(/l) and " +
+                        .icon(OCItems.APU0)
+                        .text("These parts are the merry marriage of a $(l:parts/cpu)CPU$(/l) and " +
                                 "$(l:cards/graphics_card)graphics card$(/l). Using one of these essentially gives you one " +
-                                "more card slot to work with.")
-                        .mapping(OCItems.APU1, 0)
-                        .mapping(OCItems.APU2, 0)
-                        .crafting(OCItems.APU0, OCItems.APU1)
-                        .text("Like a normal CPU, it defines the architecture of the " +
+                                "more card slot to work with.$(br2)Like a normal CPU, it defines the architecture of the " +
                                 "$(l:getting_started/computers)computer$(/l), and the number of components that can be " +
                                 "connected to the $(l:getting_started/computers)computer$(/l) before it stops working. In " +
                                 "addition it also provides basic graphical capabilities.$(br2)Do note that due to the " +
                                 "limited space on the chip, their graphics are a tier below their processor.")
-                        .text("The tier 2 APU controls as many components, and runs as fast, as a tier 2 CPU, with the " +
-                                "graphics of a tier 1 graphics card. The tier 3 APU matches a tier 3 CPU, with the graphics " +
-                                "of a tier 2 graphics card, and the creative APU has tier 3 graphics."))
+                        .tiers(
+                                tier("Tier 2", OCItems.APU0,
+                                        "Controls as many components, and runs as fast, as a tier 2 " +
+                                                "CPU, with the graphics of a tier 1 graphics card."),
+                                tier("Tier 3", OCItems.APU1, "Matches a tier 3 CPU, with the graphics of a tier 2 " +
+                                        "graphics card."),
+                                tier("Creative", OCItems.APU2, "Matches a tier 3 CPU, with tier 3 graphics.")))
                 .entry("component_bus", "Component Bus", entry -> entry
-                        .spotlight(OCItems.COMPONENT_BUS_0,
-                                "A component bus is a $(l:computers/server)server$(/l)-specific upgrade that allows the " +
-                                        "$(l:computers/server)server$(/l) to communicate with more components at the same time, " +
-                                        "without shutting down. Like with $(l:parts/cpu)CPUs$(/l), higher tier buses provide higher " +
-                                        "component limits.")
-                        .mapping(OCItems.COMPONENT_BUS_1, 0)
-                        .mapping(OCItems.COMPONENT_BUS_2, 0)
-                        .mapping(OCItems.COMPONENT_BUS_3, 0)
-                        .crafting(OCItems.COMPONENT_BUS_0, OCItems.COMPONENT_BUS_1, OCItems.COMPONENT_BUS_2)
-                        .text("Higher tier $(l:computers/server)servers$(/l) are also capable of taking more component " +
-                                "buses, allowing for communication with many more components.$(br2)The number of components " +
-                                "each component bus allows access to is as follows:$(br2)$(li)Tier 1: 8 components.$(li)Tier " +
-                                "2: 12 components.")
-                        .text("$(li)Tier 3: 16 components."))
+                        .icon(OCItems.COMPONENT_BUS_0)
+                        .text("A component bus is a $(l:computers/server)server$(/l)-specific upgrade that allows the " +
+                                "$(l:computers/server)server$(/l) to communicate with more components at the same time, " +
+                                "without shutting down. Like with $(l:parts/cpu)CPUs$(/l), higher tier buses provide higher " +
+                                "component limits.$(br2)Higher tier $(l:computers/server)servers$(/l) are also capable of " +
+                                "taking more component buses, allowing for communication with many more components.")
+                        .tiers(
+                                tier("Tier 1", OCItems.COMPONENT_BUS_0, "Allows access to 8 components."),
+                                tier("Tier 2", OCItems.COMPONENT_BUS_1, "Allows access to 12 components."),
+                                tier("Tier 3", OCItems.COMPONENT_BUS_2, "Allows access to 16 components."),
+                                tier("Creative", OCItems.COMPONENT_BUS_3, "Allows access to 1024 components.")))
                 .entry("cpu", "CPU", entry -> entry
-                        .spotlight(OCItems.CPU0, "The central processing unit is a core part for each " +
+                        .icon(OCItems.CPU0)
+                        .text("The central processing unit is a core part for each " +
                                 "$(l:getting_started/computers)computer$(/l) or $(l:computers/server)server$(/l). It defines " +
                                 "the architecture of the $(l:getting_started/computers)computer$(/l), and the number of " +
                                 "components that can be connected to the $(l:getting_started/computers)computer$(/l) before " +
-                                "it stops working.")
-                        .mapping(OCItems.CPU1, 0)
-                        .mapping(OCItems.CPU2, 0)
-                        .crafting(OCItems.CPU0, OCItems.CPU1, OCItems.CPU2)
-                        .text("Higher tier CPUs also provide a higher per-tick direct call limit to the " +
-                                "$(l:getting_started/computers)computer$(/l) - in simpler terms: better CPUs run " +
-                                "faster.$(br2)The number of components that the CPU allows access to is as " +
-                                "follows:$(br2)$(li)Tier 1: 8 components.$(li)Tier 2: 12 components.")
-                        .text("$(li)Tier 3: 16 components.$(br2)In $(l:computers/server)servers$(/l), the number of " +
-                                "supported components can be further increased by installing " +
-                                "$(l:parts/component_bus)component buses$(/l).")
-                        .text("If more than the supported number of components are connected to a " +
+                                "it stops working.$(br2)Higher tier CPUs also provide a higher per-tick direct call limit to " +
+                                "the $(l:getting_started/computers)computer$(/l) - in simpler terms: better CPUs run faster.")
+                        .tiers(
+                                tier("Tier 1", OCItems.CPU0, "Allows access to 8 components."),
+                                tier("Tier 2", OCItems.CPU1, "Allows access to 12 components."),
+                                tier("Tier 3", OCItems.CPU2, "Allows access to 16 components."))
+                        .text("In $(l:computers/server)servers$(/l), the number of supported components can be further " +
+                                "increased by installing $(l:parts/component_bus)component buses$(/l).$(br2)If more than the " +
+                                "supported number of components are connected to a " +
                                 "$(l:getting_started/computers)computer$(/l), it will no longer be able to start, and if it " +
                                 "was running, it will crash."))
                 .entry("eeprom", "EEPROM", entry -> entry
@@ -93,12 +91,13 @@ public final class ComponentsPages {
                                 "into another one of those disks, cycling through all of them, so you can find the one " +
                                 "you're looking for. The scrench isn't used up."))
                 .entry("hard_disk_drive", "Hard Disk Drive", entry -> entry
-                        .spotlight(OCItems.HARD_DISK_DRIVE_0,
-                                "The hard disk drives are a higher tier storage medium in OpenComputers. All storage media " +
-                                        "perform at the same speed; higher tier storage provides more space.")
-                        .mapping(OCItems.HARD_DISK_DRIVE_1, 0)
-                        .mapping(OCItems.HARD_DISK_DRIVE_2, 0)
-                        .crafting(OCItems.HARD_DISK_DRIVE_0, OCItems.HARD_DISK_DRIVE_1, OCItems.HARD_DISK_DRIVE_2)
+                        .icon(OCItems.HARD_DISK_DRIVE_0)
+                        .text("The hard disk drives are a higher tier storage medium in OpenComputers. All storage media " +
+                                "perform at the same speed; higher tier storage provides more space.")
+                        .tiers(
+                                tier("Tier 1", OCItems.HARD_DISK_DRIVE_0, null),
+                                tier("Tier 2", OCItems.HARD_DISK_DRIVE_1, null),
+                                tier("Tier 3", OCItems.HARD_DISK_DRIVE_2, null))
                         .text("There are also some devices that can only use disk drives (although servers could use an " +
                                 "external $(l:io/disk_drive)disk drive$(/l), for example)."))
                 .entry("memory", "Memory", entry -> RecipeSetPages.crafting(entry

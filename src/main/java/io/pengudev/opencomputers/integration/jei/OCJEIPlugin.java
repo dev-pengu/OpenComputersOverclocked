@@ -5,6 +5,7 @@ import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerClient;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewerContent;
+import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewers;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.Minecraft;
@@ -20,6 +21,7 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -123,5 +125,30 @@ public class OCJEIPlugin implements IModPlugin {
         runtime
                 .getIngredientManager()
                 .removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, RecipeViewerContent.hidden());
+        RecipeViewers.set(new RecipeViewers.Viewer() {
+
+            @Override
+            public boolean showRecipes(ItemStack stack) {
+                return show(runtime, RecipeIngredientRole.OUTPUT, stack);
+            }
+
+            @Override
+            public boolean showUses(ItemStack stack) {
+                return show(runtime, RecipeIngredientRole.INPUT, stack);
+            }
+        });
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        if (!inactive()) {
+            RecipeViewers.set(null);
+        }
+    }
+
+    private static boolean show(IJeiRuntime runtime, RecipeIngredientRole role, ItemStack stack) {
+        runtime.getRecipesGui().show(runtime.getJeiHelpers().getFocusFactory()
+                .createFocus(role, VanillaTypes.ITEM_STACK, stack));
+        return true;
     }
 }

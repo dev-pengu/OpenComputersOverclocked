@@ -6,6 +6,8 @@ import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.integration.ModIntegration;
 
+import static io.pengudev.opencomputers.api.manual.ManualEntryBuilder.tier;
+
 /** The manual's computers and devices: cases, microcontrollers, racks, robots, drones, servers and tablets. */
 public final class ComputersPages {
 
@@ -17,39 +19,40 @@ public final class ComputersPages {
                 .icon(OCBlocks.CASE_1)
                 .sortnum(1)
                 .entry("case", "Computer Case", entry -> entry
-                        .spotlight(OCBlocks.CASE_0,
-                                "Computer cases come in three different tiers, which limits the components that can be " +
-                                        "inserted into them. An additional tier also exists for use in creative mode only. Computer " +
-                                        "cases can also be placed inside an $(l:assembly/assembler)assembler$(/l) to build " +
-                                        "$(l:computers/robot)robots$(/l).")
-                        .mapping(OCBlocks.CASE_1, 0)
-                        .mapping(OCBlocks.CASE_2, 0)
-                        .mapping(OCBlocks.CASE_3, 0)
-                        .crafting(OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2)
-                        .text("The maximum tier of the component that can be inserted into any slot of a computer case can " +
-                                "be seen as a small roman numeral in the corner of a tier-limited slot. A tier 2 slot can " +
-                                "take a tier 1 component, for instance.$(br2)The tier 1 case can house up to and including " +
-                                "the following components:")
-                        .text("$(li)2x tier 1 expansion cards (such as $(l:cards/graphics_card)graphics cards$(/l), " +
-                                "$(l:cards/network_card)network cards$(/l), etc)$(li)1x tier 1 $(l:parts/cpu)CPU$(/l)$(li)2x " +
-                                "tier 1 $(l:parts/memory)RAM$(/l)$(li)1x tier 1 $(l:parts/hard_disk_drive)HDD$(/l)$(br2)The " +
-                                "tier 2 case can house up to and including the following components:")
-                        .text("$(li)1x tier 1 Expansion card (such as $(l:cards/graphics_card)graphics cards$(/l), " +
-                                "$(l:cards/network_card)network cards$(/l), etc)$(li)1x tier 2 Expansion card$(li)1x tier 2 " +
-                                "$(l:parts/cpu)CPU$(/l)$(li)2x tier 2 $(l:parts/memory)RAM$(/l)$(li)1x tier 1 " +
-                                "$(l:parts/hard_disk_drive)HDD$(/l)$(li)1x tier 2 " +
-                                "$(l:parts/hard_disk_drive)HDD$(/l)$(br2)The tier 3 case can house up to and including the " +
-                                "following components:")
-                        .text("$(li)1x tier 3 Expansion card (such as $(l:cards/graphics_card)graphics cards$(/l), " +
-                                "$(l:cards/network_card)network cards$(/l), etc)$(li)2x tier 2 Expansion card$(li)1x tier 3 " +
-                                "$(l:parts/cpu)CPU$(/l)$(li)2x tier 3 $(l:parts/memory)RAM$(/l)$(li)1x tier 2 " +
-                                "$(l:parts/hard_disk_drive)HDD$(/l)$(li)1x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)1x " +
-                                "$(l:parts/floppy_disk)floppy disk$(/l)$(br2)The tier 4 (Creative) case can house the " +
-                                "following components:")
-                        .text("$(li)3x tier 3 Expansion cards (such as $(l:cards/graphics_card)graphics cards$(/l), " +
-                                "$(l:cards/network_card)network cards$(/l), etc)$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)$(li)2x " +
-                                "tier 3 $(l:parts/memory)RAM$(/l)$(li)2x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)1x " +
-                                "$(l:parts/floppy_disk)floppy disk$(/l)"))
+                        .icon(OCBlocks.CASE_0)
+                        .text("Computer cases come in three different tiers, which limits the components that can be " +
+                                "inserted into them. An additional tier also exists for use in creative mode only. Computer " +
+                                "cases can also be placed inside an $(l:assembly/assembler)assembler$(/l) to build " +
+                                "$(l:computers/robot)robots$(/l).$(br2)The maximum tier of the component that can be " +
+                                "inserted into any slot of a computer case can be seen as a small roman numeral in the " +
+                                "corner of a tier-limited slot. A tier 2 slot can take a tier 1 component, for instance.")
+                        .tiers(
+                                tier("Tier 1", OCBlocks.CASE_0, "The tier 1 case can house up to and including the " +
+                                        "following components:$(li)2x tier 1 expansion cards (such as " +
+                                        "$(l:cards/graphics_card)graphics cards$(/l), $(l:cards/network_card)network " +
+                                        "cards$(/l), etc)$(li)1x tier 1 $(l:parts/cpu)CPU$(/l)$(li)2x tier 1 " +
+                                        "$(l:parts/memory)RAM$(/l)$(li)1x tier 1 $(l:parts/hard_disk_drive)HDD$(/l)"),
+                                tier("Tier 2", OCBlocks.CASE_1, "The tier 2 case can house up to and including the " +
+                                        "following components:$(li)1x tier 1 Expansion card (such as " +
+                                        "$(l:cards/graphics_card)graphics cards$(/l), $(l:cards/network_card)network " +
+                                        "cards$(/l), etc)$(li)1x tier 2 Expansion card$(li)1x tier 2 " +
+                                        "$(l:parts/cpu)CPU$(/l)$(li)2x tier 2 $(l:parts/memory)RAM$(/l)$(li)1x tier 1 " +
+                                        "$(l:parts/hard_disk_drive)HDD$(/l)$(li)1x tier 2 " +
+                                        "$(l:parts/hard_disk_drive)HDD$(/l)"),
+                                tier("Tier 3", OCBlocks.CASE_2, "The tier 3 case can house up to and including the " +
+                                        "following components:$(li)1x tier 3 Expansion card (such as " +
+                                        "$(l:cards/graphics_card)graphics cards$(/l), $(l:cards/network_card)network " +
+                                        "cards$(/l), etc)$(li)2x tier 2 Expansion card$(li)1x tier 3 " +
+                                        "$(l:parts/cpu)CPU$(/l)$(li)2x tier 3 $(l:parts/memory)RAM$(/l)$(li)1x tier 2 " +
+                                        "$(l:parts/hard_disk_drive)HDD$(/l)$(li)1x tier 3 " +
+                                        "$(l:parts/hard_disk_drive)HDD$(/l)$(li)1x $(l:parts/floppy_disk)floppy disk$(/l)"),
+                                tier("Creative", OCBlocks.CASE_3,
+                                        "The tier 4 (Creative) case can house the following " +
+                                                "components:$(li)3x tier 3 Expansion cards (such as " +
+                                                "$(l:cards/graphics_card)graphics cards$(/l), $(l:cards/network_card)network " +
+                                                "cards$(/l), etc)$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)$(li)2x tier 3 " +
+                                                "$(l:parts/memory)RAM$(/l)$(li)2x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)1x " +
+                                                "$(l:parts/floppy_disk)floppy disk$(/l)")))
                 .entry("microcontroller", "Microcontroller", entry -> entry
                         .spotlight(OCBlocks.MICROCONTROLLER,
                                 "Microcontrollers are built using a $(l:assembly/microcontroller_case)microcontroller " +
@@ -129,37 +132,39 @@ public final class ComputersPages {
                                 "$(l:getting_started/computers)computer$(/l). The drone will need a configured " +
                                 "$(l:parts/eeprom)EEPROM$(/l) to listen for commands to be executed or act on its own."))
                 .entry("server", "Server", entry -> entry
-                        .spotlight(OCItems.SERVER_0,
-                                "Servers are a form of higher tier $(l:getting_started/computers)computer$(/l). They can be " +
-                                        "configured by holding them in the hand and using them - like opening a backpack or Ender " +
-                                        "pouch, for example.")
-                        .mapping(OCItems.SERVER_1, 0)
-                        .mapping(OCItems.SERVER_2, 0)
-                        .mapping(OCItems.SERVER_3, 0)
-                        .crafting(OCItems.SERVER_0, OCItems.SERVER_1, OCItems.SERVER_2)
-                        .text("Servers can also be configured after having been installed into a " +
+                        .icon(OCItems.SERVER_0)
+                        .text("Servers are a form of higher tier $(l:getting_started/computers)computer$(/l). They can be " +
+                                "configured by holding them in the hand and using them - like opening a backpack or Ender " +
+                                "pouch, for example.$(br2)Servers can also be configured after having been installed into a " +
                                 "$(l:computers/rack)rack$(/l) by activating them (aiming at the corresponding position on " +
                                 "the front face on the $(l:computers/rack)rack$(/l)). To operate, the server has to be " +
                                 "placed inside a $(l:computers/rack)rack$(/l). For more information see the " +
-                                "$(l:computers/rack)rack$(/l) entry.$(br2)The tier 1 server is capable of taking the " +
-                                "following components:")
-                        .text("$(li)1x tier 2 $(l:parts/cpu)CPU$(/l)$(li)2x tier 2 $(l:parts/memory)RAM$(/l)$(li)2x tier 2 " +
-                                "$(l:parts/hard_disk_drive)HDD$(/l)$(li)1x tier 2 $(l:parts/component_bus)component " +
-                                "bus$(/l)$(li)2x Expansion cards (tier 2)$(li)1x $(l:parts/eeprom)EEPROM$(/l)$(br2)The tier " +
-                                "2 server is capable of taking the following components:$(br2)$(li)1x tier 3 " +
-                                "$(l:parts/cpu)CPU$(/l)$(li)3x tier 3 $(l:parts/memory)RAM$(/l)")
-                        .text("$(li)3x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)2x tier 3 " +
-                                "$(l:parts/component_bus)component bus$(/l)$(li)2x Expansion cards (tier 2)$(li)1x Expansion " +
-                                "card (tier 3)$(li)1x $(l:parts/eeprom)EEPROM$(/l)$(br2)The tier 3 server is capable of " +
-                                "taking the following components:$(br2)$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)$(li)4x tier 3 " +
-                                "$(l:parts/memory)RAM$(/l)")
-                        .text("$(li)4x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)3x tier 3 " +
-                                "$(l:parts/component_bus)component bus$(/l)$(li)2x Expansion cards (tier 2)$(li)2x Expansion " +
-                                "cards (tier 3)$(li)1x $(l:parts/eeprom)EEPROM$(/l)$(br2)The tier 4 (Creative) server is " +
-                                "capable of taking the following components:$(br2)$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)")
-                        .text("$(li)4x tier 3 $(l:parts/memory)RAM$(/l)$(li)4x tier 3 " +
-                                "$(l:parts/hard_disk_drive)HDD$(/l)$(li)3x tier 3 $(l:parts/component_bus)component " +
-                                "bus$(/l)$(li)4x Expansion cards (tier 3)$(li)1x $(l:parts/eeprom)EEPROM$(/l)"))
+                                "$(l:computers/rack)rack$(/l) entry.")
+                        .tiers(
+                                tier("Tier 1", OCItems.SERVER_0,
+                                        "The tier 1 server is capable of taking the following " +
+                                                "components:$(li)1x tier 2 $(l:parts/cpu)CPU$(/l)$(li)2x tier 2 " +
+                                                "$(l:parts/memory)RAM$(/l)$(li)2x tier 2 $(l:parts/hard_disk_drive)HDD$(/l)$(li)1x " +
+                                                "tier 2 $(l:parts/component_bus)component bus$(/l)$(li)2x Expansion cards (tier " +
+                                                "2)$(li)1x $(l:parts/eeprom)EEPROM$(/l)"),
+                                tier("Tier 2", OCItems.SERVER_1,
+                                        "The tier 2 server is capable of taking the following " +
+                                                "components:$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)$(li)3x tier 3 " +
+                                                "$(l:parts/memory)RAM$(/l)$(li)3x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)2x " +
+                                                "tier 3 $(l:parts/component_bus)component bus$(/l)$(li)2x Expansion cards (tier " +
+                                                "2)$(li)1x Expansion card (tier 3)$(li)1x $(l:parts/eeprom)EEPROM$(/l)"),
+                                tier("Tier 3", OCItems.SERVER_2,
+                                        "The tier 3 server is capable of taking the following " +
+                                                "components:$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)$(li)4x tier 3 " +
+                                                "$(l:parts/memory)RAM$(/l)$(li)4x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)3x " +
+                                                "tier 3 $(l:parts/component_bus)component bus$(/l)$(li)2x Expansion cards (tier " +
+                                                "2)$(li)2x Expansion cards (tier 3)$(li)1x $(l:parts/eeprom)EEPROM$(/l)"),
+                                tier("Creative", OCItems.SERVER_3,
+                                        "The tier 4 (Creative) server is capable of taking the " +
+                                                "following components:$(li)1x tier 3 $(l:parts/cpu)CPU$(/l)$(li)4x tier 3 " +
+                                                "$(l:parts/memory)RAM$(/l)$(li)4x tier 3 $(l:parts/hard_disk_drive)HDD$(/l)$(li)3x " +
+                                                "tier 3 $(l:parts/component_bus)component bus$(/l)$(li)4x Expansion cards (tier " +
+                                                "3)$(li)1x $(l:parts/eeprom)EEPROM$(/l)")))
                 .entry("tablet", "Tablet", entry -> entry
                         .spotlight(OCItems.TABLET,
                                 "Tablets are built by placing a $(l:assembly/tablet_case)tablet case$(/l) into an " +
