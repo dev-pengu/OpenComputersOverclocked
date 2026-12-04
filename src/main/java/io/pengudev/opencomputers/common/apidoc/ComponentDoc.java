@@ -30,6 +30,13 @@ public final class ComponentDoc {
         }
     }
 
+    /**
+     * An error: raised as a Lua error, or a failure returned as {@code nil, message}.
+     *
+     * @param method the method causing it, or null for all of them
+     */
+    public record Error(@Nullable String method, String message, boolean raised, String when) {}
+
     /** A signal the component sends, with its arguments as {@code event.pull} returns them after the name. */
     public record Signal(String name, String arguments, String description) {}
 
@@ -40,6 +47,7 @@ public final class ComponentDoc {
     private final List<Variant> variants;
     private final List<Value> values;
     private final List<Signal> signals;
+    private final List<Error> errors;
     private final List<String> guide;
     private final @Nullable String example;
     private volatile @Nullable List<MethodDoc> methods;
@@ -52,6 +60,7 @@ public final class ComponentDoc {
         this.variants = List.copyOf(builder.variants);
         this.values = List.copyOf(builder.values);
         this.signals = List.copyOf(builder.signals);
+        this.errors = List.copyOf(builder.errors);
         this.guide = List.copyOf(builder.guide);
         this.example = builder.example;
     }
@@ -84,6 +93,15 @@ public final class ComponentDoc {
 
     public List<Signal> signals() {
         return signals;
+    }
+
+    public List<Error> errors() {
+        return errors;
+    }
+
+    /** The errors of a method, of the component's or one of its values'. */
+    public List<Error> errors(String method) {
+        return errors.stream().filter(error -> method.equals(error.method())).toList();
     }
 
     /** Guide entries about it, {@code "<category>/<entry>"}. */
@@ -136,6 +154,7 @@ public final class ComponentDoc {
         private final List<Variant> variants = new ArrayList<>();
         private final List<Value> values = new ArrayList<>();
         private final List<Signal> signals = new ArrayList<>();
+        private final List<Error> errors = new ArrayList<>();
         private final List<String> guide = new ArrayList<>();
         private String summary = "";
         private @Nullable String obtain;
@@ -179,6 +198,18 @@ public final class ComponentDoc {
         @Override
         public Builder signal(String name, String arguments, String description) {
             signals.add(new Signal(name, arguments, description));
+            return this;
+        }
+
+        @Override
+        public Builder raises(@Nullable String method, String message, String when) {
+            errors.add(new Error(method, message, true, when));
+            return this;
+        }
+
+        @Override
+        public Builder fails(@Nullable String method, String message, String when) {
+            errors.add(new Error(method, message, false, when));
             return this;
         }
 

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.gametest;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.machine.Callback;
+import io.pengudev.opencomputers.api.manual.ComponentGroups;
 import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
 import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.apidoc.MethodDoc;
@@ -32,6 +33,13 @@ import java.util.stream.Stream;
 @GameTestHolder(Constants.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class ComponentDocGameTests {
+
+    /**
+     * Groups whose components are fully written up (step 3 goes group by group): each needs an example, besides its
+     * summary.
+     */
+    private static final Set<String> COMPLETE = Set.of(ComponentGroups.COMPUTERS, ComponentGroups.IO,
+            ComponentGroups.CARDS);
 
     private ComponentDocGameTests() {}
 
@@ -78,6 +86,9 @@ public final class ComponentDocGameTests {
             String where = doc.name() + " (" + doc.group() + ")";
             if (doc.summary().isBlank()) {
                 problems.add(where + " has no summary");
+            }
+            if (COMPLETE.contains(doc.group()) && doc.example() == null) {
+                problems.add(where + " has no example");
             }
             List<String> texts = new ArrayList<>(List.of(doc.summary()));
             if (doc.obtain() != null) {

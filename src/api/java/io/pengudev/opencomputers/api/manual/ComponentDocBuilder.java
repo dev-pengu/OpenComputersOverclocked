@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.api.manual;
 
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Builds a component's page in the Data Pad's API reference. Its methods come from the {@code @Callback}s of the
@@ -41,6 +42,25 @@ public interface ComponentDocBuilder {
      * @param arguments what {@code event.pull} returns after the name, e.g. {@code "address, x, y[, player]"}
      */
     ComponentDocBuilder signal(String name, String arguments, String description);
+
+    /**
+     * An error a method raises: it stops the program unless called with {@code pcall}. Bad arguments (missing, of
+     * the wrong type) raise errors for every method and needn't be listed. A callback raises one by throwing an
+     * {@code IllegalArgumentException} with the message.
+     *
+     * @param method the method, or null for all of them
+     * @param when   what causes it, e.g. {@code "the data is longer than getSize()"}
+     */
+    ComponentDocBuilder raises(@Nullable String method, String message, String when);
+
+    /**
+     * A failure a method reports by returning {@code nil, message} instead of its results. A callback reports one
+     * by returning {@code null, message}, or by throwing any other exception with the message.
+     *
+     * @param method the method, or null for all of them
+     * @param when   what causes it, e.g. {@code "the EEPROM is read only"}
+     */
+    ComponentDocBuilder fails(@Nullable String method, String message, String when);
 
     /** Guide entries about it, {@code "<category>/<entry>"}, linked from its page. */
     ComponentDocBuilder guide(String... entries);

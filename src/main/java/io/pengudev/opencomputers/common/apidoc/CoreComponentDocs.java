@@ -82,38 +82,127 @@ public final class CoreComponentDocs {
                         "$(code)computer$() always means the one the program runs on.")
                 .signal("component_added", "address, componentType", "A component became available.")
                 .signal("component_removed", "address, componentType", "A component went away.")
+                .raises("beep", "invalid frequency, must be in [20, 2000]", "the frequency is outside 20 to 2000 Hz.")
+                .example(
+                        "local computer = require(\"component\").computer\n" +
+                                "-- What the computer is built from, by address.\n" +
+                                "for address, device in pairs(computer.getDeviceInfo()) do\n" +
+                                "  print(device.class, device.product)\n" +
+                                "end\n" +
+                                "computer.beep(440, 0.2)")
                 .guide("getting_started/computers", "computers/case"));
         add(COMPUTERS, "eeprom", doc -> doc.from(EEPROM.class)
                 .summary("The BIOS chip: holds the code a computer runs when it starts, and a little data, such as " +
                         "which file system to boot from.")
+                .raises("set", "not enough space", "the code is longer than getSize().")
+                .fails("set", "storage is readonly", "the EEPROM was made read only.")
+                .fails("setLabel", "storage is readonly", "the EEPROM was made read only.")
+                .fails("makeReadonly", "incorrect checksum",
+                        "the checksum isn't getChecksum()'s, a safeguard against locking the wrong EEPROM.")
+                .raises("setData", "not enough space", "the data is longer than getDataSize().")
+                .fails(null, "not enough energy", "writing, when the computer is out of energy.")
+                .example(
+                        "local eeprom = require(\"component\").eeprom\n" +
+                                "print(eeprom.getLabel(), #eeprom.get() .. \"/\" .. eeprom.getSize() .. \" bytes\")\n" +
+                                "-- A BIOS that only beeps, then turns the computer off.\n" +
+                                "eeprom.set(\"computer.beep(1000, 0.5) computer.shutdown()\")\n" +
+                                "eeprom.setLabel(\"Beeper\")")
                 .guide("parts/eeprom"));
         add(COMPUTERS, "filesystem", doc -> doc.from(FileSystemComponent.class)
                 .summary("A file system, on a hard disk drive, floppy disk, RAID or in memory ($(code)tmpfs$()). " +
                         "Files are opened as handles, read and written in chunks, and closed. Programs usually " +
                         "use OpenOS's $(code)filesystem$() and $(code)io$() libraries instead.")
+                .fails("open", "<path>", "there is no such file to read; the reason is the path.")
+                .fails("open", "too many open handles", "too many files are open on this file system.")
+                .raises("open", "unsupported mode", "the mode isn't r, rb, w, wb, a or ab.")
+                .fails("read", "bad file descriptor", "the handle isn't open on this file system.")
+                .fails("write", "bad file descriptor", "the handle isn't open on this file system, or not for writing.")
+                .fails("seek", "bad file descriptor", "the handle isn't open on this file system.")
+                .raises("seek", "invalid mode", "whence isn't set, cur or end.")
+                .fails("setLabel", "drive does not support labeling", "the file system can't be labelled, e.g. tmpfs.")
+                .fails(null, "not enough energy", "reading or writing, when the computer is out of energy.")
+                .example(
+                        "local component = require(\"component\")\n" +
+                                "-- The file system the computer booted from.\n" +
+                                "local fs = component.proxy(require(\"computer\").getBootAddress())\n" +
+                                "local handle = fs.open(\"/hello.txt\", \"w\")\n" +
+                                "fs.write(handle, \"Hello, world!\")\n" +
+                                "fs.close(handle)\n" +
+                                "print(fs.size(\"/hello.txt\") .. \" bytes; \" .. fs.spaceUsed() .. \"/\" .. fs.spaceTotal() .. \" used\")")
                 .guide("parts/hard_disk_drive", "parts/floppy_disk", "io/raid"));
         add(COMPUTERS, "drive", doc -> doc.from(Drive.class)
                 .summary("A hard disk drive or floppy disk in unmanaged mode: raw bytes and sectors, with no file " +
                         "system, for programs that bring their own.")
+                .raises(null, "invalid offset, not in a usable sector",
+                        "a sector or byte is outside the drive; both count from 1.")
+                .fails("writeSector", "drive is read only", "the drive is read only.")
+                .fails("writeByte", "drive is read only", "the drive is read only.")
+                .fails("setLabel", "drive is read only", "the drive is read only.")
+                .example(
+                        "local drive = require(\"component\").drive\n" +
+                                "local size = drive.getSectorSize()\n" +
+                                "print(math.floor(drive.getCapacity() / size) .. \" sectors of \" .. size .. \" bytes\")\n" +
+                                "drive.writeSector(1, \"boot data\")\n" +
+                                "-- Sectors always read back at full size.\n" +
+                                "print(drive.readSector(1):sub(1, 9))")
                 .guide("parts/hard_disk_drive"));
         add(COMPUTERS, "robot", doc -> doc.from(RobotComponent.class)
                 .summary("The robot a program runs in: moving, turning, using tools, placing blocks, and handling " +
                         "its inventory and tanks. OpenOS's $(code)robot$() library wraps it.")
                 .signal("inventory_changed", "slot", "An inventory slot's contents changed.")
+                .fails("move", "impossible move", "something is in the way, or the robot would leave loaded chunks.")
+                .fails("move", "already moving", "the robot is still moving.")
+                .fails(null, "not enough energy", "moving, turning or acting, when the robot is out of energy.")
+                .fails("durability", "no tool equipped", "no tool is equipped.")
+                .fails("place", "nothing selected", "the selected slot is empty.")
+                .raises(null, "invalid slot", "a slot number is outside the inventory.")
+                .raises("drop", "invalid count", "the count is below 0 or above 64.")
+                .raises("suck", "invalid count", "the count is below 0 or above 64.")
+                .example(
+                        "local component = require(\"component\")\n" +
+                                "local robot = require(\"robot\") -- OpenOS's library, over this component\n" +
+                                "local sides = require(\"sides\")\n" +
+                                "for i = 1, 3 do\n" +
+                                "  if not robot.forward() then break end\n" +
+                                "end\n" +
+                                "local ok, reason = component.robot.move(sides.up)\n" +
+                                "if not ok then print(\"Can't go up: \" .. reason) end\n" +
+                                "component.robot.setLightColor(0x00FF00)")
                 .guide("computers/robot"));
         add(COMPUTERS, "drone", doc -> doc.from(DroneComponent.class)
                 .summary("The drone a program runs in: flying to positions relative to where it is, its status " +
                         "text and light, and handling its inventory.")
                 .signal("hit", "x, y, z[, attacker]", "Something hit the drone, from that direction.")
+                .example(
+                        "-- In the drone's EEPROM, where component and computer are globals.\n" +
+                                "local drone = component.proxy(component.list(\"drone\")())\n" +
+                                "drone.setStatusText(\"Flying\")\n" +
+                                "drone.move(0, 5, 0) -- five blocks up\n" +
+                                "while drone.getOffset() > 0.5 do\n" +
+                                "  computer.pullSignal(0.5)\n" +
+                                "end\n" +
+                                "drone.setStatusText(\"Arrived\")")
                 .guide("computers/drone"));
         add(COMPUTERS, "tablet", doc -> doc.from(TabletComponent.class)
                 .summary("The tablet a program runs in: which way its holder is looking.")
                 .signal("tablet_use", "data", "The holder used the tablet on a block, which an analyzing " +
                         "upgrade described in data.")
+                .example(
+                        "local tablet = require(\"component\").tablet\n" +
+                                "print(\"Pitch \" .. tablet.getPitch() .. \", yaw \" .. tablet.getYaw())")
                 .guide("computers/tablet"));
         add(COMPUTERS, "microcontroller", doc -> doc.from(MicrocontrollerBlockEntity.class)
                 .summary("A microcontroller, seen from a computer next to it: start and stop it, read its last " +
                         "error, and choose which of its sides pass network messages.")
+                .raises("isSideOpen", "invalid side", "the side isn't 0 to 5.")
+                .raises("setSideOpen", "invalid side", "the side isn't 0 to 5.")
+                .example(
+                        "-- On a computer next to the microcontroller.\n" +
+                                "local mc = require(\"component\").microcontroller\n" +
+                                "if not mc.isRunning() then mc.start() end\n" +
+                                "os.sleep(1)\n" +
+                                "local reason = mc.lastError()\n" +
+                                "if reason then print(\"Crashed: \" .. reason) end")
                 .guide("computers/microcontroller"));
     }
 
@@ -122,6 +211,27 @@ public final class CoreComponentDocs {
                 .summary("The graphics card: draws text and colours on the screen it's bound to. Its tier decides " +
                         "the largest resolution and colour depth, and how fast it draws; tier 2 and up also have " +
                         "video memory buffers to draw in off screen.")
+                .fails(null, "no screen", "drawing on or reading the screen while none is bound.")
+                .fails("bind", "invalid address", "there is no component with the address.")
+                .fails("bind", "not a screen", "the component isn't a screen.")
+                .raises("setResolution", "unsupported resolution",
+                        "the size is below 1, or above the screen's or card's maximum.")
+                .raises("setViewport", "unsupported viewport size", "the size is below 1 or above the resolution.")
+                .raises("setDepth", "unsupported depth", "the card or screen doesn't support the depth.")
+                .raises("getPaletteColor", "invalid palette index", "the index isn't 0 to 15.")
+                .raises("setPaletteColor", "invalid palette index", "the index isn't 0 to 15.")
+                .fails("setActiveBuffer", "invalid buffer index", "there is no buffer with the index.")
+                .fails("allocateBuffer", "not enough video memory", "the buffer doesn't fit in freeMemory().")
+                .fails("freeBuffer", "no buffer at index", "there is no buffer with the index.")
+                .fails(null, "not enough energy", "drawing, when the computer is out of energy.")
+                .example(
+                        "local gpu = require(\"component\").gpu\n" +
+                                "local w, h = gpu.getResolution()\n" +
+                                "gpu.setBackground(0x000000)\n" +
+                                "gpu.fill(1, 1, w, h, \" \") -- clear the screen\n" +
+                                "gpu.setForeground(0x33FF66)\n" +
+                                "gpu.set(2, 2, \"Hello from the GPU\")\n" +
+                                "gpu.set(2, 4, \"Downwards\", true) -- vertical")
                 .guide("cards/graphics_card", "io/screen"));
         add(IO, "screen", doc -> doc.from(ScreenTextBuffer.class)
                 .summary("A screen: turn it on and off, find its keyboards, and choose how touches are reported. " +
@@ -132,6 +242,13 @@ public final class CoreComponentDocs {
                 .signal("scroll", "screen, x, y, direction[, player]", "The mouse wheel turned over the screen.")
                 .signal("walk", "screen, x, y[, player]", "Something walked on a screen lying flat.")
                 .signal("screen_resized", "screen, width, height", "The resolution changed.")
+                .example(
+                        "local event = require(\"event\")\n" +
+                                "local screen = require(\"component\").screen\n" +
+                                "screen.setPrecise(false) -- whole characters\n" +
+                                "print(\"Click the screen...\")\n" +
+                                "local _, address, x, y, button, player = event.pull(\"touch\")\n" +
+                                "print(tostring(player) .. \" clicked at \" .. x .. \", \" .. y)")
                 .guide("io/screen"));
         add(IO, "keyboard", doc -> doc.from(Keyboard.class)
                 .summary("A keyboard attached to a screen. It has no methods: typing sends signals to the " +
@@ -140,15 +257,47 @@ public final class CoreComponentDocs {
                         "typed, code the key's code (see OpenOS's $(code)keyboard.keys$()).")
                 .signal("key_up", "keyboard, char, code[, player]", "A key was released.")
                 .signal("clipboard", "keyboard, text[, player]", "Text was pasted, a line at a time.")
+                .example(
+                        "local event = require(\"event\")\n" +
+                                "local keyboard = require(\"keyboard\")\n" +
+                                "print(\"Press keys; Q quits.\")\n" +
+                                "while true do\n" +
+                                "  local _, _, char, code = event.pull(\"key_down\")\n" +
+                                "  if code == keyboard.keys.q then break end\n" +
+                                "  print(keyboard.keys[code], char)\n" +
+                                "end")
                 .guide("io/keyboard"));
         add(IO, "hologram", doc -> doc.from(HologramBlockEntity.class)
                 .summary("A hologram projector: sets voxels in a 3D grid above it, in a few colours (more with " +
                         "tier 2), and scales, moves and rotates the projection.")
+                .raises("fill", "interval is empty", "minY is above maxY.")
+                .fails("setRotation", "not supported", "on a tier 1 projector.")
+                .fails("setRotationSpeed", "not supported", "on a tier 1 projector.")
+                .example(
+                        "local holo = require(\"component\").hologram\n" +
+                                "holo.clear()\n" +
+                                "-- A ring, in the middle of the 48x32x48 projection.\n" +
+                                "for angle = 0, 359, 3 do\n" +
+                                "  local x = math.floor(24.5 + 16 * math.cos(math.rad(angle)))\n" +
+                                "  local z = math.floor(24.5 + 16 * math.sin(math.rad(angle)))\n" +
+                                "  holo.set(x, 16, z, 1)\n" +
+                                "end")
                 .guide("io/hologram"));
         add(IO, "disk_drive", doc -> doc.from("Block", DiskDriveBlockEntity.class)
                 .from("Rack", DiskDriveMountable.class)
                 .summary("A floppy disk drive: whether a disk is in it, and ejecting it. The disk itself shows up " +
                         "as its own $(l:api:filesystem)filesystem$(/l).")
+                .fails("media", "drive is empty", "there is no disk in the drive.")
+                .example(
+                        "local component = require(\"component\")\n" +
+                                "local drive = component.disk_drive\n" +
+                                "if drive.isEmpty() then\n" +
+                                "  print(\"No disk\")\n" +
+                                "else\n" +
+                                "  local disk = component.proxy(drive.media()) -- the disk's file system\n" +
+                                "  print(\"Ejecting \" .. (disk.getLabel() or \"an unlabelled disk\"))\n" +
+                                "  drive.eject()\n" +
+                                "end")
                 .guide("io/disk_drive", "rack_mountables/disk_drive_mountable"));
         add(IO, "redstone", doc -> doc.from("Tier 1", RedstoneCard.class)
                 .from("Tier 2", AdvancedRedstoneCard.class)
@@ -158,10 +307,32 @@ public final class CoreComponentDocs {
                         "hidden.")
                 .signal("redstone_changed", "address, side, oldValue, newValue[, color]",
                         "An input changed; color is set for bundled inputs.")
+                .raises(null, "invalid side", "a side isn't 0 to 5 (see OpenOS's $(code)sides$()).")
+                .raises("setBundledOutput", "invalid color", "a colour isn't 0 to 15 (see OpenOS's $(code)colors$()).")
+                .example(
+                        "local event = require(\"event\")\n" +
+                                "local sides = require(\"sides\")\n" +
+                                "local rs = require(\"component\").redstone\n" +
+                                "rs.setOutput(sides.north, 15)\n" +
+                                "print(\"Input from the south: \" .. rs.getInput(sides.south))\n" +
+                                "local _, _, side, old, new = event.pull(\"redstone_changed\")\n" +
+                                "print(sides[side] .. \" went from \" .. old .. \" to \" .. new)")
                 .guide("cards/redstone_card", "extensions/redstone_io"));
         add(IO, "printer3d", doc -> doc.from(PrinterBlockEntity.class)
                 .summary("A 3D printer: describe a print as boxes (shapes) with textures, for its off and on " +
                         "states, then print it from chamelium and ink.")
+                .raises("addShape", "empty block", "the box has no volume.")
+                .fails("addShape", "model too complex", "there are already getMaxShapeCount() shapes.")
+                .fails("commit", "model invalid", "there is nothing to print in the off state.")
+                .example(
+                        "local printer = require(\"component\").printer3d\n" +
+                                "printer.reset()\n" +
+                                "printer.setLabel(\"Slab button\")\n" +
+                                "printer.addShape(0, 0, 0, 16, 8, 16, \"stone\")        -- off: a slab\n" +
+                                "printer.addShape(0, 0, 0, 16, 16, 16, \"stone\", true) -- on: a full block\n" +
+                                "printer.setButtonMode(true)\n" +
+                                "local ok, reason = printer.commit(1)\n" +
+                                "print(ok and \"Printing\" or reason)")
                 .guide("printing/printer", "printing/print"));
     }
 
@@ -173,6 +344,23 @@ public final class CoreComponentDocs {
                         DataCard.ECUserdata.class)
                 .summary("Data processing: base64, compression and hashes; tier 2 adds encryption and random " +
                         "bytes, tier 3 elliptic curve keys, key exchange and signatures.")
+                .raises(null, "data size limit exceeded", "the data is longer than getLimit().")
+                .fails(null, "not enough energy", "the computer is out of energy.")
+                .raises("random", "length must be in range [1..1024]", "the length is outside 1 to 1024.")
+                .raises("encrypt", "expected a 128-bit AES key", "the key isn't 16 bytes; the IV must be 16 bytes too.")
+                .raises("decrypt", "expected a 128-bit AES key", "the key isn't 16 bytes; the IV must be 16 bytes too.")
+                .raises("generateKeyPair", "invalid key length, must be 256 or 384", "the key length isn't 256 or 384.")
+                .raises("deserializeKey", "invalid key type, must be ec-public or ec-private",
+                        "the type isn't ec-public or ec-private.")
+                .example(
+                        "local data = require(\"component\").data\n" +
+                                "local text = \"Hello, world!\"\n" +
+                                "-- Hashes are binary; base64 makes them printable.\n" +
+                                "print(data.encode64(data.sha256(text)))\n" +
+                                "print(data.inflate(data.deflate(text)))\n" +
+                                "-- Tier 2: AES, with a 16 byte key and IV.\n" +
+                                "local key, iv = data.random(16), data.random(16)\n" +
+                                "print(data.decrypt(data.encrypt(text, key, iv), key, iv))")
                 .guide("cards/data_card"));
         add(CARDS, "debug", doc -> doc.from(DebugCard.class)
                 .value("Player", "A player, from getPlayer.", DebugValues.PlayerValue.class)
@@ -180,6 +368,14 @@ public final class CoreComponentDocs {
                 .value("Test value", "A value for testing how values behave.", DebugCard.TestValue.class)
                 .summary("Creative only: reads and changes the world and players directly, and runs commands. " +
                         "For map makers and testing.")
+                .raises("getWorld", "no such world", "there is no world with the id.")
+                .fails("connectToBlock", "no node found at this position", "there is no component at the position.")
+                .example(
+                        "local debug = require(\"component\").debug\n" +
+                                "local world = debug.getWorld()\n" +
+                                "print(\"Seed: \" .. world.getSeed())\n" +
+                                "world.setTime(1000) -- morning\n" +
+                                "print(debug.runCommand(\"say Hello from a computer\"))")
                 .guide("cards/debug_card"));
         add(CARDS, "internet", doc -> doc.from(InternetCard.class)
                 .value("TCP socket", "An open TCP connection, from connect.", InternetCard.TcpSocket.class)
@@ -187,6 +383,19 @@ public final class CoreComponentDocs {
                 .summary("HTTP requests and TCP connections to the real internet, as far as the server allows. " +
                         "OpenOS's $(code)internet$() library wraps it.")
                 .signal("internet_ready", "address, id", "A connection can be read from.")
+                .fails("request", "internet access is unavailable", "the server turned the internet off.")
+                .fails("request", "http requests are unavailable", "the server turned HTTP off.")
+                .fails("connect", "tcp connections are unavailable", "the server turned TCP off.")
+                .fails(null, "too many open connections", "opening one more connection than the server allows.")
+                .fails("read", "connection lost", "the connection closed or failed.")
+                .example(
+                        "local internet = require(\"component\").internet\n" +
+                                "local request, reason = internet.request(\"https://example.com\")\n" +
+                                "if not request then error(reason) end\n" +
+                                "while not request.finishConnect() do os.sleep(0.1) end\n" +
+                                "print(request.response()) -- code, message, headers\n" +
+                                "print(request.read(200))\n" +
+                                "request.close()")
                 .guide("cards/internet_card"));
         add(CARDS, "modem", doc -> doc.from("Network card", NetworkCard.class)
                 .from("Wireless tier 1", WirelessNetworkCard.Tier1.class)
@@ -196,15 +405,40 @@ public final class CoreComponentDocs {
                         "open ports.")
                 .signal("modem_message", "receiver, sender, port, distance, ...", "A message arrived on an " +
                         "open port; distance is 0 over cables.")
+                .fails("open", "too many open ports", "opening more ports than allowed at once.")
+                .raises(null, "invalid port number", "a port isn't 1 to 65535.")
+                .fails(null, "not enough energy", "sending wirelessly, when the computer is out of energy.")
+                .example(
+                        "local event = require(\"event\")\n" +
+                                "local modem = require(\"component\").modem\n" +
+                                "modem.open(123)\n" +
+                                "modem.broadcast(123, \"ping\")\n" +
+                                "local _, _, from, port, distance, message = event.pull(5, \"modem_message\")\n" +
+                                "if from then\n" +
+                                "  print(from .. \" says \" .. tostring(message) .. \", \" .. distance .. \" blocks away\")\n" +
+                                "end")
                 .guide("cards/network_card", "cards/wireless_network_card"));
         add(CARDS, "tunnel", doc -> doc.from(LinkedCard.class)
                 .summary("A linked card, which talks only to its twin, wherever it is, even in another dimension.")
                 .signal("modem_message", "receiver, sender, port, distance, ...", "A message arrived from the " +
                         "twin card; port and distance are 0.")
+                .fails("send", "not enough energy", "the computer is out of energy.")
+                .example(
+                        "local event = require(\"event\")\n" +
+                                "local tunnel = require(\"component\").tunnel\n" +
+                                "tunnel.send(\"hello\", 42)\n" +
+                                "-- On the computer with the twin card:\n" +
+                                "local _, _, _, _, _, text, number = event.pull(\"modem_message\")\n" +
+                                "print(text, number)")
                 .guide("cards/linked_card"));
         add(CARDS, "world_sensor", doc -> doc.from(WorldSensorCard.class)
                 .summary("Measures the world around the computer: gravity, the atmosphere and wind, as space mods " +
                         "define them.")
+                .example(
+                        "local sensor = require(\"component\").world_sensor\n" +
+                                "print(\"Gravity: \" .. sensor.getGravity())\n" +
+                                "print(\"Breathable: \" .. tostring(sensor.hasBreathableAtmosphere()))\n" +
+                                "print(\"Oxygen: \" .. tostring(sensor.isGasPresent(\"oxygen\")))")
                 .guide("cards/world_sensor_card"));
     }
 

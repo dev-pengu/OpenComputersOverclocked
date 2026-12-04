@@ -5,9 +5,13 @@ import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
 import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.apidoc.MethodDoc;
 
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -67,7 +71,7 @@ final class ApiPages {
             section(context, page, DataPadText.METHODS.text(methods.size()));
             page.add(new GuideBlocks.Text(context, index(id, methods), width));
             page.gap(6);
-            methods(context, page, methods, width);
+            methods(context, page, doc, methods, width);
         }
 
         // Values.
@@ -78,8 +82,17 @@ final class ApiPages {
                 page.add(new GuideBlocks.Heading(context, Component.literal(value.name()), DataPadTheme.BRIGHT));
                 page.add(new GuideBlocks.Text(context, value.summary(), width));
                 page.gap(6);
-                methods(context, page, value.methods(), width);
+                methods(context, page, doc, value.methods(), width);
             }
+        }
+
+        // Errors of every method.
+        List<ComponentDoc.Error> general = doc.errors().stream().filter(error -> error.method() == null).toList();
+        if (!general.isEmpty()) {
+            section(context, page, DataPadText.ERRORS.text());
+            StringBuilder text = new StringBuilder(DataPadText.ERRORS_TEXT.text().getString());
+            general.forEach(error -> text.append(error(error)));
+            page.add(new GuideBlocks.Text(context, text.toString(), width));
         }
 
         // Signals.
@@ -136,7 +149,8 @@ final class ApiPages {
         return text.toString();
     }
 
-    private static void methods(GuideContext context, GuidePage page, List<MethodDoc> methods, int width) {
+    private static void methods(GuideContext context, GuidePage page, ComponentDoc doc, List<MethodDoc> methods,
+                                int width) {
         for (MethodDoc method : methods) {
             page.anchor(method.name());
             String signature = "$(l)$(thing)" + method.name() + "$()$(code)(" + method.arguments() + ")" +
@@ -146,13 +160,13 @@ final class ApiPages {
                     null;
             page.add(new Signature(context, signature, badge, width));
             page.gap(2);
-            page.add(new Indented(new GuideBlocks.Text(context, details(method), width - INDENT), INDENT));
+            page.add(new Indented(new GuideBlocks.Text(context, details(doc, method), width - INDENT), INDENT));
             page.gap(8);
         }
     }
 
-    /** The description, parameters, results and the variants having it. */
-    private static String details(MethodDoc method) {
+    /** The description, parameters, results, errors and the variants having it. */
+    private static String details(ComponentDoc doc, MethodDoc method) {
         StringBuilder text = new StringBuilder(method.description());
         for (MethodDoc.Param param : method.params()) {
             text.append("$(li)$(item)").append(param.name()).append(param.varargs() ? "..." : "").append("$()");
@@ -171,11 +185,19 @@ final class ApiPages {
             text.append("$(li)$(o)").append(DataPadText.RETURNS.text().getString()).append("$()  $(code)")
                     .append(method.returns()).append("$()");
         }
+        doc.errors(method.name()).forEach(error -> text.append(error(error)));
         if (!method.variants().isEmpty()) {
             text.append("$(br2)$(o)").append(DataPadText.ONLY.text(String.join(", ", method.variants()))
                     .getString()).append("$()");
         }
         return text.toString();
+    }
+
+    /** A list item: what's raised or returned, and when. */
+    private static String error(ComponentDoc.Error error) {
+        String result = error.raised() ? "\"" + error.message() + "\"" : "nil, \"" + error.message() + "\"";
+        DataPadText kind = error.raised() ? DataPadText.RAISES : DataPadText.FAILS;
+        return "$(li)$(o)" + kind.text().getString() + "$()  $(code)" + result + "$()  " + error.when();
     }
 
     // ----------------------------------------------------------------------- //
@@ -239,33 +261,103 @@ final class ApiPages {
         }
     }
 
-    /** Lua code, line by line, in a box; long lines are cut off. */
+    /**
+     * Lua code in a box, under a header with a button copying it. Lines too long for the box wrap at a space, or
+     * anywhere if they have none, and carry on indented further than they started.
+     */
     private static final class Code implements Block {
 
+        private static final int PAD = 6;
+        private static final int HEADER = 13;
+        private static final String LANGUAGE = "LUA";
+
+        private record Line(String text, int indent) {}
+
         private final GuideContext context;
-        private final List<String> lines;
+        private final String code;
+        private final List<Line> lines = new ArrayList<>();
         private final int width;
+        private long copiedAt = -1;
 
         Code(GuideContext context, String code, int width) {
             this.context = context;
+            this.code = code;
             this.width = width;
-            this.lines = code.lines().map(line -> context.font().plainSubstrByWidth(line.replace("\t", "  "),
-                    width - 12)).toList();
+            Font font = context.font();
+            int room = width - PAD * 2;
+            for (String source : code.replace("\t", "  ").lines().toList()) {
+                String rest = source.stripLeading();
+                int indent = font.width(source.substring(0, source.length() - rest.length()));
+                int wrapped = indent + font.width("    ");
+                int lineIndent = indent;
+                do {
+                    String part = font.plainSubstrByWidth(rest, Math.max(room - lineIndent, font.width("W")));
+                    if (part.isEmpty()) {
+                        part = rest.substring(0, 1);
+                    } else if (part.length() < rest.length()) {
+                        int space = part.lastIndexOf(' ');
+                        if (space > 0) {
+                            part = part.substring(0, space + 1);
+                        }
+                    }
+                    lines.add(new Line(part.stripTrailing(), lineIndent));
+                    rest = rest.substring(part.length()).stripLeading();
+                    lineIndent = wrapped;
+                } while (!rest.isEmpty());
+            }
         }
 
         @Override
         public int height() {
-            return lines.size() * GuideBlocks.LINE + 10;
+            return HEADER + lines.size() * GuideBlocks.LINE + 8;
         }
 
         @Override
         public void render(GuiGraphics graphics, int x, int y, int mouseX, int mouseY) {
+            Font font = context.font();
             graphics.fill(x, y, x + width, y + height(), DataPadTheme.SLOT);
             DataPadTheme.frame(graphics, x, y, width, height(), DataPadTheme.FAINT);
-            for (int i = 0; i < lines.size(); i++) {
-                graphics.drawString(context.font(), lines.get(i), x + 6, y + 5 + i * GuideBlocks.LINE,
-                        DataPadTheme.CODE, false);
+            graphics.fill(x + 1, y + HEADER, x + width - 1, y + HEADER + 1, DataPadTheme.FAINT);
+            graphics.drawString(font, LANGUAGE, x + PAD, y + 3, DataPadTheme.DIM, false);
+
+            boolean copied = copiedAt >= 0 && Util.getMillis() - copiedAt < 1500;
+            String button = button(copied);
+            int buttonX = x + width - PAD - font.width(button);
+            boolean hovered = overButton(x, y, mouseX, mouseY);
+            if (hovered) {
+                graphics.fill(buttonX - 3, y + 1, x + width - 2, y + HEADER, DataPadTheme.SELECTED);
             }
+            graphics.drawString(font, button, buttonX, y + 3,
+                    copied ? DataPadTheme.ACCENT : hovered ? DataPadTheme.BRIGHT : DataPadTheme.DIM, false);
+
+            int lineY = y + HEADER + 5;
+            for (Line line : lines) {
+                graphics.drawString(font, line.text(), x + PAD + line.indent(), lineY, DataPadTheme.CODE, false);
+                lineY += GuideBlocks.LINE;
+            }
+        }
+
+        @Override
+        public boolean click(int x, int y, double mouseX, double mouseY) {
+            if (!overButton(x, y, mouseX, mouseY)) {
+                return false;
+            }
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.keyboardHandler.setClipboard(code);
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.8f,
+                    0.25f));
+            copiedAt = Util.getMillis();
+            return true;
+        }
+
+        private String button(boolean copied) {
+            return (copied ? DataPadText.COPIED : DataPadText.COPY).text().getString().toUpperCase(Locale.ROOT);
+        }
+
+        private boolean overButton(int x, int y, double mouseX, double mouseY) {
+            Font font = context.font();
+            int buttonWidth = Math.max(font.width(button(false)), font.width(button(true))) + PAD + 3;
+            return GuideBlocks.inside(mouseX, mouseY, x + width - buttonWidth, y, buttonWidth, HEADER);
         }
     }
 }

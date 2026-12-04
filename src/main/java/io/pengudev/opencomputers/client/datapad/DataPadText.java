@@ -30,7 +30,9 @@ public enum DataPadText {
             "$(code)component.list(\"<name>\")$() finds the addresses of all of them, and " +
             "$(code)component.proxy(address)$() gets a particular one.$(br2)Methods marked $(l)DIRECT$() " +
             "return at once; the others wait for the next game tick, a twentieth of a second. Parameters in " +
-            "brackets may be left out."),
+            "brackets may be left out.$(br2)Wrong arguments raise errors, which stop the program unless it calls " +
+            "the method with $(code)pcall$(); methods that can't do what they're asked return $(code)nil$() and " +
+            "the reason instead. Each method lists both kinds."),
     GROUPS("Groups"),
     COMPONENTS("Components"),
     GET_IT("Getting it"),
@@ -42,12 +44,18 @@ public enum DataPadText {
     SIGNALS("Signals"),
     SIGNALS_TEXT("Signals arrive through $(code)event.pull$(), which returns the signal's name, then these."),
     EXAMPLE("Example"),
+    COPY("Copy"),
+    COPIED("Copied"),
     DIRECT("direct"),
     DIRECT_LIMIT("direct, %s/tick"),
     OPTIONAL("optional"),
     DEFAULT("default %s"),
     RETURNS("returns"),
     ONLY("Only: %s"),
+    ERRORS("Errors"),
+    ERRORS_TEXT("Besides those of each method, every method may:"),
+    RAISES("raises"),
+    FAILS("returns"),
     LOOKUP_KEY("Look up in Data Pad"),
     LOOKUP_HINT("Hold %s for the Data Pad"),
     KEY_CATEGORY("OpenComputers");

@@ -136,6 +136,15 @@ public final class ComponentDocs {
                 texts.add(doc.obtain());
             }
             doc.signals().forEach(signal -> texts.add(signal.description()));
+            doc.errors().forEach(error -> texts.add(error.when()));
+            if (doc.errors().stream().anyMatch(error -> error.method() != null)) {
+                Set<String> methods = new HashSet<>();
+                doc.methods().forEach(method -> methods.add(method.name()));
+                doc.values().forEach(value -> value.methods().forEach(method -> methods.add(method.name())));
+                doc.errors().stream().filter(error -> error.method() != null && !methods.contains(error.method()))
+                        .forEach(error -> problems.add(where + " documents errors of " + error.method() +
+                                ", a method it doesn't have"));
+            }
             doc.values().forEach(value -> texts.add(value.summary()));
             for (String text : texts) {
                 ManualMarkup.parse(text, ManualMarkup.Palette.PLAIN).problems()
