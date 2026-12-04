@@ -101,6 +101,13 @@ final class GuideBlocks {
                     context.tooltip(List.of(Component.literal(event.getValue())));
                 } else {
                     String target = event.getValue();
+                    if (target.startsWith(DataPadScreen.API)) {
+                        String id = target.substring(DataPadScreen.API.length());
+                        int hash = id.indexOf('#');
+                        context.tooltip(List.of(Component.literal("component." +
+                                (hash < 0 ? id : id.substring(0, hash) + "." + id.substring(hash + 1)))));
+                        return;
+                    }
                     int hash = target.indexOf('#');
                     context.book().entry(hash < 0 ? target : target.substring(0, hash)).ifPresent(
                             entry -> context.tooltip(List.of(Component.literal(context.book().name(entry)))));

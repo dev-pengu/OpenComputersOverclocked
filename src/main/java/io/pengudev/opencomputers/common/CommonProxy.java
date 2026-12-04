@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.common;
 
+import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
+import io.pengudev.opencomputers.common.apidoc.CoreComponentDocs;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.DiskDriveBlock;
 import io.pengudev.opencomputers.common.block.RackBlock;
@@ -22,6 +24,7 @@ import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.recipe.RecipeSetEvents;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.common.registry.OCManuals;
 import io.pengudev.opencomputers.common.template.AssemblerTemplates;
 import io.pengudev.opencomputers.common.template.DisassemblerTemplates;
 import io.pengudev.opencomputers.common.template.DroneTemplate;
@@ -40,6 +43,7 @@ import io.pengudev.opencomputers.integration.cofh.ModCoFH;
 import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
 import io.pengudev.opencomputers.integration.create.ModCreate;
 import io.pengudev.opencomputers.integration.enderstorage.DriverFrequencyOwner;
+import io.pengudev.opencomputers.integration.enderstorage.EnderStorageComponentDocs;
 import io.pengudev.opencomputers.integration.extendedae.ModExtendedAE;
 import io.pengudev.opencomputers.integration.forestry.ModForestry;
 import io.pengudev.opencomputers.integration.gregtech.ModGregTech;
@@ -51,6 +55,7 @@ import io.pengudev.opencomputers.integration.railcraft.ModRailcraft;
 import io.pengudev.opencomputers.integration.tconstruct.ModTinkersConstruct;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.integration.tis3d.ModTIS3D;
+import io.pengudev.opencomputers.integration.tis3d.TIS3DComponentDocs;
 import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
 import io.pengudev.opencomputers.integration.wirelessredstone.ModWirelessRedstone;
 import io.pengudev.opencomputers.server.SaveHandler;
@@ -175,6 +180,9 @@ public class CommonProxy {
     public void commonSetup(FMLCommonSetupEvent e) {
         // Loads the native Lua libraries, which takes a moment, so not in the mod constructor.
         e.enqueueWork(LuaArchitectures::register);
+        CoreComponentDocs.register();
+        // After every mod's common setup, so everyone's docs are in.
+        e.enqueueWork(() -> ComponentDocs.freeze(OCManuals.MANUAL.get()));
         ItemDrivers.register(DriverRegistry.INSTANCE);
         ModVanilla.register(DriverRegistry.INSTANCE);
         if (ModIntegration.COMPUTERCRAFT.isEnabled()) {
@@ -206,6 +214,10 @@ public class CommonProxy {
         }
         if (ModIntegration.ENDERSTORAGE.isEnabled()) {
             DriverRegistry.INSTANCE.add(new DriverFrequencyOwner());
+            EnderStorageComponentDocs.register();
+        }
+        if (ModIntegration.TIS3D.isEnabled()) {
+            TIS3DComponentDocs.register();
         }
         if (ModIntegration.ADASTRA.isEnabled()) {
             WorldSensorCard.setConditions(new AdAstraWorldConditions());

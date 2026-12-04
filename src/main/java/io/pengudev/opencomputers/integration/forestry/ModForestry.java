@@ -12,6 +12,7 @@ public final class ModForestry {
     private ModForestry() {}
 
     public static void register(DriverRegistry drivers) {
+        ForestryComponentDocs.register();
         drivers.add(new DriverBeeHousing());
         drivers.add(new DriverAnalyzer());
         drivers.add(new ConverterIndividual());

@@ -11,6 +11,7 @@ public final class ModCoFH {
     private ModCoFH() {}
 
     public static void register(DriverRegistry drivers) {
+        CoFHComponentDocs.register();
         drivers.add(new DriverRedstoneControl());
         drivers.add(new DriverSecureTile());
     }

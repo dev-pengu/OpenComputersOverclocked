@@ -18,6 +18,7 @@ public final class ModVanilla {
     private ModVanilla() {}
 
     public static void register(DriverRegistry registry) {
+        VanillaComponentDocs.register();
         registry.add(new DriverBeacon());
         registry.add(new DriverBrewingStand());
         registry.add(new DriverComparator());

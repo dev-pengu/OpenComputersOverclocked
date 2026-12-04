@@ -1,6 +1,8 @@
 package io.pengudev.opencomputers.client.datapad;
 
 import io.pengudev.opencomputers.api.manual.ManualLocation;
+import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
+import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
 import io.pengudev.opencomputers.common.manual.ManualBook;
 import io.pengudev.opencomputers.common.manual.ManualCategory;
@@ -32,9 +34,10 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * The Data Pad: a handheld device showing the manual as a guide. A sidebar lists categories, a category's entries,
- * or search results; the entry shows as one scrolling page. Links, items and history (back, forward) lead around.
- * Where it was left is kept until the game closes.
+ * The Data Pad: a handheld device with two apps, the guide (the manual) and the component API reference. A sidebar
+ * lists categories or groups, their entries or components, or search results; the page shows as one scrolling page.
+ * Links, items and history (back, forward, across both apps) lead around. Where it was left is kept until the game
+ * closes.
  */
 public final class DataPadScreen extends Screen implements GuideContext {
 
@@ -46,15 +49,30 @@ public final class DataPadScreen extends Screen implements GuideContext {
     private static final int SCROLL_STEP = 20;
     private static final int CLEAR_WIDTH = 13;
 
-    private record Place(@Nullable String entry, double scroll) {}
+    /** Targets in the API reference: this, then a component's id; alone, the reference's landing page. */
+    static final String API = "api:";
 
+    /**
+     * A place in the Data Pad scrolled to a position: a guide entry ({@code "<category>/<entry>"}), the guide's
+     * landing page for null, or a page of the API reference ({@link #API}).
+     */
+    private record Place(@Nullable String target, double scroll) {}
+
+    // Kept between openings.
     private static Place current = new Place(null, 0);
     private static final Deque<Place> BACK = new ArrayDeque<>();
     private static final Deque<Place> FORWARD = new ArrayDeque<>();
+    private static @Nullable String lastGuide;
+    private static String lastApi = API;
     private static @Nullable String sidebarCategory;
-    private static String query = "";
+    private static @Nullable String sidebarGroup;
+    private static String guideQuery = "";
+    private static String apiQuery = "";
     private static double scroll;
+    /** The page of the entry to scroll to once it's laid out, or -1. */
     private static int pendingPage = -1;
+    /** The anchor to scroll to once the page is laid out, e.g. a method's name, or null. */
+    private static @Nullable String pendingAnchor;
 
     private final @Nullable Screen previous;
 
@@ -62,6 +80,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
     private int screenX, screenY, screenWidth, screenHeight;
     private int sideX, sideWidth, listTop, bodyTop, bodyBottom;
     private int contentX, contentWidth;
+    private int guideTabX, apiTabX, tabsEnd;
 
     private @Nullable EditBox search;
     private @Nullable GuidePage page;
@@ -81,7 +100,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
         Minecraft minecraft = Minecraft.getInstance();
         Screen previous = minecraft.screen instanceof DataPadScreen pad ? pad.previous : minecraft.screen;
         if (location != null) {
-            navigate(location.entry(), location.page());
+            navigate(location.entry(), location.page(), null);
         }
         minecraft.setScreen(new DataPadScreen(previous));
     }
@@ -90,19 +109,51 @@ public final class DataPadScreen extends Screen implements GuideContext {
         return OCManuals.MANUAL.get();
     }
 
-    private static void navigate(String entryId, int page) {
-        Optional<ManualEntry> entry = manual().entry(entryId);
-        if (entry.isEmpty()) {
+    static boolean isApi(@Nullable String target) {
+        return target != null && target.startsWith(API);
+    }
+
+    private static boolean isApi() {
+        return isApi(current.target());
+    }
+
+    private static String query() {
+        return isApi() ? apiQuery : guideQuery;
+    }
+
+    /** Goes to a target, scrolled to a page of the entry or to an anchor; does nothing for unknown targets. */
+    private static void navigate(@Nullable String target, int page, @Nullable String anchor) {
+        if (isApi(target)) {
+            String id = target.substring(API.length());
+            if (!id.isEmpty() && ComponentDocs.byId(id).isEmpty()) {
+                return;
+            }
+        } else if (target != null && manual().entry(target).isEmpty()) {
             return;
         }
-        if (!entryId.equals(current.entry())) {
-            BACK.push(new Place(current.entry(), scroll));
+        if (!java.util.Objects.equals(target, current.target())) {
+            BACK.push(new Place(current.target(), scroll));
             FORWARD.clear();
-            current = new Place(entryId, 0);
+            current = new Place(target, 0);
         }
         pendingPage = page;
-        if (query.isBlank()) {
-            sidebarCategory = entry.get().category();
+        pendingAnchor = anchor;
+        arrived(target);
+    }
+
+    /** Remembers where each app was left, and has the sidebar show where the target is. */
+    private static void arrived(@Nullable String target) {
+        if (isApi(target)) {
+            lastApi = target;
+            String id = target.substring(API.length());
+            if (apiQuery.isBlank() && !id.isEmpty()) {
+                ComponentDocs.byId(id).ifPresent(doc -> sidebarGroup = doc.group());
+            }
+        } else {
+            lastGuide = target;
+            if (guideQuery.isBlank() && target != null) {
+                manual().entry(target).ifPresent(entry -> sidebarCategory = entry.category());
+            }
         }
     }
 
@@ -134,22 +185,36 @@ public final class DataPadScreen extends Screen implements GuideContext {
         search.setTextColor(DataPadTheme.BRIGHT);
         search.setHint(DataPadText.SEARCH.text().withStyle(Style.EMPTY.withColor(
                 TextColor.fromRgb(DataPadTheme.DIM & 0xFFFFFF))));
-        search.setValue(query);
+        search.setValue(query());
         search.setResponder(this::onSearch);
         addRenderableWidget(search);
+
+        guideTabX = screenX + 31;
+        apiTabX = guideTabX + tabWidth(DataPadText.GUIDE) + 2;
+        tabsEnd = apiTabX + tabWidth(DataPadText.API);
 
         layOut();
         updateRows(true);
     }
 
     private void layOut() {
-        Optional<ManualEntry> entry = current.entry() == null ? Optional.empty() : book().entry(current.entry());
-        page = entry.map(found -> GuidePage.entry(this, found, contentWidth))
-                .orElseGet(() -> GuidePage.landing(this, contentWidth));
-        if (pendingPage >= 0) {
-            scroll = pendingPage == 0 ? 0 : page.pageStart(pendingPage);
-            pendingPage = -1;
+        String target = current.target();
+        if (isApi(target)) {
+            String id = target.substring(API.length());
+            page = ComponentDocs.byId(id).map(doc -> ApiPages.component(this, doc, contentWidth))
+                    .orElseGet(() -> ApiPages.landing(this, contentWidth));
+        } else {
+            Optional<ManualEntry> entry = target == null ? Optional.empty() : book().entry(target);
+            page = entry.map(found -> GuidePage.entry(this, found, contentWidth))
+                    .orElseGet(() -> GuidePage.landing(this, contentWidth));
         }
+        if (pendingAnchor != null) {
+            scroll = page.anchorStart(pendingAnchor);
+        } else if (pendingPage >= 0) {
+            scroll = pendingPage == 0 ? 0 : page.pageStart(pendingPage);
+        }
+        pendingAnchor = null;
+        pendingPage = -1;
         scroll = clampScroll(scroll);
     }
 
@@ -171,18 +236,80 @@ public final class DataPadScreen extends Screen implements GuideContext {
                        @Nullable Runnable action) {}
 
     private void onSearch(String value) {
-        query = value;
+        if (isApi()) {
+            apiQuery = value;
+        } else {
+            guideQuery = value;
+        }
         sideScroll = 0;
         updateRows(false);
     }
 
     private void updateRows(boolean revealSelected) {
         rows.clear();
+        if (isApi()) {
+            apiRows();
+        } else {
+            guideRows();
+        }
+        sideScroll = clampSideScroll(sideScroll);
+        if (revealSelected) {
+            for (int i = 0; i < rows.size(); i++) {
+                if (rows.get(i).selected()) {
+                    int listHeight = bodyBottom - listTop;
+                    if (i * ROW < sideScroll || (i + 1) * ROW > sideScroll + listHeight) {
+                        sideScroll = clampSideScroll(i * ROW - listHeight / 2.0);
+                    }
+                }
+            }
+        }
+    }
+
+    private void apiRows() {
+        if (!apiQuery.isBlank()) {
+            List<ComponentDoc> results = ApiIndex.search(apiQuery);
+            rows.add(resultsRow(results.size()));
+            results.forEach(doc -> rows.add(componentRow(doc)));
+            return;
+        }
+        Optional<ComponentDocs.Group> group = sidebarGroup == null ? Optional.empty() :
+                ComponentDocs.group(sidebarGroup);
+        if (group.isEmpty()) {
+            for (ComponentDocs.Group shown : ComponentDocs.groups()) {
+                int count = ComponentDocs.in(shown.id()).size();
+                if (count > 0) {
+                    rows.add(new Row(new ItemStack(shown.icon()), shown.name(), String.valueOf(count), false, false,
+                            () -> showGroup(shown.id())));
+                }
+            }
+        } else {
+            rows.add(new Row(ItemStack.EMPTY, "< " + group.get().name(), null, true, false, () -> showGroup(null)));
+            ComponentDocs.in(group.get().id()).forEach(doc -> rows.add(componentRow(doc)));
+        }
+    }
+
+    private Row componentRow(ComponentDoc doc) {
+        String target = API + ComponentDocs.id(doc);
+        return new Row(ApiIndex.icon(doc), doc.name(), null, false, target.equals(current.target()),
+                () -> openEntry(target));
+    }
+
+    private Row resultsRow(int count) {
+        return new Row(ItemStack.EMPTY, (count == 0 ? DataPadText.NO_RESULTS.text() :
+                DataPadText.RESULTS.text(count)).getString(), null, true, false, null);
+    }
+
+    private void showGroup(@Nullable String group) {
+        sidebarGroup = group;
+        sideScroll = 0;
+        updateRows(false);
+    }
+
+    private void guideRows() {
         ManualBook book = book();
-        if (!query.isBlank()) {
-            List<ManualEntry> results = GuideIndex.search(book, query);
-            rows.add(new Row(ItemStack.EMPTY, (results.isEmpty() ? DataPadText.NO_RESULTS.text() :
-                    DataPadText.RESULTS.text(results.size())).getString(), null, true, false, null));
+        if (!guideQuery.isBlank()) {
+            List<ManualEntry> results = GuideIndex.search(book, guideQuery);
+            rows.add(resultsRow(results.size()));
             for (ManualEntry entry : results) {
                 rows.add(entryRow(book, entry));
             }
@@ -205,17 +332,6 @@ public final class DataPadScreen extends Screen implements GuideContext {
                 }
             }
         }
-        sideScroll = clampSideScroll(sideScroll);
-        if (revealSelected) {
-            for (int i = 0; i < rows.size(); i++) {
-                if (rows.get(i).selected()) {
-                    int listHeight = bodyBottom - listTop;
-                    if (i * ROW < sideScroll || (i + 1) * ROW > sideScroll + listHeight) {
-                        sideScroll = clampSideScroll(i * ROW - listHeight / 2.0);
-                    }
-                }
-            }
-        }
     }
 
     private void categoryRow(ManualBook book, ManualCategory category) {
@@ -228,7 +344,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     private Row entryRow(ManualBook book, ManualEntry entry) {
         return new Row(new ItemStack(entry.icon()), book.name(entry), null, false,
-                entry.id().equals(current.entry()), () -> openEntry(entry.id()));
+                entry.id().equals(current.target()), () -> openEntry(entry.id()));
     }
 
     private void showCategory(@Nullable String category) {
@@ -249,29 +365,39 @@ public final class DataPadScreen extends Screen implements GuideContext {
         return manual();
     }
 
+    /** Opens a guide entry or API page, with {@code #<anchor>} scrolled to a page anchor or a method. */
     @Override
     public void openEntry(String target) {
         int hash = target.indexOf('#');
-        String entryId = hash < 0 ? target : target.substring(0, hash);
-        int pageIndex = hash < 0 ? 0 :
-                book().entry(entryId).map(entry -> Math.max(0, entry.anchorPage(target.substring(hash + 1))))
-                        .orElse(0);
-        go(entryId, pageIndex);
+        String base = hash < 0 ? target : target.substring(0, hash);
+        String anchor = hash < 0 ? null : target.substring(hash + 1);
+        if (isApi(base)) {
+            go(base, 0, anchor);
+            return;
+        }
+        int pageIndex = anchor == null ? 0 :
+                book().entry(base).map(entry -> Math.max(0, entry.anchorPage(anchor))).orElse(0);
+        go(base, pageIndex, null);
     }
 
     @Override
     public boolean openItem(ItemStack stack) {
         Optional<ManualLocation> location = ManualAPIImpl.INSTANCE.locate(stack);
-        location.ifPresent(found -> go(found.entry(), found.page()));
+        location.ifPresent(found -> go(found.entry(), found.page(), null));
         return location.isPresent();
     }
 
+    /** Shows a guide category or an API group in the sidebar, whichever app is open. */
     @Override
     public void openCategory(String category) {
         if (search != null) {
             search.setValue("");
         }
-        showCategory(category);
+        if (isApi()) {
+            showGroup(category);
+        } else {
+            showCategory(category);
+        }
     }
 
     @Override
@@ -295,17 +421,34 @@ public final class DataPadScreen extends Screen implements GuideContext {
         tooltipLines = lines;
     }
 
-    private void go(String entryId, int pageIndex) {
+    private void go(@Nullable String target, int pageIndex, @Nullable String anchor) {
         click();
-        navigate(entryId, pageIndex);
+        boolean switching = isApi(target) != isApi();
+        navigate(target, pageIndex, anchor);
+        changed(switching);
+    }
+
+    /** Lays the page out again after moving, and the sidebar, with the app's search if the app changed. */
+    private void changed(boolean switchedApp) {
+        if (switchedApp && search != null) {
+            search.setValue(query());
+            sideScroll = 0;
+        }
         layOut();
         updateRows(true);
+    }
+
+    /** Switches to the guide or the API reference, where it was left. */
+    private void switchApp(boolean api) {
+        if (api != isApi()) {
+            go(api ? lastApi : lastGuide, 0, null);
+        }
     }
 
     private void back() {
         if (!BACK.isEmpty()) {
             click();
-            FORWARD.push(new Place(current.entry(), scroll));
+            FORWARD.push(new Place(current.target(), scroll));
             restore(BACK.pop());
         }
     }
@@ -313,19 +456,17 @@ public final class DataPadScreen extends Screen implements GuideContext {
     private void forward() {
         if (!FORWARD.isEmpty()) {
             click();
-            BACK.push(new Place(current.entry(), scroll));
+            BACK.push(new Place(current.target(), scroll));
             restore(FORWARD.pop());
         }
     }
 
     private void restore(Place place) {
-        current = new Place(place.entry(), 0);
+        boolean switching = isApi(place.target()) != isApi();
+        current = new Place(place.target(), 0);
         scroll = place.scroll();
-        if (query.isBlank() && place.entry() != null) {
-            book().entry(place.entry()).ifPresent(entry -> sidebarCategory = entry.category());
-        }
-        layOut();
-        updateRows(true);
+        arrived(place.target());
+        changed(switching);
     }
 
     private void click() {
@@ -358,26 +499,48 @@ public final class DataPadScreen extends Screen implements GuideContext {
         int x = screenX + 5;
         arrowButton(graphics, x, y, "<", !BACK.isEmpty(), mouseX, mouseY, DataPadText.BACK);
         arrowButton(graphics, x + 11, y, ">", !FORWARD.isEmpty(), mouseX, mouseY, DataPadText.FORWARD);
-        x += 26;
-
-        String app = DataPadText.GUIDE.text().getString().toUpperCase(java.util.Locale.ROOT);
-        int appWidth = font.width(app) + 8;
-        graphics.fill(x, y - 2, x + appWidth, y + 10, DataPadTheme.SELECTED);
-        graphics.drawString(font, app, x + 4, y, DataPadTheme.ACCENT, false);
-        x += appWidth + 6;
+        tab(graphics, guideTabX, y, DataPadText.GUIDE, !isApi(), mouseX, mouseY);
+        tab(graphics, apiTabX, y, DataPadText.API, isApi(), mouseX, mouseY);
+        x = tabsEnd + 8;
 
         String clock = clock();
         int clockX = screenX + screenWidth - 6 - font.width(clock);
         graphics.drawString(font, clock, clockX, y, DataPadTheme.TEXT, false);
 
-        ManualBook book = book();
-        Optional<ManualEntry> entry = current.entry() == null ? Optional.empty() : book.entry(current.entry());
-        String crumbs = entry.map(found -> book.category(found.category()).map(book::name).orElse("") + "  >  " +
-                book.name(found)).orElse(book.bookName());
+        String crumbs = crumbs();
         graphics.drawString(font, font.plainSubstrByWidth(crumbs, clockX - 8 - x), x, y, DataPadTheme.DIM, false);
 
         graphics.fill(screenX + 4, screenY + TOP_BAR, screenX + screenWidth - 4, screenY + TOP_BAR + 1,
                 DataPadTheme.RULE);
+    }
+
+    /** Where the Data Pad is, for the top bar: category or group, then the page. */
+    private String crumbs() {
+        String target = current.target();
+        if (isApi(target)) {
+            return ComponentDocs.byId(target.substring(API.length())).map(doc -> ComponentDocs.group(doc.group())
+                    .map(ComponentDocs.Group::name).orElse("") + "  >  " + doc.name())
+                    .orElse(DataPadText.API_TITLE.text().getString());
+        }
+        ManualBook book = book();
+        Optional<ManualEntry> entry = target == null ? Optional.empty() : book.entry(target);
+        return entry.map(found -> book.category(found.category()).map(book::name).orElse("") + "  >  " +
+                book.name(found)).orElse(book.bookName());
+    }
+
+    private int tabWidth(DataPadText name) {
+        return font.width(name.text().getString().toUpperCase(java.util.Locale.ROOT)) + 8;
+    }
+
+    private void tab(GuiGraphics graphics, int x, int y, DataPadText name, boolean active, int mouseX, int mouseY) {
+        String label = name.text().getString().toUpperCase(java.util.Locale.ROOT);
+        int width = tabWidth(name);
+        boolean hovered = !active && GuideBlocks.inside(mouseX, mouseY, x, y - 2, width, 12);
+        if (active || hovered) {
+            graphics.fill(x, y - 2, x + width, y + 10, active ? DataPadTheme.SELECTED : DataPadTheme.HOVER);
+        }
+        graphics.drawString(font, label, x + 4, y, active ? DataPadTheme.ACCENT : hovered ? DataPadTheme.BRIGHT :
+                DataPadTheme.DIM, false);
     }
 
     private void arrowButton(GuiGraphics graphics, int x, int y, String arrow, boolean enabled, int mouseX,
@@ -407,7 +570,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
         DataPadTheme.frame(graphics, sideX, bodyTop, sideWidth, 14, search != null && search.isFocused() ?
                 DataPadTheme.ACCENT : DataPadTheme.FAINT);
         magnifier(graphics, sideX + 4, bodyTop + 4);
-        if (!query.isEmpty()) {
+        if (!query().isEmpty()) {
             int clearX = sideX + sideWidth - CLEAR_WIDTH;
             boolean hovered = overClear(mouseX, mouseY);
             if (hovered) {
@@ -469,7 +632,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
     }
 
     private boolean overClear(double mouseX, double mouseY) {
-        return !query.isEmpty() &&
+        return !query().isEmpty() &&
                 GuideBlocks.inside(mouseX, mouseY, sideX + sideWidth - CLEAR_WIDTH, bodyTop, CLEAR_WIDTH, 14);
     }
 
@@ -526,6 +689,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
             return true;
         } else if (GuideBlocks.inside(mouseX, mouseY, screenX + 14, y - 2, 10, 12)) {
             forward();
+            return true;
+        } else if (GuideBlocks.inside(mouseX, mouseY, guideTabX, y - 2, apiTabX - guideTabX, 12)) {
+            switchApp(false);
+            return true;
+        } else if (GuideBlocks.inside(mouseX, mouseY, apiTabX, y - 2, tabsEnd - apiTabX, 12)) {
+            switchApp(true);
             return true;
         }
         int listHeight = bodyBottom - listTop;

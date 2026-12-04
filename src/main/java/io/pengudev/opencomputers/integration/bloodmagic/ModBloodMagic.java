@@ -11,6 +11,7 @@ public final class ModBloodMagic {
     private ModBloodMagic() {}
 
     public static void register(DriverRegistry drivers) {
+        BloodMagicComponentDocs.register();
         drivers.add(new DriverBloodAltar());
         drivers.add(new DriverMasterRitualStone());
         drivers.add(new ConverterBloodOrb());

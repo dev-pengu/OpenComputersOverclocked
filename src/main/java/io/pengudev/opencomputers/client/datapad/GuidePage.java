@@ -2,6 +2,8 @@ package io.pengudev.opencomputers.client.datapad;
 
 import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.client.datapad.GuideBlocks.Block;
+import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
+import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.manual.ManualBook;
 import io.pengudev.opencomputers.common.manual.ManualCategory;
 import io.pengudev.opencomputers.common.manual.ManualEntry;
@@ -9,14 +11,19 @@ import io.pengudev.opencomputers.common.manual.ManualFlags;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * A page of the guide laid out for a width: an entry's pages one after the other, or the landing page. Remembers
@@ -24,15 +31,16 @@ import java.util.Optional;
  */
 final class GuidePage {
 
-    private static final int SECTION_GAP = 8;
+    static final int SECTION_GAP = 8;
 
     private record Placed(Block block, int y) {}
 
     private final List<Placed> blocks = new ArrayList<>();
     private final int[] pageStarts;
+    private final Map<String, Integer> anchors = new HashMap<>();
     private int height;
 
-    private GuidePage(int pages) {
+    GuidePage(int pages) {
         this.pageStarts = new int[pages];
     }
 
@@ -41,18 +49,28 @@ final class GuidePage {
     }
 
     /** Where the entry's page starts, from the top of this page. */
+    /** Marks the current end of the page, to scroll to by name. */
+    void anchor(String name) {
+        anchors.putIfAbsent(name, height);
+    }
+
+    /** Where the named anchor is, or 0. */
+    int anchorStart(String name) {
+        return anchors.getOrDefault(name, 0);
+    }
+
     int pageStart(int page) {
         return page >= 0 && page < pageStarts.length ? pageStarts[page] : 0;
     }
 
-    private void add(Block block) {
+    void add(Block block) {
         if (block.height() > 0) {
             blocks.add(new Placed(block, height));
             height += block.height();
         }
     }
 
-    private void gap(int size) {
+    void gap(int size) {
         add(new GuideBlocks.Gap(size));
     }
 
@@ -105,6 +123,7 @@ final class GuidePage {
         page.add(new GuideBlocks.Title(context, new ItemStack(entry.icon()), Component.literal(book.name(entry)),
                 width));
         page.gap(4);
+        components(context, entry, page, width);
         boolean previousWasText = false;
         for (int i = 0; i < entry.pages().size(); i++) {
             ManualPage manualPage = entry.pages().get(i);
@@ -215,5 +234,31 @@ final class GuidePage {
         private static List<ItemStack> stacks(List<ItemLike> items) {
             return items.stream().map(ItemStack::new).toList();
         }
+    }
+
+    /** Chips leading to the API reference of the components the entry's items provide. */
+    private static void components(GuideContext context, ManualEntry entry, GuidePage page, int width) {
+        Set<Item> items = new LinkedHashSet<>();
+        for (ManualPage manualPage : entry.pages()) {
+            if (manualPage instanceof ManualPage.Spotlight spotlight) {
+                items.add(spotlight.item().asItem());
+            } else if (manualPage instanceof ManualPage.Items row) {
+                row.items().forEach(item -> items.add(item.asItem()));
+            }
+        }
+        entry.mappings().keySet().forEach(item -> items.add(item.asItem()));
+        Set<ComponentDoc> docs = new LinkedHashSet<>();
+        items.forEach(item -> docs.addAll(ApiIndex.components(item)));
+        if (docs.isEmpty()) {
+            return;
+        }
+        List<GuideBlocks.Chips.Chip> chips = new ArrayList<>();
+        for (ComponentDoc doc : docs) {
+            String target = DataPadScreen.API + ComponentDocs.id(doc);
+            chips.add(new GuideBlocks.Chips.Chip(ApiIndex.icon(doc), doc.name(), () -> context.openEntry(target)));
+        }
+        page.add(new GuideBlocks.Heading(context, DataPadText.COMPONENTS.text(), DataPadTheme.DIM));
+        page.add(new GuideBlocks.Chips(context, chips, width));
+        page.gap(SECTION_GAP);
     }
 }

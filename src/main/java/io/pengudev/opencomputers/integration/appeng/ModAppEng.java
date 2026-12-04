@@ -19,6 +19,7 @@ public final class ModAppEng {
     private ModAppEng() {}
 
     public static void register(DriverRegistry drivers) {
+        AppEngComponentDocs.register();
         drivers.add(new DriverController());
         drivers.add(new DriverBlockInterface());
         drivers.add(new DriverBlockPatternProvider());

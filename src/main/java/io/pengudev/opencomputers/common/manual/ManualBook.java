@@ -287,6 +287,9 @@ public final class ManualBook {
             ManualMarkup.parse(text, ManualMarkup.Palette.PLAIN).problems()
                     .forEach(problem -> problems.add(where + ": " + problem));
             for (String link : ManualMarkup.linkedEntries(text)) {
+                if (link.startsWith("api:")) {
+                    continue;
+                }
                 int hash = link.indexOf('#');
                 String target = hash < 0 ? link : link.substring(0, hash);
                 ManualEntry entry = entries.get(target);

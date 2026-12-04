@@ -24,6 +24,7 @@ public final class ModRailcraft {
     private ModRailcraft() {}
 
     public static void register(DriverRegistry drivers) {
+        RailcraftComponentDocs.register();
         drivers.add(new DriverSteamBoiler());
         drivers.add(new DriverSteamTurbine());
         drivers.add(new DriverWorldSpike());

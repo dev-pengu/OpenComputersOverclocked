@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.api.module;
 
+import io.pengudev.opencomputers.api.manual.ComponentDocBuilder;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
@@ -7,6 +8,7 @@ import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 
 import java.util.Optional;
@@ -14,7 +16,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /**
- * API Module for interacting with the manual, which the Data Pad shows.
+ * API Module for interacting with the manual and the component API reference, which the Data Pad shows.
  * <p>
  * Everything here works on both sides. Opening on the server opens the Data Pad on the player's client; opening on
  * the client works for the local player only.
@@ -81,4 +83,34 @@ public interface ManualAPI {
      * as {@code MyItems.WIDGET::get} for a {@code RegistryObject}.
      */
     void addContent(Consumer<ManualContentBuilder> content);
+
+    /**
+     * Adds a group to the Data Pad's API reference, for an addon's components: listed after Open Computers' own
+     * groups ({@link io.pengudev.opencomputers.api.manual.ComponentGroups}), in the order added. Start its id with
+     * your mod id. Add it during mod loading, like {@link #addComponentDoc}.
+     *
+     * @param icon shown next to its name; give items lazily, e.g. {@code MyItems.WIDGET::get}
+     */
+    void addComponentGroup(String id, String name, ItemLike icon);
+
+    /**
+     * Adds a component's page to the Data Pad's API reference, in a group: one of
+     * {@link io.pengudev.opencomputers.api.manual.ComponentGroups}, or one added with {@link #addComponentGroup}.
+     * Add it from your mod's constructor or {@code FMLCommonSetupEvent} (not its {@code enqueueWork}); the reference
+     * is checked right after common setup, and adding to it after that throws. Problems, such as a missing summary,
+     * an unknown group or links to guide entries that don't exist, stop the game loading, listing them all.
+     *
+     * <pre>{@code
+     * OpenComputersAPI.get().manual().addComponentDoc(ComponentGroups.BLOCKS, "widget", doc -> doc
+     *         .from(WidgetBlockEntity.class)
+     *         .summary("A widget: read and set how fast it spins.")
+     *         .signal("widget_stopped", "address", "The widget stopped spinning.")
+     *         .guide("my_addon/widget"));
+     * }</pre>
+     *
+     * Several components may share a name if they're in different groups; links to the name lead to the first.
+     *
+     * @param name the component's name, as {@code component.<name>} has it
+     */
+    void addComponentDoc(String group, String name, Consumer<ComponentDocBuilder> doc);
 }

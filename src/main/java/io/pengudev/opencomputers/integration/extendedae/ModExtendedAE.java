@@ -12,6 +12,7 @@ public final class ModExtendedAE {
     private ModExtendedAE() {}
 
     public static void register(DriverRegistry drivers) {
+        ExtendedAEComponentDocs.register();
         drivers.add(new DriverFilterBus());
     }
 }

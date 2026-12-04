@@ -20,6 +20,7 @@ public final class ModGregTech {
     private ModGregTech() {}
 
     public static void register(DriverRegistry drivers) {
+        GregTechComponentDocs.register();
         drivers.add(new DriverEnergyContainer());
         drivers.add(new DriverEnergyInfo());
         drivers.add(new DriverWorkable());

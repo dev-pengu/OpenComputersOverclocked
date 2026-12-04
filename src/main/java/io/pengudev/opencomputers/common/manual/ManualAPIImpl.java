@@ -1,10 +1,12 @@
 package io.pengudev.opencomputers.common.manual;
 
+import io.pengudev.opencomputers.api.manual.ComponentDocBuilder;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
 import io.pengudev.opencomputers.api.module.ManualAPI;
 import io.pengudev.opencomputers.client.datapad.DataPadScreen;
+import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.OpenManualPacket;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
@@ -14,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
@@ -123,5 +126,15 @@ public final class ManualAPIImpl implements ManualAPI {
     @Override
     public void addContent(Consumer<ManualContentBuilder> content) {
         OCManuals.MANUAL.addContent(content);
+    }
+
+    @Override
+    public void addComponentGroup(String id, String name, ItemLike icon) {
+        ComponentDocs.group(id, name, icon);
+    }
+
+    @Override
+    public void addComponentDoc(String group, String name, Consumer<ComponentDocBuilder> doc) {
+        ComponentDocs.add(group, name, doc);
     }
 }

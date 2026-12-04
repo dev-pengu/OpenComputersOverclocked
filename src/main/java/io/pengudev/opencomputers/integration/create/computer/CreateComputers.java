@@ -57,6 +57,7 @@ public final class CreateComputers {
 
     public static void register(DriverRegistry drivers) {
         installBehaviourFactory();
+        CreateComponentDocs.register();
         drivers.add(new Driver());
         DisplaySource computer = AllDisplaySources.COMPUTER.get();
         DisplaySource.BY_BLOCK_ENTITY.add(OCBlockEntities.ADAPTER.get(), computer);

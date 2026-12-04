@@ -23,6 +23,31 @@ public enum DataPadText {
     BACK("Back"),
     FORWARD("Forward"),
     OPEN_LINK("Open %s"),
+    API("API"),
+    API_TITLE("Component API"),
+    API_INTRO("Every block, card and upgrade a computer can use is a $(thing)component$(). In OpenOS, " +
+            "$(code)component.<name>$() is the first of a kind, e.g. $(code)component.gpu$(); " +
+            "$(code)component.list(\"<name>\")$() finds the addresses of all of them, and " +
+            "$(code)component.proxy(address)$() gets a particular one.$(br2)Methods marked $(l)DIRECT$() " +
+            "return at once; the others wait for the next game tick, a twentieth of a second. Parameters in " +
+            "brackets may be left out."),
+    GROUPS("Groups"),
+    COMPONENTS("Components"),
+    GET_IT("Getting it"),
+    GET_IT_TEXT("$(code)component.%s$() in OpenOS, or $(code)component.proxy(address)$() for a particular one " +
+            "when there are several."),
+    PROVIDED_BY("Provided by"),
+    METHODS("Methods (%s)"),
+    VALUES("Values"),
+    SIGNALS("Signals"),
+    SIGNALS_TEXT("Signals arrive through $(code)event.pull$(), which returns the signal's name, then these."),
+    EXAMPLE("Example"),
+    DIRECT("direct"),
+    DIRECT_LIMIT("direct, %s/tick"),
+    OPTIONAL("optional"),
+    DEFAULT("default %s"),
+    RETURNS("returns"),
+    ONLY("Only: %s"),
     LOOKUP_KEY("Look up in Data Pad"),
     LOOKUP_HINT("Hold %s for the Data Pad"),
     KEY_CATEGORY("OpenComputers");
