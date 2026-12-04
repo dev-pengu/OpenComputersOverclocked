@@ -40,7 +40,8 @@ public final class ComponentDocGameTests {
      */
     private static final Set<String> COMPLETE = Set.of(ComponentGroups.COMPUTERS, ComponentGroups.IO,
             ComponentGroups.CARDS, ComponentGroups.UPGRADES, ComponentGroups.BLOCKS,
-            ComponentGroups.VANILLA);
+            ComponentGroups.VANILLA, "appeng", "extendedae", "bloodmagic", "cofh", "enderstorage", "forestry",
+            "gregtech", "railcraft", "tis3d", "create");
 
     private ComponentDocGameTests() {}
 
