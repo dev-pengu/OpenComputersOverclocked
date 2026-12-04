@@ -1,9 +1,18 @@
 package io.pengudev.opencomputers.api.manual;
 
 /**
- * Helpers for Patchouli's text markup, so manual text reads as plain Java strings. Links to entries take the entry's
- * id within the book, {@code "<category>/<entry>"}, optionally followed by {@code "#<anchor>"}; the manual checks
- * they exist when it's built.
+ * Helpers for the manual's text markup, so manual text reads as plain Java strings. The markup is commands in
+ * {@code $(...)}:
+ * <ul>
+ * <li>{@code $(br)} a line break, {@code $(br2)} a new paragraph, {@code $(li)} a bulleted list item
+ * ({@code $(li2)} nested once more);</li>
+ * <li>{@code $(l)} bold, {@code $(o)} italic, {@code $(n)} underlined, {@code $(m)} struck through,
+ * {@code $(item)}, {@code $(thing)} and {@code $(code)} highlighted, {@code $(#rrggbb)} coloured, and {@code $()}
+ * back to plain text;</li>
+ * <li>{@code $(l:<entry>)...$(/l)} a link to an entry or a web page, {@code $(k:<key>)} a key binding's key.</li>
+ * </ul>
+ * Links to entries take the entry's id within the manual, {@code "<category>/<entry>"}, optionally followed by
+ * {@code "#<anchor>"}; the manual checks the markup, and that links lead somewhere, when it's built.
  */
 public final class ManualText {
 
@@ -28,7 +37,7 @@ public final class ManualText {
         return text.toString();
     }
 
-    /** The name of an item or block, highlighted the way Patchouli highlights items. */
+    /** The name of an item or block, highlighted. */
     public static String item(String text) {
         return "$(item)" + text + "$()";
     }
@@ -36,6 +45,11 @@ public final class ManualText {
     /** A concept worth noticing, highlighted. */
     public static String thing(String text) {
         return "$(thing)" + text + "$()";
+    }
+
+    /** Code: a component, function, program or value, e.g. {@code sides.north}. */
+    public static String code(String text) {
+        return "$(code)" + text + "$()";
     }
 
     public static String bold(String text) {
@@ -51,7 +65,7 @@ public final class ManualText {
         return "$(k:" + key.replaceFirst("^key\\.", "") + ")";
     }
 
-    /** A link to an entry, by its id within the book: {@code "<category>/<entry>"} or {@code "...#<anchor>"}. */
+    /** A link to an entry, by its id within the manual: {@code "<category>/<entry>"} or {@code "...#<anchor>"}. */
     public static String link(String entry, String text) {
         return "$(l:" + entry + ")" + text + "$(/l)";
     }

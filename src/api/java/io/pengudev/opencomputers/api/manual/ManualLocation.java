@@ -1,25 +1,25 @@
 package io.pengudev.opencomputers.api.manual;
 
-import net.minecraft.resources.ResourceLocation;
-
 /**
- * A place in a Patchouli book: an entry, and a page of it. The book doesn't have to be Open Computers' manual, so
- * addons can point at their own books.
+ * A place in Open Computers' manual, which the Data Pad shows: an entry, and a page of it, which the entry is
+ * scrolled to.
  *
- * @param book  the book's id, e.g. {@code open_computers_rebooted:manual}
- * @param entry the entry's id, e.g. {@code open_computers_rebooted:blocks/capacitor}
- * @param page  the page of the entry, from 0; the book opens at the spread showing it
+ * @param entry the entry's id within the manual, {@code "<category>/<entry>"}, e.g. {@code "power/capacitor"}
+ * @param page  the page of the entry, from 0
  */
-public record ManualLocation(ResourceLocation book, ResourceLocation entry, int page) {
+public record ManualLocation(String entry, int page) {
 
     public ManualLocation {
         if (page < 0) {
             throw new IllegalArgumentException("Negative page: " + page);
         }
+        if (entry.indexOf('/') <= 0) {
+            throw new IllegalArgumentException("Not an entry id, <category>/<entry>: " + entry);
+        }
     }
 
-    /** The first page of an entry. */
-    public ManualLocation(ResourceLocation book, ResourceLocation entry) {
-        this(book, entry, 0);
+    /** The start of an entry. */
+    public ManualLocation(String entry) {
+        this(entry, 0);
     }
 }

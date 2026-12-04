@@ -79,7 +79,7 @@ public class IntegrationConfig {
 
     // ----------------------------------------------------------------------- //
     // Integrations that can be turned off even when the other mod is installed. The others (recipe viewers, probes,
-    // the manual through Patchouli, Powah's charging) are always on when their mod is.
+    // Powah's charging) are always on when their mod is.
 
     @Configurable
     @Configurable.Comment("Integrate with CC: Tweaked: peripherals through adapters, CC disks, relays as modems.")

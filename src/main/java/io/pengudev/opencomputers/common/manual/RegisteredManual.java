@@ -12,8 +12,8 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
- * A manual registered with {@code OCRegistrate#manual}: its definition, content others add to it, and the book and
- * Patchouli files built from them on first use. Content can only be added until then.
+ * A manual registered with {@code OCRegistrate#manual}: its definition, content others add to it, and the book built
+ * from them on first use. Content can only be added until then.
  */
 public final class RegisteredManual implements Supplier<ManualBook> {
 
@@ -21,7 +21,6 @@ public final class RegisteredManual implements Supplier<ManualBook> {
     private final Consumer<ManualBook.Builder> definition;
     private final List<Consumer<ManualContentBuilder>> contents = new ArrayList<>();
     private volatile @Nullable ManualBook book;
-    private volatile @Nullable ManualFiles files;
 
     public RegisteredManual(ResourceLocation id, Consumer<ManualBook.Builder> definition) {
         this.id = id;
@@ -57,19 +56,5 @@ public final class RegisteredManual implements Supplier<ManualBook> {
             }
         }
         return book;
-    }
-
-    /** The book as Patchouli's files, made on first use. */
-    public ManualFiles files() {
-        ManualFiles files = this.files;
-        if (files == null) {
-            synchronized (this) {
-                files = this.files;
-                if (files == null) {
-                    this.files = files = ManualFiles.of(get());
-                }
-            }
-        }
-        return files;
     }
 }

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.datagen.handlers;
 
+import io.pengudev.opencomputers.client.datapad.DataPadText;
 import io.pengudev.opencomputers.client.gui.CaseScreen;
 import io.pengudev.opencomputers.client.gui.PocketGeneratorScreen;
 import io.pengudev.opencomputers.client.gui.RackScreen;
@@ -14,7 +15,6 @@ import io.pengudev.opencomputers.common.item.ContainerItem;
 import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.ItemDescriptions;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
-import io.pengudev.opencomputers.common.item.ManualItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
@@ -55,7 +55,7 @@ public class LangHandler {
         for (String[] entry : RackScreen.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
-        for (String[] entry : ManualItem.ENGLISH) {
+        for (String[] entry : DataPadText.ENGLISH) {
             provider.add(entry[0], entry[1]);
         }
         for (String[] entry : PrintItem.ENGLISH) {

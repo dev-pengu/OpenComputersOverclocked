@@ -2,14 +2,9 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.manual.ManualBook;
-import io.pengudev.opencomputers.common.manual.ManualResources;
 import io.pengudev.opencomputers.common.manual.RegisteredManual;
-import io.pengudev.opencomputers.integration.ModIntegration;
-import io.pengudev.opencomputers.integration.patchouli.PatchouliIntegration;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.server.packs.PackType;
-import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -42,13 +37,11 @@ public class OCRegistrate extends AbstractRegistrate<OCRegistrate> {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         registerEventListeners(bus);
         bus.addListener(this::loadManuals);
-        bus.addListener(this::addManualResources);
     }
 
     /**
-     * Registers a manual, a Patchouli book with the given name, defined by the given function. It's loaded into
-     * Patchouli when the game loads, if Patchouli is installed: its {@code book.json} directly, its categories,
-     * entries and lang entries through a resource pack made in memory. Register manuals before
+     * Registers a manual, which the Data Pad shows, defined by the given function. It's built and checked at the end
+     * of common setup, after everyone has added content, and problems stop the game loading. Register manuals before
      * {@link #registerRegistrate}, like everything else.
      */
     public synchronized RegisteredManual manual(String name, Consumer<ManualBook.Builder> definition) {
@@ -60,24 +53,8 @@ public class OCRegistrate extends AbstractRegistrate<OCRegistrate> {
         return manual;
     }
 
-    private boolean hasPatchouli() {
-        return !manuals.isEmpty() && ModIntegration.PATCHOULI.isLoaded();
-    }
-
     // After every mod's common setup, so their content is in, and items are registered.
     private void loadManuals(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            ManualResources.ready();
-            if (hasPatchouli()) {
-                PatchouliIntegration.setIntegrationFlags();
-                manuals.forEach(PatchouliIntegration::load);
-            }
-        });
-    }
-
-    private void addManualResources(AddPackFindersEvent event) {
-        if (event.getPackType() == PackType.CLIENT_RESOURCES && hasPatchouli()) {
-            event.addRepositorySource(packs -> packs.accept(ManualResources.pack(getModid(), manuals)));
-        }
+        event.enqueueWork(() -> manuals.forEach(RegisteredManual::get));
     }
 }

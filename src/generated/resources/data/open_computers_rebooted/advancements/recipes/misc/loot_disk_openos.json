@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_manual": {
+    "has_data_pad": {
       "conditions": {
         "items": [
           {
             "items": [
-              "open_computers_rebooted:manual"
+              "open_computers_rebooted:data_pad"
             ]
           }
         ]
@@ -22,7 +22,7 @@
   },
   "requirements": [
     [
-      "has_manual",
+      "has_data_pad",
       "has_the_recipe"
     ]
   ],

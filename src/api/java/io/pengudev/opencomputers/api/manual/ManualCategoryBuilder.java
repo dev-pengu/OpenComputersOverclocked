@@ -6,7 +6,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.Consumer;
 
-/** Builds a manual category: a named group of entries on the landing page, or in a parent category. */
+/** Builds a manual category: a named group of entries in the Data Pad's guide, or in a parent category. */
 @ApiStatus.NonExtendable
 public interface ManualCategoryBuilder {
 
@@ -14,11 +14,8 @@ public interface ManualCategoryBuilder {
 
     ManualCategoryBuilder icon(ItemLike icon);
 
-    /** Allows a patchouli config flag expression to determine whether a category should exist */
+    /** A flag expression: the category only shows while it's true, see {@link ManualEntryBuilder#flag}. */
     ManualCategoryBuilder flag(String flagExpression);
-
-    /** Marks the category as a secret and will not display until it has been discovered */
-    ManualCategoryBuilder secret();
 
     /** Where it's listed, lowest first; defaults to the order categories are added in. */
     ManualCategoryBuilder sortnum(int sortnum);

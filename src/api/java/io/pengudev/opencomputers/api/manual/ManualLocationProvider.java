@@ -7,8 +7,8 @@ import net.minecraft.world.level.Level;
 import java.util.Optional;
 
 /**
- * Finds the manual page documenting an item or block, for addons whose things are documented elsewhere than
- * Open Computers' manual, e.g. in their own Patchouli book. Registered with
+ * Finds the manual page documenting an item or block, for addons whose things aren't found from the pages showing
+ * them, e.g. items documented in an entry about something else. Registered with
  * {@link io.pengudev.opencomputers.api.module.ManualAPI#addLocationProvider}.
  */
 @FunctionalInterface

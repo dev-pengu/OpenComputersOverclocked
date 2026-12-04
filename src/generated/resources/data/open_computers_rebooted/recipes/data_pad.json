@@ -6,10 +6,13 @@
       "item": "minecraft:book"
     },
     {
+      "item": "minecraft:glass_pane"
+    },
+    {
       "item": "open_computers_rebooted:microchip_0"
     }
   ],
   "result": {
-    "item": "open_computers_rebooted:manual"
+    "item": "open_computers_rebooted:data_pad"
   }
 }

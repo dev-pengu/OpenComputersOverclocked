@@ -17,13 +17,13 @@ public final class PrintingPages {
                         .spotlight(OCBlocks.PRINTER,
                                 "3D printers allow you to print any block of any shape, with any type of texture. Place " +
                                         "one next to a $(l:getting_started/computers)computer$(/l) to get the " +
-                                        "$(#0a6e6e)printer3d$() component, and set up and print " +
+                                        "$(code)printer3d$() component, and set up and print " +
                                         "$(l:printing/print)models$(/l) with it.")
                         .crafting(OCBlocks.PRINTER)
-                        .text("The easiest way to set them up is the $(#0a6e6e)print3d$() program from OPPM: with an " +
-                                "$(l:cards/internet_card)internet card$(/l) in your computer, run $(#0a6e6e)oppm install " +
-                                "print3d-examples$() and then $(#0a6e6e)print3d /usr/share/models/example.3dm$(). The " +
-                                "example files in $(#0a6e6e)/usr/share/models/$() show what models can do.")
+                        .text("The easiest way to set them up is the $(code)print3d$() program from OPPM: with an " +
+                                "$(l:cards/internet_card)internet card$(/l) in your computer, run $(code)oppm install " +
+                                "print3d-examples$() and then $(code)print3d /usr/share/models/example.3dm$(). The " +
+                                "example files in $(code)/usr/share/models/$() show what models can do.")
                         .text("Printing takes $(l:other/chamelium)chamelium$(/l), more the larger the model, and ink, " +
                                 "more the more surface it has: put chamelium in the top slot and " +
                                 "$(l:printing/ink_cartridge)ink cartridges$(/l) (or, wastefully, dyes) in the bottom one. " +
@@ -34,8 +34,8 @@ public final class PrintingPages {
                                 "up with turns in its middle.")
                         .text("Shapes are boxes in a 16 by 16 by 16 grid, each with a block texture: look up texture " +
                                 "names with the $(l:printing/texture_picker)texture picker$(/l). A name like " +
-                                "$(#0a6e6e)stone$() means $(#0a6e6e)minecraft:block/stone$(); other mods' textures need " +
-                                "their namespace, like $(#0a6e6e)open_computers_rebooted:chamelium_block$(). Shapes can be " +
+                                "$(code)stone$() means $(code)minecraft:block/stone$(); other mods' textures need " +
+                                "their namespace, like $(code)open_computers_rebooted:chamelium_block$(). Shapes can be " +
                                 "tinted, and an empty texture makes a shape invisible but solid."))
                 .entry("print", "3D Print", entry -> entry
                         .spotlight(OCItems.PRINT,

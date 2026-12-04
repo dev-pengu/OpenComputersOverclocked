@@ -246,7 +246,7 @@ public final class ExtensionsPages {
                                                 "When providing a side to the methods of the component exposed by this block, the directions " +
                                                         "are the global principal directions of the world. The block's texture features subtle " +
                                                         "indentations corresponding to the numeric value of each side. Another way is to use the " +
-                                                        "global values $(#0a6e6e)sides.north$(), $(#0a6e6e)sides.east$() and so on.")
+                                                        "global values $(code)sides.north$(), $(code)sides.east$() and so on.")
                                         .text(
                                                 "Like the $(l:cards/redstone_card)redstone cards$(/l), this block injects a signal into " +
                                                         "connected $(l:getting_started/computers)computers$(/l) when the state of a redstone signal " +

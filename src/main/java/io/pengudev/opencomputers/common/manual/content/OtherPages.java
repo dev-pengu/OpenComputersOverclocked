@@ -47,31 +47,31 @@ public final class OtherPages {
                                 "blocks away, but they will react to messages on any port, and from any device!")
                         .text("Their responses reach wireless network cards within that distance, too.$(br2)Nanomachines " +
                                 "react to a simple, proprietary protocol: each packet must consist of multiple parts, the " +
-                                "first of which is the \"header\" and must equal the string $(#0a6e6e)nanomachines$(). The " +
+                                "first of which is the \"header\" and must equal the string $(code)nanomachines$(). The " +
                                 "second part must be the command name.")
                         .text("Additional parts are parameters for the command. The following commands are available, " +
-                                "formatted as $(#0a6e6e)commandName(arg1, " +
-                                "...)$():$(br2)$(li)$(#0a6e6e)setResponsePort(port:number)$() - Set the port nanomachines " +
+                                "formatted as $(code)commandName(arg1, " +
+                                "...)$():$(br2)$(li)$(code)setResponsePort(port:number)$() - Set the port nanomachines " +
                                 "should send response messages to, for commands that have a response.")
-                        .text("$(li)$(#0a6e6e)getPowerState()$() - Request the currently stored and maximum stored energy " +
-                                "of the nanomachines.$(li)$(#0a6e6e)getHealth()$() - Request the player's health " +
-                                "state.$(li)$(#0a6e6e)getHunger()$() - Request the player's hunger " +
-                                "state.$(li)$(#0a6e6e)getAge()$() - Request the player's age in seconds.")
-                        .text("$(li)$(#0a6e6e)getName()$() - Request the player's display " +
-                                "name.$(li)$(#0a6e6e)getExperience()$() - Request the player's experience " +
-                                "level.$(li)$(#0a6e6e)getTotalInputCount()$() - Request the total number of available " +
-                                "inputs.$(li)$(#0a6e6e)getSafeActiveInputs()$() - Request the number of $(o)safe$() active " +
+                        .text("$(li)$(code)getPowerState()$() - Request the currently stored and maximum stored energy " +
+                                "of the nanomachines.$(li)$(code)getHealth()$() - Request the player's health " +
+                                "state.$(li)$(code)getHunger()$() - Request the player's hunger " +
+                                "state.$(li)$(code)getAge()$() - Request the player's age in seconds.")
+                        .text("$(li)$(code)getName()$() - Request the player's display " +
+                                "name.$(li)$(code)getExperience()$() - Request the player's experience " +
+                                "level.$(li)$(code)getTotalInputCount()$() - Request the total number of available " +
+                                "inputs.$(li)$(code)getSafeActiveInputs()$() - Request the number of $(o)safe$() active " +
                                 "inputs.")
-                        .text("$(li)$(#0a6e6e)getMaxActiveInputs()$() - Request the number of $(o)maximum$() active " +
-                                "inputs.$(li)$(#0a6e6e)getInput(index:number)$() - Request the current state of the input " +
-                                "with the specified index.$(li)$(#0a6e6e)setInput(index:number, value:boolean)$() - Set the " +
+                        .text("$(li)$(code)getMaxActiveInputs()$() - Request the number of $(o)maximum$() active " +
+                                "inputs.$(li)$(code)getInput(index:number)$() - Request the current state of the input " +
+                                "with the specified index.$(li)$(code)setInput(index:number, value:boolean)$() - Set the " +
                                 "state of the input with the specified index to the specified value.")
-                        .text("$(li)$(#0a6e6e)getActiveEffects()$() - Request a list of active effects. Note that some " +
-                                "effects may not show up in this list.$(li)$(#0a6e6e)saveConfiguration()$() - Requires a set " +
+                        .text("$(li)$(code)getActiveEffects()$() - Request a list of active effects. Note that some " +
+                                "effects may not show up in this list.$(li)$(code)saveConfiguration()$() - Requires a set " +
                                 "of nanomachines in the players inventory, will store the current configuration to " +
                                 "it.$(br2)For example, in OpenOS:")
-                        .text("$(li)$(#0a6e6e)component.modem.broadcast(1, \"nanomachines\", \"setInput\", 1, true)$() " +
-                                "will enable the first input.$(li)$(#0a6e6e)component.modem.broadcast(1, \"nanomachines\", " +
+                        .text("$(li)$(code)component.modem.broadcast(1, \"nanomachines\", \"setInput\", 1, true)$() " +
+                                "will enable the first input.$(li)$(code)component.modem.broadcast(1, \"nanomachines\", " +
                                 "\"getHealth\")$() will get the player's health info."))
                 .entry("grog", "Grog", entry -> entry
                         .spotlight(OCItems.ACID,

@@ -9,8 +9,8 @@ import java.util.Locale;
 /** The text of the recipe viewer integrations, the same for JEI, REI and EMI. */
 public enum RecipeViewerText implements IntegrationLocalization {
 
-    MANUAL("Manual"),
-    OPEN_MANUAL("Open Manual"),
+    MANUAL("Data Pad"),
+    OPEN_MANUAL("Open in Data Pad"),
     COMPONENT_API("OpenComputers API"),
     PAGE("%s/%s");
 

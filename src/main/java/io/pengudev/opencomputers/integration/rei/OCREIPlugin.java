@@ -34,7 +34,7 @@ public class OCREIPlugin implements REIClientPlugin {
     @Override
     public void registerCategories(CategoryRegistry registry) {
         registry.add(new ReiCategories.Manual(), new ReiCategories.ComponentApi());
-        registry.addWorkstations(ReiDisplays.MANUAL, EntryStacks.of(OCItems.MANUAL.get()));
+        registry.addWorkstations(ReiDisplays.MANUAL, EntryStacks.of(OCItems.DATA_PAD.get()));
     }
 
     @Override

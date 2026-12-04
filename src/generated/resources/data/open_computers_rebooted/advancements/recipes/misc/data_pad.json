@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "open_computers_rebooted:manual"
+        "recipe": "open_computers_rebooted:data_pad"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "open_computers_rebooted:manual"
+      "open_computers_rebooted:data_pad"
     ]
   },
   "sends_telemetry_event": false

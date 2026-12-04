@@ -42,7 +42,7 @@ final class ReiCategories {
 
         @Override
         public Renderer getIcon() {
-            return EntryStacks.of(OCItems.MANUAL.get());
+            return EntryStacks.of(OCItems.DATA_PAD.get());
         }
 
         @Override

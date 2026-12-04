@@ -4,28 +4,33 @@ import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
 import io.pengudev.opencomputers.api.module.ManualAPI;
+import io.pengudev.opencomputers.client.datapad.DataPadScreen;
+import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.common.network.packet.OpenManualPacket;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCManuals;
-import io.pengudev.opencomputers.integration.ModIntegration;
-import io.pengudev.opencomputers.integration.patchouli.PatchouliIntegration;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * The manual API: opens Patchouli books, through {@link PatchouliIntegration} so nothing touches Patchouli when it
- * isn't installed, and finds the location for items and blocks, from addons' providers and then the mod's manual.
+ * The manual API: opens the Data Pad on the player's client (through a packet, from the server), and finds the
+ * location for items and blocks, from addons' providers and then the manual.
  */
 public final class ManualAPIImpl implements ManualAPI {
 
@@ -36,36 +41,20 @@ public final class ManualAPIImpl implements ManualAPI {
     private ManualAPIImpl() {}
 
     @Override
-    public ResourceLocation book() {
-        return OCManuals.MANUAL.id();
-    }
-
-    @Override
-    public boolean isAvailable() {
-        return ModIntegration.PATCHOULI.isLoaded();
-    }
-
-    @Override
     public void open(Player player) {
-        if (!isAvailable()) {
-            return;
-        }
-        if (player instanceof ServerPlayer serverPlayer) {
-            PatchouliIntegration.open(serverPlayer, book());
-        } else if (player.level().isClientSide()) {
-            PatchouliIntegration.openClient(book());
-        }
+        openAt(player, null);
     }
 
     @Override
     public void open(Player player, ManualLocation location) {
-        if (!isAvailable()) {
-            return;
-        }
+        openAt(player, location);
+    }
+
+    private void openAt(Player player, @Nullable ManualLocation location) {
         if (player instanceof ServerPlayer serverPlayer) {
-            PatchouliIntegration.open(serverPlayer, location);
+            NetworkService.sendToPlayer(serverPlayer, new OpenManualPacket(Optional.ofNullable(location)));
         } else if (player.level().isClientSide()) {
-            PatchouliIntegration.openClient(location);
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DataPadScreen.open(location));
         }
     }
 
@@ -118,14 +107,17 @@ public final class ManualAPIImpl implements ManualAPI {
      * the API: only Open Computers' manual depends on it.
      */
     public void setRecipeSet(RecipeSet set) {
-        if (isAvailable()) {
-            PatchouliIntegration.setRecipeFlags(set);
-        }
+        ManualFlags.setRecipeSet(set);
     }
 
     @Override
     public void addLocationProvider(ManualLocationProvider provider) {
         providers.add(provider);
+    }
+
+    @Override
+    public void addFlag(String name, BooleanSupplier value) {
+        ManualFlags.define(name, value);
     }
 
     @Override

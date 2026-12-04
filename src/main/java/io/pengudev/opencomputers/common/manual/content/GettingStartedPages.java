@@ -14,22 +14,25 @@ public final class GettingStartedPages {
     public static void define(ManualContentBuilder book) {
         book.category("getting_started", "Getting Started", category -> category
                 .description("Where to begin, and how to find your way around.")
-                .icon(OCItems.MANUAL)
+                .icon(OCItems.DATA_PAD)
                 .sortnum(0)
-                .entry("manual", "This Manual", entry -> entry
+                .entry("data_pad", "The Data Pad", entry -> entry
                         .priority()
-                        .spotlight(OCItems.MANUAL, paragraphs(
+                        .spotlight(OCItems.DATA_PAD, paragraphs(
                                 "The thing you're reading right now! It holds a wealth of information about " +
                                         "OpenComputers. If you need to know about an item or block of the mod, " +
                                         "look no further.",
-                                "Sneak and use the manual on a block to jump straight to its entry."))
-                        .crafting(OCItems.MANUAL)
+                                "Sneak and use the Data Pad on a block to jump straight to its page."))
+                        .crafting(OCItems.DATA_PAD)
                         .text("Finding Your Way", paragraphs(
-                                "Entries are grouped into categories, listed on the first page. While the " +
-                                        "manual is in your inventory, items it explains show it in their tooltip: " +
-                                        "hold the key shown there to open their entry.",
-                                "The manual remembers where you left off. The search tab finds entries by name.",
-                                "Spot a mistake? Let us know on the issue tracker.")))
+                                "Pages are grouped into categories, listed on the left: click one to see its pages, " +
+                                        "and the arrow at its top to go back. Type in the search box to find pages by " +
+                                        "name, by the items they're about, or by their text.",
+                                "Links and items on a page lead to their own pages; the arrow at the top left, " +
+                                        "Backspace or your mouse's back button return to where you were.",
+                                "While the Data Pad is in your inventory, items it explains say so in their " +
+                                        "tooltip: hold the key shown there to open their page.",
+                                "The Data Pad remembers where you left off.")))
                 .entry("quickstart", "Getting Started", entry -> entry
                         .icon(OCBlocks.CASE_1)
                         .text("Also know as \"how to build your first computer\". To get your first " +
@@ -80,25 +83,25 @@ public final class GettingStartedPages {
                         .text("This tool allows inspecting many of OpenComputers' blocks, as well as some blocks from " +
                                 "other mods. To use it on the $(l:getting_started/computers)computer$(/l), use the " +
                                 "$(l:tools/analyzer)analyzer$(/l) on the case.$(br2)You should now see the error that caused " +
-                                "the $(l:getting_started/computers)computer$(/l) to crash:$(br2)$(#0a6e6e)no bios found; " +
+                                "the $(l:getting_started/computers)computer$(/l) to crash:$(br2)$(code)no bios found; " +
                                 "install configured EEPROM$()")
                         .text("The emphasis here is on $(o)configured$(). Crafting an $(l:parts/eeprom)EEPROM$(/l) is " +
                                 "pretty simple. To configure it, you will usually use a " +
                                 "$(l:getting_started/computers)computer$(/l) - but that's a little difficult right now, so " +
                                 "we're going to use a recipe to craft a configured \"Lua BIOS\" " +
                                 "$(l:parts/eeprom)EEPROM$(/l). The standard recipe is an $(l:parts/eeprom)EEPROM$(/l) plus a " +
-                                "$(l:getting_started/manual)manual$(/l). Put the configured $(l:parts/eeprom)EEPROM$(/l) " +
+                                "$(l:getting_started/data_pad)Data Pad$(/l). Put the configured $(l:parts/eeprom)EEPROM$(/l) " +
                                 "into your $(l:getting_started/computers)computer$(/l), aaaand.")
                         .text("Nope. Still nothing. But we know what to do: player uses $(l:tools/analyzer)analyzer$(/l), " +
-                                "it's super effective! Now we have a different error message:$(br2)$(#0a6e6e)no bootable " +
+                                "it's super effective! Now we have a different error message:$(br2)$(code)no bootable " +
                                 "medium found; file not found$()$(br2)Well then. That means the BIOS is working. It's just " +
                                 "not finding a file system to boot from, such as a $(l:parts/floppy_disk)floppy$(/l) or " +
                                 "$(l:parts/hard_disk_drive)hard drive$(/l).")
                         .text("The Lua BIOS in particular expects such a file system to furthermore contain a file named " +
-                                "$(#0a6e6e)init.lua$() at root level. As with the $(l:parts/eeprom)EEPROM$(/l), you usually " +
+                                "$(code)init.lua$() at root level. As with the $(l:parts/eeprom)EEPROM$(/l), you usually " +
                                 "write to file systems using a $(l:getting_started/computers)computer$(/l). You probably " +
                                 "guessed it: we now need to craft our operating system disk. Take a blank " +
-                                "$(l:parts/floppy_disk)floppy disk$(/l) and a $(l:getting_started/manual)manual$(/l), craft " +
+                                "$(l:parts/floppy_disk)floppy disk$(/l) and a $(l:getting_started/data_pad)Data Pad$(/l), craft " +
                                 "them together, and you'll get an $(l:getting_started/openos)OpenOS$(/l) disk.")
                         .text("Now, if you used a tier 2 $(l:computers/case)computer case$(/l) as in the screenshots " +
                                 "above, you'll have nowhere to place that floppy. If you have a tier 3 or creative " +
@@ -122,7 +125,7 @@ public final class GettingStartedPages {
                                 "$(l:io/keyboard)keyboard$(/l) input.$(br2)And with that, you're done. The " +
                                 "$(l:getting_started/computers)computer$(/l) is up and running and ready for action. Try " +
                                 "using it now!")
-                        .text("Type $(#0a6e6e)lua$() in the shell and press enter, and you'll be greeted with a bit of " +
+                        .text("Type $(code)lua$() in the shell and press enter, and you'll be greeted with a bit of " +
                                 "information on how to use the Lua interpreter. Here you can test basic Lua commands. For " +
                                 "more information on this topic see $(l:getting_started/lua)the Lua page$(/l).")
                         .text("Have fun building more complex $(l:getting_started/computers)computers$(/l), messing with " +
@@ -170,8 +173,8 @@ public final class GettingStartedPages {
                         .icon(OCItems.FLOPPY_DISK)
                         .text("OpenOS is a basic operating system available in OpenComputers. It is required to boot up a " +
                                 "$(l:getting_started/computers)computer$(/l) for the first time, and can be crafted by " +
-                                "placing an empty $(l:parts/floppy_disk)floppy disk$(/l) and an OpenComputers " +
-                                "$(l:getting_started/manual)manual$(/l) inside a crafting table.")
+                                "placing an empty $(l:parts/floppy_disk)floppy disk$(/l) and a " +
+                                "$(l:getting_started/data_pad)Data Pad$(/l) inside a crafting table.")
                         .text("Once crafted, the $(l:parts/floppy_disk)floppy disk$(/l) can be placed inside a " +
                                 "$(l:io/disk_drive)disk drive$(/l) connected to a $(l:getting_started/quickstart)correctly " +
                                 "configured$(/l) $(l:getting_started/computers)computer$(/l) system, which will allow the " +
@@ -182,21 +185,21 @@ public final class GettingStartedPages {
                                 "other \"loot\" disks are read-only). A tier 3 $(l:computers/case)computer case$(/l) does " +
                                 "not require a $(l:io/disk_drive)disk drive$(/l), as it has a slot built in for the " +
                                 "$(l:parts/floppy_disk)floppy disk$(/l).")
-                        .text("OpenOS can be installed by simply running $(#0a6e6e)install$(), and following the on-screen " +
+                        .text("OpenOS can be installed by simply running $(code)install$(), and following the on-screen " +
                                 "prompts to complete the installation. The $(l:parts/floppy_disk)floppy disk$(/l) may be " +
                                 "removed once the system has been rebooted.")
                         .text("OpenOS can be installed on all devices except $(l:computers/drone)drones$(/l) and " +
                                 "$(l:computers/microcontroller)microcontrollers$(/l) (both of which require manually " +
                                 "programming an $(l:parts/eeprom)EEPROM$(/l) to provide functionality, because they have no " +
                                 "built in file system).$(br2)OpenOS has many built in functions, the most useful of them is " +
-                                "the $(#0a6e6e)lua$() command, which opens up a Lua interpreter.")
+                                "the $(code)lua$() command, which opens up a Lua interpreter.")
                         .text("This is a good testing space for trying out various commands, and experimenting with " +
                                 "component API, before writing the commands into a .lua script. Take note of the information " +
                                 "displayed when starting the interpreter, it will tell you how to show results of the " +
                                 "commands you enter, and how to exit it.")
                         .text("For more information on programming, refer to the $(l:getting_started/lua)Lua " +
                                 "Programming$(/l) page. To run Lua scripts, simply type in the name of the file and hit " +
-                                "enter (for example, $(#0a6e6e)script.lua$() can be run by typing the $(#0a6e6e)script$() " +
+                                "enter (for example, $(code)script.lua$() can be run by typing the $(code)script$() " +
                                 "command in the terminal)."))
                 .entry("lua", "Lua", entry -> entry
                         .icon(OCItems.CPU1)
@@ -210,20 +213,20 @@ public final class GettingStartedPages {
                                 "closely, with a few deviations, such as the mostly missing debug library (for sandboxing " +
                                 "reasons). These differences are " +
                                 "$(l:https://ocdoc.cil.li/api:non-standard-lua-libs)documented on the " +
-                                "wiki$(/l).$(br2)Non-standard libraries will need to be $(#0a6e6e)require$()d in order to " +
+                                "wiki$(/l).$(br2)Non-standard libraries will need to be $(code)require$()d in order to " +
                                 "use them in a script. For example:")
-                        .text("$(#0a6e6e)local component = require(\"component\")$()$(br)$(#0a6e6e)local rs = " +
+                        .text("$(code)local component = require(\"component\")$()$(br)$(code)local rs = " +
                                 "component.redstone$()$(br2)This will allow you to call all of the functions provided by the " +
                                 "$(l:cards/redstone_card)redstone$(/l) component. For " +
-                                "example:$(br2)$(#0a6e6e)rs.setOutput(require(\"sides\").front, 15)$()")
+                                "example:$(br2)$(code)rs.setOutput(require(\"sides\").front, 15)$()")
                         .text("$(l)Important$(): when working in the Lua interpreter, $(o)do not$() use " +
-                                "$(#0a6e6e)local$(), as that will make the variables local to a single line of input. " +
+                                "$(code)local$(), as that will make the variables local to a single line of input. " +
                                 "Meaning if you were to enter the lines above one after another in the interpreter, the " +
-                                "third one would error, telling you that $(#0a6e6e)rs$() is a $(#0a6e6e)nil$() value. Why " +
+                                "third one would error, telling you that $(code)rs$() is a $(code)nil$() value. Why " +
                                 "only on the third line, you ask?")
                         .text("Because, for ease of testing, the interpreter tries to load unknown variables as libraries. " +
-                                "So even though the assignment to $(#0a6e6e)component$() from the first line would do " +
-                                "nothing, the use of $(#0a6e6e)component$() on the second line would cause that library to " +
+                                "So even though the assignment to $(code)component$() from the first line would do " +
+                                "nothing, the use of $(code)component$() on the second line would cause that library to " +
                                 "be loaded and used.")
                         .text("Libraries are not automatically used when using Lua scripts to keep memory usage low, " +
                                 "because that's a limited resource.")
@@ -231,9 +234,9 @@ public final class GettingStartedPages {
                                 "controlling and manipulating components attached to the " +
                                 "$(l:getting_started/computers)computer$(/l), to reference APIs for colors and " +
                                 "$(l:io/keyboard)keyboard$(/l) keycodes. Custom libraries can be used within a Lua script by " +
-                                "using the $(#0a6e6e)require()$() function, as above.")
+                                "using the $(code)require()$() function, as above.")
                         .text("Some custom libraries require specific components to work, such as the " +
-                                "$(#0a6e6e)internet$() library requiring an $(l:cards/internet_card)internet card$(/l). In " +
+                                "$(code)internet$() library requiring an $(l:cards/internet_card)internet card$(/l). In " +
                                 "that particular case it is even being provided by it, i.e. the library will show up once " +
                                 "you install an internet card - technically speaking, it is contained on a small, read-only " +
                                 "file system on the internet card.")));

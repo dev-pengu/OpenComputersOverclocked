@@ -5,33 +5,26 @@ import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualLocationProvider;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /**
- * API Module for interacting with the manual, a Patchouli book. Patchouli is an optional dependency: without it, the
- * manual isn't {@linkplain #isAvailable() available} and opening it does nothing. Looking up pages works either way.
+ * API Module for interacting with the manual, which the Data Pad shows.
  * <p>
- * Everything here works on both sides. Opening on the server sends the book to the player's client; opening on the
- * client works for the local player only.
+ * Everything here works on both sides. Opening on the server opens the Data Pad on the player's client; opening on
+ * the client works for the local player only.
  */
 public interface ManualAPI {
 
-    /** The id of Open Computers' manual, a Patchouli book. */
-    ResourceLocation book();
-
-    /** Whether manuals can be opened, i.e. Patchouli is installed. */
-    boolean isAvailable();
-
-    /** Opens Open Computers' manual for the player, where they left it. */
+    /** Opens the manual for the player, where they left it. */
     void open(Player player);
 
-    /** Opens the location's book for the player, at the location. */
+    /** Opens the manual for the player, at the location. */
     void open(Player player, ManualLocation location);
 
     /**
@@ -50,7 +43,7 @@ public interface ManualAPI {
 
     /**
      * The page documenting the item: the first a registered provider finds, in the order they were added, else the
-     * page of Open Computers' manual showing it.
+     * page of the manual showing it.
      */
     Optional<ManualLocation> locate(ItemStack stack);
 
@@ -64,18 +57,26 @@ public interface ManualAPI {
     void addLocationProvider(ManualLocationProvider provider);
 
     /**
-     * Adds content to Open Computers' manual: categories, and entries in existing categories. Add it from your mod's
-     * constructor or {@code FMLCommonSetupEvent} (not its {@code enqueueWork}): the manual is built right after common
-     * setup, and adding content after that throws. Problems with the content, such as links to entries that don't
-     * exist, stop the game loading, listing them all.
-     * 
+     * Adds a flag for manual content's flag expressions (see
+     * {@link io.pengudev.opencomputers.api.manual.ManualEntryBuilder#flag}), e.g. whether a config option of your
+     * mod is on. It's checked whenever the manual is shown, on the client. Start its name with your mod id; add it
+     * before adding content using it, which is checked for unknown flags.
+     */
+    void addFlag(String name, BooleanSupplier value);
+
+    /**
+     * Adds content to the manual: categories, and entries in existing categories. Add it from your mod's constructor
+     * or {@code FMLCommonSetupEvent} (not its {@code enqueueWork}): the manual is built right after common setup, and
+     * adding content after that throws. Problems with the content, such as links to entries that don't exist, stop
+     * the game loading, listing them all.
+     *
      * <pre>{@code
      * OpenComputersAPI.get().manual().addContent(content -> content
      *         .extendCategory("upgrades", upgrades -> upgrades
      *                 .entry("my_addon_widget", "Widget", entry -> entry
      *                         .spotlight(MyItems.WIDGET::get, "Does widget things."))));
      * }</pre>
-     * 
+     *
      * Items are only resolved once registration is over, so before then give them lazily, as {@code ItemLike}s such
      * as {@code MyItems.WIDGET::get} for a {@code RegistryObject}.
      */

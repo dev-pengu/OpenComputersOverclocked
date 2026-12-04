@@ -46,7 +46,7 @@ public enum RecipeSet {
     }
 
     /**
-     * The Patchouli config flag that is set while this set, or one building on it, is active, for manual pages
+     * The manual flag that is set while this set, or one building on it, is active, for manual pages
      * that depend on it.
      */
     public String manualFlag() {

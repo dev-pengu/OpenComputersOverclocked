@@ -9,13 +9,12 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * A page of a manual entry, one of Patchouli's page types. Text is English, with {@link ManualText} markup; the
- * manual puts it in the lang file under keys made from the page's place in the book, so it can be translated.
- * {@link ManualEntryBuilder} has shorthands for the common cases; use these for the rest, such as anchors.
+ * A page of a manual entry. The Data Pad shows an entry's pages one after the other, on one scrolling page, so a
+ * "page" is a section of it: consecutive text pages read as consecutive paragraphs. Text is English, with
+ * {@link ManualText} markup; it can be translated under keys made from the page's place in the manual.
+ * {@link ManualEntryBuilder} has shorthands for the common cases; use these for the rest, such as anchors and flags.
  */
 public sealed interface ManualPage {
-
-    String type();
 
     /**
      * The id of the item's recipe, by convention the item's own id. Items are resolved, so only call this once
@@ -33,70 +32,54 @@ public sealed interface ManualPage {
     @Nullable
     String anchor();
 
+    /** A flag expression deciding whether the page shows, see {@link ManualEntryBuilder#flag}. */
     @Nullable
     String flag();
 
-    /** Text, with an optional title, which makes it start lower down. */
+    /** Text, with an optional title, a heading above it. */
     record Text(String text, @Nullable String title, @Nullable String anchor, @Nullable String flag)
+            implements ManualPage {}
+
+    /**
+     * An item, large, with its name or a title next to it and text below. Leads from the item to this page, see
+     * {@link io.pengudev.opencomputers.api.module.ManualAPI#locate}.
+     */
+    record Spotlight(ItemLike item, @Nullable String text, @Nullable String title, @Nullable String anchor,
+                     @Nullable String flag)
+            implements ManualPage {}
+
+    /**
+     * A row of items, with an optional caption above and text below, e.g. an item's tiers or variants. Hovering one
+     * shows its tooltip, clicking it opens its page. Unlike spotlights, these don't lead to this page.
+     */
+    record Items(List<ItemLike> items, @Nullable String title, @Nullable String text, @Nullable String anchor,
+                 @Nullable String flag)
             implements ManualPage {
 
-        public String type() {
-            return "patchouli:text";
+        public Items {
+            if (items.isEmpty()) {
+                throw new IllegalArgumentException("An item row needs an item");
+            }
+            items = List.copyOf(items);
         }
     }
 
     /**
-     * An item, large, with its name or a title above it and text below. Leads from the item to this page, see
-     * {@link io.pengudev.opencomputers.api.module.ManualAPI#locate}. {@code linkRecipe} has Patchouli lead from the
-     * item to this page as well, which matters for books other than Open Computers' manual: the manual itself tells
-     * Patchouli where every item {@code locate} finds is.
+     * One or two crafting recipes, with text below. Recipes the game doesn't have, e.g. those of other recipe sets,
+     * aren't shown.
      */
-    record Spotlight(ItemLike item, @Nullable String text, @Nullable String title, boolean linkRecipe,
-                     @Nullable String anchor, @Nullable String flag)
-            implements ManualPage {
-
-        public String type() {
-            return "patchouli:spotlight";
-        }
-    }
-
-    /** One or two crafting recipes, with text below. */
     record Crafting(ResourceLocation recipe, @Nullable ResourceLocation recipe2, @Nullable String text,
                     @Nullable String title, @Nullable String anchor, @Nullable String flag)
-            implements ManualPage {
-
-        public String type() {
-            return "patchouli:crafting";
-        }
-    }
+            implements ManualPage {}
 
     record Smelting(ResourceLocation recipe, @Nullable ResourceLocation recipe2, @Nullable String title,
                     @Nullable String text, @Nullable String anchor, @Nullable String flag)
-            implements ManualPage {
-
-        public String type() {
-            return "patchouli:smelting";
-        }
-    }
-
-    record Entity(ResourceLocation entity, @Nullable Float scale, @Nullable Float offset, @Nullable Boolean rotate,
-                  @Nullable Float defaultRotation,
-                  @Nullable String name, @Nullable String text, @Nullable String anchor, @Nullable String flag)
-            implements ManualPage {
-
-        public String type() {
-            return "patchouli:entity";
-        }
-    }
+            implements ManualPage {}
 
     /** Images, 256x256 textures of which the top left 200x200 show, cycled through when there are several. */
     record Image(List<ResourceLocation> images, @Nullable String title, boolean border, @Nullable String text,
                  @Nullable String anchor, @Nullable String flag)
             implements ManualPage {
-
-        public String type() {
-            return "patchouli:image";
-        }
 
         public Image {
             if (images.isEmpty()) {
@@ -109,37 +92,15 @@ public sealed interface ManualPage {
     /** Text with a button opening a web page. */
     record Link(String url, String linkText, @Nullable String text, @Nullable String title,
                 @Nullable String anchor, @Nullable String flag)
-            implements ManualPage {
+            implements ManualPage {}
 
-        public String type() {
-            return "patchouli:link";
-        }
-    }
-
-    /** A list of related entries, by their ids within the book, {@code "<category>/<entry>"}. */
+    /** A list of related entries, by their ids within the manual, {@code "<category>/<entry>"}. */
     record Relations(List<String> entries, @Nullable String title, @Nullable String text,
                      @Nullable String anchor, @Nullable String flag)
             implements ManualPage {
 
-        public String type() {
-            return "patchouli:relations";
-        }
-
         public Relations {
             entries = List.copyOf(entries);
-        }
-    }
-
-    /** A blank page, e.g. to start the next page on the left. */
-    record Empty(boolean drawFiller, @Nullable String flag) implements ManualPage {
-
-        public String type() {
-            return "patchouli:empty";
-        }
-
-        @Override
-        public @Nullable String anchor() {
-            return null;
         }
     }
 }

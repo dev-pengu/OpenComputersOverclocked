@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.audio.RunningSounds;
+import io.pengudev.opencomputers.client.datapad.DataPadLookup;
 import io.pengudev.opencomputers.client.model.FacadeItemModel;
 import io.pengudev.opencomputers.client.model.FacadedCableModel;
 import io.pengudev.opencomputers.client.model.PrintModel;
@@ -54,6 +55,13 @@ public class ClientProxy extends CommonProxy {
                 WirelessNetworkDebugRenderer::onRenderLevelStage);
         MinecraftForge.EVENT_BUS.addListener(
                 WirelessNetworkDebugRenderer::onLoggingOut);
+        MinecraftForge.EVENT_BUS.addListener(DataPadLookup::onClientTick);
+        MinecraftForge.EVENT_BUS.addListener(DataPadLookup::onItemTooltip);
+    }
+
+    @SubscribeEvent
+    public void registerKeys(net.minecraftforge.client.event.RegisterKeyMappingsEvent e) {
+        DataPadLookup.registerKeys(e);
     }
 
     @SubscribeEvent

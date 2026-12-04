@@ -30,9 +30,3 @@ credits = "The original OpenComputers dev team"
     versionRange="[${configuration_version},)"
     ordering="AFTER"
     side="BOTH"
-[[dependencies.${mod_id}]]
-    modId="patchouli"
-    mandatory=false
-    versionRange="[1.20.1-84,)"
-    ordering="NONE"
-    side="BOTH"

@@ -123,9 +123,6 @@ public final class RecipeViewerContent {
 
     public static List<ManualUsage> manualUsages(HolderLookup.Provider holders) {
         ManualAPI manual = OpenComputersAPI.get().manual();
-        if (!manual.isAvailable()) {
-            return List.of();
-        }
         Map<ManualLocation, List<ItemStack>> pages = new LinkedHashMap<>();
         for (Item item : ForgeRegistries.ITEMS) {
             for (ItemStack stack : stacksOf(item, holders)) {

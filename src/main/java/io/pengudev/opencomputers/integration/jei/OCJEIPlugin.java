@@ -98,7 +98,7 @@ public class OCJEIPlugin implements IModPlugin {
         if (inactive()) {
             return;
         }
-        registration.addRecipeCatalyst(new ItemStack(OCItems.MANUAL.get()), JeiManualCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(OCItems.DATA_PAD.get()), JeiManualCategory.TYPE);
     }
 
     @Override

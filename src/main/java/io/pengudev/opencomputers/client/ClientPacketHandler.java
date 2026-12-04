@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
+import io.pengudev.opencomputers.client.datapad.DataPadScreen;
 import io.pengudev.opencomputers.client.render.PetRenderer;
 import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.blockentity.ActivityLight;
@@ -16,6 +17,7 @@ import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.OpenManualPacket;
 import io.pengudev.opencomputers.common.network.packet.PetVisibilityPacket;
 import io.pengudev.opencomputers.common.network.packet.RecipeSetPacket;
 import io.pengudev.opencomputers.common.network.packet.TextBufferPacket;
@@ -116,6 +118,10 @@ public class ClientPacketHandler {
     /** The server's recipe set: the manual shows the pages for it. */
     public static void onRecipeSet(RecipeSetPacket packet) {
         ManualAPIImpl.INSTANCE.setRecipeSet(packet.set());
+    }
+
+    public static void onOpenManual(OpenManualPacket packet) {
+        DataPadScreen.open(packet.location().orElse(null));
     }
 
     public static void onClipboard(ClipboardPacket packet) {

@@ -116,7 +116,7 @@ public final class InputOutputPages {
                                         .text(
                                                 "An $(l:getting_started/openos)OpenOS$(/l) disk can be crafted using an empty " +
                                                         "$(l:parts/floppy_disk)floppy disk$(/l) and a " +
-                                                        "$(l:getting_started/manual)manual$(/l).$(br2)It can also be installed in " +
+                                                        "$(l:getting_started/data_pad)Data Pad$(/l).$(br2)It can also be installed in " +
                                                         "$(l:computers/robot)robots$(/l) to allow inserting $(l:parts/floppy_disk)floppy disks$(/l) " +
                                                         "into the $(l:computers/robot)robot$(/l). This can be very useful since the only other way " +
                                                         "to transfer data to and from a robot is using networking - for example using " +

@@ -40,7 +40,7 @@ public class JeiManualCategory implements IRecipeCategory<ManualUsage> {
     private final IDrawable slot;
 
     public JeiManualCategory(IGuiHelper helper) {
-        this.icon = helper.createDrawableItemLike(OCItems.MANUAL.get());
+        this.icon = helper.createDrawableItemLike(OCItems.DATA_PAD.get());
         this.slot = helper.getSlotDrawable();
     }
 

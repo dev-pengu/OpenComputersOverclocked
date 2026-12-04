@@ -928,8 +928,9 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .pattern("TG")
                 .pattern("PG")
                 .save(consumer);
-        shapeless(OCItems.MANUAL, 1, OCItems.MICROCHIP_0)
+        shapeless(OCItems.DATA_PAD, 1, OCItems.MICROCHIP_0)
                 .requires(Items.BOOK)
+                .requires(Items.GLASS_PANE)
                 .requires(OCItems.MICROCHIP_0)
                 .save(consumer);
         shaped(OCItems.WRENCH, 1, OCItems.MICROCHIP_1)
@@ -1205,11 +1206,11 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
 
     /** Recipes that do more than make an item: the Lua BIOS, loot disks, and those working on what's in the grid. */
     private void registerSpecialRecipes(Consumer<FinishedRecipe> consumer) {
-        shapeless(OCItems.EEPROM, 1, OCItems.MANUAL)
+        shapeless(OCItems.EEPROM, 1, OCItems.DATA_PAD)
                 .requires(OCItems.EEPROM)
-                .requires(OCItems.MANUAL)
+                .requires(OCItems.DATA_PAD)
                 .save(as(consumer, OCRecipes.LUA_BIOS.get()), Constants.resource("lua_bios"));
-        lootDisk(consumer, "openos", OCItems.MANUAL);
+        lootDisk(consumer, "openos", OCItems.DATA_PAD);
         lootDisk(consumer, "oppm", OCItems.INTERWEB);
 
         special(consumer, OCRecipes.NAVIGATION_UPGRADE_MAP.get(), "navigation_upgrade_map");

@@ -9,10 +9,6 @@ import net.minecraftforge.fml.ModList;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.function.Consumer;
-
 @Getter
 public enum ModIntegration {
 
@@ -20,7 +16,6 @@ public enum ModIntegration {
     EMI("emi", false),
     JEI("jei", false),
     REI("roughlyenoughitems", false),
-    PATCHOULI("patchouli", false),
     TOP("theoneprobe", false),
     JADE("jade", false),
     POWAH("powah", false),
@@ -61,10 +56,5 @@ public enum ModIntegration {
 
     private static String manualFlag(String modId) {
         return Constants.MOD_ID + "_integration_" + modId;
-    }
-
-    public static void initManualFlags(Consumer<ModIntegration> integrationConsumer) {
-        Arrays.stream(values()).filter(i -> Objects.nonNull(i.manualFlag))
-                .forEach(integrationConsumer);
     }
 }

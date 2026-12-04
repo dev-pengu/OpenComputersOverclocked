@@ -6,13 +6,14 @@ import io.pengudev.opencomputers.api.manual.ManualText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
-import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -33,9 +34,10 @@ class ManualBookTest {
                 .category("general", "General", c -> c.description("All of it").icon(ICON)
                         .entry("first", "First", e -> e.icon(ICON)
                                 .text("See " + ManualText.link("general/second#top", "the second") + "."))
-                        .entry("second", "Second", e -> e.icon(ICON).text("Text").relations("general/first")))
+                        .entry("second", "Second", e -> e.icon(ICON)
+                                .page(new ManualPage.Text("Text", null, "top", null)).relations("general/first")))
                 .build());
-        assertEquals(ResourceLocation.fromNamespaceAndPath("test", "general/first"), book.entryId("general/first"));
+        assertTrue(book.entry("general/first").isPresent());
         assertEquals(1, book.categories().get(0).entries().get(1).sortnum());
     }
 
@@ -65,7 +67,7 @@ class ManualBookTest {
         String text = ManualText.paragraphs(ManualText.link("a/b#c", "x"), ManualText.url("https://x.y", "web"),
                 ManualText.item("thing"));
         assertEquals("$(l:a/b#c)x$(/l)$(br2)$(l:https://x.y)web$(/l)$(br2)$(item)thing$()", text);
-        assertEquals(Set.of("a/b"), ManualBook.linkedEntries(text));
+        assertEquals(Set.of("a/b#c"), ManualMarkup.linkedEntries(text));
         assertThrows(IllegalArgumentException.class, () -> ManualText.url("ftp://x", "x"));
     }
 
@@ -105,29 +107,70 @@ class ManualBookTest {
     }
 
     @Test
-    void smeltingAndEntityPagesBecomeJson() {
-        ManualOutput output = new ManualOutput() {
+    void markupBecomesParagraphs() {
+        var palette = new ManualMarkup.Palette(1, 2, 3, 4, 5);
+        var result = ManualMarkup.parse("Intro $(l:a/b)link$(/l) and $(code)code$().$(br2)Next$(li)one$(li2)two",
+                palette);
+        assertTrue(result.problems().isEmpty(), result.problems()::toString);
+        var paragraphs = result.paragraphs();
+        assertEquals(4, paragraphs.size());
+        assertEquals("Intro link and code.", paragraphs.get(0).text().getString());
+        assertFalse(paragraphs.get(0).spaced());
+        assertTrue(paragraphs.get(1).spaced());
+        assertEquals(1, paragraphs.get(2).indent());
+        assertTrue(paragraphs.get(2).bullet());
+        assertEquals(2, paragraphs.get(3).indent());
+        var link = paragraphs.get(0).text().getSiblings().get(1).getStyle();
+        assertEquals("a/b", link.getClickEvent().getValue());
+        assertEquals(5, link.getColor().getValue());
+        assertEquals(4, paragraphs.get(0).text().getSiblings().get(3).getStyle().getColor().getValue());
+        assertEquals("Intro link and code. Next one two", ManualMarkup.plain(
+                "Intro $(l:a/b)link$(/l) and $(code)code$().$(br2)Next$(li)one$(li2)two"));
+    }
 
-            @Override
-            public String translate(String key, String english) {
-                return key;
-            }
+    @Test
+    void badMarkupIsAProblem() {
+        IllegalStateException e = assertThrows(IllegalStateException.class, () -> book()
+                .category("general", "General", c -> c.description("All of it").icon(ICON)
+                        .entry("first", "First", e2 -> e2.icon(ICON).text("$(bogus) $(l:general/second)open"))
+                        .entry("second", "Second", e2 -> e2.icon(ICON).text(ManualText.link("general/first#nope",
+                                "x"))))
+                .build());
+        for (String expected : new String[] { "Unknown markup $(bogus)", "isn't closed",
+                "general/first#nope, an anchor that doesn't exist" }) {
+            assertTrue(e.getMessage().contains(expected), () -> "Missing \"" + expected + "\" in:\n" +
+                    e.getMessage());
+        }
+    }
 
-            @Override
-            public String entryId(String entry) {
-                return entry;
-            }
-        };
-        ResourceLocation recipe = ResourceLocation.fromNamespaceAndPath("test", "thing");
-        JsonObject smelting = ManualPages.toJson(new ManualPage.Smelting(recipe, null, null, "Hot", null, null),
-                "key", output);
-        assertEquals("patchouli:smelting", smelting.get("type").getAsString());
-        assertEquals("test:thing", smelting.get("recipe").getAsString());
-        assertEquals("key.text", smelting.get("text").getAsString());
-        JsonObject entity = ManualPages.toJson(new ManualPage.Entity(recipe, 2f, null, null, null, "Name", null,
-                null, null), "key", output);
-        assertEquals("patchouli:entity", entity.get("type").getAsString());
-        assertEquals(2f, entity.get("scale").getAsFloat());
-        assertEquals("key.name", entity.get("name").getAsString());
+    @Test
+    void anchorsLeadToTheirPage() {
+        ManualBook book = book()
+                .category("general", "General", c -> c.description("All of it").icon(ICON)
+                        .entry("first", "First", e -> e.icon(ICON).text("One")
+                                .page(new ManualPage.Text("Two", null, "two", null))))
+                .category("other", "Other", c -> c.description("More").icon(ICON)
+                        .entry("x", "X", e -> e.icon(ICON).text(ManualText.link("general/first#two", "x"))))
+                .build();
+        assertEquals(1, book.entry("general/first").orElseThrow().anchorPage("two"));
+        assertEquals(List.of("general", "other"), book.children(null).stream().map(ManualCategory::id).toList());
+    }
+
+    @Test
+    void flagExpressions() {
+        ManualFlags.define("test_on", () -> true);
+        ManualFlags.define("test_off", () -> false);
+        assertTrue(ManualFlags.test(null));
+        assertTrue(ManualFlags.test("test_on"));
+        assertFalse(ManualFlags.test("test_off"));
+        assertTrue(ManualFlags.test("!test_off"));
+        assertTrue(ManualFlags.test("&test_on,!test_off"));
+        assertFalse(ManualFlags.test("&test_on,test_off"));
+        assertTrue(ManualFlags.test("|test_off,test_on"));
+        assertFalse(ManualFlags.test("unknown"));
+        assertTrue(ManualFlags.problems("&test_on,!test_off").isEmpty());
+        assertEquals(1, ManualFlags.problems("&test_on,unknown").size());
+        assertEquals(1, ManualFlags.problems("test_on,test_off").size());
+        assertThrows(IllegalArgumentException.class, () -> ManualFlags.define("test_on", () -> true));
     }
 }

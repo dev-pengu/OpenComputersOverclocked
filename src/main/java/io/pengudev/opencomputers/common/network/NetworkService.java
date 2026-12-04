@@ -12,6 +12,7 @@ import io.pengudev.opencomputers.common.network.packet.NanomachinesInputsPacket;
 import io.pengudev.opencomputers.common.network.packet.NanomachinesPowerPacket;
 import io.pengudev.opencomputers.common.network.packet.NanomachinesSyncPacket;
 import io.pengudev.opencomputers.common.network.packet.NetworkActivityPacket;
+import io.pengudev.opencomputers.common.network.packet.OpenManualPacket;
 import io.pengudev.opencomputers.common.network.packet.OwnPetVisibilityPacket;
 import io.pengudev.opencomputers.common.network.packet.PetVisibilityPacket;
 import io.pengudev.opencomputers.common.network.packet.RackMappingPacket;
@@ -157,6 +158,7 @@ public class NetworkService {
         register(NanomachinesInputsPacket.class, NanomachinesInputsPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(NanomachinesPowerPacket.class, NanomachinesPowerPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(RecipeSetPacket.class, RecipeSetPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(OpenManualPacket.class, OpenManualPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(WirelessNetworkDebugPacket.class, WirelessNetworkDebugPacket::decode,
                 NetworkDirection.PLAY_TO_CLIENT);
         register(PetVisibilityPacket.class, PetVisibilityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);

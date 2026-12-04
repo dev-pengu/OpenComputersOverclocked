@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "open_computers_rebooted:item/manual"
+    "layer0": "open_computers_rebooted:item/data_pad"
   }
 }

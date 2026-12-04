@@ -10,6 +10,7 @@ import io.pengudev.opencomputers.common.item.CardItem;
 import io.pengudev.opencomputers.common.item.ChameliumItem;
 import io.pengudev.opencomputers.common.item.ComponentBusItem;
 import io.pengudev.opencomputers.common.item.ContainerItem;
+import io.pengudev.opencomputers.common.item.DataPadItem;
 import io.pengudev.opencomputers.common.item.DatabaseUpgradeItem;
 import io.pengudev.opencomputers.common.item.DebugCardItem;
 import io.pengudev.opencomputers.common.item.DebuggerItem;
@@ -22,7 +23,6 @@ import io.pengudev.opencomputers.common.item.HardDiskDriveItem;
 import io.pengudev.opencomputers.common.item.HoverBootsItem;
 import io.pengudev.opencomputers.common.item.HoverUpgradeItem;
 import io.pengudev.opencomputers.common.item.LinkedCardItem;
-import io.pengudev.opencomputers.common.item.ManualItem;
 import io.pengudev.opencomputers.common.item.MemoryItem;
 import io.pengudev.opencomputers.common.item.MfuItem;
 import io.pengudev.opencomputers.common.item.NanomachinesItem;
@@ -73,7 +73,7 @@ public class OCItems {
     // ----------------------------------------------------------------------- //
     // Tools
 
-    public static final ItemEntry<ManualItem> MANUAL = item("manual", ManualItem::new, "OpenComputers Manual",
+    public static final ItemEntry<DataPadItem> DATA_PAD = item("data_pad", DataPadItem::new, "Data Pad",
             Rarity.COMMON);
     public static final ItemEntry<AnalyzerItem> ANALYZER = item("analyzer", AnalyzerItem::new, "Analyzer",
             Rarity.COMMON);

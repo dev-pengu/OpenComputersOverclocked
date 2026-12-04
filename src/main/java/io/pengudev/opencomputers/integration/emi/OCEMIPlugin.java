@@ -31,7 +31,7 @@ import java.util.List;
 public class OCEMIPlugin implements EmiPlugin {
 
     public static final EmiRecipeCategory MANUAL = new Category("manual",
-            EmiStack.of(OCItems.MANUAL.get()), RecipeViewerText.MANUAL.text());
+            EmiStack.of(OCItems.DATA_PAD.get()), RecipeViewerText.MANUAL.text());
     public static final EmiRecipeCategory COMPONENT_API = new Category("component_api",
             EmiStack.of(OCItems.CPU0.get()), RecipeViewerText.COMPONENT_API.text());
 
@@ -39,7 +39,7 @@ public class OCEMIPlugin implements EmiPlugin {
     public void register(EmiRegistry registry) {
         registry.addCategory(MANUAL);
         registry.addCategory(COMPONENT_API);
-        registry.addWorkstation(MANUAL, EmiStack.of(OCItems.MANUAL.get()));
+        registry.addWorkstation(MANUAL, EmiStack.of(OCItems.DATA_PAD.get()));
 
         List<ItemStack> hidden = RecipeViewerContent.hidden();
         registry.removeEmiStacks(stack -> hidden.stream()

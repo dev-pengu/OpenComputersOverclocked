@@ -160,13 +160,13 @@ public final class ComponentsPages {
                                                         "functionality, making it quite useful for custom map-making.")
                                         .text(
                                                 "Note that you can use sneak-activate while holding the card to bind it to you or unbind it, " +
-                                                        "meaning $(#0a6e6e)runCommand$() will be performed using your permission levels instead of " +
+                                                        "meaning $(code)runCommand$() will be performed using your permission levels instead of " +
                                                         "the default OpenComputers ones.$(br2)A debug card can receive messages similar to a " +
-                                                        "$(l:cards/linked_card)linked card$(/l), firing a $(#0a6e6e)debug_message$() event.")
+                                                        "$(l:cards/linked_card)linked card$(/l), firing a $(code)debug_message$() event.")
                                         .text(
                                                 "You can send such a message using either another debug card's " +
-                                                        "$(#0a6e6e)sendToDebugCard$() or the Minecraft command " +
-                                                        "$(#0a6e6e)/oc_sendDebugMessage$() (or $(#0a6e6e)/oc_sdbg$())."))
+                                                        "$(code)sendToDebugCard$() or the Minecraft command " +
+                                                        "$(code)/oc_sendDebugMessage$() (or $(code)/oc_sdbg$())."))
                         .entry(
                                 "graphics_card",
                                 "Graphics Card",
@@ -191,9 +191,9 @@ public final class ComponentsPages {
                                                         "two $(l:parts/cpu)CPU$(/l). Tier one CPUs perform slightly slower, tier three CPUs slightly " +
                                                         "faster.")
                                         .text(
-                                                "The numbers listed are for the different operations provided by a GPU: $(#0a6e6e)copy$(), " +
-                                                        "$(#0a6e6e)fill$(), $(#0a6e6e)set$(), $(#0a6e6e)setBackground$() and " +
-                                                        "$(#0a6e6e)setForeground$(), respectively."))
+                                                "The numbers listed are for the different operations provided by a GPU: $(code)copy$(), " +
+                                                        "$(code)fill$(), $(code)set$(), $(code)setBackground$() and " +
+                                                        "$(code)setForeground$(), respectively."))
                         .entry(
                                 "internet_card",
                                 "Internet Card",
@@ -207,7 +207,7 @@ public final class ComponentsPages {
                                         .text(
                                                 "Installing an internet card in a $(l:getting_started/computers)computers$(/l) will also " +
                                                         "attach a custom file system that contains a few internet related applications, such as one " +
-                                                        "for downloading and uploading snippets from/to pastebin as well as a $(#0a6e6e)wget$() " +
+                                                        "for downloading and uploading snippets from/to pastebin as well as a $(code)wget$() " +
                                                         "clone that allows downloading data from arbitrary HTTP URLs."))
                         .entry(
                                 "linked_card",
@@ -253,14 +253,14 @@ public final class ComponentsPages {
                                                         "$(l:computers/case)computer case$(/l) / $(l:computers/robot)robot$(/l) / " +
                                                         "$(l:computers/rack)rack$(/l).")
                                         .text(
-                                                "That means when looking at the front of the computer, $(#0a6e6e)sides.right$() is at your " +
+                                                "That means when looking at the front of the computer, $(code)sides.right$() is at your " +
                                                         "left and vice versa.")
                                         .page(
                                                 new ManualPage.Text(
                                                         "With More Red, the second tier card reads and emits bundled redstone through More Red's " +
-                                                                "bundled and colored cables, using $(#0a6e6e)getBundledInput$(), " +
-                                                                "$(#0a6e6e)getBundledOutput$() and $(#0a6e6e)setBundledOutput$(). Colors are numbered " +
-                                                                "like $(#0a6e6e)colors$(), from 0 (white) to 15 (black), and signals go from 0 to " +
+                                                                "bundled and colored cables, using $(code)getBundledInput$(), " +
+                                                                "$(code)getBundledOutput$() and $(code)setBundledOutput$(). Colors are numbered " +
+                                                                "like $(code)colors$(), from 0 (white) to 15 (black), and signals go from 0 to " +
                                                                 "15, like plain redstone.$(br2)Signals weaken along cables, by one every two " +
                                                                 "blocks, so a 15 sent may arrive as a little less: check for signals above 0.",
                                                         null,
@@ -269,9 +269,9 @@ public final class ComponentsPages {
                                         .page(
                                                 new ManualPage.Text(
                                                         "With Project Red, the second tier card reads and emits bundled redstone through Project " +
-                                                                "Red's bundled cables, using $(#0a6e6e)getBundledInput$(), " +
-                                                                "$(#0a6e6e)getBundledOutput$() and $(#0a6e6e)setBundledOutput$(). Colors are numbered " +
-                                                                "like $(#0a6e6e)colors$(), from 0 (white) to 15 (black), and signals go from 0 to " +
+                                                                "Red's bundled cables, using $(code)getBundledInput$(), " +
+                                                                "$(code)getBundledOutput$() and $(code)setBundledOutput$(). Colors are numbered " +
+                                                                "like $(code)colors$(), from 0 (white) to 15 (black), and signals go from 0 to " +
                                                                 "15, like plain redstone. A 15 sent arrives as 15 for 17 blocks of cable, then " +
                                                                 "weakens.$(br2)Project Red's screwdriver also works as a wrench on this mod's blocks.",
                                                         null,
@@ -281,9 +281,9 @@ public final class ComponentsPages {
                                                 new ManualPage.Text(
                                                         "With Wireless Redstone, the second tier card also transmits and " +
                                                                 "receives on its frequencies (0 to 99999), in the same " +
-                                                                "dimension: $(#0a6e6e)setWirelessFrequency$(), " +
-                                                                "$(#0a6e6e)setWirelessOutput$() and " +
-                                                                "$(#0a6e6e)getWirelessInput$(). Changes of the input are " +
+                                                                "dimension: $(code)setWirelessFrequency$(), " +
+                                                                "$(code)setWirelessOutput$() and " +
+                                                                "$(code)getWirelessInput$(). Changes of the input are " +
                                                                 "signaled as $(o)redstone_changed$() on side 6.$(br2)The " +
                                                                 "input includes the card's own output, and a card only " +
                                                                 "transmits while its chunk is loaded.",
@@ -294,9 +294,9 @@ public final class ComponentsPages {
                                                 new ManualPage.Text(
                                                         "With Create, the second tier card is also a redstone link, with " +
                                                                 "a frequency of two items given by id (nil for an " +
-                                                                "empty slot): $(#0a6e6e)setLinkFrequency(\"minecraft:" +
-                                                                "redstone\", nil)$(), $(#0a6e6e)setLinkOutput$() " +
-                                                                "(0 to 15) and $(#0a6e6e)getLinkInput$(), the " +
+                                                                "empty slot): $(code)setLinkFrequency(\"minecraft:" +
+                                                                "redstone\", nil)$(), $(code)setLinkOutput$() " +
+                                                                "(0 to 15) and $(code)getLinkInput$(), the " +
                                                                 "strongest of the other links in range. Changes of the " +
                                                                 "input are signaled as $(o)redstone_changed$() on side " +
                                                                 "7.",
@@ -471,7 +471,7 @@ public final class ComponentsPages {
                         .text("Their general movement rules can be summarized like this:$(br2)$(li)Robots may only move if " +
                                 "the start or target position is valid (e.g. to allow building bridges).$(li)The position " +
                                 "below a robot is always valid (can always move down).")
-                        .text("$(li)Positions up to $(#0a6e6e)flightHeight$() above a solid block are valid (limited " +
+                        .text("$(li)Positions up to $(code)flightHeight$() above a solid block are valid (limited " +
                                 "flight capabilities).$(li)Any position that has an adjacent block with a solid face towards " +
                                 "the position is valid (robots can \"climb\").$(br2)These rules, excluding rule 2 for " +
                                 "clarity (can always move down), can be visualized like this:")
@@ -531,7 +531,7 @@ public final class ComponentsPages {
                 .entry("piston_upgrade", "Piston Upgrade", entry -> entry
                         .spotlight(OCItems.PISTON_UPGRADE,
                                 "The piston upgrade allows some devices to act very much like a vanilla piston. When " +
-                                        "installed, a component with a single method, $(#0a6e6e)push()$(), becomes available. When " +
+                                        "installed, a component with a single method, $(code)push()$(), becomes available. When " +
                                         "called the device will then try to push the block in its forward facing direction.")
                         .crafting(OCItems.PISTON_UPGRADE)
                         .text("For $(l:computers/robot)robots$(/l) and " +
