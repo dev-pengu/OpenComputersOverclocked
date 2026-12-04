@@ -54,6 +54,8 @@ import io.pengudev.opencomputers.server.component.WorldSensorCard;
 import io.pengudev.opencomputers.server.component.gpu.GraphicsCard;
 import io.pengudev.opencomputers.server.machine.MachineImpl;
 
+import java.util.List;
+
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.add;
 
 /** Docs of Open Computers' own components. */
@@ -445,54 +447,296 @@ public final class CoreComponentDocs {
     private static void upgrades() {
         add(UPGRADES, "chunkloader", doc -> doc.from(UpgradeChunkloader.class)
                 .summary("Keeps the chunk the robot or computer is in loaded, while it's active.")
+                .fails("setActive", "this dimension is blacklisted",
+                        "turning it on in a dimension the server doesn't allow chunk loading in.")
+                .example(
+                        "local chunkloader = require(\"component\").chunkloader\n" +
+                                "local changed, reason = chunkloader.setActive(true)\n" +
+                                "if changed == nil then\n" +
+                                "  print(\"Can't load chunks here: \" .. reason)\n" +
+                                "end\n" +
+                                "print(\"Keeping chunks loaded: \" .. tostring(chunkloader.isActive()))")
                 .guide("upgrades/chunkloader_upgrade"));
         add(UPGRADES, "crafting", doc -> doc.from(UpgradeCrafting.class)
-                .summary("Lets a robot craft with the top left 3x3 of its inventory as the crafting grid.")
+                .summary("Lets a robot craft with the top left 3x3 of its inventory as the crafting grid: slots " +
+                        "1 to 3, 5 to 7 and 9 to 11. What it crafts goes into the inventory; $(code)craft$() " +
+                        "returns $(code)false, 0$() when the grid holds no recipe.")
+                .example(
+                        "local crafting = require(\"component\").crafting\n" +
+                                "-- Lay out the recipe in slots 1-3, 5-7 and 9-11 first.\n" +
+                                "local ok, crafted = crafting.craft(4)\n" +
+                                "if ok then\n" +
+                                "  print(\"Crafted \" .. crafted .. \" items\")\n" +
+                                "else\n" +
+                                "  print(\"That's not a recipe\")\n" +
+                                "end")
                 .guide("upgrades/crafting_upgrade"));
         add(UPGRADES, "database", doc -> doc.from(DatabaseUpgrade.class)
                 .summary("Stores item descriptions, set up by hand or by inventory controllers and geolyzers, " +
-                        "which other components compare items to or configure filters with.")
+                        "which other components compare items to or configure filters with. Its slots are " +
+                        "numbered from 1; $(code)get$() and $(code)computeHash$() return nothing for an empty one.")
+                .raises("get", "invalid slot", "the slot isn't one of the database's.")
+                .raises("computeHash", "invalid slot", "the slot isn't one of the database's.")
+                .raises("clear", "invalid slot", "the slot isn't one of the database's.")
+                .raises("copy", "invalid slot", "either slot isn't one of its database's.")
+                .raises("copy", "no such component", "there's no component with the address.")
+                .raises("copy", "not a database", "the component with the address isn't a database.")
+                .raises("clone", "no such component", "there's no component with the address.")
+                .raises("clone", "not a database", "the component with the address isn't a database.")
+                .example(
+                        "local component = require(\"component\")\n" +
+                                "local sides = require(\"sides\")\n" +
+                                "local db = component.database\n" +
+                                "-- Remember the item in the first slot of the chest on top.\n" +
+                                "component.inventory_controller.store(sides.top, 1, db.address, 1)\n" +
+                                "local item = db.get(1)\n" +
+                                "print(item and item.label or \"nothing there\")\n" +
+                                "-- Find it again later by its hash.\n" +
+                                "local hash = db.computeHash(1)\n" +
+                                "print(\"Stored in slot \" .. db.indexOf(hash))")
                 .guide("upgrades/database_upgrade"));
         add(UPGRADES, "experience", doc -> doc.from(UpgradeExperience.class)
                 .summary("Gathers experience as the robot works, which makes it more efficient; feeding it " +
-                        "enchanted items adds more.")
+                        "enchanted items or bottles o' enchanting adds more. $(code)level$() has the progress " +
+                        "to the next level after the point.")
+                .fails("consume", "max level", "the upgrade is at its highest level.")
+                .fails("consume", "no item", "the selected slot is empty.")
+                .fails("consume", "could not extract experience from item",
+                        "the selected item isn't enchanted or a bottle o' enchanting.")
+                .fails("consume", "could not consume item", "the item can't be taken out of the slot.")
+                .example(
+                        "local experience = require(\"component\").experience\n" +
+                                "local robot = require(\"robot\")\n" +
+                                "print(\"Level \" .. experience.level())\n" +
+                                "-- Feed it every enchanted item in the inventory.\n" +
+                                "for slot = 1, robot.inventorySize() do\n" +
+                                "  robot.select(slot)\n" +
+                                "  while experience.consume() do end\n" +
+                                "end\n" +
+                                "print(\"Level \" .. experience.level())")
                 .guide("upgrades/experience_upgrade"));
         add(UPGRADES, "generator", doc -> doc.from(UpgradeGenerator.class)
-                .summary("Burns fuel from the robot's inventory for energy.")
+                .summary("Burns fuel from the robot's inventory for energy. Fuel is put in its queue from the " +
+                        "selected slot, one kind at a time, and burnt an item at a time; $(code)insert$() and " +
+                        "$(code)remove$() return $(code)true$() and how many items they moved.")
+                .fails("insert", "selected slot is empty", "there's nothing in the selected slot.")
+                .fails("insert", "selected slot does not contain fuel", "the selected item doesn't burn.")
+                .fails("insert", "different fuel type already queued", "the queue holds another kind of fuel.")
+                .fails("insert", "queue is full", "the queue holds a full stack.")
+                .failsWith("insert", "false", "no space in inventory for fuel containers",
+                        "the fuel leaves containers behind, like lava buckets, and there's no room for them.")
+                .failsWith("remove", "false", "queue is empty", "there's no fuel in the queue.")
+                .failsWith("remove", "false",
+                        "removing this fuel requires the appropriate container in the selected slot",
+                        "the fuel is held in a container, like lava, and the selected slot doesn't have empty " +
+                                "ones.")
+                .failsWith("remove", "false", "no inventory space available for fuel",
+                        "there's no room in the inventory.")
+                .example(
+                        "local generator = require(\"component\").generator\n" +
+                                "local robot = require(\"robot\")\n" +
+                                "robot.select(1) -- coal, say\n" +
+                                "local ok, reason = generator.insert(16)\n" +
+                                "if not ok then\n" +
+                                "  print(\"Can't burn that: \" .. tostring(reason))\n" +
+                                "end\n" +
+                                "print(generator.count() .. \" items left to burn\")")
                 .guide("upgrades/generator_upgrade"));
-        add(UPGRADES, "inventory_controller", doc -> doc.from("Computer, adapter", UpgradeInventoryController.class)
-                .from("Drone", AgentInventoryController.class)
-                .from("Robot", RobotInventoryController.class)
-                .value("Item stacks", "All the stacks of an inventory, from getAllStacks: call it to iterate, or " +
-                        "use count and getAll.", ItemStackArrayValue.class)
-                .summary("Looks into inventories next to it, slot by slot, and, in robots and drones, moves items " +
-                        "between them and its own inventory precisely.")
-                .guide("upgrades/inventory_controller_upgrade"));
-        add(UPGRADES, "tank_controller", doc -> doc.from("Computer, adapter", UpgradeTankController.class)
-                .from("Robot, drone", AgentTankController.class)
-                .summary("Looks into fluid tanks next to it, and, in robots and drones, moves fluids between them " +
-                        "and its own tanks.")
-                .guide("upgrades/tank_controller_upgrade"));
+        add(UPGRADES, "inventory_controller", doc -> {
+            doc.from("Computer, adapter", UpgradeInventoryController.class)
+                    .from("Drone", AgentInventoryController.class)
+                    .from("Robot", RobotInventoryController.class)
+                    .value("Item stacks", "All the stacks of an inventory, from getAllStacks: call it to iterate, " +
+                            "or use count and getAll.", ItemStackArrayValue.class)
+                    .summary("Looks into inventories next to it, slot by slot, and, in robots and drones, moves " +
+                            "items between them and its own inventory precisely. Sides are relative to robots' " +
+                            "facing; slots are numbered from 1.")
+                    .raises(null, "invalid side", "the side isn't 0 to 5.")
+                    .raises(null, "invalid slot", "the slot isn't one of the inventory's.")
+                    .raises("dropIntoSlot", "no inventory", "there's no inventory on the side.")
+                    .raises("suckFromSlot", "no inventory", "there's no inventory on the side.")
+                    .failsWith("dropIntoSlot", "false", "inventory full/invalid slot",
+                            "the slot can't take any of the selected stack.")
+                    .failsWith("getItemInventorySize", "0", "no item inventory",
+                            "the item in the slot has no inventory of its own.")
+                    .failsWith("dropIntoItemInventory", "0", "no item inventory",
+                            "the item in the slot has no inventory of its own.")
+                    .failsWith("suckFromItemInventory", "0", "no item inventory",
+                            "the item in the slot has no inventory of its own.");
+            for (String method : List.of("getInventorySize", "getSlotStackSize", "getSlotMaxStackSize",
+                    "compareStacks", "compareStackToDatabase", "areStacksEquivalent", "getStackInSlot",
+                    "getAllStacks", "getInventoryName", "store")) {
+                doc.fails(method, "no inventory", "there's no inventory on the side.");
+            }
+            for (String method : List.of("getStackInSlot", "getAllStacks", "getInventoryName",
+                    "getStackInInternalSlot")) {
+                doc.fails(method, "not enabled in config", "the server turned off looking into inventories.");
+            }
+            for (String method : List.of("store", "compareStackToDatabase", "storeInternal",
+                    "compareToDatabase")) {
+                doc.raises(method, "no such component", "there's no component with the address.");
+                doc.raises(method, "not a database", "the component with the address isn't a database.");
+            }
+            doc.example(
+                    "local component = require(\"component\")\n" +
+                            "local sides = require(\"sides\")\n" +
+                            "local ic = component.inventory_controller\n" +
+                            "-- List what's in the chest in front.\n" +
+                            "local size = ic.getInventorySize(sides.front)\n" +
+                            "for slot = 1, size or 0 do\n" +
+                            "  local stack = ic.getStackInSlot(sides.front, slot)\n" +
+                            "  if stack then\n" +
+                            "    print(slot, stack.size .. \"x \" .. stack.label)\n" +
+                            "  end\n" +
+                            "end\n" +
+                            "-- Robots and drones: take what's in its first slot.\n" +
+                            "ic.suckFromSlot(sides.front, 1)")
+                    .guide("upgrades/inventory_controller_upgrade");
+        });
+        add(UPGRADES, "tank_controller", doc -> {
+            doc.from("Computer, adapter", UpgradeTankController.class)
+                    .from("Robot, drone", AgentTankController.class)
+                    .summary("Looks into fluid tanks next to it, and, in robots and drones, moves fluids between " +
+                            "tank items in the selected slot and the selected tank. Amounts are in millibuckets; " +
+                            "$(code)drain$() and $(code)fill$() return $(code)true$() and how much they moved.")
+                    .raises(null, "invalid side", "the side isn't 0 to 5.")
+                    .raises("getTankLevel", "invalid tank index", "the block has no tank with the index.")
+                    .raises("getTankCapacity", "invalid tank index", "the block has no tank with the index.")
+                    .raises("getFluidInTank", "invalid tank index", "the block has no tank with the index.")
+                    .fails("getFluidInTank", "not enabled in config",
+                            "the server turned off looking into tanks.")
+                    .fails("getFluidInTankInSlot", "not enabled in config",
+                            "the server turned off looking into tanks.")
+                    .fails("getFluidInTankInSlot", "no tank", "the item in the slot holds no fluid.")
+                    .fails("getFluidInInternalTank", "not enabled in config",
+                            "the server turned off looking into tanks.")
+                    .fails("getFluidInInternalTank", "no tank", "there's no tank with the index.");
+            for (String method : List.of("getTankLevel", "getTankCapacity", "getFluidInTank", "getTankCount")) {
+                doc.fails(method, "no tank", "there's no block with tanks on the side.");
+            }
+            for (String method : List.of("getTankLevelInSlot", "getTankCapacityInSlot", "getFluidInTankInSlot")) {
+                doc.raises(method, "invalid slot", "the slot isn't one of the inventory's.");
+            }
+            for (String method : List.of("drain", "fill")) {
+                doc.fails(method, "no tank selected", "the robot or drone has no tank upgrade selected.");
+                doc.fails(method, "nothing selected", "the selected slot is empty.");
+                doc.fails(method, "item is not a fluid container", "the selected item holds no fluids.");
+            }
+            doc.fails("drain", "incompatible or no fluid",
+                    "the item is empty, or the tank can't take its fluid.")
+                    .fails("fill", "incompatible or no space", "the tank is empty, or the item can't take its fluid.")
+                    .example(
+                            "local component = require(\"component\")\n" +
+                                    "local sides = require(\"sides\")\n" +
+                                    "local tc = component.tank_controller\n" +
+                                    "-- What the tanks below hold.\n" +
+                                    "for tank = 1, tc.getTankCount(sides.bottom) or 0 do\n" +
+                                    "  local fluid = tc.getFluidInTank(sides.bottom, tank)\n" +
+                                    "  print(tank, fluid.label or \"empty\", (fluid.amount or 0) .. \"/\" .. " +
+                                    "fluid.capacity .. \" mB\")\n" +
+                                    "end\n" +
+                                    "-- Robots: empty the bucket in the selected slot into the selected tank.\n" +
+                                    "print(tc.drain(1000))")
+                    .guide("upgrades/tank_controller_upgrade");
+        });
         add(UPGRADES, "leash", doc -> doc.from(UpgradeLeash.class)
-                .summary("Lets a drone lead animals around on leashes.")
+                .summary("Lets a drone lead animals around on leashes, up to 8 at a time.")
+                .raises("leash", "invalid side", "the side isn't 0 to 5.")
+                .fails("leash", "too many leashed entities", "it already leads 8 animals.")
+                .fails("leash", "no unleashed entity", "there's no animal on the side that can be leashed.")
+                .example(
+                        "-- A drone's EEPROM: take an animal below it for a walk.\n" +
+                                "local drone = component.proxy(component.list(\"drone\")())\n" +
+                                "local leash = component.proxy(component.list(\"leash\")())\n" +
+                                "if leash.leash(0) then -- 0 is down\n" +
+                                "  drone.move(8, 0, 0)\n" +
+                                "  while drone.getOffset() > 0.5 do\n" +
+                                "    computer.pullSignal(0.5)\n" +
+                                "  end\n" +
+                                "  leash.unleash()\n" +
+                                "end")
                 .guide("upgrades/leash_upgrade"));
         add(UPGRADES, "navigation", doc -> doc.from(UpgradeNavigation.class)
-                .summary("Where the device is and which way it faces, relative to the map it was made with, and " +
-                        "the waypoints in range.")
+                .summary("Where the device is and which way it faces, relative to the center of the map it was " +
+                        "made with, and the waypoints in range. Waypoints come as tables with " +
+                        "$(code)position$() (relative to the device), $(code)label$(), $(code)redstone$() and " +
+                        "$(code)address$().")
+                .raises("getPosition", "invalid map", "the upgrade's map is gone, e.g. made in another dimension.")
+                .raises("getRange", "invalid map", "the upgrade's map is gone, e.g. made in another dimension.")
+                .fails("getPosition", "out of range", "the device is outside the area of the map.")
+                .fails("findWaypoints", "not enough energy", "the device can't pay for searching that far.")
+                .example(
+                        "local nav = require(\"component\").navigation\n" +
+                                "local x, y, z = nav.getPosition()\n" +
+                                "if x then\n" +
+                                "  print(\"At\", x, y, z, \"facing side\", nav.getFacing())\n" +
+                                "else\n" +
+                                "  print(\"Off the map: \" .. y)\n" +
+                                "end\n" +
+                                "for _, waypoint in ipairs(nav.findWaypoints(64)) do\n" +
+                                "  print(waypoint.label, table.unpack(waypoint.position))\n" +
+                                "end")
                 .guide("upgrades/navigation_upgrade", "extensions/waypoint"));
         add(UPGRADES, "piston", doc -> doc.from(UpgradePiston.class)
-                .summary("Pushes the block in front of it, like a piston.")
+                .summary("Pushes the block in front of it, like a piston; returns $(code)false$() when there's " +
+                        "nothing to push, it can't be moved, or there's not enough energy.")
+                .raises("push", "invalid side", "the side isn't 0 to 5.")
+                .example(
+                        "local component = require(\"component\")\n" +
+                                "local sides = require(\"sides\")\n" +
+                                "if component.piston.push() then\n" +
+                                "  print(\"Pushed the block in front\")\n" +
+                                "end\n" +
+                                "component.piston.push(sides.top)")
                 .guide("upgrades/piston_upgrade"));
         add(UPGRADES, "sign", doc -> doc.from("Computer, adapter", UpgradeSignInAdapter.class)
                 .from("Robot, drone", UpgradeSignInRotatable.class)
-                .summary("Reads and writes the text of a sign in front of it.")
+                .summary("Reads and writes the text of a sign in front of it, or, in adapters, on a side. Lines " +
+                        "are separated by $(code)\\n$(); $(code)setValue$() returns the text the sign ends up " +
+                        "with.")
+                .raises(null, "invalid side", "in adapters: the side isn't 0 to 5.")
+                .fails(null, "no sign", "there's no sign there.")
+                .fails("setValue", "not allowed", "the sign is protected from the device's owner, e.g. by a claim.")
+                .example(
+                        "local sign = require(\"component\").sign\n" +
+                                "-- In an adapter, give the side first: sign.getValue(sides.north)\n" +
+                                "print(sign.getValue())\n" +
+                                "sign.setValue(\"Hello\\nfrom a robot\")")
                 .guide("upgrades/sign_upgrade"));
         add(UPGRADES, "tractor_beam", doc -> doc.from(UpgradeTractorBeam.class)
-                .summary("Picks up items lying around the robot or drone.")
+                .summary("Picks up items lying around the robot or drone, a stack at a time.")
+                .example(
+                        "local beam = require(\"component\").tractor_beam\n" +
+                                "local stacks = 0\n" +
+                                "while beam.suck() do\n" +
+                                "  stacks = stacks + 1\n" +
+                                "end\n" +
+                                "print(\"Picked up \" .. stacks .. \" stacks\")")
                 .guide("upgrades/tractor_beam_upgrade"));
         add(UPGRADES, "trading", doc -> doc.from(UpgradeTrading.class)
                 .value("Trade", "One trade of a villager or wandering trader, from getTrades.", Trade.class)
-                .summary("Trades with villagers and wandering traders nearby.")
+                .summary("Trades with villagers and wandering traders nearby. Trading takes the items from, " +
+                        "and puts the result in, the robot's or drone's inventory.")
+                .failsWith("trade", "false", "trading requires an inventory upgrade to be installed",
+                        "the device has no inventory.")
+                .failsWith("trade", "false", "trader died", "the trader is gone.")
+                .failsWith("trade", "false", "out of range", "the trader moved out of range.")
+                .failsWith("trade", "false", "trade has become invalid", "the trader no longer has the trade.")
+                .failsWith("trade", "false", "trade is disabled", "the trade is out of stock for now.")
+                .failsWith("trade", "false", "not enough inventory space to trade",
+                        "there's no room for what the trade gives.")
+                .failsWith("trade", "false", "not enough items to trade",
+                        "the inventory doesn't hold what the trade costs.")
+                .example(
+                        "local trading = require(\"component\").trading\n" +
+                                "for _, trade in ipairs(trading.getTrades()) do\n" +
+                                "  if trade.isEnabled() then\n" +
+                                "    local wants = trade.getInput()\n" +
+                                "    local gives = trade.getOutput()\n" +
+                                "    print(wants.size .. \" \" .. wants.label .. \" -> \" ..\n" +
+                                "      gives.size .. \" \" .. gives.label)\n" +
+                                "  end\n" +
+                                "end")
                 .guide("upgrades/trading_upgrade"));
     }
 

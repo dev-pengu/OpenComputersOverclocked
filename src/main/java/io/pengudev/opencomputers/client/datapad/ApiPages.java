@@ -195,7 +195,7 @@ final class ApiPages {
 
     /** A list item: what's raised or returned, and when. */
     private static String error(ComponentDoc.Error error) {
-        String result = error.raised() ? "\"" + error.message() + "\"" : "nil, \"" + error.message() + "\"";
+        String result = (error.raised() ? "" : error.result() + ", ") + "\"" + error.message() + "\"";
         DataPadText kind = error.raised() ? DataPadText.RAISES : DataPadText.FAILS;
         return "$(li)$(o)" + kind.text().getString() + "$()  $(code)" + result + "$()  " + error.when();
     }

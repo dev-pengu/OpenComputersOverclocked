@@ -31,11 +31,17 @@ public final class ComponentDoc {
     }
 
     /**
-     * An error: raised as a Lua error, or a failure returned as {@code nil, message}.
+     * An error: raised as a Lua error, or a failure returned as {@code <result>, message}.
      *
      * @param method the method causing it, or null for all of them
+     * @param result what's returned before the message, e.g. {@code nil}, or null when it's raised
      */
-    public record Error(@Nullable String method, String message, boolean raised, String when) {}
+    public record Error(@Nullable String method, String message, @Nullable String result, String when) {
+
+        public boolean raised() {
+            return result == null;
+        }
+    }
 
     /** A signal the component sends, with its arguments as {@code event.pull} returns them after the name. */
     public record Signal(String name, String arguments, String description) {}
@@ -203,13 +209,18 @@ public final class ComponentDoc {
 
         @Override
         public Builder raises(@Nullable String method, String message, String when) {
-            errors.add(new Error(method, message, true, when));
+            errors.add(new Error(method, message, null, when));
             return this;
         }
 
         @Override
         public Builder fails(@Nullable String method, String message, String when) {
-            errors.add(new Error(method, message, false, when));
+            return failsWith(method, "nil", message, when);
+        }
+
+        @Override
+        public Builder failsWith(@Nullable String method, String result, String message, String when) {
+            errors.add(new Error(method, message, result, when));
             return this;
         }
 

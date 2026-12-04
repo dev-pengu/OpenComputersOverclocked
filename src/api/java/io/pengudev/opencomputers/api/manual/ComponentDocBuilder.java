@@ -62,6 +62,16 @@ public interface ComponentDocBuilder {
      */
     ComponentDocBuilder fails(@Nullable String method, String message, String when);
 
+    /**
+     * A failure a method reports by returning something other than {@code nil} before the message, e.g.
+     * {@code false, message} or {@code 0, message}.
+     *
+     * @param method the method, or null for all of them
+     * @param result the Lua value returned before the message, e.g. {@code "false"}
+     * @param when   what causes it
+     */
+    ComponentDocBuilder failsWith(@Nullable String method, String result, String message, String when);
+
     /** Guide entries about it, {@code "<category>/<entry>"}, linked from its page. */
     ComponentDocBuilder guide(String... entries);
 
