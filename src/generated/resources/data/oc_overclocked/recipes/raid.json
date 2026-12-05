@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "oc_overclocked:cpu2"
+    },
+    "D": {
+      "item": "oc_overclocked:disk_drive"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_1"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "R": {
+      "item": "oc_overclocked:memory_0"
+    }
+  },
+  "pattern": [
+    "NCN",
+    "RDR",
+    "NMN"
+  ],
+  "result": {
+    "item": "oc_overclocked:raid"
+  },
+  "show_notification": true
+}

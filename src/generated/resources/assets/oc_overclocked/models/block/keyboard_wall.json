@@ -1,0 +1,71 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#keyboard",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#keyboard",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "north": {
+          "texture": "#keyboard"
+        },
+        "south": {
+          "texture": "#keyboard",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#keyboard",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#keyboard",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        4,
+        15
+      ],
+      "to": [
+        15,
+        12,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "keyboard": "oc_overclocked:block/keyboard",
+    "particle": "oc_overclocked:block/keyboard"
+  }
+}

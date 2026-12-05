@@ -1,0 +1,138 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "oc_overclocked:navigation_upgrade",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:compass"
+          },
+          "F": {
+            "item": "minecraft:filled_map"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "W": {
+            "type": "forge:partial_nbt",
+            "item": "minecraft:potion",
+            "nbt": "{Potion:\"minecraft:water\"}"
+          }
+        },
+        "pattern": [
+          "GCG",
+          "MFM",
+          "GWG"
+        ],
+        "result": {
+          "item": "oc_overclocked:navigation_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "oc_overclocked:navigation_upgrade",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:compass"
+          },
+          "F": {
+            "item": "minecraft:filled_map"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "W": {
+            "type": "forge:partial_nbt",
+            "item": "minecraft:potion",
+            "nbt": "{Potion:\"minecraft:water\"}"
+          }
+        },
+        "pattern": [
+          "GCG",
+          "MFM",
+          "GWG"
+        ],
+        "result": {
+          "item": "oc_overclocked:navigation_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "oc_overclocked:navigation_upgrade",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "gtceu:mv_machine_casing"
+          },
+          "F": {
+            "item": "minecraft:filled_map"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "item": "minecraft:compass"
+          },
+          "S": {
+            "tag": "forge:screws/stainless_steel"
+          },
+          "W": {
+            "type": "forge:partial_nbt",
+            "item": "minecraft:potion",
+            "nbt": "{Potion:\"minecraft:water\"}"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "COS",
+          "MFM",
+          "SWX"
+        ],
+        "result": {
+          "item": "oc_overclocked:navigation_upgrade"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

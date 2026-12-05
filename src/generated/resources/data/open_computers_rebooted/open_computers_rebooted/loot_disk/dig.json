@@ -1,7 +1,0 @@
-{
-  "color": "brown",
-  "name": {
-    "fallback": "Digger",
-    "translate": "item.open_computers_rebooted.floppy_disk.dig"
-  }
-}

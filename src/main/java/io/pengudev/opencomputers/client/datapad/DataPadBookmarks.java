@@ -15,7 +15,7 @@ import java.util.List;
  */
 final class DataPadBookmarks {
 
-    private static final Path FILE = OpenComputers.getGameDir().resolve("open_computers_rebooted")
+    private static final Path FILE = OpenComputers.getGameDir().resolve("oc_overclocked")
             .resolve("data_pad_bookmarks.txt");
 
     private static List<String> targets;

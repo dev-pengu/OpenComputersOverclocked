@@ -18,7 +18,7 @@ public final class FontUtils {
     /** The theoretical Unicode maximum. */
     public static final int CODEPOINT_LIMIT = 0x110000;
 
-    private static final String FONT = "/assets/open_computers_rebooted/font.hex";
+    private static final String FONT = "/assets/oc_overclocked/font.hex";
 
     private FontUtils() {}
 

@@ -1,0 +1,93 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:glass"
+          }
+        },
+        "pattern": [
+          "GXG",
+          "MDM",
+          "OPO"
+        ],
+        "result": {
+          "item": "oc_overclocked:chunkloader_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default",
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:glass"
+          }
+        },
+        "pattern": [
+          "GXG",
+          "MEM",
+          "OPO"
+        ],
+        "result": {
+          "item": "oc_overclocked:chunkloader_upgrade"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

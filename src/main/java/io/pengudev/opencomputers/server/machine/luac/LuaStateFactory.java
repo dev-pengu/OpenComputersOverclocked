@@ -94,7 +94,7 @@ public abstract class LuaStateFactory {
         state.pop(8);
     }
 
-    private static final String LIBRARY_FOLDER = "/assets/open_computers_rebooted/lib/";
+    private static final String LIBRARY_FOLDER = "/assets/oc_overclocked/lib/";
 
     private final String version;
     private @Nullable Boolean available;
@@ -214,7 +214,7 @@ public abstract class LuaStateFactory {
     private static byte[] loaderClassBytes(String packageName) {
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         writer.visit(Opcodes.V17, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL | Opcodes.ACC_SUPER,
-                packageName.replace('.', '/') + "/OcrNativeLoader", null, "java/lang/Object", null);
+                packageName.replace('.', '/') + "/OcoNativeLoader", null, "java/lang/Object", null);
         MethodVisitor method = writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "load",
                 "(Ljava/lang/String;)V", null, null);
         method.visitCode();
@@ -290,12 +290,12 @@ public abstract class LuaStateFactory {
     private static Path nativesFolder(LuaConfig config) {
         if (!config.nativeInTmpDir) {
             try {
-                return FMLPaths.GAMEDIR.get().resolve("open_computers_rebooted").resolve("natives");
+                return FMLPaths.GAMEDIR.get().resolve("oc_overclocked").resolve("natives");
             } catch (RuntimeException | LinkageError ignored) {
                 // Not running in FML, e.g. in tests.
             }
         }
-        return Path.of(System.getProperty("java.io.tmpdir")).resolve("open_computers_rebooted-natives");
+        return Path.of(System.getProperty("java.io.tmpdir")).resolve("oc_overclocked-natives");
     }
 
     private static String hash(byte[] bytes) {

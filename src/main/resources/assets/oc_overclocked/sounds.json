@@ -1,0 +1,43 @@
+{
+  "computer_running": {
+    "category": "block",
+    "sounds": [
+      { "name": "oc_overclocked:computer_running", "stream": true }
+    ]
+  },
+  "floppy_access": {
+    "category": "block",
+    "sounds": [
+      "oc_overclocked:floppy_access1",
+      "oc_overclocked:floppy_access2",
+      "oc_overclocked:floppy_access3",
+      "oc_overclocked:floppy_access4",
+      "oc_overclocked:floppy_access5",
+      "oc_overclocked:floppy_access6"
+    ]
+  },
+  "floppy_eject": {
+    "category": "block",
+    "sounds": [
+      "oc_overclocked:floppy_eject"
+    ]
+  },
+  "floppy_insert": {
+    "category": "block",
+    "sounds": [
+      "oc_overclocked:floppy_insert"
+    ]
+  },
+  "hdd_access": {
+    "category": "block",
+    "sounds": [
+      "oc_overclocked:hdd_access1",
+      "oc_overclocked:hdd_access2",
+      "oc_overclocked:hdd_access3",
+      "oc_overclocked:hdd_access4",
+      "oc_overclocked:hdd_access5",
+      "oc_overclocked:hdd_access6",
+      "oc_overclocked:hdd_access7"
+    ]
+  }
+}

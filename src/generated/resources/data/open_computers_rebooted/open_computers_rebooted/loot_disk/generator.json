@@ -1,7 +1,0 @@
-{
-  "color": "purple",
-  "name": {
-    "fallback": "Generator Upgrade Software",
-    "translate": "item.open_computers_rebooted.floppy_disk.generator"
-  }
-}

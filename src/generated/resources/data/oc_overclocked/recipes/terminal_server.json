@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "oc_overclocked:microchip_1"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    },
+    "W": {
+      "item": "oc_overclocked:wireless_network_card_1"
+    }
+  },
+  "pattern": [
+    "OWO",
+    "WMW",
+    "OPO"
+  ],
+  "result": {
+    "item": "oc_overclocked:terminal_server"
+  },
+  "show_notification": true
+}

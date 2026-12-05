@@ -1263,6 +1263,6 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
 
     @Override
     public String getName() {
-        return "Open Computers Rebooted crafting recipes";
+        return "OpenComputers: Overclocked crafting recipes";
     }
 }

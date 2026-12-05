@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Constants {
 
-    public static final String MOD_ID = "open_computers_rebooted";
-    public static final String MOD_NAME = "Open Computers: Rebooted";
+    public static final String MOD_ID = "oc_overclocked";
+    public static final String MOD_NAME = "OpenComputers: Overclocked";
 
     @NoArgsConstructor(access = AccessLevel.PRIVATE)
     public static final class DeviceInfo {

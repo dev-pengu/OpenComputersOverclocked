@@ -1,0 +1,87 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:cable"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "ICI",
+          "GMG",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:power_acceptor"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "tag": "forge:plates/aluminium"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "T": {
+            "item": "gtceu:mv_transformer_1a"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          }
+        },
+        "pattern": [
+          " M ",
+          "ATA",
+          "PWP"
+        ],
+        "result": {
+          "item": "oc_overclocked:power_acceptor"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

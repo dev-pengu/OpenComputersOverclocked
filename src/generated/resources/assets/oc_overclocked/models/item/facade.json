@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "oc_overclocked:facade",
+  "textures": {
+    "particle": "oc_overclocked:block/cable_part"
+  }
+}

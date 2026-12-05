@@ -1,0 +1,93 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "oc_overclocked:diamond_chip"
+          },
+          "G": {
+            "tag": "forge:glass_panes"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "oc_overclocked:hologram_0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "tag": "forge:glass_panes"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "oc_overclocked:hologram_0"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

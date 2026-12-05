@@ -1,0 +1,16 @@
+{
+  "type": "oc_overclocked:loot_disk",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "oc_overclocked:floppy_disk"
+    },
+    {
+      "item": "oc_overclocked:interweb"
+    }
+  ],
+  "result": {
+    "item": "oc_overclocked:floppy_disk",
+    "nbt": "{\"oc:lootFactory\":\"oc_overclocked:oppm\"}"
+  }
+}

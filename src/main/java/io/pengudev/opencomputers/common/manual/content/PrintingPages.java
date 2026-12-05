@@ -35,7 +35,7 @@ public final class PrintingPages {
                         .text("Shapes are boxes in a 16 by 16 by 16 grid, each with a block texture: look up texture " +
                                 "names with the $(l:printing/texture_picker)texture picker$(/l). A name like " +
                                 "$(code)stone$() means $(code)minecraft:block/stone$(); other mods' textures need " +
-                                "their namespace, like $(code)open_computers_rebooted:chamelium_block$(). Shapes can be " +
+                                "their namespace, like $(code)oc_overclocked:chamelium_block$(). Shapes can be " +
                                 "tinted, and an empty texture makes a shape invisible but solid."))
                 .entry("print", "3D Print", entry -> entry
                         .spotlight(OCItems.PRINT,

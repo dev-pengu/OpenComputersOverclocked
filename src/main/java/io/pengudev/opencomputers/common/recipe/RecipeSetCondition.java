@@ -17,7 +17,7 @@ import java.util.Set;
 
 /**
  * A recipe condition that holds while one of the given {@link RecipeSet}s is active:
- * {@code {"type": "open_computers_rebooted:recipe_set", "sets": ["hard"]}}.
+ * {@code {"type": "oc_overclocked:recipe_set", "sets": ["hard"]}}.
  */
 public record RecipeSetCondition(Set<RecipeSet> sets) implements ICondition {
 

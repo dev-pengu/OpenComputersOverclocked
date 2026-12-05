@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "forge:feathers"
+    },
+    "L": {
+      "tag": "forge:leather"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_0"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "FMF",
+    "NLN",
+    "FPF"
+  ],
+  "result": {
+    "item": "oc_overclocked:hover_upgrade_0"
+  },
+  "show_notification": true
+}

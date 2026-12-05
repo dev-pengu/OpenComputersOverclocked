@@ -1,0 +1,87 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:bucket"
+          },
+          "D": {
+            "item": "minecraft:dropper"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "IDI",
+          "TBT",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:ink_cartridge_empty"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default",
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:bucket"
+          },
+          "D": {
+            "item": "minecraft:dispenser"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "IDI",
+          "TBT",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:ink_cartridge_empty"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

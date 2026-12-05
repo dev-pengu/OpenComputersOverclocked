@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "oc_overclocked:microchip_0"
+    }
+  ],
+  "result": {
+    "item": "oc_overclocked:data_pad"
+  }
+}

@@ -57,7 +57,7 @@ public final class RobotData {
 
     private static List<String> loadNames() {
         List<String> names = new ArrayList<>();
-        try (InputStream in = OpenComputers.class.getResourceAsStream("/assets/open_computers_rebooted/robot.names")) {
+        try (InputStream in = OpenComputers.class.getResourceAsStream("/assets/oc_overclocked/robot.names")) {
             if (in != null) {
                 BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
                 String line;

@@ -1,0 +1,126 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:compass"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "GCG",
+          "DMD",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:geolyzer"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:compass"
+          },
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "GCG",
+          "EME",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:geolyzer"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "oc_overclocked:analyzer"
+          },
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "GAG",
+          "EME",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:geolyzer"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

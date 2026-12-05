@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oc_overclocked:adapter"
+    },
+    "C": {
+      "item": "oc_overclocked:chamelium"
+    },
+    "K": {
+      "item": "oc_overclocked:linked_card"
+    },
+    "L": {
+      "tag": "forge:gems/lapis"
+    }
+  },
+  "pattern": [
+    "CLC",
+    "KAK",
+    "CLC"
+  ],
+  "result": {
+    "item": "oc_overclocked:mfu"
+  },
+  "show_notification": true
+}

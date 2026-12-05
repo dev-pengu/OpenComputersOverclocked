@@ -17,7 +17,7 @@ import java.util.Optional;
 
 /**
  * A floppy with read-only contents, found in chests. Datapacks define them in
- * {@code data/<namespace>/open_computers_rebooted/loot_disk/<name>.json}, synced to clients so they can be shown in
+ * {@code data/<namespace>/oc_overclocked/loot_disk/<name>.json}, synced to clients so they can be shown in
  * the creative tab:
  *
  * <pre>
@@ -26,7 +26,7 @@ import java.util.Optional;
  *
  * The color defaults to gray, the files to {@code <namespace>:loot_disks/<name>.zip}: a zip in the datapack, at
  * {@code data/<namespace>/loot_disks/<name>.zip}, with the disk's files. How often a disk turns up in which chests is
- * up to the {@code open_computers_rebooted:chests/loot_disks} loot table and the global loot modifier using it.
+ * up to the {@code oc_overclocked:chests/loot_disks} loot table and the global loot modifier using it.
  */
 public record LootDisk(Component name, DyeColor color, Optional<ResourceLocation> files) {
 

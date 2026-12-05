@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oc_overclocked:analyzer"
+    },
+    "H": {
+      "item": "oc_overclocked:hard_disk_drive_1"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_1"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "MHM",
+    "IPI"
+  ],
+  "result": {
+    "item": "oc_overclocked:database_upgrade_1"
+  },
+  "show_notification": true
+}

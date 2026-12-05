@@ -1,0 +1,81 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "D": {
+            "item": "oc_overclocked:diamond_chip"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "ICI",
+          "CDC",
+          "ICI"
+        ],
+        "result": {
+          "item": "oc_overclocked:battery_upgrade_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "E": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "I": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "IEI",
+          "TMT",
+          "IBI"
+        ],
+        "result": {
+          "item": "oc_overclocked:battery_upgrade_2"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

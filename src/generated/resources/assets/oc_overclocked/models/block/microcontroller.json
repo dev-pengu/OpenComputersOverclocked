@@ -1,0 +1,58 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down",
+          "tintindex": 0
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east",
+          "tintindex": 0
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north",
+          "tintindex": 0
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south",
+          "tintindex": 0
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up",
+          "tintindex": 0
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "down": "oc_overclocked:block/microcontroller_top",
+    "east": "oc_overclocked:block/microcontroller_side",
+    "north": "oc_overclocked:block/microcontroller_front",
+    "particle": "oc_overclocked:block/microcontroller_side",
+    "south": "oc_overclocked:block/microcontroller_side",
+    "up": "oc_overclocked:block/microcontroller_top",
+    "west": "oc_overclocked:block/microcontroller_side"
+  }
+}

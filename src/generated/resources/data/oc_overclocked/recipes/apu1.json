@@ -1,0 +1,87 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:component_bus_1"
+          },
+          "C": {
+            "item": "oc_overclocked:cpu2"
+          },
+          "G": {
+            "item": "oc_overclocked:graphics_card_1"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "N": {
+            "item": "oc_overclocked:diamond_chip"
+          }
+        },
+        "pattern": [
+          "NMN",
+          "CBG",
+          "NMN"
+        ],
+        "result": {
+          "item": "oc_overclocked:apu1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:component_bus_1"
+          },
+          "C": {
+            "item": "oc_overclocked:cpu2"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "item": "oc_overclocked:graphics_card_1"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          }
+        },
+        "pattern": [
+          "DMD",
+          "CBG",
+          "DMD"
+        ],
+        "result": {
+          "item": "oc_overclocked:apu1"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

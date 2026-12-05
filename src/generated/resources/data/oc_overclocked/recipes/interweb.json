@@ -1,0 +1,102 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "W": {
+            "item": "minecraft:cyan_wool"
+          }
+        },
+        "pattern": [
+          "RWR",
+          "WDW",
+          "RWR"
+        ],
+        "result": {
+          "item": "oc_overclocked:interweb"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "P": {
+            "tag": "forge:ender_pearls"
+          },
+          "S": {
+            "tag": "forge:string"
+          }
+        },
+        "pattern": [
+          "SSS",
+          "SPS",
+          "SSS"
+        ],
+        "result": {
+          "item": "oc_overclocked:interweb"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "E": {
+            "tag": "forge:ender_pearls"
+          },
+          "S": {
+            "tag": "forge:string"
+          }
+        },
+        "pattern": [
+          "SES",
+          "ESE",
+          "SES"
+        ],
+        "result": {
+          "item": "oc_overclocked:interweb"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

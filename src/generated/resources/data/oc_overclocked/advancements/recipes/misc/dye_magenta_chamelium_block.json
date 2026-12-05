@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_chamelium_blocks": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "oc_overclocked:chamelium_blocks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "oc_overclocked:dye_magenta_chamelium_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_chamelium_blocks",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oc_overclocked:dye_magenta_chamelium_block"
+    ]
+  },
+  "sends_telemetry_event": false
+}

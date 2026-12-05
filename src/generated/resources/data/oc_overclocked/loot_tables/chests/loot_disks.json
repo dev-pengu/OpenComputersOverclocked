@@ -1,0 +1,83 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:network",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:plan9k",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:irc",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:openloader",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:builder",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:dig",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "disk": "oc_overclocked:maze",
+              "function": "oc_overclocked:set_loot_disk"
+            }
+          ],
+          "name": "oc_overclocked:floppy_disk"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "oc_overclocked:chests/loot_disks"
+}

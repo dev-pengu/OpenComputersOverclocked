@@ -17,7 +17,7 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * {@code open_computers_rebooted:add_table}: adds what another loot table rolls to the loot, when its conditions
+ * {@code oc_overclocked:add_table}: adds what another loot table rolls to the loot, when its conditions
  * hold. The mod uses it to put {@link LootDisk loot disks} in chests.
  */
 public class AddTableLootModifier extends LootModifier {

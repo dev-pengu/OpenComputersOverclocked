@@ -57,7 +57,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 /**
- * The model of 3D prints, for blocks and items: model JSON with {@code "loader": "open_computers_rebooted:print"}.
+ * The model of 3D prints, for blocks and items: model JSON with {@code "loader": "oc_overclocked:print"}.
  * Prints are drawn into the chunk mesh like any block, so they cost nothing per frame.
  * <ul>
  * <li>Quads are built once per distinct shape set and facing ({@link PrintShapes} are interned, so all copies of a

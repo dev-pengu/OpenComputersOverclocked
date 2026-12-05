@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "open_computers_rebooted:item/hover_boots",
-    "layer1": "open_computers_rebooted:item/hover_boots_light"
-  }
-}

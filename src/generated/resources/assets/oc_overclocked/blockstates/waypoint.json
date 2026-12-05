@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "oc_overclocked:block/waypoint",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "oc_overclocked:block/waypoint",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "oc_overclocked:block/waypoint"
+    },
+    "facing=south": {
+      "model": "oc_overclocked:block/waypoint",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "oc_overclocked:block/waypoint",
+      "x": 270,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "oc_overclocked:block/waypoint",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:card_base"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          },
+          "W": {
+            "item": "oc_overclocked:interweb"
+          }
+        },
+        "pattern": [
+          "WMR",
+          " CO"
+        ],
+        "result": {
+          "item": "oc_overclocked:internet_card"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:wireless_network_card_1"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          },
+          "W": {
+            "item": "oc_overclocked:interweb"
+          }
+        },
+        "pattern": [
+          "WMR",
+          " CO"
+        ],
+        "result": {
+          "item": "oc_overclocked:internet_card"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

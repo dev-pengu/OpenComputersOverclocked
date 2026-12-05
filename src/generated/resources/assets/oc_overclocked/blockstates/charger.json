@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "charging=false,facing=east": {
+      "model": "oc_overclocked:block/charger",
+      "y": 90
+    },
+    "charging=false,facing=north": {
+      "model": "oc_overclocked:block/charger"
+    },
+    "charging=false,facing=south": {
+      "model": "oc_overclocked:block/charger",
+      "y": 180
+    },
+    "charging=false,facing=west": {
+      "model": "oc_overclocked:block/charger",
+      "y": 270
+    },
+    "charging=true,facing=east": {
+      "model": "oc_overclocked:block/charger",
+      "y": 90
+    },
+    "charging=true,facing=north": {
+      "model": "oc_overclocked:block/charger"
+    },
+    "charging=true,facing=south": {
+      "model": "oc_overclocked:block/charger",
+      "y": 180
+    },
+    "charging=true,facing=west": {
+      "model": "oc_overclocked:block/charger",
+      "y": 270
+    }
+  }
+}

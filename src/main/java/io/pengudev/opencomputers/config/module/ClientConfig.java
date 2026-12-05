@@ -42,9 +42,9 @@ public class ClientConfig {
     })
     // TODO Once the bug report relay (~/git/mod-utils/bug-report-relay) is deployed:
     // - Set this default to
-    // "https://bug-report-relay.<subdomain>.workers.dev/v1/projects/open_computers_rebooted/reports"
+    // "https://bug-report-relay.<subdomain>.workers.dev/v1/projects/oc_overclocked/reports"
     // so players don't have to configure anything.
-    // - Check the "open_computers_rebooted" entry in the relay's src/projects.json names the real GitHub repo, and
+    // - Check the "oc_overclocked" entry in the relay's src/projects.json names the real GitHub repo, and
     // that its minecraftAuth still matches DataPadText.REPORT_EXPLAIN (which tells players their account is
     // checked with Mojang).
     // - Send a test report from a client signed in with a real Minecraft account: the issue opens with the right

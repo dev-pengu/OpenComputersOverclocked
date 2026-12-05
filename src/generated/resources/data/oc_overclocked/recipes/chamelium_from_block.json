@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "oc_overclocked:chamelium_blocks"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "oc_overclocked:chamelium"
+  }
+}

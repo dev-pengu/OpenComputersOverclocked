@@ -1,0 +1,128 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "oc_overclocked:disk"
+          },
+          "I": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "MDI",
+          "PDS",
+          "MDI"
+        ],
+        "result": {
+          "item": "oc_overclocked:hard_disk_drive_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "H": {
+            "item": "oc_overclocked:hard_disk_drive_1"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_0"
+          }
+        },
+        "pattern": [
+          "MHM",
+          "RPR",
+          "MHM"
+        ],
+        "result": {
+          "item": "oc_overclocked:hard_disk_drive_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "H": {
+            "item": "oc_overclocked:hard_disk_drive_1"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "S": {
+            "tag": "forge:screws/tungsten_steel"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "HPH",
+          "MSM",
+          "SXS"
+        ],
+        "result": {
+          "item": "oc_overclocked:hard_disk_drive_2"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

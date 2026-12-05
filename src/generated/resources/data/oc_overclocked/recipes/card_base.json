@@ -1,0 +1,123 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "I ",
+          "IB",
+          "IG"
+        ],
+        "result": {
+          "item": "oc_overclocked:card_base"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "IMT",
+          "IPP",
+          "IGG"
+        ],
+        "result": {
+          "item": "oc_overclocked:card_base"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "tag": "forge:rods/iron"
+          },
+          "S": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "RMT",
+          "RPP",
+          "SGG"
+        ],
+        "result": {
+          "item": "oc_overclocked:card_base"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

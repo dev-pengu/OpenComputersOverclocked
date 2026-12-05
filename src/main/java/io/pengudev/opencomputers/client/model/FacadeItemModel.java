@@ -42,7 +42,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 /**
- * The facade item's model ({@code "loader": "open_computers_rebooted:facade"}): its block cut down to a north facade
+ * The facade item's model ({@code "loader": "oc_overclocked:facade"}): its block cut down to a north facade
  * slab, like AE2's. One model per block, made when first drawn, until the next resource reload.
  */
 public final class FacadeItemModel {

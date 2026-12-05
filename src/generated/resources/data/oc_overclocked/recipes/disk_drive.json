@@ -1,0 +1,92 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ],
+          "T": {
+            "tag": "forge:rods/wooden"
+          }
+        },
+        "pattern": [
+          "IMI",
+          "ST ",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:disk_drive"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "H": {
+            "item": "gtceu:lv_machine_casing"
+          },
+          "L": {
+            "tag": "forge:lenses/white"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "gtceu:lv_electric_piston"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          }
+        },
+        "pattern": [
+          " M ",
+          "PHL",
+          "MWM"
+        ],
+        "result": {
+          "item": "oc_overclocked:disk_drive"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

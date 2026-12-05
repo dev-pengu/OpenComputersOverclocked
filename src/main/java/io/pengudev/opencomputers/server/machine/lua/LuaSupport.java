@@ -25,7 +25,7 @@ import java.util.List;
 /** Logic shared by the Lua architectures' APIs. */
 public final class LuaSupport {
 
-    private static final String KERNEL = "/assets/open_computers_rebooted/lua/machine.lua";
+    private static final String KERNEL = "/assets/oc_overclocked/lua/machine.lua";
 
     private LuaSupport() {}
 

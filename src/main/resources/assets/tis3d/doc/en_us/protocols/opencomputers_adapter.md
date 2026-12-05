@@ -1,5 +1,5 @@
 # OpenComputers Adapter
-![Freeeedooooooom!](block:open_computers_rebooted:adapter)
+![Freeeedooooooom!](block:oc_overclocked:adapter)
 
 The adapter's serial interface does not implement a hard-coded protocol. Instead, the protocol is defined by the software running on the computer connected to the adapter, which sees it as a `serial_port` component.
 

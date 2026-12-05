@@ -1,0 +1,120 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "oc_overclocked:linked_card",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "L": {
+            "item": "oc_overclocked:network_card"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "W": {
+            "item": "oc_overclocked:interweb"
+          }
+        },
+        "pattern": [
+          "D D",
+          "LWL",
+          "M M"
+        ],
+        "result": {
+          "count": 2,
+          "item": "oc_overclocked:linked_card"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "oc_overclocked:linked_card",
+        "category": "misc",
+        "key": {
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "L": {
+            "item": "oc_overclocked:network_card"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "W": {
+            "item": "oc_overclocked:interweb"
+          }
+        },
+        "pattern": [
+          "E E",
+          "LWL",
+          "M M"
+        ],
+        "result": {
+          "count": 2,
+          "item": "oc_overclocked:linked_card"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "oc_overclocked:linked_card",
+        "category": "misc",
+        "key": {
+          "E": {
+            "item": "minecraft:ender_eye"
+          },
+          "I": {
+            "item": "oc_overclocked:interweb"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "W": {
+            "item": "oc_overclocked:wireless_network_card_1"
+          }
+        },
+        "pattern": [
+          "E E",
+          "WIW",
+          "M M"
+        ],
+        "result": {
+          "count": 2,
+          "item": "oc_overclocked:linked_card"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

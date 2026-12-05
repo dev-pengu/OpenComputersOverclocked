@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "oc_overclocked:cable"
+    },
+    "X": {
+      "tag": "forge:dyes/light_blue"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CXC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "item": "oc_overclocked:cable",
+    "nbt": "{BlockStateTag:{color:\"light_blue\"}}"
+  },
+  "show_notification": true
+}

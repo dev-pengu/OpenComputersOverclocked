@@ -29,7 +29,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @MethodsReturnNonnullByDefault
 public class ServerItem extends CardItem {
 
-    public static final String COMPONENTS = "tooltip.open_computers_rebooted.server.components";
+    public static final String COMPONENTS = "tooltip.oc_overclocked.server.components";
 
     public ServerItem(Properties properties, int tier) {
         super(properties.stacksTo(1), tier);

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "oc_overclocked:block/creative_rf_generator"
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "open_computers_rebooted:block/creative_rf_generator"
-  }
-}

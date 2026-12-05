@@ -1,0 +1,7 @@
+{
+  "color": "magenta",
+  "name": {
+    "fallback": "OpenLoader (Boot Loader)",
+    "translate": "item.oc_overclocked.floppy_disk.openloader"
+  }
+}

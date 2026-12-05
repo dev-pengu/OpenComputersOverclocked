@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "oc_overclocked:capacitor"
+    },
+    "D": {
+      "item": "oc_overclocked:drone_case_0"
+    },
+    "H": {
+      "item": "oc_overclocked:hover_upgrade_1"
+    },
+    "L": {
+      "tag": "forge:leather"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "NHN",
+    "LDL",
+    "NCN"
+  ],
+  "result": {
+    "item": "oc_overclocked:hover_boots"
+  },
+  "show_notification": true
+}

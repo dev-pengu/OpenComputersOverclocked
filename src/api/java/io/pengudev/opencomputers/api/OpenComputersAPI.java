@@ -1,26 +1,27 @@
 package io.pengudev.opencomputers.api;
 
 import io.pengudev.opencomputers.api.internal.OpenComputersAPIHolder;
-
 import io.pengudev.opencomputers.api.module.*;
+
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Map;
 
 /**
- * Entry point of the Open Computers: Rebooted addon API.
+ * Entry point of the OpenComputers: Overclocked addon API.
  * <p>
  * Get the instance with {@link #get()}. It's available from the moment Open Computers' mod constructor runs, so
  * addons should declare a dependency on {@value #MOD_ID} with {@code ordering="AFTER"} in their mods.toml.
  * <p>
  * Everything in the {@code io.pengudev.opencomputers.api} package is public API. Anything in
- * {@code io.pengudev.opencomputers.api.internal} or marked {@link ApiStatus.Internal} is not, and may change at any time.
+ * {@code io.pengudev.opencomputers.api.internal} or marked {@link ApiStatus.Internal} is not, and may change at any
+ * time.
  */
 @ApiStatus.NonExtendable
 public interface OpenComputersAPI {
 
-    /** Mod id of Open Computers: Rebooted. */
-    String MOD_ID = "open_computers_rebooted";
+    /** Mod id of OpenComputers: Overclocked. */
+    String MOD_ID = "oc_overclocked";
 
     /**
      * Returns the API instance.
@@ -36,6 +37,7 @@ public interface OpenComputersAPI {
 
     /**
      * Get a loaded config module by module class
+     * 
      * @param configModule The type of module to fetch
      * @return the loaded config module
      */
@@ -43,6 +45,7 @@ public interface OpenComputersAPI {
 
     /**
      * Fetches the entire loaded config map keyed by module class.
+     * 
      * @return The loaded config map keyed by module class.
      */
     Map<Class<?>, Object> config();
@@ -52,10 +55,16 @@ public interface OpenComputersAPI {
     // ----------------------------------------------------------------------- //
 
     DriverAPI driver();
+
     FileSystemAPI fileSystem();
+
     ItemAPI items();
+
     MachineAPI machine();
+
     ManualAPI manual();
+
     NanomachinesAPI nanomachines();
+
     NetworkAPI network();
 }

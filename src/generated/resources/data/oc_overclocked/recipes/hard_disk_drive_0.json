@@ -1,0 +1,92 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "oc_overclocked:disk"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "MDI",
+          "PDS",
+          "MDI"
+        ],
+        "result": {
+          "item": "oc_overclocked:hard_disk_drive_0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "item": "oc_overclocked:disk"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_0"
+          },
+          "S": {
+            "tag": "forge:screws/aluminium"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "RDR",
+          "RDR",
+          "SXM"
+        ],
+        "result": {
+          "item": "oc_overclocked:hard_disk_drive_0"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

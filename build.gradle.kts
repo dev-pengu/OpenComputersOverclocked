@@ -21,7 +21,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 sourceSets {
     // Public API for addons (src/api/java). It can't see main, so nothing internal can leak into it.
-    // Its classes are bundled into the mod jar and also published on their own (see ocr.jars / ocr.publishing).
+    // Its classes are bundled into the mod jar and also published on their own (see oco.jars / oco.publishing).
     val api by creating
 
     val main by getting {
@@ -116,13 +116,13 @@ obfuscation {
 
 // Convention plugins live in buildSrc/src/main/kotlin. They're applied here rather than in plugins {}
 // because they depend on the source sets and configurations declared above.
-apply(plugin = "ocr.jars")
-apply(plugin = "ocr.moddevgradle")
-apply(plugin = "ocr.repositories")
+apply(plugin = "oco.jars")
+apply(plugin = "oco.moddevgradle")
+apply(plugin = "oco.repositories")
 apply(from = "$rootDir/dependencies.gradle.kts")
-apply(plugin = "ocr.resources")
-apply(plugin = "ocr.publishing")
-apply(plugin = "ocr.spotless")
+apply(plugin = "oco.resources")
+apply(plugin = "oco.publishing")
+apply(plugin = "oco.spotless")
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"

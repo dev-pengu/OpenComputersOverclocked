@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LivingEntityMixin {
 
     @Inject(method = "canFreeze", at = @At("HEAD"), cancellable = true)
-    private void open_computers_rebooted$hoverBootsKeepWarm(CallbackInfoReturnable<Boolean> cir) {
+    private void oc_overclocked$hoverBootsKeepWarm(CallbackInfoReturnable<Boolean> cir) {
         ItemStack boots = ((LivingEntity) (Object) this).getItemBySlot(EquipmentSlot.FEET);
         if (boots.getItem() instanceof HoverBootsItem && HoverBootsItem.isPowered(boots)) {
             cir.setReturnValue(false);

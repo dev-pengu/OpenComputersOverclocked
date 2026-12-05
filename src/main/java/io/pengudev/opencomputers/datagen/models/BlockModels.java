@@ -425,7 +425,7 @@ public final class BlockModels {
     }
 
     private static <T extends ModelBuilder<T>> T printModel(T model) {
-        return model.texture("particle", "open_computers_rebooted:block/generic_top")
+        return model.texture("particle", "oc_overclocked:block/generic_top")
                 .customLoader(
                         (parent, helper) -> new CustomLoaderBuilder<T>(Constants.resource("print"), parent, helper) {})
                 .end();

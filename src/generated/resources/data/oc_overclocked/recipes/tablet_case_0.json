@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "minecraft:buttons"
+    },
+    "C": {
+      "item": "oc_overclocked:component_bus_0"
+    },
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_2"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    },
+    "S": {
+      "item": "oc_overclocked:screen_1"
+    }
+  },
+  "pattern": [
+    "GBG",
+    "CSM",
+    "GPG"
+  ],
+  "result": {
+    "item": "oc_overclocked:tablet_case_0"
+  },
+  "show_notification": true
+}

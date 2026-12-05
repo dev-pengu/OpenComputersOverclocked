@@ -20,7 +20,7 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 /**
- * {@code open_computers_rebooted:set_loot_disk}: makes the floppy the {@link LootDisk} with the id in {@code disk}.
+ * {@code oc_overclocked:set_loot_disk}: makes the floppy the {@link LootDisk} with the id in {@code disk}.
  * Unknown disks drop nothing.
  */
 @ParametersAreNonnullByDefault

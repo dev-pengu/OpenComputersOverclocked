@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:iron_bars"
+    },
+    "D": {
+      "item": "oc_overclocked:disk_drive"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_0"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "OMO",
+    "BDB",
+    "OPO"
+  ],
+  "result": {
+    "item": "oc_overclocked:disk_drive_mountable"
+  },
+  "show_notification": true
+}

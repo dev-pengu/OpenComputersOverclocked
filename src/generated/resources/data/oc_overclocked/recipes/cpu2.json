@@ -1,0 +1,123 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "oc_overclocked:alu"
+          },
+          "C": {
+            "item": "oc_overclocked:control_unit"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "N": {
+            "item": "oc_overclocked:diamond_chip"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "NRN",
+          "MCM",
+          "NAN"
+        ],
+        "result": {
+          "item": "oc_overclocked:cpu2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:cpu1"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_4"
+          }
+        },
+        "pattern": [
+          "DRD",
+          "MCM",
+          "DRD"
+        ],
+        "result": {
+          "item": "oc_overclocked:cpu2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:cpu1"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "tag": "forge:plates/titanium"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_4"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "MPM",
+          "RCR",
+          "MXM"
+        ],
+        "result": {
+          "item": "oc_overclocked:cpu2"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

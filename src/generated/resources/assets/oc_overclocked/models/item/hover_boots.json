@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "oc_overclocked:item/hover_boots",
+    "layer1": "oc_overclocked:item/hover_boots_light"
+  }
+}

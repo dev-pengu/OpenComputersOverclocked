@@ -67,7 +67,7 @@ final class ReportSender {
                     HttpRequest.Builder request = HttpRequest.newBuilder(uri)
                             .timeout(TIMEOUT)
                             .header("Content-Type", "application/json; charset=utf-8")
-                            .header("User-Agent", "OpenComputersRebooted/" + version)
+                            .header("User-Agent", "OpenComputersOverclocked/" + version)
                             .POST(HttpRequest.BodyPublishers.ofByteArray(body));
                     if (username != null) {
                         request.header(USERNAME_HEADER, username);

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "forge:chests/wooden"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_0"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "pattern": [
+    "NMN",
+    "RCR",
+    "NPN"
+  ],
+  "result": {
+    "item": "oc_overclocked:microcontroller_case_0"
+  },
+  "show_notification": true
+}
