@@ -33,6 +33,9 @@ public final class DataPadTheme {
     public static final int HOVER = 0xFF0A2010;
     public static final int SELECTED = 0xFF0F3519;
     public static final int SLOT = 0xFF071409;
+    public static final int SELECTED_TEXT = 0xFF1F6B33;
+    public static final int WARNING = 0xFFE8D36A;
+    public static final int ERROR = 0xFFFF6B5B;
 
     public static final ManualMarkup.Palette PALETTE = new ManualMarkup.Palette(TEXT & 0xFFFFFF,
             ACCENT & 0xFFFFFF, BRIGHT & 0xFFFFFF, CODE & 0xFFFFFF, ACCENT & 0xFFFFFF);

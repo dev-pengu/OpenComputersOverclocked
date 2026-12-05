@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.client.datapad;
 
 import io.pengudev.opencomputers.api.manual.ManualLocation;
 import io.pengudev.opencomputers.api.manual.ManualPage;
+import io.pengudev.opencomputers.client.datapad.report.BugReportApp;
 import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
 import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
@@ -41,12 +42,13 @@ import java.util.Optional;
 import java.util.function.DoubleConsumer;
 
 /**
- * The Data Pad: a handheld device with two apps, the guide (the manual) and the component API reference. A sidebar
+ * The Data Pad: a handheld device with three apps, the guide (the manual), the component API reference and bug
+ * reports ({@link BugReportApp}). In the first two, a sidebar
  * lists categories or groups, their entries or components, or search results; the page shows as one scrolling page.
  * Links, items and history (back, forward, across both apps) lead around; pages can be bookmarked. Where it was
  * left is kept until the game closes, bookmarks for good. Items can be looked up in the recipe viewer, if any.
  */
-public final class DataPadScreen extends Screen implements GuideContext {
+public final class DataPadScreen extends Screen implements GuideContext, BugReportApp.Host {
 
     private static final int MAX_WIDTH = 600;
     private static final int MAX_HEIGHT = 360;
@@ -58,6 +60,8 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     /** Targets in the API reference: this, then a component's id; alone, the reference's landing page. */
     static final String API = "api:";
+    /** The target of the bug report app. */
+    static final String REPORT = "report:";
 
     /**
      * A place in the Data Pad scrolled to a position: a guide entry ({@code "<category>/<entry>"}), the guide's
@@ -91,10 +95,11 @@ public final class DataPadScreen extends Screen implements GuideContext {
     private int screenX, screenY, screenWidth, screenHeight;
     private int sideX, sideWidth, listTop, bodyTop, bodyBottom;
     private int contentX, contentWidth;
-    private int guideTabX, apiTabX, tabsEnd;
+    private int guideTabX, apiTabX, reportTabX, tabsEnd;
 
     private @Nullable EditBox search;
     private @Nullable GuidePage page;
+    private @Nullable BugReportApp report;
     private final List<Row> rows = new ArrayList<>();
     private double sideScroll;
     private boolean draggingContent, draggingSide;
@@ -160,6 +165,14 @@ public final class DataPadScreen extends Screen implements GuideContext {
         return isApi(current.target());
     }
 
+    static boolean isReport(@Nullable String target) {
+        return REPORT.equals(target);
+    }
+
+    private static boolean isReport() {
+        return isReport(current.target());
+    }
+
     private static String query() {
         return isApi() ? apiQuery : guideQuery;
     }
@@ -171,7 +184,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
             if (!id.isEmpty() && ComponentDocs.byId(id).isEmpty()) {
                 return;
             }
-        } else if (target != null && manual().entry(target).isEmpty()) {
+        } else if (target != null && !isReport(target) && manual().entry(target).isEmpty()) {
             return;
         }
         if (!java.util.Objects.equals(target, current.target())) {
@@ -186,6 +199,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     /** Remembers where each app was left, and has the sidebar show where the target is. */
     private static void arrived(@Nullable String target) {
+        if (isReport(target)) {
+            return;
+        }
         if (isApi(target)) {
             lastApi = target;
             String id = target.substring(API.length());
@@ -234,7 +250,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
         guideTabX = screenX + 31;
         apiTabX = guideTabX + tabWidth(DataPadText.GUIDE) + 2;
-        tabsEnd = apiTabX + tabWidth(DataPadText.API);
+        reportTabX = apiTabX + tabWidth(DataPadText.API) + 2;
+        tabsEnd = reportTabX + tabWidth(DataPadText.REPORT);
+
+        report = new BugReportApp(this, sideX, bodyTop, screenX + screenWidth - 5 - sideX, bodyBottom - bodyTop);
 
         layOut();
         updateRows(true);
@@ -242,6 +261,16 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     private void layOut() {
         String target = current.target();
+        if (search != null) {
+            search.visible = !isReport(target);
+        }
+        if (isReport(target)) {
+            page = null;
+            pendingAnchor = null;
+            pendingPage = -1;
+            scroll = 0;
+            return;
+        }
         if (isApi(target)) {
             String id = target.substring(API.length());
             page = ComponentDocs.byId(id).map(doc -> ApiPages.component(this, doc, contentWidth))
@@ -290,6 +319,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     private void updateRows(boolean revealSelected) {
         rows.clear();
+        if (isReport()) {
+            sideScroll = 0;
+            return;
+        }
         if (isApi()) {
             apiRows();
         } else {
@@ -402,7 +435,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
     /** The page shown, if it can be bookmarked: a guide entry or a component's page, not a landing page. */
     private static @Nullable String bookmarkable() {
         String target = current.target();
-        return target == null || target.equals(API) ? null : target;
+        return target == null || target.equals(API) || isReport(target) ? null : target;
     }
 
     private void toggleBookmark() {
@@ -582,8 +615,14 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     /** Switches to the guide or the API reference, where it was left. */
     private void switchApp(boolean api) {
-        if (api != isApi()) {
+        if (api != isApi() || isReport()) {
             go(api ? lastApi : lastGuide, 0, null);
+        }
+    }
+
+    private void openReport() {
+        if (!isReport()) {
+            go(REPORT, 0, null);
         }
     }
 
@@ -611,7 +650,8 @@ public final class DataPadScreen extends Screen implements GuideContext {
         changed(switching);
     }
 
-    private void click() {
+    @Override
+    public void click() {
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.8f, 0.25f));
     }
 
@@ -626,8 +666,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
                 screenHeight + 2 * BEZEL, BEZEL);
         DataPadTheme.drawPattern(graphics, screenX, screenY, screenWidth, screenHeight);
         renderTopBar(graphics, mouseX, mouseY);
-        renderSidebar(graphics, mouseX, mouseY);
-        renderContent(graphics, mouseX, mouseY);
+        if (isReport() && report != null) {
+            report.render(graphics, mouseX, mouseY);
+        } else {
+            renderSidebar(graphics, mouseX, mouseY);
+            renderContent(graphics, mouseX, mouseY);
+        }
         super.render(graphics, mouseX, mouseY, partialTick);
         hoveredStack = tooltipStack;
         if (!tooltipStack.isEmpty()) {
@@ -651,6 +695,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
         arrowButton(graphics, x + 11, y, ">", !FORWARD.isEmpty(), mouseX, mouseY, DataPadText.FORWARD);
         tab(graphics, guideTabX, y, DataPadText.GUIDE, !isApi(), mouseX, mouseY);
         tab(graphics, apiTabX, y, DataPadText.API, isApi(), mouseX, mouseY);
+        tab(graphics, reportTabX, y, DataPadText.REPORT, isReport(), mouseX, mouseY);
         x = tabsEnd + 8;
 
         String clock = clock();
@@ -678,6 +723,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
     /** Where the Data Pad is, for the top bar: category or group, then the page. */
     private String crumbs() {
         String target = current.target();
+        if (isReport(target)) {
+            return DataPadText.REPORT_TITLE.text().getString();
+        }
         if (isApi(target)) {
             return ComponentDocs.byId(target.substring(API.length())).map(doc -> ComponentDocs.group(doc.group())
                     .map(ComponentDocs.Group::name).orElse("") + "  >  " + doc.name())
@@ -846,6 +894,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
             forward();
             return true;
         }
+        if (isReport() && report != null) {
+            if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && topBarClicked(mouseX, mouseY)) {
+                return true;
+            }
+            return report.mouseClicked(mouseX, mouseY, button);
+        }
         if (search != null && button == GLFW.GLFW_MOUSE_BUTTON_LEFT && overClear(mouseX, mouseY)) {
             click();
             search.setValue("");
@@ -866,21 +920,7 @@ public final class DataPadScreen extends Screen implements GuideContext {
         if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             return false;
         }
-        int y = screenY + 4;
-        if (GuideBlocks.inside(mouseX, mouseY, screenX + 3, y - 2, 10, 12)) {
-            back();
-            return true;
-        } else if (GuideBlocks.inside(mouseX, mouseY, screenX + 14, y - 2, 10, 12)) {
-            forward();
-            return true;
-        } else if (GuideBlocks.inside(mouseX, mouseY, guideTabX, y - 2, apiTabX - guideTabX, 12)) {
-            switchApp(false);
-            return true;
-        } else if (GuideBlocks.inside(mouseX, mouseY, apiTabX, y - 2, tabsEnd - apiTabX, 12)) {
-            switchApp(true);
-            return true;
-        } else if (overStar(mouseX, mouseY)) {
-            toggleBookmark();
+        if (topBarClicked(mouseX, mouseY)) {
             return true;
         }
         int listHeight = bodyBottom - listTop;
@@ -911,8 +951,32 @@ public final class DataPadScreen extends Screen implements GuideContext {
         return false;
     }
 
+    /** Handles a click on the top bar's buttons and tabs; returns whether it was on one. */
+    private boolean topBarClicked(double mouseX, double mouseY) {
+        int y = screenY + 4;
+        if (GuideBlocks.inside(mouseX, mouseY, screenX + 3, y - 2, 10, 12)) {
+            back();
+        } else if (GuideBlocks.inside(mouseX, mouseY, screenX + 14, y - 2, 10, 12)) {
+            forward();
+        } else if (GuideBlocks.inside(mouseX, mouseY, guideTabX, y - 2, apiTabX - guideTabX, 12)) {
+            switchApp(false);
+        } else if (GuideBlocks.inside(mouseX, mouseY, apiTabX, y - 2, reportTabX - apiTabX, 12)) {
+            switchApp(true);
+        } else if (GuideBlocks.inside(mouseX, mouseY, reportTabX, y - 2, tabsEnd - reportTabX, 12)) {
+            openReport();
+        } else if (overStar(mouseX, mouseY)) {
+            toggleBookmark();
+        } else {
+            return false;
+        }
+        return true;
+    }
+
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (isReport() && report != null && report.mouseDragged(mouseX, mouseY)) {
+            return true;
+        }
         if (dragHandler != null) {
             dragHandler.accept(dragX);
             return true;
@@ -930,6 +994,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         draggingContent = draggingSide = false;
+        if (report != null) {
+            report.mouseReleased();
+        }
         if (dragRelease != null) {
             dragRelease.run();
         }
@@ -953,6 +1020,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        if (isReport() && report != null) {
+            return report.mouseScrolled(mouseX, mouseY, delta);
+        }
         if (mouseX < sideX + sideWidth + 4) {
             sideScroll = clampSideScroll(sideScroll - delta * ROW);
         } else {
@@ -963,6 +1033,20 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     @Override
     public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (isReport() && report != null) {
+            if (report.keyPressed(key, scanCode, modifiers)) {
+                return true;
+            }
+            boolean alt = (modifiers & GLFW.GLFW_MOD_ALT) != 0;
+            if (key == GLFW.GLFW_KEY_BACKSPACE || alt && key == GLFW.GLFW_KEY_LEFT) {
+                back();
+                return true;
+            } else if (alt && key == GLFW.GLFW_KEY_RIGHT) {
+                forward();
+                return true;
+            }
+            return super.keyPressed(key, scanCode, modifiers);
+        }
         boolean searching = search != null && search.isFocused();
         if (searching) {
             if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
@@ -1026,6 +1110,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
 
     @Override
     public boolean charTyped(char character, int modifiers) {
+        if (isReport() && report != null) {
+            return report.charTyped(character, modifiers);
+        }
         if (search == null) {
             return super.charTyped(character, modifiers);
         }
@@ -1060,6 +1147,13 @@ public final class DataPadScreen extends Screen implements GuideContext {
         if (search != null && search.isFocused()) {
             search.setFocused(false);
             setFocused(null);
+        }
+    }
+
+    @Override
+    public void tick() {
+        if (report != null) {
+            report.tick();
         }
     }
 
