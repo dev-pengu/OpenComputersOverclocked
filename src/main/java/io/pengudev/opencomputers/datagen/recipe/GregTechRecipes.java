@@ -62,6 +62,7 @@ final class GregTechRecipes {
         cards(consumer);
         upgrades(consumer);
         blocks(consumer);
+        tools(consumer);
     }
 
     private static TagKey<Item> tag(TagPrefix prefix, Material material) {
@@ -81,6 +82,16 @@ final class GregTechRecipes {
     }
 
     // ----------------------------------------------------------------------- //
+
+    private static void tools(Consumer<FinishedRecipe> consumer) {
+        saveRecipe(consumer, baseAssemblerRecipe(OCItems.POCKET_GENERATOR, 1, GTValues.VA[GTValues.HV], 500)
+                .inputItems(Items.BLAST_FURNACE)
+                .inputItems(TagPrefix.plate, GTMaterials.BlackSteel, 4)
+                .inputItems(TagPrefix.screw, GTMaterials.Titanium, 2)
+                .inputItems(OCItems.MICROCHIP_1, 2)
+                .inputItems(OCItems.TRANSISTOR, 4)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(144)));
+    }
 
     private static void materials(Consumer<FinishedRecipe> consumer) {
         saveRecipe(consumer, baseAssemblerRecipe(OCItems.TRANSISTOR, 6, GTValues.VH[GTValues.LV], 500)

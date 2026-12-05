@@ -50,6 +50,7 @@ legacyForge {
     addModdingDependenciesTo(sourceSets["api"])
     addModdingDependenciesTo(sourceSets["test"])
     addModdingDependenciesTo(sourceSets["clean"])
+    addModdingDependenciesTo(sourceSets["gregtech"])
 
     mods {
         // define mod <-> source bindings
@@ -97,6 +98,18 @@ legacyForge {
             ideName = "Clean Client"
 
             gameDirectory = file("run/clean")
+            systemProperty("forge.enabledGameTestNamespaces", modId)
+        }
+
+        // Clean Client + GregTech CEu Modern, for testing the GREGTECH recipe set. Its gameplay config starts on
+        // GREGTECH (see seedGregtechClientConfig).
+        create("gregtechClient") {
+            client()
+            sourceSet = sourceSets["gregtech"]
+            ideName = "GregTech Client"
+
+            gameDirectory = file("run/gregtech")
+            jvmArgument("-Xmx4G")
             systemProperty("forge.enabledGameTestNamespaces", modId)
         }
 
@@ -155,6 +168,20 @@ legacyForge {
         }
     }
 }
+
+// Starts GregTech Client on the GREGTECH recipe set. Only writes the gameplay config when there is none, so a set
+// picked later in that run's config stays; the config library fills in the other options.
+val seedGregtechClientConfig = tasks.register("seedGregtechClientConfig") {
+    val config = file("run/gregtech/config/$modId/gameplay.yaml")
+    outputs.upToDateWhen { config.exists() }
+    doLast {
+        if (!config.exists()) {
+            config.parentFile.mkdirs()
+            config.writeText("recipeSet: GREGTECH\n")
+        }
+    }
+}
+tasks.matching { it.name == "prepareGregtechClientRun" }.configureEach { dependsOn(seedGregtechClientConfig) }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
 idea {

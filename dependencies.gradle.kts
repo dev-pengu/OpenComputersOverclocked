@@ -111,6 +111,9 @@ dependencies {
     "modCleanLocalRuntime"(forge.theoneprobe)
     "modCleanLocalRuntime"(forge.emi)
 
+    // GregTech Client: Clean Client + GregTech (LDLib, Registrate and Configuration are in its jar)
+    "modGregtechLocalRuntime"(forge.gtceu) { isTransitive = false }
+
     "testImplementation"("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 
     // Lua: LuaJ and JNLua

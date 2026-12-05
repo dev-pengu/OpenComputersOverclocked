@@ -940,6 +940,16 @@ public class CraftingRecipeProvider extends OpenComputersRecipeProvider {
                 .pattern(" M ")
                 .pattern(" I ")
                 .save(consumer);
+        shaped(OCItems.POCKET_GENERATOR, 1, Items.FURNACE)
+                .define('I', IRON)
+                .define('M', OCItems.MICROCHIP_1)
+                .define('F', Items.FURNACE)
+                .define('T', OCItems.TRANSISTOR)
+                .define('C', OCBlocks.CAPACITOR)
+                .pattern("IMI")
+                .pattern("TFT")
+                .pattern("ICI")
+                .save(consumer);
     }
 
     private void registerBlockRecipes(Consumer<FinishedRecipe> consumer) {

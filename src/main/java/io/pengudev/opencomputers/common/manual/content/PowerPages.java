@@ -87,6 +87,7 @@ public final class PowerPages {
                                 "The pocket generator burns furnace fuel, such as coal, charcoal or wood, for RF (Forge " +
                                         "Energy) while it's in your inventory. It only burns fuel while it isn't full, so nothing " +
                                         "goes to waste.")
+                        .crafting(OCItems.POCKET_GENERATOR)
                         .text("It keeps your $(l:other/nanomachines)nanomachines$(/l) topped up, and charges the other RF " +
                                 "items in your inventory, held ones first. Sneak and use it to switch charging items off and " +
                                 "on; your nanomachines are always charged.$(br2)Use it to open its fuel slot, or right-click " +

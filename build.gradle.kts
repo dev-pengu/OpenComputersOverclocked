@@ -53,6 +53,11 @@ sourceSets {
         runtimeClasspath += main.output + api.output
     }
 
+    // same as clean, plus GregTech CEu Modern: GregTech Client tests the GREGTECH recipe set
+    create("gregtech") {
+        runtimeClasspath += main.output + api.output
+    }
+
     create("clientExtra") {
         compileClasspath += client.output + extra.compileClasspath
         runtimeClasspath += client.output + client.runtimeClasspath + extra.runtimeClasspath
@@ -65,6 +70,7 @@ val extraLocalRuntime = configurations.maybeCreate("extraLocalRuntime")
 val clientLocalRuntime = configurations.maybeCreate("clientLocalRuntime")
 val clientExtraLocalRuntime = configurations.maybeCreate("clientExtraLocalRuntime")
 val cleanLocalRuntime = configurations.maybeCreate("cleanLocalRuntime")
+val gregtechLocalRuntime = configurations.maybeCreate("gregtechLocalRuntime")
 val testLocalRuntime = configurations.maybeCreate("testLocalRuntime")
 
 configurations {
@@ -78,6 +84,9 @@ configurations {
     named("clientRuntimeClasspath") { extendsFrom(clientLocalRuntime) }
     named("clientExtraRuntimeClasspath") { extendsFrom(clientExtraLocalRuntime) }
     named("cleanRuntimeClasspath") { extendsFrom(implementation.get(), runtimeOnly.get(), cleanLocalRuntime) }
+    named("gregtechRuntimeClasspath") {
+        extendsFrom(implementation.get(), runtimeOnly.get(), cleanLocalRuntime, gregtechLocalRuntime)
+    }
     testRuntimeClasspath { extendsFrom(testLocalRuntime) }
 
     create("renderNurseCfg") {
@@ -101,6 +110,7 @@ obfuscation {
     createRemappingConfiguration(clientExtraLocalRuntime)
 
     createRemappingConfiguration(cleanLocalRuntime)
+    createRemappingConfiguration(gregtechLocalRuntime)
     createRemappingConfiguration(testLocalRuntime)
 }
 
