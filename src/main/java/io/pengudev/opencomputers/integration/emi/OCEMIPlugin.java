@@ -43,12 +43,19 @@ public class OCEMIPlugin implements EmiPlugin {
 
             @Override
             public boolean showRecipes(ItemStack stack) {
+                // Empty while EMI is still loading, which takes a while in big packs; it shows nothing then.
+                if (EmiApi.getRecipeManager().getRecipesByOutput(EmiStack.of(stack)).isEmpty()) {
+                    return false;
+                }
                 EmiApi.displayRecipes(EmiStack.of(stack));
                 return true;
             }
 
             @Override
             public boolean showUses(ItemStack stack) {
+                if (EmiApi.getRecipeManager().getRecipesByInput(EmiStack.of(stack)).isEmpty()) {
+                    return false;
+                }
                 EmiApi.displayUses(EmiStack.of(stack));
                 return true;
             }

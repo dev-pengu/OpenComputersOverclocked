@@ -83,8 +83,26 @@ public sealed interface ManualPage {
      * A tab of {@link Tiers}.
      *
      * @param label the tab's label, e.g. {@code "T1"} or {@code "Creative"}
+     * @param notes text below the recipe, each shown while its flag holds, e.g. how the item is made with a
+     *              recipe set that has no crafting recipe for it
      */
-    record Tier(String label, ItemLike item, @Nullable String text) {}
+    record Tier(String label, ItemLike item, @Nullable String text, List<Text> notes) {
+
+        public Tier {
+            notes = List.copyOf(notes);
+        }
+
+        public Tier(String label, ItemLike item, @Nullable String text) {
+            this(label, item, text, List.of());
+        }
+
+        /** This tier with a note below its recipe, shown while the flag expression holds (always, for null). */
+        public Tier withNote(String text, @Nullable String flag) {
+            List<Text> added = new java.util.ArrayList<>(notes);
+            added.add(new Text(text, null, null, flag));
+            return new Tier(label, item, this.text, added);
+        }
+    }
 
     /**
      * One or two crafting recipes, with text below. Recipes the game doesn't have, e.g. those of other recipe sets,

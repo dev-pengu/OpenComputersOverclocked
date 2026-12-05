@@ -5,6 +5,8 @@ import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.integration.ModIntegration;
 
+import static io.pengudev.opencomputers.api.manual.ManualEntryBuilder.tier;
+
 /** The manual's input and output: screens, keyboards, hologram projectors and disk drives. */
 public final class InputOutputPages {
 
@@ -21,13 +23,14 @@ public final class InputOutputPages {
                                 "hologram",
                                 "Hologram Projector",
                                 entry -> entry
-                                        .spotlight(
-                                                OCBlocks.HOLOGRAM_0,
-                                                "The hologram projector is a volumetric display, i.e. it provides a three dimensional array " +
-                                                        "of voxels that can be individually enabled or disabled by a connected " +
-                                                        "$(l:getting_started/computers)computer$(/l).")
-                                        .mapping(OCBlocks.HOLOGRAM_1, 0)
-                                        .crafting(OCBlocks.HOLOGRAM_0, OCBlocks.HOLOGRAM_1)
+                                        .icon(OCBlocks.HOLOGRAM_0)
+                                        .text("The hologram projector is a volumetric display, i.e. it provides a three dimensional array " +
+                                                "of voxels that can be individually enabled or disabled by a connected " +
+                                                "$(l:getting_started/computers)computer$(/l).")
+                                        .tiers(
+                                                tier("Tier 1", OCBlocks.HOLOGRAM_0, "Shows voxels in one color."),
+                                                tier("Tier 2", OCBlocks.HOLOGRAM_1,
+                                                        "The same resolution, with voxels in three user-definable colors."))
                                         .text(
                                                 "The second tier projector, while having the same resolution as the tier 1 projector, " +
                                                         "supports displaying the individual voxels in three different user-definable " +
@@ -56,14 +59,16 @@ public final class InputOutputPages {
                                 "screen",
                                 "Screen",
                                 entry -> entry
-                                        .spotlight(
-                                                OCBlocks.SCREEN_0,
-                                                "A screen is used in combination with a $(l:cards/graphics_card)graphics card$(/l), to allow " +
-                                                        "$(l:getting_started/computers)computers$(/l) to display text. Different screen tiers have " +
-                                                        "different capabilities, such as supporting different resolutions and color depths.")
-                                        .mapping(OCBlocks.SCREEN_1, 0)
-                                        .mapping(OCBlocks.SCREEN_2, 0)
-                                        .crafting(OCBlocks.SCREEN_0, OCBlocks.SCREEN_1, OCBlocks.SCREEN_2)
+                                        .icon(OCBlocks.SCREEN_0)
+                                        .text("A screen is used in combination with a $(l:cards/graphics_card)graphics card$(/l), to allow " +
+                                                "$(l:getting_started/computers)computers$(/l) to display text. Different screen tiers have " +
+                                                "different capabilities, such as supporting different resolutions and color depths.")
+                                        .tiers(
+                                                tier("Tier 1", OCBlocks.SCREEN_0, "50x16, 1-bit color."),
+                                                tier("Tier 2", OCBlocks.SCREEN_1,
+                                                        "80x25, 4-bit color, and mouse input."),
+                                                tier("Tier 3", OCBlocks.SCREEN_2,
+                                                        "160x50, 8-bit color, mouse input, and more accurate hit positions if enabled."))
                                         .text(
                                                 "Screens range from low-resolution, monochrome displays to high-resolution displays with up " +
                                                         "to 256 colors.$(br2)The available resolution and color depth depends on the lowest tier " +
@@ -97,10 +102,7 @@ public final class InputOutputPages {
                                         .text(
                                                 "This allows detecting whether the upper or lower half of a single character space was " +
                                                         "clicked, for example, which can be useful when using special Unicode characters to simulate " +
-                                                        "higher resolutions.$(br2)The resolutions and color depths for the screens are as follows:")
-                                        .text(
-                                                "$(li)Tier 1: 50x16, 1-bit color.$(li)Tier 2: 80x25, 4-bit color.$(li)Tier 3: 160x50, 8-bit " +
-                                                        "color."))
+                                                        "higher resolutions."))
                         .entry(
                                 "disk_drive",
                                 "Disk Drive",

@@ -1,6 +1,5 @@
 package io.pengudev.opencomputers.datagen.recipe;
 
-import io.pengudev.opencomputers.common.recipe.GregTechRecipeSet;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
@@ -39,9 +38,7 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.Consumer;
 
 import static io.pengudev.opencomputers.datagen.recipe.OpenComputersRecipeProvider.as;
@@ -59,20 +56,12 @@ final class GregTechRecipes {
 
     private GregTechRecipes() {}
 
-    private static final Set<Item> assembled = new HashSet<>();
-
     static void register(Consumer<FinishedRecipe> consumer) {
         materials(consumer);
         components(consumer);
         cards(consumer);
         upgrades(consumer);
         blocks(consumer);
-        Set<Item> expected = new HashSet<>();
-        GregTechRecipeSet.ASSEMBLED.forEach(item -> expected.add(item.asItem()));
-        if (!assembled.equals(expected)) {
-            throw new IllegalStateException("GregTechRecipeSet.ASSEMBLED doesn't match the assembler recipes: " +
-                    assembled);
-        }
     }
 
     private static TagKey<Item> tag(TagPrefix prefix, Material material) {
@@ -535,7 +524,6 @@ final class GregTechRecipes {
     private static GTRecipeBuilder baseAssemblerRecipe(ItemLike result, int count, long euPerTick,
                                                        int ticks) {
         ResourceLocation id = id(result);
-        assembled.add(result.asItem());
         return GTRecipeBuilder.of(id, GTRecipeTypes.ASSEMBLER_RECIPES)
                 .outputItems(new ItemStack(result, count))
                 .EUt(euPerTick)

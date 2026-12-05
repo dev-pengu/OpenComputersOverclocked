@@ -241,7 +241,7 @@ final class GuidePage {
                 labels.add(text("tier." + i + ".label", all.get(i).label()));
             }
             page.add(new GuideBlocks.Tabs(context, labels, chosen, tier -> context.chooseTier(entry.id(), index,
-                    tier)));
+                    tier), width));
             page.gap(4);
             ManualPage.Tier tier = all.get(chosen);
             ItemStack stack = new ItemStack(tier.item());
@@ -254,6 +254,14 @@ final class GuidePage {
                 page.gap(6);
                 page.add(recipes);
             });
+            for (int i = 0; i < tier.notes().size(); i++) {
+                ManualPage.Text note = tier.notes().get(i);
+                if (ManualFlags.test(note.flag())) {
+                    page.gap(4);
+                    page.add(new GuideBlocks.Text(context, text("tier." + chosen + ".note." + i, note.text()),
+                            width));
+                }
+            }
         }
 
         private void recipes(@Nullable String title, @Nullable String text,

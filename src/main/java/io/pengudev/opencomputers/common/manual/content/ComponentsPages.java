@@ -100,29 +100,26 @@ public final class ComponentsPages {
                                 tier("Tier 3", OCItems.HARD_DISK_DRIVE_2, null))
                         .text("There are also some devices that can only use disk drives (although servers could use an " +
                                 "external $(l:io/disk_drive)disk drive$(/l), for example)."))
-                .entry("memory", "Memory", entry -> RecipeSetPages.crafting(entry
-                        .spotlight(OCItems.MEMORY_0,
-                                "Memory is, like the $(l:parts/cpu)CPU$(/l), an essential part in all " +
-                                        "$(l:getting_started/computers)computers$(/l). Depending on the $(l:parts/cpu)CPU$(/l)'s " +
-                                        "architecture, the memory has a very essential effect on what a " +
-                                        "$(l:getting_started/computers)computer$(/l) can and cannot do.")
-                        .mapping(OCItems.MEMORY_1, 0)
-                        .mapping(OCItems.MEMORY_2, 0)
-                        .mapping(OCItems.MEMORY_3, 0)
-                        .mapping(OCItems.MEMORY_4, 0)
-                        .mapping(OCItems.MEMORY_5, 0),
-                        "Tier 1 memory is", OCItems.MEMORY_0, OCItems.MEMORY_1, OCItems.MEMORY_2, OCItems.MEMORY_3,
-                        OCItems.MEMORY_4, OCItems.MEMORY_5)
-                        .text("For the standard Lua architecture, for example, it controls the actual amount of memory Lua " +
-                                "scripts can use. This means that to run larger and more memory-intensive programs, you will " +
-                                "need more memory.$(br2)RAM is available in multiple tiers with the following capacities, by " +
-                                "default:")
-                        .text("$(li)Tier 1: 192KB$(li)Tier 1.5: 256KB$(li)Tier 2: 384KB$(li)Tier 2.5: 512KB$(li)Tier 3: " +
-                                "768KB$(li)Tier 3.5: 1024KB$(br2)Note that these values only apply to the Lua architecture. " +
-                                "Other architectures may provide different amounts of memory for the different tiers.")
-                        .text("Also note that tier 1 and 1.5 memory are both considered tier 1 memory, and similarly for " +
-                                "tiers 2 and 2.5, and tiers 3 and 3.5.$(br2)The values can be changed in the configuration, " +
-                                "if so desired.")));
+                .entry("memory", "Memory", entry -> entry
+                        .icon(OCItems.MEMORY_0)
+                        .text("Memory is, like the $(l:parts/cpu)CPU$(/l), an essential part in all " +
+                                "$(l:getting_started/computers)computers$(/l). Depending on the $(l:parts/cpu)CPU$(/l)'s " +
+                                "architecture, the memory has a very essential effect on what a " +
+                                "$(l:getting_started/computers)computer$(/l) can and cannot do.$(br2)For the standard Lua " +
+                                "architecture, for example, it controls the actual amount of memory Lua scripts can use. " +
+                                "This means that to run larger and more memory-intensive programs, you will need more " +
+                                "memory.")
+                        .tiers(
+                                tier("Tier 1", OCItems.MEMORY_0, "192KB for Lua, by default."),
+                                tier("Tier 1.5", OCItems.MEMORY_1, "256KB for Lua, by default."),
+                                tier("Tier 2", OCItems.MEMORY_2, "384KB for Lua, by default."),
+                                tier("Tier 2.5", OCItems.MEMORY_3, "512KB for Lua, by default."),
+                                tier("Tier 3", OCItems.MEMORY_4, "768KB for Lua, by default."),
+                                tier("Tier 3.5", OCItems.MEMORY_5, "1024KB for Lua, by default."))
+                        .text("Note that these values only apply to the Lua architecture. Other architectures may " +
+                                "provide different amounts of memory for the different tiers.$(br2)Also note that tier 1 " +
+                                "and 1.5 memory are both considered tier 1 memory, and similarly for tiers 2 and 2.5, and " +
+                                "tiers 3 and 3.5.$(br2)The values can be changed in the configuration, if so desired.")));
 
         book.category(
                 "cards",
@@ -135,14 +132,19 @@ public final class ComponentsPages {
                                 "data_card",
                                 "Data Card",
                                 entry -> entry
-                                        .spotlight(
-                                                OCItems.DATA_CARD_0,
-                                                "The data card is a utility card that provides a couple of algorithms which would be either " +
-                                                        "hard to implement on an architecture, or run relatively slowly on them. It provides hashing " +
-                                                        "functionalities, as well as basic inflate/deflate.")
-                                        .mapping(OCItems.DATA_CARD_1, 0)
-                                        .mapping(OCItems.DATA_CARD_2, 0)
-                                        .crafting(OCItems.DATA_CARD_0, OCItems.DATA_CARD_1, OCItems.DATA_CARD_2)
+                                        .icon(OCItems.DATA_CARD_0)
+                                        .text("The data card is a utility card that provides a couple of algorithms which would be either " +
+                                                "hard to implement on an architecture, or run relatively slowly on them. It provides hashing " +
+                                                "functionalities, as well as basic inflate/deflate.")
+                                        .tiers(
+                                                tier("Tier 1", OCItems.DATA_CARD_0,
+                                                        "Base64 encoding, $(code)deflate$()/$(code)inflate$() compression, " +
+                                                                "and CRC32, MD5 and SHA-256 hashes."),
+                                                tier("Tier 2", OCItems.DATA_CARD_1,
+                                                        "Everything tier 1 has, plus AES encryption and decryption and secure random data."),
+                                                tier("Tier 3", OCItems.DATA_CARD_2,
+                                                        "Everything tier 2 has, plus elliptic curve cryptography: generating key pairs, " +
+                                                                "key exchange (ECDH) and signatures (ECDSA)."))
                                         .text(
                                                 "Additionally it comes with an embedded file system that provides a number of programs using " +
                                                         "the functionality provided by the card, similar to the internet card.$(br2)Keep in mind " +
@@ -170,19 +172,16 @@ public final class ComponentsPages {
                                 "graphics_card",
                                 "Graphics Card",
                                 entry -> entry
-                                        .spotlight(
-                                                OCItems.GRAPHICS_CARD_0,
-                                                "The graphics card is an essential part for most " +
-                                                        "$(l:getting_started/computers)computers$(/l) and allows the " +
-                                                        "$(l:getting_started/computers)computer$(/l) to display text on a connected " +
-                                                        "$(l:io/screen)screen$(/l). Graphics cards come in several tiers, and like " +
-                                                        "$(l:io/screen)screens$(/l), support different resolutions and color depths.")
-                                        .mapping(OCItems.GRAPHICS_CARD_1, 0)
-                                        .mapping(OCItems.GRAPHICS_CARD_2, 0)
-                                        .crafting(
-                                                OCItems.GRAPHICS_CARD_0,
-                                                OCItems.GRAPHICS_CARD_1,
-                                                OCItems.GRAPHICS_CARD_2)
+                                        .icon(OCItems.GRAPHICS_CARD_0)
+                                        .text("The graphics card is an essential part for most " +
+                                                "$(l:getting_started/computers)computers$(/l) and allows the " +
+                                                "$(l:getting_started/computers)computer$(/l) to display text on a connected " +
+                                                "$(l:io/screen)screen$(/l). Graphics cards come in several tiers, and like " +
+                                                "$(l:io/screen)screens$(/l), support different resolutions and color depths.")
+                                        .tiers(
+                                                tier("Tier 1", OCItems.GRAPHICS_CARD_0, "Up to 50x16, 1-bit color."),
+                                                tier("Tier 2", OCItems.GRAPHICS_CARD_1, "Up to 80x25, 4-bit color."),
+                                                tier("Tier 3", OCItems.GRAPHICS_CARD_2, "Up to 160x50, 8-bit color."))
                                         .text(
                                                 "Another noteworthy difference for the different graphics card tiers is the number of " +
                                                         "operations a graphics card can perform per tick. The values listed in the graphics cards' " +
@@ -239,13 +238,15 @@ public final class ComponentsPages {
                                 "redstone_card",
                                 "Redstone Card",
                                 entry -> entry
-                                        .spotlight(
-                                                OCItems.REDSTONE_CARD_0,
-                                                "The redstone card allows $(l:getting_started/computers)computers$(/l) to read and emit " +
-                                                        "analog redstone signal in adjacent blocks. When an incoming signal strength changes, a " +
-                                                        "signal is injected into the $(l:getting_started/computers)computer$(/l).")
-                                        .mapping(OCItems.REDSTONE_CARD_1, 0)
-                                        .crafting(OCItems.REDSTONE_CARD_0, OCItems.REDSTONE_CARD_1)
+                                        .icon(OCItems.REDSTONE_CARD_0)
+                                        .text("The redstone card allows $(l:getting_started/computers)computers$(/l) to read and emit " +
+                                                "analog redstone signal in adjacent blocks. When an incoming signal strength changes, a " +
+                                                "signal is injected into the $(l:getting_started/computers)computer$(/l).")
+                                        .tiers(
+                                                tier("Tier 1", OCItems.REDSTONE_CARD_0,
+                                                        "Reads and emits plain redstone signals."),
+                                                tier("Tier 2", OCItems.REDSTONE_CARD_1,
+                                                        "Also handles bundled and wireless redstone from other mods."))
                                         .text(
                                                 "The second tier card is meant for bundled and wireless redstone from other mods. " +
                                                         "Without such a mod, it works like the first tier card.$(br2)The side provided to the several methods are relative to the orientation of the " +
@@ -315,14 +316,17 @@ public final class ComponentsPages {
                                 "wireless_network_card",
                                 "Wireless Network Card",
                                 entry -> entry
-                                        .spotlight(
-                                                OCItems.WIRELESS_NETWORK_CARD_0,
-                                                "The wireless network card is an upgraded $(l:cards/network_card)network card$(/l) that can " +
-                                                        "send and receive wireless network messages. Tier two cards can also send and receive wired " +
-                                                        "messages.")
-                                        .mapping(OCItems.WIRELESS_NETWORK_CARD_1, 0)
-                                        .crafting(
-                                                OCItems.WIRELESS_NETWORK_CARD_0, OCItems.WIRELESS_NETWORK_CARD_1)
+                                        .icon(OCItems.WIRELESS_NETWORK_CARD_0)
+                                        .text("The wireless network card is an upgraded $(l:cards/network_card)network card$(/l) that can " +
+                                                "send and receive wireless network messages. Tier two cards can also send and receive wired " +
+                                                "messages.")
+                                        .tiers(
+                                                tier("Tier 1", OCItems.WIRELESS_NETWORK_CARD_0,
+                                                        "Wireless messages only, up to 16 blocks away, by " +
+                                                                "default."),
+                                                tier("Tier 2", OCItems.WIRELESS_NETWORK_CARD_1,
+                                                        "Wireless messages up to 400 blocks away, by default, and wired " +
+                                                                "messages."))
                                         .text(
                                                 "The signal strength directly controls the distance up to which a sent message can be " +
                                                         "received, where the strength is equal to the distance in blocks.$(br2)The higher the signal " +
@@ -381,22 +385,24 @@ public final class ComponentsPages {
                                         "reference block.")
                         .crafting(OCItems.ANGEL_UPGRADE))
                 .entry("battery_upgrade", "Battery Upgrade", entry -> entry
-                        .spotlight(OCItems.BATTERY_UPGRADE_0,
-                                "This upgrade increases the internal energy buffer of devices, such as " +
-                                        "$(l:computers/robot)robots$(/l) and $(l:computers/tablet)tablets$(/l), allowing them to " +
-                                        "operate longer without having to return to a $(l:power/charger)charger$(/l). Higher tier " +
-                                        "battery upgrades can store more energy.")
-                        .mapping(OCItems.BATTERY_UPGRADE_1, 0)
-                        .mapping(OCItems.BATTERY_UPGRADE_2, 0)
-                        .crafting(OCItems.BATTERY_UPGRADE_0, OCItems.BATTERY_UPGRADE_1, OCItems.BATTERY_UPGRADE_2))
+                        .icon(OCItems.BATTERY_UPGRADE_0)
+                        .text("This upgrade increases the internal energy buffer of devices, such as " +
+                                "$(l:computers/robot)robots$(/l) and $(l:computers/tablet)tablets$(/l), allowing them to " +
+                                "operate longer without having to return to a $(l:power/charger)charger$(/l). Higher tier " +
+                                "battery upgrades can store more energy.")
+                        .tiers(
+                                tier("Tier 1", OCItems.BATTERY_UPGRADE_0, "Stores 10,000 energy, by default."),
+                                tier("Tier 2", OCItems.BATTERY_UPGRADE_1, "Stores 15,000 energy, by default."),
+                                tier("Tier 3", OCItems.BATTERY_UPGRADE_2, "Stores 20,000 energy, by default.")))
                 .entry("card_container", "Card Container", entry -> entry
-                        .spotlight(OCItems.CARD_CONTAINER_0,
-                                "The card container is a container upgrade for $(l:computers/robot)robots$(/l) allowing " +
-                                        "cards to be inserted/removed to/from $(l:computers/robot)robots$(/l) on-the-fly. The " +
-                                        "maximum tier of card that the slot can hold is equal to the tier of the container.")
-                        .mapping(OCItems.CARD_CONTAINER_1, 0)
-                        .mapping(OCItems.CARD_CONTAINER_2, 0)
-                        .crafting(OCItems.CARD_CONTAINER_0, OCItems.CARD_CONTAINER_1, OCItems.CARD_CONTAINER_2)
+                        .icon(OCItems.CARD_CONTAINER_0)
+                        .text("The card container is a container upgrade for $(l:computers/robot)robots$(/l) allowing " +
+                                "cards to be inserted/removed to/from $(l:computers/robot)robots$(/l) on-the-fly. The " +
+                                "maximum tier of card that the slot can hold is equal to the tier of the container.")
+                        .tiers(
+                                tier("Tier 1", OCItems.CARD_CONTAINER_0, "Holds a tier 1 card."),
+                                tier("Tier 2", OCItems.CARD_CONTAINER_1, "Holds a card of up to tier 2."),
+                                tier("Tier 3", OCItems.CARD_CONTAINER_2, "Holds a card of up to tier 3."))
                         .text("Unlike normal upgrades, the complexity of containers is twice their tier. See " +
                                 "$(l:computers/robot)here$(/l) for details on robot complexity."))
                 .entry("chunkloader_upgrade", "Chunkloader Upgrade", entry -> entry
@@ -422,12 +428,13 @@ public final class ComponentsPages {
                                 "placed into the selected slot; failing to do so will place the item in the next available " +
                                 "empty slot. If no inventory space remains, the result will be dropped into the world."))
                 .entry("database_upgrade", "Database Upgrade", entry -> entry
-                        .spotlight(OCItems.DATABASE_UPGRADE_0,
-                                "The database upgrade can be configured to store a list of item stack representations, which " +
-                                        "can then be used by other components.")
-                        .mapping(OCItems.DATABASE_UPGRADE_1, 0)
-                        .mapping(OCItems.DATABASE_UPGRADE_2, 0)
-                        .crafting(OCItems.DATABASE_UPGRADE_0, OCItems.DATABASE_UPGRADE_1, OCItems.DATABASE_UPGRADE_2)
+                        .icon(OCItems.DATABASE_UPGRADE_0)
+                        .text("The database upgrade can be configured to store a list of item stack representations, which " +
+                                "can then be used by other components.")
+                        .tiers(
+                                tier("Tier 1", OCItems.DATABASE_UPGRADE_0, "Stores 9 entries."),
+                                tier("Tier 2", OCItems.DATABASE_UPGRADE_1, "Stores 25 entries."),
+                                tier("Tier 3", OCItems.DATABASE_UPGRADE_2, "Stores 81 entries."))
                         .text("This is particularly useful for items that are differentiated purely based on their NBT " +
                                 "data, which is not part of the item stack descriptor returned by callbacks.$(br2)To " +
                                 "configure a database, open it by right-clicking with the database in hand. Place the stacks " +
@@ -460,13 +467,16 @@ public final class ComponentsPages {
                                 "meaning it is usually more fuel efficient to power devices using a " +
                                 "$(l:power/charger)charger$(/l)."))
                 .entry("hover_upgrade", "Hover Upgrade", entry -> entry
-                        .spotlight(OCItems.HOVER_UPGRADE_0,
-                                "The hover upgrade allows $(l:computers/robot)robots$(/l) to fly much higher above the " +
-                                        "ground than they normally could. Unlike $(l:computers/drone)drones$(/l), they are by " +
-                                        "default limited to a flight height of 8. This is usually not a big problem, because they " +
-                                        "can still move up or along walls.")
-                        .mapping(OCItems.HOVER_UPGRADE_1, 0)
-                        .crafting(OCItems.HOVER_UPGRADE_0, OCItems.HOVER_UPGRADE_1)
+                        .icon(OCItems.HOVER_UPGRADE_0)
+                        .text("The hover upgrade allows $(l:computers/robot)robots$(/l) to fly much higher above the " +
+                                "ground than they normally could. Unlike $(l:computers/drone)drones$(/l), they are by " +
+                                "default limited to a flight height of 8. This is usually not a big problem, because they " +
+                                "can still move up or along walls.")
+                        .tiers(
+                                tier("Tier 1", OCItems.HOVER_UPGRADE_0,
+                                        "Lets robots fly up to 64 blocks above the ground, by default."),
+                                tier("Tier 2", OCItems.HOVER_UPGRADE_1,
+                                        "Lets robots fly up to 256 blocks above the ground, by default."))
                         .text("Their general movement rules can be summarized like this:$(br2)$(li)Robots may only move if " +
                                 "the start or target position is valid (e.g. to allow building bridges).$(li)The position " +
                                 "below a robot is always valid (can always move down).")
@@ -591,14 +601,15 @@ public final class ComponentsPages {
                                 "nearby merchants, retrieve information on individual trade offers, and finally for " +
                                 "performing trades."))
                 .entry("upgrade_container", "Upgrade Container", entry -> entry
-                        .spotlight(OCItems.UPGRADE_CONTAINER_0,
-                                "The upgrade container is a container type upgrade for $(l:computers/robot)robots$(/l), that " +
-                                        "provides a slot in the finished $(l:computers/robot)robots$(/l) into which normal upgrades " +
-                                        "can be placed. The maximum tier of upgrade that slot can hold is equal to the tier of the " +
-                                        "container.")
-                        .mapping(OCItems.UPGRADE_CONTAINER_1, 0)
-                        .mapping(OCItems.UPGRADE_CONTAINER_2, 0)
-                        .crafting(OCItems.UPGRADE_CONTAINER_0, OCItems.UPGRADE_CONTAINER_1, OCItems.UPGRADE_CONTAINER_2)
+                        .icon(OCItems.UPGRADE_CONTAINER_0)
+                        .text("The upgrade container is a container type upgrade for $(l:computers/robot)robots$(/l), that " +
+                                "provides a slot in the finished $(l:computers/robot)robots$(/l) into which normal upgrades " +
+                                "can be placed. The maximum tier of upgrade that slot can hold is equal to the tier of the " +
+                                "container.")
+                        .tiers(
+                                tier("Tier 1", OCItems.UPGRADE_CONTAINER_0, "Holds a tier 1 upgrade."),
+                                tier("Tier 2", OCItems.UPGRADE_CONTAINER_1, "Holds an upgrade of up to tier 2."),
+                                tier("Tier 3", OCItems.UPGRADE_CONTAINER_2, "Holds an upgrade of up to tier 3."))
                         .text("Unlike normal upgrades, the complexity of containers is twice their tier. Refer to " +
                                 "$(l:computers/robot)robot$(/l) and $(l:assembly/assembler)assembler$(/l) documentation on " +
                                 "complexity.")));

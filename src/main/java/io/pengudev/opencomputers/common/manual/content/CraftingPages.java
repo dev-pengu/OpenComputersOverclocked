@@ -5,6 +5,8 @@ import io.pengudev.opencomputers.api.manual.ManualPage;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCItems;
 
+import static io.pengudev.opencomputers.api.manual.ManualEntryBuilder.tier;
+
 /** The manual's crafting materials. */
 public final class CraftingPages {
 
@@ -14,11 +16,11 @@ public final class CraftingPages {
         book.category("crafting", "Crafting Materials", category -> category
                 .description("The parts everything else is made of.")
                 .icon(OCItems.MICROCHIP_0)
-                .entry("alu", "Arithmetic Logic Unit", entry -> RecipeSetPages.crafting(entry
+                .entry("alu", "Arithmetic Logic Unit", entry -> entry
                         .spotlight(OCItems.ALU,
                                 "Used for crafting components that perform calculations, such as $(l:parts/cpu)CPUs$(/l) and " +
-                                        "$(l:cards/graphics_card)graphics cards$(/l)."),
-                        "ALUs are", OCItems.ALU))
+                                        "$(l:cards/graphics_card)graphics cards$(/l).")
+                        .crafting(OCItems.ALU))
                 .entry("arrow_keys", "Arrow Keys", entry -> entry
                         .spotlight(OCItems.ARROW_KEYS,
                                 "At the risk of repeating myself: it's a button sink. Because the button economy has seen " +
@@ -44,10 +46,10 @@ public final class CraftingPages {
                                 "Intermediate crafting item made from $(l:crafting/raw_circuit_board)raw circuit boards$(/l) " +
                                         "and used to make $(l:crafting/printed_circuit_board)printed circuit boards$(/l).")
                         .smelting(ManualPage.recipe(OCItems.CIRCUIT_BOARD), null))
-                .entry("control_unit", "Control Unit", entry -> RecipeSetPages.crafting(entry
+                .entry("control_unit", "Control Unit", entry -> entry
                         .spotlight(OCItems.CONTROL_UNIT,
-                                "Higher tier crafting item used in more advanced circuitry, such as $(l:parts/cpu)CPUs$(/l)."),
-                        "Control units are", OCItems.CONTROL_UNIT))
+                                "Higher tier crafting item used in more advanced circuitry, such as $(l:parts/cpu)CPUs$(/l).")
+                        .crafting(OCItems.CONTROL_UNIT))
                 .entry("cutting_wire", "Cutting Wire", entry -> entry
                         .spotlight(OCItems.CUTTING_WIRE,
                                 "Not a garrote. Honest. It is used to cut diamonds into " +
@@ -71,13 +73,14 @@ public final class CraftingPages {
                                         "communication. Used most notably in $(l:cards/internet_card)internet cards$(/l) and " +
                                         "$(l:cards/linked_card)linked cards$(/l).")
                         .crafting(OCItems.INTERWEB))
-                .entry("microchip", "Microchip", entry -> RecipeSetPages.crafting(entry
-                        .spotlight(OCItems.MICROCHIP_0,
-                                "Microchips are the bread and butter of electronic component crafting. They come in " +
-                                        "different tiers, for crafting different tiers of components.")
-                        .mapping(OCItems.MICROCHIP_1, 0)
-                        .mapping(OCItems.MICROCHIP_2, 0),
-                        "Microchips are", OCItems.MICROCHIP_0, OCItems.MICROCHIP_1, OCItems.MICROCHIP_2))
+                .entry("microchip", "Microchip", entry -> entry
+                        .icon(OCItems.MICROCHIP_0)
+                        .text("Microchips are the bread and butter of electronic component crafting. They come in " +
+                                "different tiers, for crafting different tiers of components.")
+                        .tiers(
+                                tier("Tier 1", OCItems.MICROCHIP_0, "For crafting tier 1 components."),
+                                tier("Tier 2", OCItems.MICROCHIP_1, "For crafting tier 2 components."),
+                                tier("Tier 3", OCItems.MICROCHIP_2, "For crafting tier 3 components.")))
                 .entry("num_pad", "Numeric Keypad", entry -> entry
                         .spotlight(OCItems.NUM_PAD,
                                 "The Numeric keypad is part of every $(l:io/keyboard)keyboard$(/l). It allows you to enter " +
@@ -107,10 +110,10 @@ public final class CraftingPages {
                                 "Intermediary crafting material, smelted on the way to " +
                                         "$(l:crafting/printed_circuit_board)printed circuit boards$(/l).")
                         .crafting(OCItems.RAW_CIRCUIT_BOARD))
-                .entry("transistor", "Transistor", entry -> RecipeSetPages.crafting(entry
+                .entry("transistor", "Transistor", entry -> entry
                         .spotlight(OCItems.TRANSISTOR,
                                 "The transistor is one of the most basic crafting ingredients in OpenComputers. It is mainly " +
-                                        "used to craft $(l:crafting/microchip)microchips$(/l) and other electronic goodies."),
-                        "Transistors are", OCItems.TRANSISTOR)));
+                                        "used to craft $(l:crafting/microchip)microchips$(/l) and other electronic goodies.")
+                        .crafting(OCItems.TRANSISTOR)));
     }
 }

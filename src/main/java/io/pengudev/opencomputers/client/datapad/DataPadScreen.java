@@ -103,6 +103,9 @@ public final class DataPadScreen extends Screen implements GuideContext {
     private @Nullable List<Component> tooltipLines;
     /** The item under the mouse when last drawn, for the recipe viewer's keys. */
     private ItemStack hoveredStack = ItemStack.EMPTY;
+    /** The item the recipe viewer had nothing for, and when, to say so in its tooltip for a while. */
+    private ItemStack viewerFailedStack = ItemStack.EMPTY;
+    private long viewerFailedAt;
     private @Nullable DoubleConsumer dragHandler;
     private @Nullable Runnable dragRelease;
 
@@ -630,7 +633,10 @@ public final class DataPadScreen extends Screen implements GuideContext {
         if (!tooltipStack.isEmpty()) {
             List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(minecraft, tooltipStack));
             if (RecipeViewers.available()) {
-                lines.add(DataPadText.VIEWER_HINT.text().withStyle(ChatFormatting.DARK_GREEN));
+                boolean failed = Util.getMillis() - viewerFailedAt < 3000 &&
+                        ItemStack.isSameItemSameTags(viewerFailedStack, tooltipStack);
+                lines.add(failed ? DataPadText.VIEWER_NOTHING.text().withStyle(ChatFormatting.RED) :
+                        DataPadText.VIEWER_HINT.text().withStyle(ChatFormatting.DARK_GREEN));
             }
             graphics.renderTooltip(font, lines, tooltipStack.getTooltipImage(), mouseX, mouseY);
         } else if (tooltipLines != null) {
@@ -974,10 +980,12 @@ public final class DataPadScreen extends Screen implements GuideContext {
         boolean alt = (modifiers & GLFW.GLFW_MOD_ALT) != 0;
         boolean control = Screen.hasControlDown();
         if (viewerKey(key) && !control) {
-            if (key == GLFW.GLFW_KEY_R ? RecipeViewers.showRecipes(hoveredStack) :
-                    RecipeViewers.showUses(hoveredStack)) {
-                return true;
+            if (!(key == GLFW.GLFW_KEY_R ? RecipeViewers.showRecipes(hoveredStack) :
+                    RecipeViewers.showUses(hoveredStack))) {
+                viewerFailedStack = hoveredStack.copy();
+                viewerFailedAt = Util.getMillis();
             }
+            return true;
         }
         switch (key) {
             case GLFW.GLFW_KEY_BACKSPACE -> back();

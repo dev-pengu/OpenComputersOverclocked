@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.client.datapad;
 
+import io.pengudev.opencomputers.common.manual.MachineRecipes;
 import io.pengudev.opencomputers.common.manual.ManualMarkup;
 import io.pengudev.opencomputers.integration.recipeviewer.RecipeViewers;
 
@@ -10,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -18,6 +20,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.common.crafting.IShapedRecipe;
@@ -276,61 +279,72 @@ final class GuideBlocks {
         }
     }
 
-    /** Tabs, e.g. an item's tiers; choosing one lays the page out again. */
+    /**
+     * Tabs, e.g. an item's tiers, wrapping onto more rows when they don't fit; choosing one lays the page out again.
+     */
     static final class Tabs implements Block {
 
         private static final int HEIGHT = 14;
 
+        private record Placed(String label, int x, int y, int width) {}
+
         private final GuideContext context;
-        private final List<String> labels;
+        private final List<Placed> tabs = new ArrayList<>();
         private final int chosen;
         private final java.util.function.IntConsumer choose;
+        private final int height;
 
-        Tabs(GuideContext context, List<String> labels, int chosen, java.util.function.IntConsumer choose) {
+        Tabs(GuideContext context, List<String> labels, int chosen, java.util.function.IntConsumer choose,
+             int width) {
             this.context = context;
-            this.labels = labels;
             this.chosen = chosen;
             this.choose = choose;
+            int tx = 0, ty = 0;
+            for (String label : labels) {
+                int tabWidth = Math.min(width, context.font().width(label) + 12);
+                if (tx > 0 && tx + tabWidth > width) {
+                    tx = 0;
+                    ty += HEIGHT + 2;
+                }
+                tabs.add(new Placed(label, tx, ty, tabWidth));
+                tx += tabWidth + 2;
+            }
+            this.height = ty + HEIGHT + 4;
         }
 
         @Override
         public int height() {
-            return HEIGHT + 4;
-        }
-
-        private int tabWidth(int index) {
-            return context.font().width(labels.get(index)) + 12;
+            return height;
         }
 
         @Override
         public void render(GuiGraphics graphics, int x, int y, int mouseX, int mouseY) {
-            int tx = x;
-            for (int i = 0; i < labels.size(); i++) {
-                int width = tabWidth(i);
+            for (int i = 0; i < tabs.size(); i++) {
+                Placed tab = tabs.get(i);
+                int tx = x + tab.x(), ty = y + tab.y();
                 boolean active = i == chosen;
-                boolean hovered = !active && inside(mouseX, mouseY, tx, y, width, HEIGHT);
-                graphics.fill(tx, y, tx + width, y + HEIGHT, active ? DataPadTheme.SELECTED : hovered ?
+                boolean hovered = !active && inside(mouseX, mouseY, tx, ty, tab.width(), HEIGHT);
+                graphics.fill(tx, ty, tx + tab.width(), ty + HEIGHT, active ? DataPadTheme.SELECTED : hovered ?
                         DataPadTheme.HOVER : DataPadTheme.SLOT);
-                DataPadTheme.frame(graphics, tx, y, width, HEIGHT, active ? DataPadTheme.ACCENT : hovered ?
+                DataPadTheme.frame(graphics, tx, ty, tab.width(), HEIGHT, active ? DataPadTheme.ACCENT : hovered ?
                         DataPadTheme.RULE : DataPadTheme.FAINT);
-                graphics.drawString(context.font(), labels.get(i), tx + 6, y + 3, active ? DataPadTheme.ACCENT :
-                        hovered ? DataPadTheme.BRIGHT : DataPadTheme.DIM, false);
-                tx += width + 2;
+                graphics.drawString(context.font(), context.font().plainSubstrByWidth(tab.label(), tab.width() - 12),
+                        tx + 6, ty + 3, active ? DataPadTheme.ACCENT : hovered ? DataPadTheme.BRIGHT :
+                                DataPadTheme.DIM,
+                        false);
             }
         }
 
         @Override
         public boolean click(int x, int y, double mouseX, double mouseY) {
-            int tx = x;
-            for (int i = 0; i < labels.size(); i++) {
-                int width = tabWidth(i);
-                if (inside(mouseX, mouseY, tx, y, width, HEIGHT)) {
+            for (int i = 0; i < tabs.size(); i++) {
+                Placed tab = tabs.get(i);
+                if (inside(mouseX, mouseY, x + tab.x(), y + tab.y(), tab.width(), HEIGHT)) {
                     if (i != chosen) {
                         choose.accept(i);
                     }
                     return true;
                 }
-                tx += width + 2;
             }
             return false;
         }
@@ -391,66 +405,123 @@ final class GuideBlocks {
     // ----------------------------------------------------------------------- //
 
     /**
-     * Recipes, side by side when they fit: a crafting grid or a furnace's input, an arrow, the result. Ingredients
-     * cycle through what they accept. Recipes the game doesn't have aren't shown, see {@link #of}.
+     * Recipes, side by side when they fit: a crafting grid, a furnace's input, or a machine's inputs (with the
+     * machine and e.g. its energy below), an arrow, the result. Ingredients cycle through what they accept. Recipes
+     * the game doesn't have, or of kinds it can't show, aren't shown, see {@link #of}.
      */
     static final class Recipes implements Block {
 
-        private static final int CRAFTING_WIDTH = 3 * SLOT + 28 + SLOT;
-        private static final int SMELTING_WIDTH = SLOT + 28 + SLOT;
+        private static final int GAP = 16;
+        private static final int ARROW = 28;
+
+        private record SlotAt(List<ItemStack> options, int x, int y) {}
+
+        /** A recipe laid out from its top left. */
+        private record Shown(List<SlotAt> slots, int arrowX, int arrowY, ItemStack result, int resultX, int resultY,
+                             int width, int height, @Nullable MachineRecipes.View machine) {}
 
         private final GuideContext context;
-        private final List<Recipe<?>> recipes;
+        private final List<Shown> recipes;
         private final boolean sideBySide;
 
-        private Recipes(GuideContext context, List<Recipe<?>> recipes, int width) {
+        private Recipes(GuideContext context, List<Shown> recipes, int width) {
             this.context = context;
             this.recipes = recipes;
             this.sideBySide = recipes.size() < 2 ||
-                    width >= recipes.stream().mapToInt(Recipes::width).sum() + 16;
+                    width >= recipes.stream().mapToInt(Shown::width).sum() + GAP * (recipes.size() - 1);
         }
 
-        /** The recipes the game has of those, or empty if it has none. */
+        /** The recipes the game has of those, that can be shown, or empty if there are none. */
         static Optional<Recipes> of(GuideContext context, int width, @Nullable ResourceLocation... ids) {
             var level = Minecraft.getInstance().level;
             if (level == null) {
                 return Optional.empty();
             }
-            List<Recipe<?>> recipes = new ArrayList<>();
+            List<Shown> recipes = new ArrayList<>();
             for (ResourceLocation id : ids) {
                 if (id != null) {
-                    level.getRecipeManager().byKey(id).ifPresent(recipes::add);
+                    level.getRecipeManager().byKey(id).flatMap(recipe -> lay(context, recipe, level.registryAccess()))
+                            .ifPresent(recipes::add);
                 }
             }
             return recipes.isEmpty() ? Optional.empty() : Optional.of(new Recipes(context, recipes, width));
         }
 
-        private static int width(Recipe<?> recipe) {
-            return recipe instanceof AbstractCookingRecipe ? SMELTING_WIDTH : CRAFTING_WIDTH;
+        private static Optional<Shown> lay(GuideContext context, Recipe<?> recipe, RegistryAccess access) {
+            if (recipe instanceof AbstractCookingRecipe) {
+                List<Ingredient> ingredients = recipe.getIngredients();
+                List<ItemStack> input = ingredients.isEmpty() ? List.of() : List.of(ingredients.get(0).getItems());
+                return Optional.of(new Shown(List.of(new SlotAt(input, 0, 0)), SLOT + 6, SLOT / 2,
+                        recipe.getResultItem(access), SLOT + ARROW - 4, 0, SLOT + ARROW + SLOT, SLOT, null));
+            }
+            if (recipe instanceof CraftingRecipe) {
+                List<Ingredient> ingredients = recipe.getIngredients();
+                int gridWidth = recipe instanceof IShapedRecipe<?> shaped ? shaped.getRecipeWidth() : 3;
+                List<SlotAt> slots = new ArrayList<>();
+                for (int i = 0; i < 9; i++) {
+                    int column = i % 3, row = i / 3;
+                    int index = row * gridWidth + column;
+                    List<ItemStack> options = column < gridWidth && index < ingredients.size() ?
+                            List.of(ingredients.get(index).getItems()) : List.of();
+                    slots.add(new SlotAt(options, column * SLOT, row * SLOT));
+                }
+                return Optional.of(grid(slots, 3, recipe.getResultItem(access), null, 0));
+            }
+            return MachineRecipes.view(recipe).map(view -> {
+                List<SlotAt> slots = new ArrayList<>();
+                int rows = Math.max(1, (view.inputs().size() + 2) / 3);
+                for (int i = 0; i < Math.max(view.inputs().size(), 1); i++) {
+                    List<ItemStack> options = i < view.inputs().size() ? view.inputs().get(i) : List.of();
+                    slots.add(new SlotAt(options, i % 3 * SLOT, i / 3 * SLOT));
+                }
+                int detailWidth = 20 + context.font().width(view.detail());
+                return grid(slots, rows, view.result(), view, detailWidth);
+            });
         }
 
-        private static int height(Recipe<?> recipe) {
-            return recipe instanceof AbstractCookingRecipe ? SLOT : 3 * SLOT;
+        /** Slots in a grid of 3 columns, then the arrow and the result, and a machine's line below. */
+        private static Shown grid(List<SlotAt> slots, int rows, ItemStack result, @Nullable MachineRecipes.View machine,
+                                  int machineWidth) {
+            int middle = rows * SLOT / 2;
+            int width = 3 * SLOT + ARROW + SLOT;
+            int height = rows * SLOT + (machine == null ? 0 : 20);
+            return new Shown(slots, 3 * SLOT + 6, middle, result, 3 * SLOT + ARROW - 4, middle - SLOT / 2,
+                    Math.max(width, machineWidth), height, machine);
         }
 
         @Override
         public int height() {
             if (sideBySide) {
-                return recipes.stream().mapToInt(Recipes::height).max().orElse(0) + 2;
+                return recipes.stream().mapToInt(Shown::height).max().orElse(0) + 2;
             }
-            return recipes.stream().mapToInt(recipe -> height(recipe) + 6).sum();
+            return recipes.stream().mapToInt(recipe -> recipe.height() + 6).sum();
         }
 
         @Override
         public void render(GuiGraphics graphics, int x, int y, int mouseX, int mouseY) {
-            forEachSlot(x, y, (stack, sx, sy) -> {
-                slot(context, graphics, stack, sx, sy, mouseX, mouseY);
-                return false;
-            }, (ax, ay, result) -> {
+            long cycle = Util.getMillis() / 1000;
+            forEach(x, y, (recipe, rx, ry) -> {
+                for (int i = 0; i < recipe.slots().size(); i++) {
+                    SlotAt slot = recipe.slots().get(i);
+                    slot(context, graphics, pick(slot.options(), cycle + i), rx + slot.x(), ry + slot.y(), mouseX,
+                            mouseY);
+                }
+                int ax = rx + recipe.arrowX(), ay = ry + recipe.arrowY();
                 boolean hovered = overArrow(ax, ay, mouseX, mouseY);
                 arrow(graphics, ax, ay, hovered ? DataPadTheme.ACCENT : DataPadTheme.DIM);
                 if (hovered) {
                     context.tooltip(List.of(DataPadText.SHOW_RECIPES.text()));
+                }
+                slot(context, graphics, recipe.result(), rx + recipe.resultX(), ry + recipe.resultY(), mouseX,
+                        mouseY);
+                MachineRecipes.View machine = recipe.machine();
+                if (machine != null) {
+                    int my = ry + recipe.height() - 18;
+                    graphics.renderItem(machine.machine(), rx, my);
+                    graphics.drawString(context.font(), machine.detail(), rx + 20, my + 4, DataPadTheme.DIM, false);
+                    if (inside(mouseX, mouseY, rx, my, 16, 16)) {
+                        context.tooltip(machine.machine());
+                    }
                 }
                 return false;
             });
@@ -458,9 +529,27 @@ final class GuideBlocks {
 
         @Override
         public boolean click(int x, int y, double mouseX, double mouseY) {
-            return forEachSlot(x, y, (stack, sx, sy) -> !stack.isEmpty() &&
-                    inside(mouseX, mouseY, sx, sy, SLOT, SLOT) && context.openItem(stack),
-                    (ax, ay, result) -> overArrow(ax, ay, mouseX, mouseY) && RecipeViewers.showRecipes(result));
+            long cycle = Util.getMillis() / 1000;
+            return forEach(x, y, (recipe, rx, ry) -> {
+                for (int i = 0; i < recipe.slots().size(); i++) {
+                    SlotAt slot = recipe.slots().get(i);
+                    ItemStack stack = pick(slot.options(), cycle + i);
+                    if (!stack.isEmpty() && inside(mouseX, mouseY, rx + slot.x(), ry + slot.y(), SLOT, SLOT)) {
+                        return context.openItem(stack);
+                    }
+                }
+                if (overArrow(rx + recipe.arrowX(), ry + recipe.arrowY(), mouseX, mouseY)) {
+                    return RecipeViewers.showRecipes(recipe.result());
+                }
+                if (inside(mouseX, mouseY, rx + recipe.resultX(), ry + recipe.resultY(), SLOT, SLOT)) {
+                    return context.openItem(recipe.result());
+                }
+                MachineRecipes.View machine = recipe.machine();
+                if (machine != null && inside(mouseX, mouseY, rx, ry + recipe.height() - 18, 16, 16)) {
+                    return context.openItem(machine.machine());
+                }
+                return false;
+            });
         }
 
         /** Whether the mouse is on the arrow, which shows the result's recipes in the recipe viewer, if any. */
@@ -468,62 +557,29 @@ final class GuideBlocks {
             return RecipeViewers.available() && inside(mouseX, mouseY, x - 3, y - 6, 18, 13);
         }
 
-        private interface SlotVisitor {
+        private interface Visitor {
 
             /** Returns true to stop. */
-            boolean visit(ItemStack stack, int x, int y);
+            boolean visit(Shown recipe, int x, int y);
         }
 
-        private interface ArrowVisitor {
-
-            /** Returns true to stop. */
-            boolean visit(int x, int y, ItemStack result);
-        }
-
-        private boolean forEachSlot(int x, int y, SlotVisitor slots, ArrowVisitor arrows) {
-            var level = Minecraft.getInstance().level;
-            if (level == null) {
-                return false;
-            }
-            long cycle = Util.getMillis() / 1000;
+        private boolean forEach(int x, int y, Visitor visitor) {
             int rx = x, ry = y;
-            for (Recipe<?> recipe : recipes) {
-                List<Ingredient> ingredients = recipe.getIngredients();
-                boolean cooking = recipe instanceof AbstractCookingRecipe;
-                int gridWidth = cooking ? 1 : recipe instanceof IShapedRecipe<?> shaped ? shaped.getRecipeWidth() : 3;
-                int slotsY = cooking ? ry : ry;
-                for (int i = 0; i < (cooking ? 1 : 9); i++) {
-                    int column = i % 3, row = i / 3;
-                    Ingredient ingredient = Ingredient.EMPTY;
-                    if (cooking) {
-                        ingredient = ingredients.isEmpty() ? Ingredient.EMPTY : ingredients.get(0);
-                    } else if (column < gridWidth) {
-                        int index = row * gridWidth + column;
-                        ingredient = index < ingredients.size() ? ingredients.get(index) : Ingredient.EMPTY;
-                    }
-                    if (slots.visit(pick(ingredient, cycle + i), rx + column * SLOT, slotsY + row * SLOT)) {
-                        return true;
-                    }
-                }
-                int gridSpan = cooking ? SLOT : 3 * SLOT;
-                int middle = ry + height(recipe) / 2;
-                ItemStack result = recipe.getResultItem(level.registryAccess());
-                if (arrows.visit(rx + gridSpan + 6, middle, result) ||
-                        slots.visit(result, rx + gridSpan + 28 - 4, middle - SLOT / 2)) {
+            for (Shown recipe : recipes) {
+                if (visitor.visit(recipe, rx, ry)) {
                     return true;
                 }
                 if (sideBySide) {
-                    rx += width(recipe) + 16;
+                    rx += recipe.width() + GAP;
                 } else {
-                    ry += height(recipe) + 6;
+                    ry += recipe.height() + 6;
                 }
             }
             return false;
         }
 
-        private static ItemStack pick(Ingredient ingredient, long cycle) {
-            ItemStack[] stacks = ingredient.getItems();
-            return stacks.length == 0 ? ItemStack.EMPTY : stacks[(int) (cycle % stacks.length)];
+        private static ItemStack pick(List<ItemStack> options, long cycle) {
+            return options.isEmpty() ? ItemStack.EMPTY : options.get((int) (cycle % options.size()));
         }
 
         private static void arrow(GuiGraphics graphics, int x, int y, int color) {

@@ -240,7 +240,8 @@ public final class ManualBook {
                         problems.add("Entry " + entry.id() + " exists twice");
                     }
                     checkFlag("Entry " + entry.id(), entry.flag(), problems);
-                    entry.pages().forEach(page -> checkFlag("Entry " + entry.id(), page.flag(), problems));
+                    entry.pages().forEach(page -> ManualPages.flags(page)
+                            .forEach(flag -> checkFlag("Entry " + entry.id(), flag, problems)));
                 }
             }
             for (ManualCategory category : built) {

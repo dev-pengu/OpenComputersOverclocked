@@ -33,8 +33,8 @@ public final class ManualPages {
             return Stream.concat(nonNull(relations.text(), relations.title()),
                     relations.entries().stream().map(entry -> ManualText.link(entry, "")));
         } else if (page instanceof ManualPage.Tiers tiers) {
-            return Stream.concat(nonNull(tiers.title()), tiers.tiers().stream().map(ManualPage.Tier::text)
-                    .filter(Objects::nonNull));
+            return Stream.concat(nonNull(tiers.title()), tiers.tiers().stream().flatMap(tier -> Stream.concat(
+                    nonNull(tier.text()), tier.notes().stream().map(ManualPage.Text::text))));
         } else if (page instanceof ManualPage.Smelting smelting) {
             return nonNull(smelting.text(), smelting.title());
         }
@@ -47,6 +47,13 @@ public final class ManualPages {
             return tiers.tiers().stream().map(ManualPage.Tier::item);
         }
         return page instanceof ManualPage.Spotlight spotlight ? Stream.of(spotlight.item()) : Stream.empty();
+    }
+
+    /** The page's flag and those of the notes on it, for checking them. */
+    public static Stream<String> flags(ManualPage page) {
+        Stream<String> notes = page instanceof ManualPage.Tiers tiers ? tiers.tiers().stream()
+                .flatMap(tier -> tier.notes().stream()).map(ManualPage.Text::flag) : Stream.empty();
+        return Stream.concat(Stream.of(page.flag()), notes).filter(Objects::nonNull);
     }
 
     private static Stream<String> nonNull(@Nullable String... texts) {

@@ -1,6 +1,8 @@
 package io.pengudev.opencomputers.integration.gregtech;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.manual.MachineRecipes;
+import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.server.driver.CompoundBlockEnvironment;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.machine.ArgumentsImpl;
@@ -9,10 +11,12 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
 import com.gregtechceu.gtceu.api.capability.forge.GTCapability;
+import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
+import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.utils.ResearchManager;
 
 import net.minecraft.core.BlockPos;
@@ -32,6 +36,28 @@ import java.util.Map;
 public final class GregTechGameTests {
 
     private GregTechGameTests() {}
+
+    /** The manual reads assembler recipes, those the GregTech recipe set makes some items with. */
+    @GameTest(template = "empty")
+    public static void manualShowsAssemblerRecipes(GameTestHelper helper) {
+        GTRecipe recipe = GTRecipeBuilder.of(Constants.resource("memory0"), GTRecipeTypes.ASSEMBLER_RECIPES)
+                .inputItems(OCItems.MICROCHIP_0.get(), 3)
+                .inputItems(OCItems.PRINTED_CIRCUIT_BOARD.get(), 3)
+                .outputItems(new ItemStack(OCItems.MEMORY_0.get()))
+                .EUt(GTValues.VA[GTValues.LV])
+                .duration(250)
+                .buildRawRecipe();
+        MachineRecipes.View view = MachineRecipes.view(recipe).orElseThrow();
+        helper.assertTrue(view.inputs().size() == 2, "two inputs: " + view.inputs());
+        ItemStack chips = view.inputs().get(0).get(0);
+        helper.assertTrue(chips.is(OCItems.MICROCHIP_0.get()) && chips.getCount() == 3, "3 microchips: " + chips);
+        helper.assertTrue(view.result().is(OCItems.MEMORY_0.get()), "makes memory: " + view.result());
+        helper.assertTrue(view.machine().is(GTMachines.ASSEMBLER[GTValues.LV].getItem()), "LV assembler: " +
+                view.machine());
+        String detail = view.detail().getString();
+        helper.assertTrue(detail.equals("30 EU/t (LV), 12.5 s"), "detail: " + detail);
+        helper.succeed();
+    }
 
     private static ArgumentsImpl args(Object... values) {
         return new ArgumentsImpl(values);

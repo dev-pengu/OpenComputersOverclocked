@@ -144,14 +144,16 @@ class ManualBookTest {
     }
 
     @Test
-    void tiersAreCheckedAndNeedTwo() {
+    void tiersAndTheirNotesAreCheckedAndNeedTwo() {
         IllegalStateException e = assertThrows(IllegalStateException.class, () -> book()
                 .category("general", "General", c -> c.description("All of it").icon(ICON)
                         .entry("first", "First", e2 -> e2.icon(ICON).tiers(
                                 new ManualPage.Tier("T1", ICON, "Fine"),
-                                new ManualPage.Tier("T2", ICON, ManualText.link("general/missing", "x")))))
+                                new ManualPage.Tier("T2", ICON, ManualText.link("general/missing", "x"))
+                                        .withNote("Made elsewhere", "test_never_defined"))))
                 .build());
         assertTrue(e.getMessage().contains("links to general/missing"), e::getMessage);
+        assertTrue(e.getMessage().contains("test_never_defined"), e::getMessage);
         assertThrows(IllegalArgumentException.class, () -> new ManualPage.Tiers(
                 List.of(new ManualPage.Tier("T1", ICON, null)), null, null, null));
     }

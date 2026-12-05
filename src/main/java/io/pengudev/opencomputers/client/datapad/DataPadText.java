@@ -58,6 +58,7 @@ public enum DataPadText {
     FAILS("returns"),
     SHOW_RECIPES("Show recipes"),
     VIEWER_HINT("R: recipes, U: uses"),
+    VIEWER_NOTHING("The recipe viewer has nothing for this. It may still be loading."),
     BOOKMARKS("Bookmarks"),
     BOOKMARK("Bookmark (Ctrl+D)"),
     UNBOOKMARK("Remove bookmark (Ctrl+D)"),

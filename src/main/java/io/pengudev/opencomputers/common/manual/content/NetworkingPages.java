@@ -27,12 +27,12 @@ public final class NetworkingPages {
                         .entry(
                                 "cable",
                                 "Cable",
-                                entry -> RecipeSetPages.crafting(entry
+                                entry -> entry
                                         .spotlight(
                                                 OCBlocks.CABLE,
                                                 "The cable serves as a way of connecting $(l:getting_started/computers)computers$(/l) and " +
-                                                        "machines that are far apart."),
-                                        "Cables are", OCBlocks.CABLE)
+                                                        "machines that are far apart.")
+                                        .crafting(OCBlocks.CABLE)
                                         .text(
                                                 "If you have a compact build where all components touch each other (directly or indirectly, " +
                                                         "most blocks also behave the same way as cables) you will usually not need " +

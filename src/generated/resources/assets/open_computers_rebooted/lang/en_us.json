@@ -144,6 +144,7 @@
   "gui.open_computers_rebooted.data_pad.unbookmark": "Remove bookmark (Ctrl+D)",
   "gui.open_computers_rebooted.data_pad.values": "Values",
   "gui.open_computers_rebooted.data_pad.viewer_hint": "R: recipes, U: uses",
+  "gui.open_computers_rebooted.data_pad.viewer_nothing": "The recipe viewer has nothing for this. It may still be loading.",
   "gui.open_computers_rebooted.pocket_generator.charging_off": "Charging: Off",
   "gui.open_computers_rebooted.pocket_generator.charging_on": "Charging: On",
   "gui.open_computers_rebooted.pocket_generator.charging_tooltip": "Whether to charge the RF items in your inventory. Nanomachines are always charged.",
