@@ -6,6 +6,7 @@ import io.pengudev.opencomputers.common.network.packet.BeepPacket;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
+import io.pengudev.opencomputers.common.network.packet.ComputerUsersPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
@@ -165,5 +166,6 @@ public class NetworkService {
         register(PetVisibilityPacket.class, PetVisibilityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(OwnPetVisibilityPacket.class, OwnPetVisibilityPacket::decode, NetworkDirection.PLAY_TO_SERVER);
         register(BeepPacket.class, BeepPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(ComputerUsersPacket.class, ComputerUsersPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

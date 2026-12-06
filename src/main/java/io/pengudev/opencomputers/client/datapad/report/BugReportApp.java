@@ -350,8 +350,7 @@ public final class BugReportApp {
         py += 6;
         boolean previewing = showingPreview && draft.preview != null;
         boolean canPreview = previewing || draft.writingProblem().isEmpty();
-    Optional<ReportDraft.Problem> problem =
-        draft.sendProblem(Constants.SEND_BUGS, Util.getMillis());
+        Optional<ReportDraft.Problem> problem = draft.sendProblem(Constants.SEND_BUGS, Util.getMillis());
         py = buttonPair(graphics, py, mouseX, mouseY,
                 (previewing ? DataPadText.REPORT_EDIT : DataPadText.REPORT_PREVIEW).text(), canPreview,
                 this::togglePreview, DataPadText.REPORT_SEND.text(), problem.isEmpty(), this::send,
@@ -398,7 +397,8 @@ public final class BugReportApp {
         int bottomY = Math.max(py + 8, y + height - bottomHeight - (int) panelScroll);
         buttonPair(graphics, bottomY, mouseX, mouseY,
                 (armed ? DataPadText.REPORT_CLEAR_CONFIRM : DataPadText.REPORT_CLEAR).text(), true, this::clear,
-                DataPadText.REPORT_DISCORD.text(), true, () -> host.openUrl(Constants.DISCORD_INVITE_URL), bottomLabels);
+                DataPadText.REPORT_DISCORD.text(), true, () -> host.openUrl(Constants.DISCORD_INVITE_URL),
+                bottomLabels);
         graphics.disableScissor();
 
         panelContentHeight = bottomY + bottomHeight - top + 1;

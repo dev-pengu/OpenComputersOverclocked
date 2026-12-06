@@ -14,6 +14,7 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Packet;
 import io.pengudev.opencomputers.api.network.Visibility;
+import io.pengudev.opencomputers.common.item.ClientItemData;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
@@ -650,7 +651,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         ListTag data = new ListTag();
         ListTag presence = new ListTag();
         for (int slot = 0; slot < SLOTS; slot++) {
-            items.add(getItem(slot).save(new CompoundTag()));
+            items.add(ClientItemData.save(getItem(slot)));
             data.add(lastData[slot] == null ? new CompoundTag() : lastData[slot]);
             int[] flags = new int[CONNECTIONS];
             for (int i = 0; i < CONNECTIONS; i++) {

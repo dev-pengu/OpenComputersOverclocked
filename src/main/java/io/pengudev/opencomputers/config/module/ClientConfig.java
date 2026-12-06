@@ -32,6 +32,14 @@ public class ClientConfig {
     public double beepRadius = 16;
 
     @Configurable
+    @Configurable.Comment({
+            "The color of monochrome text, i.e. on tier one screens and GPUs, or higher tiers set to 1-bit color",
+            "depth. Defaults to white."
+    })
+    @Configurable.Gui.ColorValue
+    public int monochromeColor = 0xFFFFFF;
+
+    @Configurable
     @Configurable.Comment("Whether to show robots' names above them.")
     public boolean robotLabels = true;
 

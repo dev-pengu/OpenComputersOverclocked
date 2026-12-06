@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.client.datapad.DataPadScreen;
 import io.pengudev.opencomputers.client.render.PetRenderer;
 import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.blockentity.ActivityLight;
+import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
 import io.pengudev.opencomputers.common.blockentity.HologramBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.item.TabletItem;
@@ -15,6 +16,7 @@ import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
 import io.pengudev.opencomputers.common.network.packet.BeepPacket;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
+import io.pengudev.opencomputers.common.network.packet.ComputerUsersPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
@@ -47,6 +49,14 @@ public class ClientPacketHandler {
                                 net.minecraft.network.chat.Component.translatable(
                                         io.pengudev.opencomputers.common.item.AnalyzerItem.ADDRESS_COPIED));
             }
+        }
+    }
+
+    public static void onComputerUsers(ComputerUsersPacket packet) {
+        Level level = Minecraft.getInstance().level;
+        if (level != null && level.isLoaded(packet.pos()) &&
+                level.getBlockEntity(packet.pos()) instanceof ComputerUsers.Holder holder) {
+            holder.users().set(packet.users());
         }
     }
 

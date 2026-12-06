@@ -22,6 +22,7 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.client.ClientHooks;
+import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.BeepPacket;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -813,7 +814,9 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             synchronized (users) {
                 usersChanged = false;
             }
-            // TODO Send the user list to clients (the original's ComputerUserList packet), once client packets exist.
+            if (host instanceof ComputerUsers.Host aware) {
+                aware.onUsersChanged();
+            }
         }
 
         // Check if we should switch states. In all these states the worker thread isn't running.

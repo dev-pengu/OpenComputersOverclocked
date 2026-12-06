@@ -46,7 +46,8 @@ import java.util.List;
 import java.util.Map;
 
 public class CaseBlockEntity extends ComponentInventoryBlockEntity
-                             implements Case, DeviceInfo, MenuProvider, RedstoneAware, RedstoneSides.Holder {
+                             implements Case, DeviceInfo, MenuProvider, RedstoneAware, RedstoneSides.Holder,
+                             ComputerUsers.Holder, ComputerUsers.Host {
 
     private static final String TAG_COMPUTER = "oc:computer";
 
@@ -119,6 +120,32 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     @Override
     public @Nullable Node node() {
         return machine == null ? null : machine.node();
+    }
+
+    private final ComputerUsers users = new ComputerUsers();
+
+    @Override
+    public ComputerUsers users() {
+        return users;
+    }
+
+    @Override
+    public void onUsersChanged() {
+        if (machine != null) {
+            ComputerUsers.send(level, worldPosition, machine);
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        ComputerUsers.save(tag, machine);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        users.load(tag);
     }
 
     /** When a file system in the case was last accessed, on the client, for the activity light. */
@@ -297,7 +324,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     @Override
     public boolean stillValid(Player player) {
         return super.stillValid(player) && (!isCreative() || player.isCreative()) &&
-                (machine == null || machine.canInteract(player.getName().getString()));
+                canInteract(level, player);
     }
 
     // ----------------------------------------------------------------------- //

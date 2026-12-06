@@ -14,8 +14,10 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.common.agent.AgentPlayer;
 import io.pengudev.opencomputers.common.agent.BlockBreaking;
+import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
 import io.pengudev.opencomputers.common.blockentity.RobotBlockEntity;
 import io.pengudev.opencomputers.common.inventory.ItemComponents;
+import io.pengudev.opencomputers.common.item.ClientItemData;
 import io.pengudev.opencomputers.common.item.data.RobotData;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
@@ -72,7 +74,8 @@ import java.util.function.Consumer;
  * Its inventory: slot 0 is the tool, 1-3 what's in its containers, then its main inventory, as
  * large as its inventory upgrades allow (up to 64 slots). Its components are fixed when it's assembled.
  */
-public final class Robot implements io.pengudev.opencomputers.api.internal.Robot, AgentHost, RedstoneAware {
+public final class Robot implements io.pengudev.opencomputers.api.internal.Robot, AgentHost, RedstoneAware,
+                         ComputerUsers.Host {
 
     public static final int EQUIPMENT_SLOTS = 4;
     public static final int MAX_INVENTORY = 64;
@@ -97,6 +100,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     private RobotData data = new RobotData();
 
     private @Nullable Machine machine;
+    private final ComputerUsers users = new ComputerUsers();
     private @Nullable RobotComponent bot;
     private @Nullable ItemComponents components;
     private @Nullable AgentPlayer player;
@@ -135,6 +139,18 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     public RobotBlockEntity proxy() {
         return proxy;
+    }
+
+    /** The users as known on the client. */
+    public ComputerUsers users() {
+        return users;
+    }
+
+    @Override
+    public void onUsersChanged() {
+        if (machine != null) {
+            ComputerUsers.send(proxy.getLevel(), proxy.getBlockPos(), machine);
+        }
     }
 
     @Override
@@ -1141,10 +1157,13 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         tag.putInt("oc:inventorySize", inventorySize);
         tag.putUUID("oc:id", id);
         tag.put(TAG_ANIMATION, animation.save());
+        ComputerUsers.save(tag, machine);
+        ClientItemData.strip(tag);
         return tag;
     }
 
     public void loadClient(CompoundTag tag) {
+        users.load(tag);
         data = new RobotData();
         data.load(tag.getCompound(TAG_DATA));
         data.name = tag.getCompound(TAG_DATA).getString("oc:name");

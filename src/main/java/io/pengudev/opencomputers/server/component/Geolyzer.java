@@ -44,9 +44,8 @@ import java.util.Map;
 /**
  * The {@code geolyzer} component: scans the hardness of the blocks around it, with noise growing with the
  * distance, and analyzes and detects the blocks next to it. The scanning and analyzing is done by event handlers
- * (see {@link GeolyzerEvent}), so other mods can add to it.
- * <p>
- * TODO The tablet's geolyzer analyzing what the tablet is used on, once there are tablets.
+ * (see {@link GeolyzerEvent}), so other mods can add to it. In a tablet, it also analyzes the block the tablet is
+ * used on.
  */
 public class Geolyzer extends ManagedEnvironment implements DeviceInfo {
 
