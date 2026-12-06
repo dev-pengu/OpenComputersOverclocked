@@ -35,29 +35,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.ModIntegration;
-import io.pengudev.opencomputers.integration.adastra.AdAstraWorldConditions;
-import io.pengudev.opencomputers.integration.agricraft.ModAgriCraft;
-import io.pengudev.opencomputers.integration.appeng.ModAppEng;
-import io.pengudev.opencomputers.integration.bloodmagic.ModBloodMagic;
-import io.pengudev.opencomputers.integration.cofh.ModCoFH;
-import io.pengudev.opencomputers.integration.computercraft.ModComputerCraft;
-import io.pengudev.opencomputers.integration.create.ModCreate;
-import io.pengudev.opencomputers.integration.enderstorage.DriverFrequencyOwner;
-import io.pengudev.opencomputers.integration.enderstorage.EnderStorageComponentDocs;
-import io.pengudev.opencomputers.integration.extendedae.ModExtendedAE;
-import io.pengudev.opencomputers.integration.forestry.ModForestry;
-import io.pengudev.opencomputers.integration.gregtech.ModGregTech;
-import io.pengudev.opencomputers.integration.mekanism.ModMekanism;
-import io.pengudev.opencomputers.integration.morered.ModMoreRed;
-import io.pengudev.opencomputers.integration.powah.PowahIntegration;
-import io.pengudev.opencomputers.integration.projectred.ModProjectRed;
-import io.pengudev.opencomputers.integration.railcraft.ModRailcraft;
-import io.pengudev.opencomputers.integration.tconstruct.ModTinkersConstruct;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
-import io.pengudev.opencomputers.integration.tis3d.ModTIS3D;
-import io.pengudev.opencomputers.integration.tis3d.TIS3DComponentDocs;
-import io.pengudev.opencomputers.integration.vanilla.ModVanilla;
-import io.pengudev.opencomputers.integration.wirelessredstone.ModWirelessRedstone;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
 import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
@@ -68,7 +46,6 @@ import io.pengudev.opencomputers.server.command.SendDebugMessageCommand;
 import io.pengudev.opencomputers.server.command.SpawnComputerCommand;
 import io.pengudev.opencomputers.server.command.WirelessRenderingCommand;
 import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
-import io.pengudev.opencomputers.server.component.WorldSensorCard;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.HostBlacklists;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
@@ -114,9 +91,8 @@ public class CommonProxy {
         SetLootDiskFunction.init();
         AddTableLootModifier.init();
         eventBus.addListener(LootDisk::onNewRegistry);
-        if (ModIntegration.TIS3D.isLoaded()) {
-            ModTIS3D.init(eventBus);
-        }
+        Arrays.stream(ModIntegration.values())
+                .forEach(integration -> integration.registerIfEnabled(eventBus, MinecraftForge.EVENT_BUS));
         eventBus.addListener(RecipeSetEvents::onRegister);
         MinecraftForge.EVENT_BUS.addListener(RecipeSetEvents::onDatapackSync);
         eventBus.addListener(NanomachinesEvents::onRegisterCapabilities);
@@ -185,62 +161,8 @@ public class CommonProxy {
         // After every mod's common setup, so everyone's docs are in.
         e.enqueueWork(() -> ComponentDocs.freeze(OCManuals.MANUAL.get()));
         ItemDrivers.register(DriverRegistry.INSTANCE);
-        ModVanilla.register(DriverRegistry.INSTANCE);
-        if (ModIntegration.COMPUTERCRAFT.isEnabled()) {
-            ModComputerCraft.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.MORERED.isEnabled()) {
-            ModMoreRed.register();
-        }
-        if (ModIntegration.PROJECTRED.isEnabled()) {
-            ModProjectRed.register();
-        }
-        if (ModIntegration.WIRELESSREDSTONE.isEnabled()) {
-            ModWirelessRedstone.register();
-        }
-        if (ModIntegration.CREATE.isEnabled()) {
-            ModCreate.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.AE2.isEnabled()) {
-            ModAppEng.register(DriverRegistry.INSTANCE);
-            if (ModIntegration.EXTENDEDAE.isEnabled()) {
-                ModExtendedAE.register(DriverRegistry.INSTANCE);
-            }
-        }
-        if (ModIntegration.GTCEU.isEnabled()) {
-            ModGregTech.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.FORESTRY.isEnabled()) {
-            ModForestry.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.ENDERSTORAGE.isEnabled()) {
-            DriverRegistry.INSTANCE.add(new DriverFrequencyOwner());
-            EnderStorageComponentDocs.register();
-        }
-        if (ModIntegration.TIS3D.isEnabled()) {
-            TIS3DComponentDocs.register();
-        }
-        if (ModIntegration.ADASTRA.isEnabled()) {
-            WorldSensorCard.setConditions(new AdAstraWorldConditions());
-        }
-        if (ModIntegration.MEKANISM.isEnabled()) {
-            ModMekanism.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.AGRICRAFT.isEnabled()) {
-            ModAgriCraft.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.COFH.isEnabled()) {
-            ModCoFH.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.TCONSTRUCT.isEnabled()) {
-            ModTinkersConstruct.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.RAILCRAFT.isEnabled()) {
-            ModRailcraft.register(DriverRegistry.INSTANCE);
-        }
-        if (ModIntegration.BLOODMAGIC.isEnabled()) {
-            ModBloodMagic.register(DriverRegistry.INSTANCE);
-        }
+        Arrays.stream(ModIntegration.values())
+                .forEach(modIntegration -> modIntegration.registerIfEnabled(DriverRegistry.INSTANCE));
         NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
         NanomachinesAPIImpl.INSTANCE.addProvider(new ParticleProvider());
@@ -272,11 +194,5 @@ public class CommonProxy {
     public void loadComplete(FMLLoadCompleteEvent e) {
         OCRegistry.REGISTERED.values().forEach(OCRegistry::freeze);
         DriverRegistry.INSTANCE.lock();
-        e.enqueueWork(
-                () -> {
-                    if (ModIntegration.POWAH.isLoaded()) {
-                        PowahIntegration.init();
-                    }
-                });
     }
 }

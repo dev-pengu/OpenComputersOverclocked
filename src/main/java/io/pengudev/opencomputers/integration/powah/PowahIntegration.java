@@ -2,13 +2,16 @@ package io.pengudev.opencomputers.integration.powah;
 
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.nanomachines.NanomachineEnergy;
-import io.pengudev.opencomputers.integration.ModIntegration;
+import io.pengudev.opencomputers.integration.ContentIntegration;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -20,21 +23,29 @@ import java.util.List;
  * player's items to charge, and takes stacks added to it, so this adds a stand-in for the player's nanomachines.
  * The event is looked up at runtime, so there's no build dependency on Powah.
  */
-public final class PowahIntegration {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class PowahIntegration implements ContentIntegration<PowahIntegration> {
 
-    public static final String MOD_ID = ModIntegration.POWAH.getModId();
     private static final String EVENT = "owmii.powah.api.forge.ChargeableItemsEvent";
 
-    private PowahIntegration() {}
+    private static PowahIntegration INSTANCE;
 
+    public static PowahIntegration instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new PowahIntegration();
+        }
+        return INSTANCE;
+    }
+
+    @Override
     @SuppressWarnings("unchecked")
-    public static void init() {
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
         try {
             Class<? extends Event> type = (Class<? extends Event>) Class.forName(EVENT);
             MethodHandles.Lookup lookup = MethodHandles.publicLookup();
             MethodHandle getPlayer = lookup.findVirtual(type, "getPlayer", MethodType.methodType(Player.class));
             MethodHandle getItems = lookup.findVirtual(type, "getItems", MethodType.methodType(List.class));
-            MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, (Class<Event>) type, event -> {
+            forgeBus.addListener(EventPriority.NORMAL, false, (Class<Event>) type, event -> {
                 try {
                     ItemStack stack = NanomachineEnergy.chargingStack((Player) getPlayer.invoke(event));
                     if (!stack.isEmpty()) {

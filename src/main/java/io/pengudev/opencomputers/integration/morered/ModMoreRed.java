@@ -4,6 +4,8 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.redstone.BundledRedstone;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
+import io.pengudev.opencomputers.integration.ContentIntegration;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,15 +13,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import commoble.morered.api.ChanneledPowerSupplier;
 import commoble.morered.api.MoreRedAPI;
 import commoble.morered.api.WireConnector;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,22 +38,35 @@ import java.util.function.Supplier;
  * [0, 31], OpenComputers' bundled signals in [0, 15], like plain redstone: More Red gives other blocks half its
  * cables' strength too. Any signal stays on, both ways. Only loaded with More Red present.
  */
-public final class ModMoreRed {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModMoreRed implements ContentIntegration<ModMoreRed> {
 
     private static final int MORE_RED_MAX = 31;
     private static final WireConnector CONNECTS = (level, pos, state, wirePos, wireState, wireFace, toWire) -> true;
     private static final Capability<ChanneledPowerSupplier> CHANNELED_POWER = MoreRedAPI.CHANNELED_POWER_CAPABILITY;
 
-    private ModMoreRed() {}
+    private static ModMoreRed INSTANCE;
 
-    public static void register() {
+    public static ModMoreRed instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModMoreRed();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         BundledRedstone.addProvider(ModMoreRed::bundledInput);
         Map<Block, WireConnector> connectors = MoreRedAPI.getCableConnectabilityRegistry();
         for (Supplier<? extends Block> block : List.of(OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2,
                 OCBlocks.CASE_3, OCBlocks.ROBOT, OCBlocks.RACK, OCBlocks.MICROCONTROLLER, OCBlocks.REDSTONE_IO)) {
             connectors.put(block.get(), CONNECTS);
         }
-        MinecraftForge.EVENT_BUS.addGenericListener(BlockEntity.class, ModMoreRed::attachCapabilities);
+    }
+
+    @Override
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
+        forgeBus.addGenericListener(BlockEntity.class, ModMoreRed::attachCapabilities);
     }
 
     private static int @Nullable [] bundledInput(Level level, BlockPos pos, Direction side) {

@@ -1,12 +1,16 @@
 package io.pengudev.opencomputers.integration.wirelessredstone;
 
 import io.pengudev.opencomputers.common.redstone.WirelessRedstone;
+import io.pengudev.opencomputers.integration.ContentIntegration;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import rzk.wirelessredstone.ether.RedstoneEther;
 import rzk.wirelessredstone.misc.Frequency;
 
@@ -17,14 +21,23 @@ import java.util.Map;
  * Wireless Redstone (by Razzokk) integration: tier two redstone cards transmit and receive on its frequencies. Only
  * loaded with the mod present.
  */
-public final class ModWirelessRedstone implements WirelessRedstone.System {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModWirelessRedstone implements WirelessRedstone.System, ContentIntegration<ModWirelessRedstone> {
 
     private final Map<Object, Transmission> transmissions = new IdentityHashMap<>();
 
-    private ModWirelessRedstone() {}
+    private static ModWirelessRedstone INSTANCE;
 
-    public static void register() {
-        WirelessRedstone.addSystem(new ModWirelessRedstone());
+    public static ModWirelessRedstone instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModWirelessRedstone();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
+        WirelessRedstone.addSystem(this);
     }
 
     @Override

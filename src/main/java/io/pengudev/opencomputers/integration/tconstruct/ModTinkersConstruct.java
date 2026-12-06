@@ -4,11 +4,14 @@ import io.pengudev.opencomputers.api.event.RobotToolDurabilityEvent;
 import io.pengudev.opencomputers.api.event.RobotUsedToolEvent;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.IntegrationConfig;
+import io.pengudev.opencomputers.integration.ContentIntegration;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import slimeknights.tconstruct.library.tools.helper.ToolDamageUtil;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 
@@ -17,13 +20,26 @@ import slimeknights.tconstruct.library.tools.item.IModifiable;
  * and tool parts' materials, modifiers and stats. Robots' Tinkers tools wear at the damage rate like any tool
  * (Tinkers' tools keep their damage through Forge's damage methods), optionally slower.
  */
-public final class ModTinkersConstruct {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModTinkersConstruct implements ContentIntegration<ModTinkersConstruct> {
 
-    private ModTinkersConstruct() {}
+    private static ModTinkersConstruct INSTANCE;
 
-    public static void register(DriverRegistry drivers) {
+    public static ModTinkersConstruct instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModTinkersConstruct();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         drivers.add(new ConverterTool());
-        MinecraftForge.EVENT_BUS.register(ModTinkersConstruct.class);
+    }
+
+    @Override
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
+        forgeBus.register(ModTinkersConstruct.class);
     }
 
     @SubscribeEvent
