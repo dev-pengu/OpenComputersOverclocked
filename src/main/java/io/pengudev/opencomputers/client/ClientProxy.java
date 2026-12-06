@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.client.audio.Beeper;
 import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.client.datapad.DataPadLookup;
 import io.pengudev.opencomputers.client.model.FacadeItemModel;
@@ -45,6 +46,7 @@ public class ClientProxy extends CommonProxy {
         super();
         MinecraftForge.EVENT_BUS.register(ClientEvents.class);
         MinecraftForge.EVENT_BUS.register(RunningSounds.class);
+        MinecraftForge.EVENT_BUS.register(Beeper.class);
         MinecraftForge.EVENT_BUS
                 .addListener(HologramRenderer::onRenderLevelStage);
         MinecraftForge.EVENT_BUS.addListener(HologramRenderer::onLevelUnload);

@@ -530,8 +530,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
         fileSystem.load(nbt.getCompound("fs"));
     }
 
-    // TODO Skip the owners and file system contents when saving for client sync
-    // SaveHandler.savingForClients, once data is synced to clients.
+    // Clients never get the owners and file system state: block entities send items through ClientItemData.
     @Override
     public void save(CompoundTag nbt) {
         synchronized (fileSystem) {

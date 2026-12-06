@@ -110,17 +110,22 @@ public final class PackedColor {
         default void save(CompoundTag nbt) {}
     }
 
-    /** Monochrome: black or the foreground color. */
+    /**
+     * Monochrome: black or the foreground color. Buffers use white; clients draw them in their configured
+     * monochrome color instead (see {@code TextBufferRenderer}).
+     */
     public static final class SingleBitFormat implements ColorFormat {
 
-        // TODO The original made this configurable (monochromeColor). That only affects rendering, so it belongs
-        // to the client once screens are rendered.
         public static final SingleBitFormat INSTANCE = new SingleBitFormat(0xFFFFFF);
 
         private final int color;
 
         public SingleBitFormat(int color) {
             this.color = color;
+        }
+
+        public int color() {
+            return color;
         }
 
         @Override

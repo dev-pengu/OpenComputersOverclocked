@@ -138,6 +138,7 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
         MinecraftForge.EVENT_BUS.register(ChunkloaderTickets.class);
         MinecraftForge.EVENT_BUS.register(Tablets.class);
+        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.common.blockentity.ComputerUsers.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(RobotUpgradeHandlers.class);
         MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);

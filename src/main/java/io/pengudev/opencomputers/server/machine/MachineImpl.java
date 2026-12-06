@@ -22,9 +22,13 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.client.ClientHooks;
+import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
+import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.common.network.packet.BeepPacket;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
+import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
@@ -38,6 +42,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.PacketDistributor;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -483,12 +489,28 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         }
     }
 
-    // TODO Send beeps to clients in range to play them, once client packets exist.
     @Override
-    public void beep(short frequency, short duration) {}
+    public void beep(short frequency, short duration) {
+        sendBeep(".", frequency, duration);
+    }
 
     @Override
-    public void beep(String pattern) {}
+    public void beep(String pattern) {
+        sendBeep(pattern, (short) 1000, (short) 200);
+    }
+
+    private void sendBeep(String pattern, short frequency, short duration) {
+        Level level = host.level();
+        if (level == null || level.isClientSide() || level.getServer() == null || pattern.isEmpty()) {
+            return;
+        }
+        Vec3 position = new Vec3(host.xPosition(), host.yPosition(), host.zPosition());
+        BeepPacket packet = new BeepPacket(position, pattern, frequency, duration);
+        PacketDistributor.TargetPoint target = new PacketDistributor.TargetPoint(position.x, position.y,
+                position.z, ConfigModules.get(NetworkConfig.class).maxNetworkClientSoundPacketDistance,
+                level.dimension());
+        level.getServer().execute(() -> NetworkService.sendToPlayersNearPoint(target, packet));
+    }
 
     @Override
     public boolean crash(String message) {
@@ -792,7 +814,9 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             synchronized (users) {
                 usersChanged = false;
             }
-            // TODO Send the user list to clients (the original's ComputerUserList packet), once client packets exist.
+            if (host instanceof ComputerUsers.Host aware) {
+                aware.onUsersChanged();
+            }
         }
 
         // Check if we should switch states. In all these states the worker thread isn't running.

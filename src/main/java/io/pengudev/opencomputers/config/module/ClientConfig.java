@@ -20,6 +20,26 @@ public class ClientConfig {
     public double soundVolume = 1.0;
 
     @Configurable
+    @Configurable.Comment({
+            "The loudness of computers' speaker beeps, from 0 (muted, not even generated) to 127 (full amplitude)."
+    })
+    @Configurable.Range(min = 0, max = 127)
+    public int beepVolume = 32;
+
+    @Configurable
+    @Configurable.Comment("The distance in blocks within which computer beeps can be heard.")
+    @Configurable.DecimalRange(min = 0, max = 64)
+    public double beepRadius = 16;
+
+    @Configurable
+    @Configurable.Comment({
+            "The color of monochrome text, i.e. on tier one screens and GPUs, or higher tiers set to 1-bit color",
+            "depth. Defaults to white."
+    })
+    @Configurable.Gui.ColorValue
+    public int monochromeColor = 0xFFFFFF;
+
+    @Configurable
     @Configurable.Comment("Whether to show robots' names above them.")
     public boolean robotLabels = true;
 

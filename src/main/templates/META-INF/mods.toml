@@ -1,14 +1,15 @@
 modLoader="javafml"
 loaderVersion = "[${forge_version},)"
-#issueTrackerURL = ""
+issueTrackerURL = "https://github.com/dev-pengu/OpenComputersOverclocked/issues?state=open"
 license="${mod_license}"
 [[mods]]
 modId="${mod_id}"
 version="${version}"
 displayName="${mod_name}"
-#updateJSONURL = ""
-#logoFile="examplemod.png"
-authors="PenguDev"
+updateJSONURL="https://raw.githubusercontent.com/dev-pengu/OpenComputersOverclocked/1.20.1/changelog.json"
+displayURL="${mod_url}"
+logoFile="oc_overclocked_logo.png"
+authors="${mod_authors}"
 description='''${mod_description}'''
 credits = "The original OpenComputers dev team"
 
@@ -21,7 +22,7 @@ credits = "The original OpenComputers dev team"
 [[dependencies.${mod_id}]]
     modId="minecraft"
     mandatory=true
-    versionRange="${minecraft_version}"
+    versionRange="[${minecraft_version},1.20.2)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]

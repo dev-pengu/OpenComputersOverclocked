@@ -5,6 +5,6 @@
     "1.20.1-recommended": "1.20.1-1.0.0"
   },
   "1.20.1": {
-    "1.20.1-1.0.0": "- First release for 1.20.1\n- Includes features from original OpenComputers from 1.7\n"
+    "1.20.1-1.0.0": "- First release for 1.20.1\n- Includes features from original OpenComputers from 1.7\n- Data Pad: in-game wiki and API reference with examples, errors, and bookmarks to replace the old manual\n- Bug reports can be sent from the Data Pad's Report tab to open GitHub issues\n- Cable facades (AE2 style)\n- Pocket generator for charging nanomachines on the go\n- Hover boots protect against powder snow while charged\n- Reworked textures and models\n- Loot disks are data-driven now\n- Native lua is included\n- Included mod integrations: JEI, REI, EMI, Jade, The One Probe, CC: Tweaked, Create, AE2 + ExtendedAE, Mekanism, GregTech CEu Modern, Thermal, Tinkers' Construct, Blood Magic, Forestry, AgriCraft, Ad Astra, EnderStorage, Railcraft Reborn, TIS-3D, More Red, Project Red, Wireless Redstone"
   }
 }

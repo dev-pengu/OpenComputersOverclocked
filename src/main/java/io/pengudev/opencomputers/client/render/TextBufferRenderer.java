@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.client.render;
 
+import io.pengudev.opencomputers.config.ConfigModules;
+import io.pengudev.opencomputers.config.module.ClientConfig;
 import io.pengudev.opencomputers.util.FontUtils;
 import io.pengudev.opencomputers.util.PackedColor;
 import io.pengudev.opencomputers.util.TextBufferData;
@@ -29,7 +31,25 @@ public final class TextBufferRenderer {
     /** How far glyphs are drawn in front of backgrounds, in units. */
     private static final float GLYPH_OFFSET = 0.5f;
 
+    /** The monochrome format for the configured color, recreated when the config changes. */
+    private static PackedColor.SingleBitFormat monochrome = PackedColor.SingleBitFormat.INSTANCE;
+
     private TextBufferRenderer() {}
+
+    /**
+     * The format to draw the buffer with: monochrome buffers are white on the server and drawn in the client's
+     * configured {@link ClientConfig#monochromeColor}.
+     */
+    private static PackedColor.ColorFormat displayFormat(PackedColor.ColorFormat format) {
+        if (!(format instanceof PackedColor.SingleBitFormat)) {
+            return format;
+        }
+        int color = ConfigModules.get(ClientConfig.class).monochromeColor & 0xFFFFFF;
+        if (monochrome.color() != color) {
+            monochrome = new PackedColor.SingleBitFormat(color);
+        }
+        return monochrome;
+    }
 
     private record Glyph(int x, int y, int codePoint, int width, int color) {}
 
@@ -37,6 +57,7 @@ public final class TextBufferRenderer {
     public static void render(PoseStack pose, MultiBufferSource buffers, TextBufferData data, int viewportWidth,
                               int viewportHeight, int light) {
         Matrix4f matrix = pose.last().pose();
+        PackedColor.ColorFormat format = displayFormat(data.format());
         int width = Math.min(viewportWidth, data.width());
         int height = Math.min(viewportHeight, data.height());
 
@@ -45,9 +66,9 @@ public final class TextBufferRenderer {
         for (int y = 0; y < height; y++) {
             short[] colors = data.color()[y];
             int start = 0;
-            int startColor = PackedColor.unpackBackground(colors[0], data.format());
+            int startColor = PackedColor.unpackBackground(colors[0], format);
             for (int x = 1; x <= width; x++) {
-                int color = x < width ? PackedColor.unpackBackground(colors[x], data.format()) : -1;
+                int color = x < width ? PackedColor.unpackBackground(colors[x], format) : -1;
                 if (color != startColor) {
                     quad(backgrounds, matrix, start * CHAR_WIDTH, y * CHAR_HEIGHT, x * CHAR_WIDTH,
                             (y + 1) * CHAR_HEIGHT, 0, startColor, light);
@@ -68,7 +89,7 @@ public final class TextBufferRenderer {
                     continue;
                 }
                 int glyphWidth = FontUtils.wcwidth(codePoint) * CHAR_WIDTH;
-                int color = PackedColor.unpackForeground(colors[x], data.format());
+                int color = PackedColor.unpackForeground(colors[x], format);
                 glyphs.computeIfAbsent(GlyphAtlas.page(codePoint), page -> new ArrayList<>())
                         .add(new Glyph(x, y, codePoint, glyphWidth, color));
             }
