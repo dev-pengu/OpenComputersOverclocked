@@ -1,6 +1,5 @@
 package io.pengudev.opencomputers.common.manual.content;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.manual.ManualContentBuilder;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
@@ -52,8 +51,6 @@ public final class GettingStartedPages {
                         .text("When you open the $(l:computers/case)computer case$(/l)'s GUI, you will see a few slots to " +
                                 "the right. The number of slots, and what tier of component can be placed into them " +
                                 "(indicated by the small roman numeral in the slot) depends on the tier of the case itself.")
-                        .image(Constants.resource("textures/gui/manual/configuration_case1.png"),
-                                "GUI of a tier two computer case.")
                         .text("In their empty state, $(l:computers/case)computer cases$(/l) are pretty useless. You can " +
                                 "try to power up your $(l:getting_started/computers)computer$(/l) now, but it'll immediately " +
                                 "print an error message to your chat log, and make its dissatisfaction heard by beeping at " +
@@ -72,10 +69,8 @@ public final class GettingStartedPages {
                                 "programs running on your $(l:getting_started/computers)computer$(/l). To run " +
                                 "$(l:getting_started/openos)OpenOS$(/l), which is the goal of this introduction, you will " +
                                 "want to use at least two tier 1 $(l:parts/memory)memory (RAM)$(/l) sticks.$(br2)We're " +
-                                "making good progress here. By now your $(l:computers/case)computer case$(/l) will look " +
-                                "somewhat like this:")
-                        .image(Constants.resource("textures/gui/manual/configuration_case2.png"),
-                                "Partially configured computer.")
+                                "making good progress here. By now your $(l:computers/case)computer case$(/l) should hold " +
+                                "a $(l:parts/cpu)CPU$(/l) and your $(l:parts/memory)memory$(/l).")
                         .text("And behold, turning it on now does not print any more error messages! But alas, it still " +
                                 "doesn't do much. At least it beeps twice now. That means the actual execution of the " +
                                 "$(l:getting_started/computers)computer$(/l) failed. In other words: it technically runs! " +

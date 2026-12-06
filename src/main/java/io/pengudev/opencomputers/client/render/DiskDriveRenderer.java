@@ -22,6 +22,11 @@ public class DiskDriveRenderer implements BlockEntityRenderer<DiskDriveBlockEnti
 
     private static final ResourceLocation ACTIVITY = Constants.resource("textures/block/disk_drive_front_activity.png");
 
+    /** The inserted disk's size, relative to the full block an item is drawn at. Also used by the rack's drives. */
+    static final float DISK_SCALE = 0.65f;
+    /** How far the inserted disk sticks out of the front, in pixels. Also used by the rack's drives. */
+    static final float DISK_OUT = 3;
+
     private final ItemRenderer itemRenderer;
 
     public DiskDriveRenderer(BlockEntityRendererProvider.Context context) {
@@ -37,15 +42,16 @@ public class DiskDriveRenderer implements BlockEntityRenderer<DiskDriveBlockEnti
             pose.pushPose();
             pose.translate(0.5, 0.5, 0.5);
             pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
-            pose.translate(0, 3.5 / 16, 9 / 16.0);
+            pose.translate(0, 3.5 / 16, (8 + DISK_OUT - 8 * DISK_SCALE) / 16.0);
             pose.mulPose(Axis.XP.rotationDegrees(-90));
+            pose.scale(DISK_SCALE, DISK_SCALE, DISK_SCALE);
             int diskLight = LevelRenderer.getLightColor(drive.getLevel(), drive.getBlockPos().relative(facing));
             itemRenderer.renderStatic(disk, ItemDisplayContext.FIXED, diskLight, overlay, pose, buffers,
                     drive.getLevel(), (int) drive.getBlockPos().asLong());
             pose.popPose();
         }
         if (FrontOverlay.showActivity(drive.lastAccess)) {
-            FrontOverlay.begin(pose, facing);
+            FrontOverlay.beginRecessed(pose, facing);
             FrontOverlay.draw(pose, buffers, ACTIVITY);
             FrontOverlay.end(pose);
         }

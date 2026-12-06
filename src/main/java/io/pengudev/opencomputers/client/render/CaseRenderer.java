@@ -35,7 +35,7 @@ public class CaseRenderer implements BlockEntityRenderer<CaseBlockEntity> {
         if (!running && !error) {
             return;
         }
-        FrontOverlay.begin(pose, computer.facing());
+        FrontOverlay.beginRecessed(pose, computer.facing());
         if (running) {
             FrontOverlay.draw(pose, buffers, ON);
             if (FrontOverlay.showActivity(computer.lastFileSystemAccess)) {

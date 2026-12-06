@@ -141,10 +141,11 @@ public class RackRenderer implements BlockEntityRenderer<RackBlockEntity> {
         ItemStack disk = data.contains("disk") ? ItemStack.of(data.getCompound("disk")) : ItemStack.EMPTY;
         if (!disk.isEmpty() && rack.getLevel() != null) {
             pose.pushPose();
-            pose.translate(10 / 16f, (3.5f + slot * 3) / 16f, -1.5f / 16f);
+            float scale = DiskDriveRenderer.DISK_SCALE;
+            pose.translate(8 / 16f, (3.5f + slot * 3) / 16f, (DiskDriveRenderer.DISK_OUT - 8 * scale) / 16f);
             pose.scale(1, -1, 1);
             pose.mulPose(Axis.XP.rotationDegrees(-90));
-            pose.scale(0.75f, 0.75f, 0.75f);
+            pose.scale(scale, scale, scale);
             itemRenderer.renderStatic(
                     disk,
                     ItemDisplayContext.FIXED,

@@ -5,33 +5,27 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#down",
-          "tintindex": 0
+          "texture": "#down"
         },
         "east": {
           "cullface": "east",
-          "texture": "#east",
-          "tintindex": 0
+          "texture": "#east"
         },
         "north": {
           "cullface": "north",
-          "texture": "#north",
-          "tintindex": 0
+          "texture": "#north"
         },
         "south": {
           "cullface": "south",
-          "texture": "#south",
-          "tintindex": 0
+          "texture": "#south"
         },
         "up": {
           "cullface": "up",
-          "texture": "#up",
-          "tintindex": 0
+          "texture": "#up"
         },
         "west": {
           "cullface": "west",
-          "texture": "#west",
-          "tintindex": 0
+          "texture": "#west"
         }
       },
       "from": [

@@ -34,7 +34,7 @@ public class ChargerRenderer implements BlockEntityRenderer<ChargerBlockEntity> 
         }
         BlockState state = charger.getBlockState();
         Direction facing = Rotation.facing(state);
-        FrontOverlay.begin(pose, facing);
+        FrontOverlay.beginRecessed(pose, facing);
         FrontOverlay.drawBottom(pose, buffers, FRONT, (float) speed);
         FrontOverlay.end(pose);
         if (state.hasProperty(ChargerBlock.CHARGING) && state.getValue(ChargerBlock.CHARGING)) {

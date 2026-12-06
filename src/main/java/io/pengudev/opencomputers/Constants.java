@@ -18,6 +18,16 @@ public class Constants {
         public static final String SCUMMTECH = "Scummtech, Inc.";
     }
 
+    @NoArgsConstructor(access = AccessLevel.PRIVATE)
+    public static final class Model {
+
+        public static final float TRIM_OFFSET = 0.005f;
+        public static final float RECESS_DEPTH = 1;
+        /** The recessed glass plate on the case's front, in texture pixels (see {@link #recessedCube}). */
+        public static final int[] CASE_FRONT_RECESS = { 2, 2, 14, 12 };
+        public static final float KEY_HEIGHT = 0.5f;
+    }
+
     public static ResourceLocation resource(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }

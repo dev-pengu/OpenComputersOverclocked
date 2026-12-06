@@ -26,7 +26,7 @@ public class RaidRenderer implements BlockEntityRenderer<RaidBlockEntity> {
     public void render(RaidBlockEntity raid, float partialTick, PoseStack pose, MultiBufferSource buffers, int light,
                        int overlay) {
         Direction facing = Rotation.facing(raid.getBlockState());
-        FrontOverlay.begin(pose, facing);
+        FrontOverlay.beginRecessed(pose, facing);
         boolean active = FrontOverlay.showActivity(raid.lastAccess);
         for (int slot = 0; slot < RaidBlockEntity.SLOTS; slot++) {
             float left = FIRST_SLOT + slot * SLOT_WIDTH;

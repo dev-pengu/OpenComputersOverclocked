@@ -5,33 +5,27 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#down",
-          "tintindex": 0
+          "texture": "#down"
         },
         "east": {
           "cullface": "east",
-          "texture": "#east",
-          "tintindex": 0
+          "texture": "#east"
         },
         "north": {
           "cullface": "north",
-          "texture": "#north",
-          "tintindex": 0
+          "texture": "#north"
         },
         "south": {
           "cullface": "south",
-          "texture": "#south",
-          "tintindex": 0
+          "texture": "#south"
         },
         "up": {
           "cullface": "up",
-          "texture": "#up",
-          "tintindex": 0
+          "texture": "#up"
         },
         "west": {
           "cullface": "west",
-          "texture": "#west",
-          "tintindex": 0
+          "texture": "#west"
         }
       },
       "from": [
@@ -44,12 +38,33 @@
         16,
         16
       ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#north_trim",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        -0.005,
+        -0.005,
+        -0.005
+      ],
+      "to": [
+        16.005,
+        16.005,
+        16.005
+      ]
     }
   ],
+  "render_type": "minecraft:cutout",
   "textures": {
     "down": "oc_overclocked:block/screen/b",
     "east": "oc_overclocked:block/screen/b2",
     "north": "oc_overclocked:block/screen/f2",
+    "north_trim": "oc_overclocked:block/screen/f2_trim",
     "particle": "oc_overclocked:block/screen/b2",
     "south": "oc_overclocked:block/screen/b2",
     "up": "oc_overclocked:block/screen/b",

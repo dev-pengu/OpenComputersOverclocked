@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.client.render;
 
+import io.pengudev.opencomputers.Constants;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -24,6 +26,18 @@ final class FrontOverlay {
 
     /** Sets up the pose so (0, 0) is the top left of the face and (16, 16) the bottom right, in pixels. */
     static void begin(PoseStack pose, Direction facing) {
+        begin(pose, facing, 0);
+    }
+
+    /**
+     * Like {@link #begin(PoseStack, Direction)}, on a plate sunk {@code depth} pixels into the face, for blocks
+     * whose lights sit in a recessed front (see the recessed cubes of the block models).
+     */
+    static void beginRecessed(PoseStack pose, Direction facing) {
+        begin(pose, facing, Constants.Model.RECESS_DEPTH);
+    }
+
+    private static void begin(PoseStack pose, Direction facing, float depth) {
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
         // Turn so +Z points out of the front face.
@@ -32,7 +46,7 @@ final class FrontOverlay {
             case DOWN -> pose.mulPose(Axis.XP.rotationDegrees(90));
             default -> pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
         }
-        pose.translate(-0.5, 0.5, 0.5 + OFFSET);
+        pose.translate(-0.5, 0.5, 0.5 - depth / 16 + OFFSET);
         pose.scale(1 / 16f, -1 / 16f, 1 / 16f);
     }
 

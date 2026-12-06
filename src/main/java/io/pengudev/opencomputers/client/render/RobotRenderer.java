@@ -14,6 +14,12 @@ import io.pengudev.opencomputers.server.component.UpgradeExperience;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeListBuilder;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -31,9 +37,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,16 +45,23 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 /**
- * Robots: a pointed top and bottom half with a light band between them in the robot's light
- * color while it runs, hovering a little. They slide while moving, turn smoothly, and swing their tool.
+ * Robots: a small box body on two hover pods, with a neck and a visor head that holds the robot's tool. While running
+ * the pods' thrusters, the chest light and the eyes glow in the robot's light color and it hovers; switched off it
+ * rests on its pods. Robots slide while moving, turn smoothly, and nod their head to swing their tool. Upgrades are
+ * mounted on the back of the body.
  */
 public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
 
     public static final ResourceLocation TEXTURE = Constants.resource("textures/block/robot.png");
 
-    private static final float GAP = 1f / 28f;
-    private static final float GT = 0.5f + GAP;
-    private static final float GB = 0.5f - GAP;
+    /** How far a switched-off robot sinks, to rest its pods on the ground. */
+    private static final float REST_DROP = 1 / 16f;
+    /** Where the head pivots (the top of the neck), above the bottom of the block. */
+    private static final float HEAD_PIVOT_Y = 12 / 16f;
+    /** How far the head nods while swinging a tool, in degrees. */
+    private static final float SWING_ANGLE = 35;
+
+    private static ModelPart root;
 
     private static final UpgradeRenderer.MountPoint[] MOUNT_POINT_NAMES = {
             UpgradeRenderer.MountPoint.TopLeft,
@@ -69,14 +80,25 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
         font = context.getFont();
     }
 
+    /**
+     * The mount points, relative to the robot's centre: two rows of three on the back of the body, and one on top of
+     * the body behind the head. All face backwards (rotated half a turn), so +z points away from the robot's back.
+     */
     private static RobotRenderEvent.MountPoint[] mountPoints(boolean running) {
         var points = new RobotRenderEvent.MountPoint[MOUNT_POINT_NAMES.length];
-        float bottom = running ? -0.2f : -0.14f;
-        float[] angles = { 90, -90, 180, 90, -90, 180, 0 };
+        float drop = running ? 0 : -REST_DROP;
+        // Back of the body at 5 px behind the centre; modules are 0.2 blocks, sunk slightly into it.
+        float back = 5 / 16f + 0.08f;
+        float top = (8.2f - 8) / 16f + drop;
+        float bottom = (4.8f - 8) / 16f + drop;
+        float[][] offsets = {
+                { -0.2f, top, back }, { 0.2f, top, back }, { 0, top, back },
+                { -0.2f, bottom, back }, { 0.2f, bottom, back }, { 0, bottom, back },
+                { 0, (11.6f - 8) / 16f + drop, 0.2f } };
         for (int i = 0; i < points.length; i++) {
             points[i] = new RobotRenderEvent.MountPoint(MOUNT_POINT_NAMES[i]);
-            points[i].offset.set(0, i < 3 ? 0.2f : bottom, 0.24f);
-            points[i].rotation.set(0, 1, 0, angles[i]);
+            points[i].offset.set(offsets[i][0], offsets[i][1], offsets[i][2]);
+            points[i].rotation.set(0, 1, 0, 180);
         }
         return points;
     }
@@ -97,7 +119,7 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
             pose.translate((from.getX() - at.getX()) * remaining, (from.getY() - at.getY()) * remaining,
                     (from.getZ() - at.getZ()) * remaining);
         }
-        float hover = robot.isRunning() ? (float) (Math.sin(jitter + time / 20.0) * 0.03) : -0.03f;
+        float hover = robot.isRunning() ? (float) (Math.sin(jitter + time / 20.0) * 0.03) : 0;
         pose.translate(0, hover, 0);
         if (animation.isTurning()) {
             pose.mulPose(Axis.YP.rotationDegrees(90 * animation.remaining(partialTick) * animation.turnAxis()));
@@ -107,11 +129,12 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
         pose.translate(-0.5, -0.5, -0.5);
         var mountPoints = mountPoints(robot.isRunning());
         var event = new RobotRenderEvent(robot, mountPoints);
+        float headPitch = swingAngle(robot, partialTick);
         if (!MinecraftForge.EVENT_BUS.post(event)) {
             renderChassis(pose, buffers, light, overlay, robot.isRunning(), robot.data().lightColor,
-                    jitter + time / 20.0, experienceTint(robot));
+                    jitter + time / 20.0, experienceTint(robot), headPitch);
         }
-        renderTool(proxy, robot, partialTick, pose, buffers, light, overlay);
+        renderTool(proxy, robot, headPitch, pose, buffers, light, overlay);
         renderUpgrades(robot, mountPoints, partialTick, pose, buffers, light, overlay);
         pose.popPose();
     }
@@ -183,25 +206,32 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
         pose.popPose();
     }
 
-    private void renderTool(RobotBlockEntity proxy, Robot robot, float partialTick, PoseStack pose,
+    /** The head's nod while swinging the tool, in degrees, down positive. */
+    private static float swingAngle(Robot robot, float partialTick) {
+        Robot.Animation animation = robot.animation();
+        if (!animation.isSwinging()) {
+            return 0;
+        }
+        int cycles = Math.max(animation.ticksTotal() / 10, 1);
+        float ticksPerCycle = animation.ticksTotal() / (float) cycles;
+        float remaining = (animation.ticksLeft() - partialTick) / ticksPerCycle;
+        return (float) (Math.sin((remaining - Math.floor(remaining)) * Math.PI) * SWING_ANGLE);
+    }
+
+    /** The tool, held by the head: just below the visor's front, nodding with the head. */
+    private void renderTool(RobotBlockEntity proxy, Robot robot, float headPitch, PoseStack pose,
                             MultiBufferSource buffers, int light, int overlay) {
         ItemStack tool = robot.equipment().get(0);
         if (tool.isEmpty() || proxy.getLevel() == null) {
             return;
         }
         pose.pushPose();
-        pose.translate(0.5, 0.3, 0.7);
-        Robot.Animation animation = robot.animation();
-        if (animation.isSwinging()) {
-            int cycles = Math.max(animation.ticksTotal() / 10, 1);
-            float ticksPerCycle = animation.ticksTotal() / (float) cycles;
-            float remaining = (animation.ticksLeft() - partialTick) / ticksPerCycle;
-            pose.mulPose(Axis.XP.rotationDegrees((float) (Math.sin((remaining - Math.floor(remaining)) * Math.PI) *
-                    45)));
-        }
+        pose.translate(0.5, HEAD_PIVOT_Y - (robot.isRunning() ? 0 : REST_DROP), 0.5);
+        pose.mulPose(Axis.XP.rotationDegrees(headPitch));
+        pose.translate(0, -0.5 / 16, 4.5 / 16);
         pose.mulPose(Axis.XP.rotationDegrees(90));
         pose.mulPose(Axis.YP.rotationDegrees(180));
-        pose.scale(0.75f, 0.75f, 0.75f);
+        pose.scale(0.5f, 0.5f, 0.5f);
         itemRenderer.renderStatic(tool, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, light, overlay, pose, buffers,
                 proxy.getLevel(), (int) proxy.getBlockPos().asLong());
         pose.popPose();
@@ -224,106 +254,89 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
 
     public static void renderChassis(PoseStack pose, MultiBufferSource buffers, int light, int overlay,
                                      boolean running, int lightColor, double animationOffset) {
-        renderChassis(pose, buffers, light, overlay, running, lightColor, animationOffset, 0xFFFFFF);
+        renderChassis(pose, buffers, light, overlay, running, lightColor, animationOffset, 0xFFFFFF, 0);
     }
 
     public static void renderChassis(PoseStack pose, MultiBufferSource buffers, int light, int overlay,
                                      boolean running, int lightColor, double animationOffset, int tint) {
-        bodyTint = tint;
-        VertexConsumer body = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-        float size = 0.4f;
-        float l = 0.5f - size;
-        float h = 0.5f + size;
+        renderChassis(pose, buffers, light, overlay, running, lightColor, animationOffset, tint, 0);
+    }
+
+    /**
+     * Draws the robot's body in the unit cube, its front towards +z: tinted with the tint, its lights in the light
+     * colour while running, the head nodded down by the pitch in degrees.
+     */
+    public static void renderChassis(PoseStack pose, MultiBufferSource buffers, int light, int overlay,
+                                     boolean running, int lightColor, double animationOffset, int tint,
+                                     float headPitch) {
+        ModelPart model = root();
         pose.pushPose();
-        if (!running) {
-            pose.translate(0, -2 * GAP, 0);
+        pose.translate(0.5, running ? 0 : -REST_DROP, 0.5);
+        // Model space: up is -y and the front is -z, like entity models.
+        pose.mulPose(Axis.XP.rotationDegrees(180));
+        float pitch = (float) Math.toRadians(headPitch);
+        model.getChild("head").xRot = pitch;
+        model.getChild("eyes").xRot = pitch;
+        VertexConsumer body = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        float r = ((tint >> 16) & 0xFF) / 255f;
+        float g = ((tint >> 8) & 0xFF) / 255f;
+        float b = (tint & 0xFF) / 255f;
+        for (String part : new String[] { "body", "pods", "neck", "head" }) {
+            model.getChild(part).render(pose, body, light, overlay, r, g, b, 1);
         }
-        // Bottom half: a point at the bottom, the flat side up.
-        Matrix4f m = pose.last().pose();
-        Matrix3f n = pose.last().normal();
-        float[][] bottom = { { l, GB, l, 0.5f, 0 }, { h, GB, l, 1, 0 }, { h, GB, h, 1, 0.5f },
-                { l, GB, h, 0.5f, 0.5f } };
-        fan(body, m, n, 0.5f, 0.03f, 0.5f, 0.75f, 0.25f, bottom, light, overlay);
-        quad(body, m, n, new float[][] { { l, GB, l, 0, 0.5f }, { l, GB, h, 0, 1 }, { h, GB, h, 0.5f, 1 },
-                { h, GB, l, 0.5f, 0.5f } }, 0, 1, 0, light, overlay);
-        if (!running) {
-            pose.translate(0, -2 * GAP, 0);
-            m = pose.last().pose();
-        }
-        // Top half: a point at the top, the flat side down.
-        float[][] top = { { l, GT, h, 0, 0.5f }, { h, GT, h, 0.5f, 0.5f }, { h, GT, l, 0.5f, 0 }, { l, GT, l, 0, 0 } };
-        fan(body, m, n, 0.5f, 1, 0.5f, 0.25f, 0.25f, top, light, overlay);
-        quad(body, m, n, new float[][] { { l, GT, h, 0, 1 }, { l, GT, l, 0, 0.5f }, { h, GT, l, 0.5f, 0.5f },
-                { h, GT, h, 0.5f, 1 } }, 0, -1, 0, light, overlay);
-        pose.popPose();
-        bodyTint = 0xFFFFFF;
         if (running) {
-            renderLight(pose, buffers, lightColor, animationOffset);
+            VertexConsumer glow = buffers.getBuffer(OCRenderTypes.glow(TEXTURE));
+            float lr = ((lightColor >> 16) & 0xFF) / 255f;
+            float lg = ((lightColor >> 8) & 0xFF) / 255f;
+            float lb = (lightColor & 0xFF) / 255f;
+            model.getChild("chest").render(pose, glow, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, lr, lg,
+                    lb, 1);
+            model.getChild("eyes").render(pose, glow, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, lr, lg,
+                    lb, 1);
+            // The thrusters pulse gently.
+            float pulse = 0.75f + 0.25f * (float) Math.sin(animationOffset * Math.PI * 2);
+            model.getChild("thrust").render(pose, glow, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
+                    lr * pulse, lg * pulse, lb * pulse, 1);
         }
+        pose.popPose();
     }
 
-    private static int bodyTint = 0xFFFFFF;
-
-    private static void renderLight(PoseStack pose, MultiBufferSource buffers, int color, double offset) {
-        VertexConsumer consumer = buffers.getBuffer(OCRenderTypes.glow(TEXTURE));
-        float size = 0.3f;
-        float l = 0.5f - size;
-        float h = 0.5f + size;
-        float vStep = 1f / 32f;
-        float offsetV = (int) ((offset - Math.floor(offset)) * 16) * vStep;
-        float u0 = 0.5f;
-        float u1 = 1;
-        float v0 = 0.5f + offsetV;
-        float v1 = 0.5f + vStep + offsetV;
-        int r = (color >> 16) & 0xFF;
-        int g = (color >> 8) & 0xFF;
-        int b = color & 0xFF;
-        Matrix4f m = pose.last().pose();
-        float[][][] sides = {
-                { { l, GT, l }, { l, GB, l }, { l, GB, h }, { l, GT, h } },
-                { { l, GT, h }, { l, GB, h }, { h, GB, h }, { h, GT, h } },
-                { { h, GT, h }, { h, GB, h }, { h, GB, l }, { h, GT, l } },
-                { { h, GT, l }, { h, GB, l }, { l, GB, l }, { l, GT, l } } };
-        float[][] uvs = { { u0, v0 }, { u0, v1 }, { u1, v1 }, { u1, v0 } };
-        for (float[][] side : sides) {
-            for (int i = 0; i < 4; i++) {
-                consumer.vertex(m, side[i][0], side[i][1], side[i][2]).color(r, g, b, 255).uv(uvs[i][0], uvs[i][1])
-                        .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(0, 1, 0)
-                        .endVertex();
-            }
-        }
+    /**
+     * The model, in pixels with up -y and the front -z. The texture (64x64, box UV): body (0,0), head (0,18), neck
+     * (28,18), pods (0,26), thrusters (40,8); the light layers: eyes (40,0), thruster glow (40,18), chest (0,46).
+     */
+    private static LayerDefinition createModel() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition parts = mesh.getRoot();
+        // The body: 10x7x10, from 3 to 10 px up.
+        parts.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-5, -10, -5, 10, 7, 10),
+                PartPose.ZERO);
+        parts.addOrReplaceChild("chest", CubeListBuilder.create().texOffs(0, 46).addBox(-5, -10, -5, 10, 7, 10),
+                PartPose.ZERO);
+        // Hover pods along both sides, 2 to 4 px up, with a thruster under each, 1 to 2 px up.
+        parts.addOrReplaceChild("pods", CubeListBuilder.create()
+                .texOffs(0, 26).addBox(-7, -4, -5, 3, 2, 10)
+                .texOffs(0, 26).mirror().addBox(4, -4, -5, 3, 2, 10).mirror(false)
+                .texOffs(40, 8).addBox(-6.5f, -2, -4, 2, 1, 8)
+                .texOffs(40, 8).mirror().addBox(4.5f, -2, -4, 2, 1, 8).mirror(false), PartPose.ZERO);
+        parts.addOrReplaceChild("thrust", CubeListBuilder.create()
+                .texOffs(40, 18).addBox(-6.5f, -2, -4, 2, 1, 8)
+                .texOffs(40, 18).mirror().addBox(4.5f, -2, -4, 2, 1, 8).mirror(false), PartPose.ZERO);
+        // The neck, 10 to 12 px up, and the head pivoting on its top, reaching forward.
+        parts.addOrReplaceChild("neck", CubeListBuilder.create().texOffs(28, 18).addBox(-1, -12, -1, 2, 2, 2),
+                PartPose.ZERO);
+        parts.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 18).addBox(-4, -3, -3, 8, 3, 4),
+                PartPose.offset(0, -12, 0));
+        parts.addOrReplaceChild("eyes", CubeListBuilder.create().texOffs(40, 0).addBox(-4, -3, -3, 8, 3, 4),
+                PartPose.offset(0, -12, 0));
+        return LayerDefinition.create(mesh, 64, 64);
     }
 
-    private static void fan(VertexConsumer consumer, Matrix4f m, Matrix3f n, float px, float py, float pz, float pu,
-                            float pv, float[][] corners, int light, int overlay) {
-        for (int i = 0; i < corners.length; i++) {
-            float[] a = corners[i];
-            float[] b = corners[(i + 1) % corners.length];
-            Vector3f normal = new Vector3f(a[0] - px, a[1] - py, a[2] - pz)
-                    .cross(new Vector3f(b[0] - px, b[1] - py, b[2] - pz)).normalize();
-            if (py < 0.5f) {
-                normal.negate();
-            }
-            vertex(consumer, m, n, px, py, pz, pu, pv, normal, light, overlay);
-            vertex(consumer, m, n, a[0], a[1], a[2], a[3], a[4], normal, light, overlay);
-            vertex(consumer, m, n, b[0], b[1], b[2], b[3], b[4], normal, light, overlay);
-            vertex(consumer, m, n, b[0], b[1], b[2], b[3], b[4], normal, light, overlay);
+    private static ModelPart root() {
+        if (root == null) {
+            root = createModel().bakeRoot();
         }
-    }
-
-    private static void quad(VertexConsumer consumer, Matrix4f m, Matrix3f n, float[][] corners, float nx, float ny,
-                             float nz, int light, int overlay) {
-        Vector3f normal = new Vector3f(nx, ny, nz);
-        for (float[] c : corners) {
-            vertex(consumer, m, n, c[0], c[1], c[2], c[3], c[4], normal, light, overlay);
-        }
-    }
-
-    private static void vertex(VertexConsumer consumer, Matrix4f m, Matrix3f n, float x, float y, float z, float u,
-                               float v, Vector3f normal, int light, int overlay) {
-        consumer.vertex(m, x, y, z).color((bodyTint >> 16) & 0xFF, (bodyTint >> 8) & 0xFF, bodyTint & 0xFF, 255)
-                .uv(u, v).overlayCoords(overlay).uv2(light)
-                .normal(n, normal.x(), normal.y(), normal.z()).endVertex();
+        return root;
     }
 
     @Override

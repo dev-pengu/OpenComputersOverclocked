@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.datagen.models;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.Model;
 import io.pengudev.opencomputers.common.block.AdapterBlock;
 import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.block.CableBlock;
@@ -56,16 +57,108 @@ public final class BlockModels {
 
     private static BlockModelBuilder cube(RegistrateBlockstateProvider prov, String name,
                                           Function<Direction, String> textures) {
+        return cube(prov, name, textures, false);
+    }
+
+    /** A full cube with a texture per side; tinted cubes take their whole colour from the block colour handler. */
+    private static BlockModelBuilder cube(RegistrateBlockstateProvider prov, String name,
+                                          Function<Direction, String> textures, boolean tinted) {
         BlockModelBuilder model = prov.models().withExistingParent(name, prov.mcLoc("block/block"))
                 .texture("particle", prov.modLoc("block/" + textures.apply(Direction.EAST)));
-        model.element().allFaces((side, face) -> face
-                .texture("#" + side.getName())
-                .cullface(side)
-                .tintindex(0)).end();
+        model.element().allFaces((side, face) -> {
+            face.texture("#" + side.getName()).cullface(side);
+            if (tinted) {
+                face.tintindex(0);
+            }
+        }).end();
         for (Direction side : Direction.values()) {
             model.texture(side.getName(), prov.modLoc("block/" + textures.apply(side)));
         }
         return model;
+    }
+
+    /**
+     * An untinted cube with a trim layer over some sides, tinted with the tier colour by the block colour handler.
+     * The trim textures are the side's texture name plus {@code _trim}; sides that map to null have none.
+     */
+    private static BlockModelBuilder trimmedCube(RegistrateBlockstateProvider prov, String name,
+                                                 Function<Direction, String> textures,
+                                                 Function<Direction, String> trims) {
+        return withTrim(prov, cube(prov, name, textures), trims);
+    }
+
+    private static BlockModelBuilder withTrim(RegistrateBlockstateProvider prov, BlockModelBuilder model,
+                                              Function<Direction, String> trims) {
+        model.renderType("cutout");
+        var trim = model.element().from(-Model.TRIM_OFFSET, -Model.TRIM_OFFSET, -Model.TRIM_OFFSET)
+                .to(16 + Model.TRIM_OFFSET, 16 + Model.TRIM_OFFSET, 16 + Model.TRIM_OFFSET);
+        for (Direction side : Direction.values()) {
+            String texture = trims.apply(side);
+            if (texture != null) {
+                model.texture(side.getName() + "_trim", prov.modLoc("block/" + texture + "_trim"));
+                trim.face(side).texture("#" + side.getName() + "_trim").cullface(side).tintindex(0).end();
+            }
+        }
+        trim.end();
+        return model;
+    }
+
+    /**
+     * A full cube whose front (north) texture has a rectangle sunk {@link Model#RECESS_DEPTH} into the block: the front
+     * around it, the recessed plate and its four walls. The hole is in texture pixels, {u0, v0, u1, v1}, with
+     * exclusive ends; the walls show the plate's edge pixels. The block stays a full, solid cube.
+     */
+    private static BlockModelBuilder recessedCube(RegistrateBlockstateProvider prov, String name,
+                                                  Function<Direction, String> textures, int[] hole) {
+        BlockModelBuilder model = prov.models().withExistingParent(name, prov.mcLoc("block/block"))
+                .texture("particle", prov.modLoc("block/" + textures.apply(Direction.EAST)));
+        for (Direction side : Direction.values()) {
+            model.texture(side.getName(), prov.modLoc("block/" + textures.apply(side)));
+        }
+        var body = model.element();
+        for (Direction side : Direction.values()) {
+            if (side != Direction.NORTH) {
+                body.face(side).texture("#" + side.getName()).cullface(side).end();
+            }
+        }
+        body.end();
+        int u0 = hole[0], v0 = hole[1], u1 = hole[2], v1 = hole[3];
+        float d = Model.RECESS_DEPTH;
+        // On the north face, texture u runs from x = 16 to 0 and v from y = 16 to 0.
+        recessFace(model, Direction.NORTH, 0, v0, 16, 0, 0, 16 - v0, 16, 16, 0); // above
+        recessFace(model, Direction.NORTH, 0, 16, 16, v1, 0, 0, 16, 16 - v1, 0); // below
+        recessFace(model, Direction.NORTH, 0, v1, u0, v0, 16 - u0, 16 - v1, 16, 16 - v0, 0); // left
+        recessFace(model, Direction.NORTH, u1, v1, 16, v0, 0, 16 - v1, 16 - u1, 16 - v0, 0); // right
+        // The plate, then the walls: the top wall faces down, the left (in the texture) faces west. Down and up
+        // faces run u along +x, the opposite of the front, hence their flipped u.
+        recessFace(model, Direction.NORTH, u0, v1, u1, v0, 16 - u1, 16 - v1, 16 - u0, 16 - v0, d);
+        model.element().from(16 - u1, 16 - v0, 0).to(16 - u0, 16 - v0, d)
+                .face(Direction.DOWN).texture("#north").uvs(u1, v0, u0, v0 + 1).cullface(Direction.NORTH).end()
+                .end();
+        model.element().from(16 - u1, 16 - v1, 0).to(16 - u0, 16 - v1, d)
+                .face(Direction.UP).texture("#north").uvs(u1, v1 - 1, u0, v1).cullface(Direction.NORTH).end()
+                .end();
+        model.element().from(16 - u0, 16 - v1, 0).to(16 - u0, 16 - v0, d)
+                .face(Direction.WEST).texture("#north").uvs(u0, v0, u0 + 1, v1).cullface(Direction.NORTH).end()
+                .end();
+        model.element().from(16 - u1, 16 - v1, 0).to(16 - u1, 16 - v0, d)
+                .face(Direction.EAST).texture("#north").uvs(u1 - 1, v0, u1, v1).cullface(Direction.NORTH).end()
+                .end();
+        return model;
+    }
+
+    /**
+     * A flat north-facing piece of a recessed front: the texture rectangle (uLeft, vBottom)-(uRight, vTop) as seen
+     * from the front, on the model rectangle (x0, y0)-(x1, y1) at depth z. Empty pieces are left out.
+     */
+    private static void recessFace(BlockModelBuilder model, Direction side, int uLeft, int vBottom, int uRight,
+                                   int vTop, float x0, float y0, float x1, float y1, float z) {
+        if (x0 >= x1 || y0 >= y1) {
+            return;
+        }
+        model.element().from(x0, y0, z).to(x1, y1, z)
+                .face(side).texture("#north").uvs(uLeft, vTop, uRight, vBottom).cullface(Direction.NORTH).end()
+                .end();
     }
 
     /** The y rotation turning a model with its front on the north side to face the direction. */
@@ -73,22 +166,60 @@ public final class BlockModels {
         return ((int) facing.toYRot() + 180) % 360;
     }
 
+    public static <T extends Block> void particleOnly(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov) {
+        ModelFile model = prov.models().getBuilder(ctx.getName())
+                .texture("particle", prov.modLoc("block/generic_top"));
+        prov.simpleBlock(ctx.get(), model);
+    }
+
+    public static void rendererItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
+                                    RegistrateItemModelProvider prov) {
+        prov.getBuilder(ctx.getName()).parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .transforms()
+                .transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0, 0)
+                .scale(0.625f).end()
+                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25f).end()
+                .transform(ItemDisplayContext.FIXED).scale(0.5f).end()
+                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0)
+                .translation(0, 2.5f, 0).scale(0.375f).end()
+                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0)
+                .scale(0.4f).end()
+                .end();
+    }
+
     // ----------------------------------------------------------------------- //
 
     public static void computerCase(DataGenContext<Block, CaseBlock> ctx, RegistrateBlockstateProvider prov) {
         String name = ctx.getName();
-        ModelFile off = cube(prov, name, side -> switch (side) {
+        Function<Direction, String> trims = side -> switch (side) {
+            case UP, DOWN -> null;
+            case NORTH -> "case_front";
+            case SOUTH -> "case_back";
+            default -> "case_side";
+        };
+        ModelFile off = withTrim(prov, recessedCube(prov, name, side -> switch (side) {
             case UP, DOWN -> "case_top";
             case NORTH -> "case_front";
             case SOUTH -> "case_back";
             default -> "case_side";
-        });
-        ModelFile on = cube(prov, name + "_on", side -> switch (side) {
+        }, Model.CASE_FRONT_RECESS), trims);
+        // Running: the same faces, with the back and side lights (overlays) on top, unaffected by light.
+        BlockModelBuilder on = withTrim(prov, recessedCube(prov, name + "_on", side -> switch (side) {
             case UP, DOWN -> "case_top";
             case NORTH -> "case_front";
-            case SOUTH -> "case_back_on";
-            default -> "case_side_on";
-        });
+            case SOUTH -> "case_back";
+            default -> "case_side";
+        }, Model.CASE_FRONT_RECESS), trims)
+                .texture("back_on", prov.modLoc("block/case_back_on"))
+                .texture("side_on", prov.modLoc("block/case_side_on"));
+        var lights = on.element().from(-0.01f, -0.01f, -0.01f).to(16.01f, 16.01f, 16.01f).shade(false);
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            if (side != Direction.NORTH) {
+                lights.face(side).texture(side == Direction.SOUTH ? "#back_on" : "#side_on").cullface(side)
+                        .emissivity(15, 15).end();
+            }
+        }
+        lights.end();
         // The status lights on the front are drawn by the case's renderer, unaffected by light.
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(state.getValue(CaseBlock.RUNNING) ? on : off)
@@ -116,7 +247,6 @@ public final class BlockModels {
         }
     }
 
-    /** Not rotated: each side has its own texture, for the world direction it faces. */
     public static void redstoneIO(DataGenContext<Block, RedstoneIOBlock> ctx, RegistrateBlockstateProvider prov) {
         ModelFile model = cube(prov, ctx.getName(), side -> "redstone_io_" + switch (side) {
             case UP -> "top";
@@ -126,7 +256,6 @@ public final class BlockModels {
         prov.simpleBlock(ctx.get(), model);
     }
 
-    /** The block, with the animated light on top, unaffected by light like the original's. */
     public static void geolyzer(DataGenContext<Block, GeolyzerBlock> ctx, RegistrateBlockstateProvider prov) {
         BlockModelBuilder model = cube(prov, ctx.getName(), side -> switch (side) {
             case UP -> "geolyzer_top";
@@ -140,7 +269,6 @@ public final class BlockModels {
         prov.simpleBlock(ctx.get(), model);
     }
 
-    /** The original's shape: corners, the bars between them and a core, all with the block's textures. */
     public static void transposer(DataGenContext<Block, TransposerBlock> ctx, RegistrateBlockstateProvider prov) {
         BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
                 .texture("particle", prov.modLoc("block/transposer_side"))
@@ -165,10 +293,6 @@ public final class BlockModels {
         prov.simpleBlock(ctx.get(), model);
     }
 
-    /**
-     * The rack's frame, open at the front: top and bottom, sides and back. The mountables' fronts are drawn by its
-     * renderer.
-     */
     public static void rack(DataGenContext<Block, RackBlock> ctx, RegistrateBlockstateProvider prov) {
         BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), prov.mcLoc("block/block"))
                 .texture("particle", prov.modLoc("block/rack_side"))
@@ -201,10 +325,6 @@ public final class BlockModels {
         prov.simpleBlock(ctx.get(), model);
     }
 
-    /**
-     * The original's net splitter: a frame of bars, and a plug on each side that reaches the edge, with a light,
-     * while the side is open. The item shows all sides closed.
-     */
     public static void netSplitter(DataGenContext<Block, NetSplitterBlock> ctx, RegistrateBlockstateProvider prov) {
         String name = ctx.getName();
         int[][] frame = {
@@ -238,7 +358,6 @@ public final class BlockModels {
         splitterModel(prov, name + "_item", item);
     }
 
-    /** The plug on the side, reaching the edge if open, like the original's. */
     private static int[] plug(Direction side, boolean open) {
         int near = open ? 0 : 2;
         int far = open ? 16 : 14;
@@ -267,7 +386,7 @@ public final class BlockModels {
     }
 
     public static void chameliumBlock(DataGenContext<Block, ChameliumBlock> ctx, RegistrateBlockstateProvider prov) {
-        prov.simpleBlock(ctx.get(), cube(prov, "chamelium_block", side -> "chamelium_block"));
+        prov.simpleBlock(ctx.get(), cube(prov, "chamelium_block", side -> "chamelium_block", true));
     }
 
     public static void capacitor(DataGenContext<Block, CapacitorBlock> ctx, RegistrateBlockstateProvider prov) {
@@ -287,7 +406,6 @@ public final class BlockModels {
         }));
     }
 
-    /** The lights, as bright as the networks are full, are drawn by the distributor's renderer. */
     public static void powerDistributor(DataGenContext<Block, PowerDistributorBlock> ctx,
                                         RegistrateBlockstateProvider prov) {
         prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> switch (side) {
@@ -297,45 +415,20 @@ public final class BlockModels {
         }));
     }
 
-    /** The original power converter's textures. */
     public static void powerAcceptor(DataGenContext<Block, PowerAcceptorBlock> ctx,
                                      RegistrateBlockstateProvider prov) {
         prov.simpleBlock(ctx.get(), cube(prov, ctx.getName(), side -> side.getAxis().isVertical() ?
                 "generic_top" : "power_acceptor_side"));
     }
 
-    /** Blocks drawn by their renderer: just their particle. */
-    public static <T extends Block> void particleOnly(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov) {
-        ModelFile model = prov.models().getBuilder(ctx.getName())
-                .texture("particle", prov.modLoc("block/generic_top"));
-        prov.simpleBlock(ctx.get(), model);
-    }
-
-    /** Items drawn by their own item renderer, like robots and drones. */
-    public static void rendererItem(DataGenContext<net.minecraft.world.item.Item, ? extends net.minecraft.world.item.Item> ctx,
-                                    RegistrateItemModelProvider prov) {
-        prov.getBuilder(ctx.getName()).parent(new ModelFile.UncheckedModelFile("builtin/entity"))
-                .transforms()
-                .transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, 0, 0)
-                .scale(0.625f).end()
-                .transform(ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.25f).end()
-                .transform(ItemDisplayContext.FIXED).scale(0.5f).end()
-                .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND).rotation(75, 45, 0)
-                .translation(0, 2.5f, 0).scale(0.375f).end()
-                .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(0, 45, 0)
-                .scale(0.4f).end()
-                .end();
-    }
-
-    /** The waypoint, facing any direction. */
     public static void waypoint(DataGenContext<Block, WaypointBlock> ctx, RegistrateBlockstateProvider prov) {
-        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+        ModelFile model = recessedCube(prov, ctx.getName(), side -> switch (side) {
             case UP -> "waypoint_top";
             case DOWN -> "generic_top";
             case NORTH -> "waypoint_front";
             case SOUTH -> "waypoint_back";
             default -> "waypoint_side";
-        });
+        }, new int[] { 2, 2, 14, 14 });
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
             Direction facing = state.getValue(WaypointBlock.FACING);
             ConfiguredModel.Builder<?> builder = ConfiguredModel.builder().modelFile(model);
@@ -347,13 +440,12 @@ public final class BlockModels {
         });
     }
 
-    /** The charger. Its lights are drawn by its renderer. */
     public static void charger(DataGenContext<Block, ChargerBlock> ctx, RegistrateBlockstateProvider prov) {
-        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+        ModelFile model = recessedCube(prov, ctx.getName(), side -> switch (side) {
             case UP, DOWN -> "generic_top";
             case NORTH -> "charger_front";
             default -> "charger_side";
-        });
+        }, new int[] { 3, 2, 13, 14 });
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(ChargerBlock.FACING)))
@@ -460,10 +552,6 @@ public final class BlockModels {
         return model;
     }
 
-    /**
-     * The assembler: a bottom and a top with a narrower middle, its lights, and, while assembling, an animated light
-     * in the middle.
-     */
     public static void assembler(DataGenContext<Block, AssemblerBlock> ctx, RegistrateBlockstateProvider prov) {
         ModelFile idle = assemblerModel(prov, ctx.getName(), false);
         ModelFile assembling = assemblerModel(prov, ctx.getName() + "_assembling", true);
@@ -523,11 +611,12 @@ public final class BlockModels {
     }
 
     public static void diskDrive(DataGenContext<Block, DiskDriveBlock> ctx, RegistrateBlockstateProvider prov) {
-        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+        // The slot plate is recessed; the floppy is drawn sticking out of it.
+        ModelFile model = recessedCube(prov, ctx.getName(), side -> switch (side) {
             case UP, DOWN -> "generic_top";
             case NORTH -> "disk_drive_front";
             default -> "disk_drive_side";
-        });
+        }, new int[] { 2, 2, 14, 9 });
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(DiskDriveBlock.FACING)))
@@ -535,11 +624,12 @@ public final class BlockModels {
     }
 
     public static void raid(DataGenContext<Block, RaidBlock> ctx, RegistrateBlockstateProvider prov) {
-        ModelFile model = cube(prov, ctx.getName(), side -> switch (side) {
+        // The three drive bays are recessed.
+        ModelFile model = recessedCube(prov, ctx.getName(), side -> switch (side) {
             case UP, DOWN -> "generic_top";
             case NORTH -> "raid_front";
             default -> "raid_side";
-        });
+        }, new int[] { 2, 2, 14, 14 });
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(model)
                 .rotationY(yRotation(state.getValue(RaidBlock.FACING)))
@@ -559,11 +649,11 @@ public final class BlockModels {
         }
         // For the items: a single screen with its front to the north, the side items show.
         if (GENERATED_SCREEN_MODELS.add("screen_item")) {
-            cube(prov, "screen_item", side -> "screen/" + switch (side) {
+            trimmedCube(prov, "screen_item", side -> "screen/" + switch (side) {
                 case NORTH -> "f2";
                 case UP, DOWN -> "b";
                 default -> "b2";
-            });
+            }, side -> side == Direction.NORTH ? "screen/f2" : null);
         }
         prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
             Direction facing = state.getValue(ScreenBlock.FACING);
@@ -585,7 +675,8 @@ public final class BlockModels {
 
     private static ModelFile screenModel(RegistrateBlockstateProvider prov, String name, ScreenPart horizontal,
                                          ScreenPart vertical) {
-        return cube(prov, name, side -> "screen/" + switch (side) {
+        String front = "screen/" + screenFront(horizontal, vertical);
+        return trimmedCube(prov, name, side -> "screen/" + switch (side) {
             case SOUTH -> screenFront(horizontal, vertical);
             case NORTH -> screenBack(horizontal, vertical);
             case EAST, WEST -> switch (vertical) {
@@ -600,10 +691,9 @@ public final class BlockModels {
                 case MIDDLE -> "bhm";
                 case LAST -> "bhb";
             };
-        });
+        }, side -> side == Direction.SOUTH ? front : null);
     }
 
-    /** The front's texture: horizontal is left (first) to right, vertical bottom (first) to top. */
     private static String screenFront(ScreenPart horizontal, ScreenPart vertical) {
         if (horizontal == ScreenPart.SINGLE && vertical == ScreenPart.SINGLE) {
             return "f2";
@@ -635,7 +725,6 @@ public final class BlockModels {
         return "f" + row + column + (vertical == ScreenPart.FIRST ? "2" : "");
     }
 
-    /** The back's texture. Seen from behind, left and right are swapped. */
     private static String screenBack(ScreenPart horizontal, ScreenPart vertical) {
         if (horizontal == ScreenPart.SINGLE && vertical == ScreenPart.SINGLE) {
             return "b2";
@@ -669,6 +758,19 @@ public final class BlockModels {
 
     // ----------------------------------------------------------------------- //
 
+    /**
+     * The keyboard's raised keys: {u, v, width} of each key's top in the keyboard texture, whose plate spans (1, 4)
+     * to (15, 12). Must match the key layout in tools/texgen (recipes/machines.py, KEYBOARD_KEYS).
+     */
+    private static final int[][] KEYBOARD_KEYS = {
+            { 2, 5, 1 }, { 4, 5, 1 }, { 6, 5, 1 }, { 8, 5, 1 }, { 10, 5, 1 }, { 12, 5, 1 },
+            { 3, 7, 1 }, { 5, 7, 1 }, { 7, 7, 1 }, { 9, 7, 1 }, { 12, 7, 1 },
+            { 2, 9, 1 }, { 4, 9, 5 }, { 11, 9, 1 }, { 12, 9, 1 }, { 13, 9, 1 } };
+
+    /**
+     * A keyboard: the plate from (x0, y0, z0) to (x1, y1, z1) with its keys on the top side. The plate's top shows
+     * the texture's (1, 4)-(15, 12), its other sides pixel (0, 0), the keys' sides pixel (0, 1).
+     */
     private static BlockModelBuilder keyboardModel(RegistrateBlockstateProvider prov, String name, float x0,
                                                    float y0, float z0, float x1, float y1, float z1, Direction top) {
         BlockModelBuilder model = prov.models().withExistingParent(name, prov.mcLoc("block/block"))
@@ -682,7 +784,38 @@ public final class BlockModels {
                 face.uvs(0, 0, 1, 1);
             }
         }).end();
+        for (int[] key : KEYBOARD_KEYS) {
+            float[] box = keyBox(top, key[0], key[1], key[0] + key[2], key[1] + 1);
+            var element = model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5]);
+            for (Direction side : Direction.values()) {
+                if (side == top.getOpposite()) {
+                    continue; // on the plate
+                }
+                var face = element.face(side).texture("#keyboard");
+                if (side == top) {
+                    face.uvs(key[0], key[1], key[0] + key[2], key[1] + 1);
+                } else {
+                    face.uvs(0, 1, 1, 2);
+                }
+                face.end();
+            }
+            element.end();
+        }
         return model;
+    }
+
+    /**
+     * A key's box on the plate whose top faces the direction, from the key top's texture rectangle, following how
+     * the top face maps its texture: up runs u along x and v along z, down v against z, north u and v against x and
+     * y.
+     */
+    private static float[] keyBox(Direction top, int u0, int v0, int u1, int v1) {
+        return switch (top) {
+            case UP -> new float[] { u0, 1, v0, u1, 1 + Model.KEY_HEIGHT, v1 };
+            case DOWN -> new float[] { u0, 15 - Model.KEY_HEIGHT, 16 - v1, u1, 15, 16 - v0 };
+            case NORTH -> new float[] { 16 - u1, 16 - v1, 15 - Model.KEY_HEIGHT, 16 - u0, 16 - v0, 15 };
+            default -> throw new IllegalArgumentException("keyboard top: " + top);
+        };
     }
 
     public static void keyboard(DataGenContext<Block, KeyboardBlock> ctx, RegistrateBlockstateProvider prov) {
