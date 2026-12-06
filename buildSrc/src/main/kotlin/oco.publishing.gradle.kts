@@ -31,5 +31,21 @@ publishing {
         maven {
             url = uri(layout.projectDirectory.dir("mcmodsrepo"))
         }
+
+        // maven.pengudev.io: a Cloudflare R2 bucket, uploaded to over its S3 API. Only added when the upload key is
+        // set (~/.gradle/gradle.properties, or ORG_GRADLE_PROJECT_* env vars in CI), so contributors can still run
+        // `publish` without it. The R2 endpoint comes from the systemProp.org.gradle.s3.endpoint property.
+        val key = providers.gradleProperty("pengudevMavenKey").orNull
+        val secret = providers.gradleProperty("pengudevMavenSecret").orNull
+        if (key != null && secret != null) {
+            maven {
+                name = "pengudev"
+                url = uri(providers.gradleProperty("pengudevMavenUrl").getOrElse("s3://maven"))
+                credentials(AwsCredentials::class) {
+                    accessKey = key
+                    secretKey = secret
+                }
+            }
+        }
     }
 }
