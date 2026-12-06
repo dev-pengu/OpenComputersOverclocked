@@ -17,7 +17,8 @@ public API in `src/api`.
    Never reference them from a class that loads anyway: no fields, signatures, lambdas or static
    initializers in shared code that mention the other mod's types.
 2. **Keep the other mod's classes in this package.** Code outside `integration` calls into a subpackage
-   through a small entry point (usually `ModXxx.register(...)`) and never imports the other mod directly.
+   through its entry point (the `ContentIntegration` named in its `ModIntegration` entry, or a hook like
+   `BundledRedstone`) and never imports the other mod directly.
 3. **Prefer the other mod's API over its internals.** When you must use internals, isolate them in one
    class (like `computercraft/CCInternals`), so a version bump breaks in one place.
 4. **Don't add a hard dependency.** No `mandatory=true` entry in `mods.toml`, and no `jarJar` of the other
@@ -44,24 +45,33 @@ Add the mod to `gradle/forge.versions.toml` and reference it from `dependencies.
 
 ### 2. `ModIntegration` entry
 
-Every integration is an entry in [`ModIntegration`](ModIntegration.java):
+Every integration is an entry in [`ModIntegration`](ModIntegration.java). One that adds content (drivers,
+converters, redstone, wrenches, event listeners) names its [`ContentIntegration`](ContentIntegration.java),
+and is configurable:
 
 ```java
-EXAMPLEMOD("examplemod", true),
+EXAMPLEMOD("examplemod", ModExampleMod::instance),
 ```
 
-The first argument is the other mod's id. The second is whether players can turn it off in the config:
+One that only displays information (probe overlays, recipe viewers) is always on and has no entry point:
 
-- **`true` (configurable)** for anything that changes gameplay: drivers, converters, redstone, wrenches,
-  world behavior. This is the default for new integrations.
-- **`false` (always on)** only for display or simple compat that never gets in the way: probe overlays,
-  recipe viewers, item charging.
+```java
+EXAMPLEVIEWER("exampleviewer"),
+```
+
+The full constructor, `(modId, configurable, additionalEnablementChecks, contentIntegration)`, covers the
+rest: an always-on content integration like Powah's item charging (`false`), or one that builds on another
+(ExtendedAE requires AE2).
 
 Gate your code with:
 
 - `ModIntegration.EXAMPLEMOD.isEnabled()`: loaded **and** turned on in the config (configurable entries).
 - `ModIntegration.EXAMPLEMOD.isLoaded()`: loaded (always-on entries).
 - `ModIntegration.EXAMPLEMOD.getModId()` instead of repeating the mod id as a string.
+
+For the most part, this is handled with the `ContentIntegration` methods when they are called in 
+`ModIntegration`. As long as you follow the previous design patterns, you should automatically be
+covered.
 
 ### 3. Config option (configurable integrations)
 
@@ -77,32 +87,46 @@ toggle.
 
 ### 4. Code
 
-Create `integration/examplemod/` with an entry point:
+Create `integration/examplemod/` with an entry point implementing `ContentIntegration`:
 
 ```java
 /** Example Mod integration: adapters read its widgets, item tables show its gadgets. */
-public final class ModExampleMod {
+public final class ModExampleMod implements ContentIntegration<ModExampleMod> {
+
+    private static ModExampleMod INSTANCE;
 
     private ModExampleMod() {}
 
-    public static void register(DriverRegistry drivers) {
+    public static ModExampleMod instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModExampleMod();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         ExampleModComponentDocs.register();
         drivers.add(new DriverWidget());
         drivers.add(new ConverterGadget());
     }
+
+    @Override
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
+        forgeBus.addListener(ModExampleMod::onRightClickBlock);
+    }
 }
 ```
 
-Call it from `CommonProxy.commonSetup`, behind the check:
+`CommonProxy` calls both for every enabled entry, so there's nothing to add there:
 
-```java
-if (ModIntegration.EXAMPLEMOD.isEnabled()) {
-    ModExampleMod.register(DriverRegistry.INSTANCE);
-}
-```
+- `registerDrivers` runs during common setup. `DriverRegistry` is locked at load complete, so drivers,
+  converters and other hooks (`BundledRedstone`, `Wrenches`, ...) are registered here.
+- `registerEvents` runs during mod construction. Registry and setup events go on `modBus`; gameplay events
+  (block interaction, capabilities, our API events like `GeolyzerEvent`) go on `forgeBus`. Registering a
+  gameplay event on the mod bus throws.
 
-Client-only hooks go in the client event handlers behind the same check. `DriverRegistry` is locked at
-load complete, so everything must be registered during common setup.
+Client-only hooks go in the client event handlers, behind `ModIntegration.EXAMPLEMOD.isEnabled()`.
 
 What you'll typically write:
 

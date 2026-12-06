@@ -1,12 +1,15 @@
 package io.pengudev.opencomputers.integration.appeng;
 
 import io.pengudev.opencomputers.common.facade.Facades;
+import io.pengudev.opencomputers.integration.ContentIntegration;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import net.minecraft.world.item.ItemStack;
 
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEParts;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * AE2 integration: adapters next to controllers, interfaces and pattern providers give access to their network
@@ -14,11 +17,20 @@ import appeng.core.definitions.AEParts;
  * cells' tables show their contents. ExtendedAE's versions of these work too, as they build on AE2's. AE2's facades go
  * on cables, and by default replace ours (see {@link Facades}). Only loaded with AE2 present.
  */
-public final class ModAppEng {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModAppEng implements ContentIntegration<ModAppEng> {
 
-    private ModAppEng() {}
+    private static ModAppEng INSTANCE;
 
-    public static void register(DriverRegistry drivers) {
+    public static ModAppEng instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModAppEng();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         AppEngComponentDocs.register();
         drivers.add(new DriverController());
         drivers.add(new DriverBlockInterface());
