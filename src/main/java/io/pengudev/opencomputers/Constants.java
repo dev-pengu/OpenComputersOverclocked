@@ -10,6 +10,9 @@ public class Constants {
 
     public static final String MOD_ID = "oc_overclocked";
     public static final String MOD_NAME = "OpenComputers: Overclocked";
+    public static final boolean SEND_BUGS = true;
+    public static final String BUG_REPORT_URL = "https://bug-report-relay.pengudev.workers.dev/v1/projects/oc_overclocked/reports";
+    public static final String DISCORD_INVITE_URL = "https://discord.gg/bRBsXf74Rx";
 
     @NoArgsConstructor(access = AccessLevel.PRIVATE)
     public static final class DeviceInfo {

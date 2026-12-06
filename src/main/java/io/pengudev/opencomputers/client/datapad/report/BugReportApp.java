@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.client.datapad.report;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.datapad.DataPadText;
 import io.pengudev.opencomputers.client.datapad.DataPadTheme;
 import io.pengudev.opencomputers.config.ConfigModules;
@@ -349,8 +350,8 @@ public final class BugReportApp {
         py += 6;
         boolean previewing = showingPreview && draft.preview != null;
         boolean canPreview = previewing || draft.writingProblem().isEmpty();
-        Optional<ReportDraft.Problem> problem = draft.sendProblem(!config().bugReportUrl().isEmpty(),
-                Util.getMillis());
+    Optional<ReportDraft.Problem> problem =
+        draft.sendProblem(Constants.SEND_BUGS, Util.getMillis());
         py = buttonPair(graphics, py, mouseX, mouseY,
                 (previewing ? DataPadText.REPORT_EDIT : DataPadText.REPORT_PREVIEW).text(), canPreview,
                 this::togglePreview, DataPadText.REPORT_SEND.text(), problem.isEmpty(), this::send,
@@ -395,14 +396,9 @@ public final class BugReportApp {
                 DataPadText.REPORT_CLEAR_CONFIRM.text(), DataPadText.REPORT_DISCORD.text());
         int bottomHeight = stacked(bottomLabels) ? 2 * BUTTON + 4 : BUTTON;
         int bottomY = Math.max(py + 8, y + height - bottomHeight - (int) panelScroll);
-        String invite = config().discordInvite();
-        boolean discord = !invite.isEmpty();
         buttonPair(graphics, bottomY, mouseX, mouseY,
                 (armed ? DataPadText.REPORT_CLEAR_CONFIRM : DataPadText.REPORT_CLEAR).text(), true, this::clear,
-                DataPadText.REPORT_DISCORD.text(), discord, () -> host.openUrl(invite), bottomLabels);
-        if (!discord && overDisabledSecond(bottomY, bottomLabels, mouseX, mouseY)) {
-            host.tooltip(List.of(DataPadText.REPORT_NO_DISCORD.text()));
-        }
+                DataPadText.REPORT_DISCORD.text(), true, () -> host.openUrl(Constants.DISCORD_INVITE_URL), bottomLabels);
         graphics.disableScissor();
 
         panelContentHeight = bottomY + bottomHeight - top + 1;
@@ -551,7 +547,7 @@ public final class BugReportApp {
         }
         draft.state = ReportDraft.State.SENDING;
         draft.detail = null;
-        ReportSender.send(config().bugReportUrl(), json, ReportGameData.modVersion())
+        ReportSender.send(Constants.BUG_REPORT_URL, json, ReportGameData.modVersion())
                 .thenAccept(result -> Minecraft.getInstance().execute(() -> finished(result)));
     }
 
