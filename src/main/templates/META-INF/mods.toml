@@ -6,7 +6,6 @@ license="${mod_license}"
 modId="${mod_id}"
 version="${version}"
 displayName="${mod_name}"
-# Forge's update checker reads the promos in changelog.json from the release branch.
 updateJSONURL="https://raw.githubusercontent.com/dev-pengu/OpenComputersOverclocked/1.20.1/changelog.json"
 displayURL="${mod_url}"
 logoFile="oc_overclocked_logo.png"
