@@ -14,8 +14,8 @@ val modLicense = getConfig("mod_license")
 val modName = getConfig("mod_name")
 val modDescription = getConfig("mod_description")
 
-val suffix: String? = System.getenv("VERSION_SUFFIX")
-val versionToml = "$modVersion" + (if (!suffix.isNullOrEmpty()) "+$suffix" else "")
+// The project version, which already carries VERSION_SUFFIX (see build.gradle.kts).
+val versionToml = "$modVersion"
 
 val printedVersion = getConfig("mod_version")
 tasks.register("printVersion") {
