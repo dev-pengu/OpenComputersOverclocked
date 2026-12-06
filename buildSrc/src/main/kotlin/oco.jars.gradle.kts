@@ -13,6 +13,9 @@ val shade = configurations.maybeCreate("shade").apply {
     isTransitive = false
 }
 
+// The license (with the original's asset credits) goes into every jar that's handed out.
+val licenseFile = rootProject.file("LICENSE.txt")
+
 fun Jar.shadeLibraries() {
     dependsOn(shade)
     from(shade.elements.map { files -> files.map { zipTree(it.asFile) } }) {
@@ -23,12 +26,14 @@ fun Jar.shadeLibraries() {
 // The mod jars bundle the API classes, so players only ever install one jar.
 tasks.jar {
     archiveClassifier = "dev"
+    from(licenseFile)
     from(apiSourceSet.output)
     shadeLibraries()
 }
 
 val slimJar = tasks.register<Jar>("slimJar") {
     archiveClassifier = "dev-slim"
+    from(licenseFile)
     from(sourceSets.main.get().output)
     from(apiSourceSet.output)
     shadeLibraries()
@@ -45,6 +50,7 @@ artifacts.add("archives", reobfSlimJar)
 
 val apiJar = tasks.register<Jar>("apiJar") {
     archiveClassifier = "api-dev"
+    from(licenseFile)
     archiveVersion = apiVersion
     from(apiSourceSet.output)
 }
@@ -61,6 +67,7 @@ val delombokApi = tasks.named("delombokApi")
 
 val apiSourcesJar = tasks.register<Jar>("apiSourcesJar") {
     archiveClassifier = "api-sources"
+    from(licenseFile)
     archiveVersion = apiVersion
     from(delombokApi)
     from(apiSourceSet.resources)

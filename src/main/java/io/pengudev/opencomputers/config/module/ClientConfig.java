@@ -20,6 +20,18 @@ public class ClientConfig {
     public double soundVolume = 1.0;
 
     @Configurable
+    @Configurable.Comment({
+            "The loudness of computers' speaker beeps, from 0 (muted, not even generated) to 127 (full amplitude)."
+    })
+    @Configurable.Range(min = 0, max = 127)
+    public int beepVolume = 32;
+
+    @Configurable
+    @Configurable.Comment("The distance in blocks within which computer beeps can be heard.")
+    @Configurable.DecimalRange(min = 0, max = 64)
+    public double beepRadius = 16;
+
+    @Configurable
     @Configurable.Comment("Whether to show robots' names above them.")
     public boolean robotLabels = true;
 

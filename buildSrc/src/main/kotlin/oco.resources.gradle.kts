@@ -13,6 +13,8 @@ val modVersion = getConfig("version")
 val modLicense = getConfig("mod_license")
 val modName = getConfig("mod_name")
 val modDescription = getConfig("mod_description")
+val modAuthors = getConfig("mod_authors")
+val modUrl = getConfig("mod_url")
 
 // The project version, which already carries VERSION_SUFFIX (see build.gradle.kts).
 val versionToml = "$modVersion"
@@ -49,6 +51,8 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
         "mod_license" to modLicense,
         "mod_name" to modName,
         "mod_description" to modDescription,
+        "mod_authors" to modAuthors,
+        "mod_url" to modUrl,
     )
     inputs.properties(replaceProperties)
     expand(replaceProperties)

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
+import io.pengudev.opencomputers.client.audio.Beeper;
 import io.pengudev.opencomputers.client.datapad.DataPadScreen;
 import io.pengudev.opencomputers.client.render.PetRenderer;
 import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
@@ -11,6 +12,7 @@ import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
 import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
+import io.pengudev.opencomputers.common.network.packet.BeepPacket;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
@@ -46,6 +48,10 @@ public class ClientPacketHandler {
                                         io.pengudev.opencomputers.common.item.AnalyzerItem.ADDRESS_COPIED));
             }
         }
+    }
+
+    public static void onBeep(BeepPacket packet) {
+        Beeper.play(packet.position(), packet.pattern(), packet.frequency(), packet.duration());
     }
 
     public static void onPetVisibility(PetVisibilityPacket packet) {
