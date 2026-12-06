@@ -1,0 +1,64 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "tag": "forge:ingots/gold"
+          },
+          {
+            "item": "minecraft:clay"
+          },
+          {
+            "tag": "forge:dyes/green"
+          }
+        ],
+        "result": {
+          "count": 8,
+          "item": "oc_overclocked:raw_circuit_board"
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "oc_overclocked:cutting_wire"
+          },
+          {
+            "item": "minecraft:clay"
+          },
+          {
+            "tag": "forge:dyes/green"
+          }
+        ],
+        "result": {
+          "item": "oc_overclocked:raw_circuit_board"
+        }
+      }
+    }
+  ]
+}

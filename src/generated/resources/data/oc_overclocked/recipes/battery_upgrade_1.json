@@ -1,0 +1,84 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:iron_bars"
+          },
+          "C": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "ICI",
+          "BGB",
+          "ICI"
+        ],
+        "result": {
+          "item": "oc_overclocked:battery_upgrade_1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "E": {
+            "item": "oc_overclocked:capacitor"
+          },
+          "I": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "tag": "forge:nuggets/gold"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "IEI",
+          "TMT",
+          "IBI"
+        ],
+        "result": {
+          "item": "oc_overclocked:battery_upgrade_1"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

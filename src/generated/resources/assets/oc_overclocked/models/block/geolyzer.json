@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "cullface": "up",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#light"
+        }
+      },
+      "from": [
+        0,
+        16.01,
+        0
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16.01,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "down": "oc_overclocked:block/generic_top",
+    "east": "oc_overclocked:block/geolyzer_side",
+    "light": "oc_overclocked:block/geolyzer_top_on",
+    "north": "oc_overclocked:block/geolyzer_side",
+    "particle": "oc_overclocked:block/geolyzer_side",
+    "south": "oc_overclocked:block/geolyzer_side",
+    "up": "oc_overclocked:block/geolyzer_top",
+    "west": "oc_overclocked:block/geolyzer_side"
+  }
+}

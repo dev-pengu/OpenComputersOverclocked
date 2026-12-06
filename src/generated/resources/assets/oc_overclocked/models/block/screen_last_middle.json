@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "cullface": "south",
+          "texture": "#south_trim",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        -0.005,
+        -0.005,
+        -0.005
+      ],
+      "to": [
+        16.005,
+        16.005,
+        16.005
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "down": "oc_overclocked:block/screen/bhb",
+    "east": "oc_overclocked:block/screen/bvm",
+    "north": "oc_overclocked:block/screen/bml",
+    "particle": "oc_overclocked:block/screen/bvm",
+    "south": "oc_overclocked:block/screen/fmr",
+    "south_trim": "oc_overclocked:block/screen/fmr_trim",
+    "up": "oc_overclocked:block/screen/bhb",
+    "west": "oc_overclocked:block/screen/bvm"
+  }
+}

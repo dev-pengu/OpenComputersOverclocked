@@ -1,0 +1,131 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:dyes/black"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ],
+          "T": {
+            "tag": "forge:rods/wooden"
+          }
+        },
+        "pattern": [
+          "IDI",
+          "MTM",
+          "ISI"
+        ],
+        "result": {
+          "item": "oc_overclocked:sign_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:dyes/black"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "S": {
+            "item": "minecraft:sticky_piston"
+          },
+          "T": {
+            "tag": "forge:rods/wooden"
+          }
+        },
+        "pattern": [
+          "IDI",
+          "MTM",
+          "ISI"
+        ],
+        "result": {
+          "item": "oc_overclocked:sign_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:dyes/black"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "S": {
+            "tag": "forge:screws/aluminium"
+          },
+          "T": {
+            "tag": "forge:rods/wooden"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "SDS",
+          "MTM",
+          "SXS"
+        ],
+        "result": {
+          "item": "oc_overclocked:sign_upgrade"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

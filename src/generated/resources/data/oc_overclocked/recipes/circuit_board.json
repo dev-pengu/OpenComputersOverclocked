@@ -1,0 +1,26 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smelting",
+        "category": "misc",
+        "cookingtime": 200,
+        "experience": 0.1,
+        "ingredient": {
+          "item": "oc_overclocked:raw_circuit_board"
+        },
+        "result": "oc_overclocked:circuit_board"
+      }
+    }
+  ]
+}

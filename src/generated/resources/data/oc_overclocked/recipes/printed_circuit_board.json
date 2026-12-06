@@ -1,0 +1,87 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smelting",
+        "category": "misc",
+        "cookingtime": 200,
+        "experience": 0.1,
+        "ingredient": {
+          "item": "oc_overclocked:raw_circuit_board"
+        },
+        "result": "oc_overclocked:printed_circuit_board"
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "oc_overclocked:circuit_board"
+          },
+          {
+            "tag": "forge:nuggets/gold"
+          },
+          {
+            "item": "oc_overclocked:acid"
+          }
+        ],
+        "result": {
+          "item": "oc_overclocked:printed_circuit_board"
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "gtceu:sulfuric_acid_bucket"
+          },
+          "B": {
+            "item": "oc_overclocked:circuit_board"
+          },
+          "G": {
+            "tag": "forge:tiny_dusts/gold"
+          }
+        },
+        "pattern": [
+          "GA",
+          "BG"
+        ],
+        "result": {
+          "item": "oc_overclocked:printed_circuit_board"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "oc_overclocked:print",
+  "textures": {
+    "particle": "oc_overclocked:block/generic_top"
+  }
+}

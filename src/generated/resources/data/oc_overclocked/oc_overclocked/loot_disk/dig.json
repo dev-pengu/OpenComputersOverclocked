@@ -1,0 +1,7 @@
+{
+  "color": "brown",
+  "name": {
+    "fallback": "Digger",
+    "translate": "item.oc_overclocked.floppy_disk.dig"
+  }
+}

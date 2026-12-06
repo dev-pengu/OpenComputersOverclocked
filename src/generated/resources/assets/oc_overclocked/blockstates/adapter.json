@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter"
+      }
+    },
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter_open_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter_open_up"
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter_open_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter_open_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter_open_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "oc_overclocked:block/adapter_open_east"
+      },
+      "when": {
+        "east": "true"
+      }
+    }
+  ]
+}

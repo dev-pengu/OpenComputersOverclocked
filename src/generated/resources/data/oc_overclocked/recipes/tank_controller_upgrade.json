@@ -1,0 +1,103 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:glass_bottle"
+          },
+          "D": {
+            "item": "minecraft:dropper"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "GBG",
+          "DMS",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:tank_controller_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default",
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:glass_bottle"
+          },
+          "D": {
+            "item": "minecraft:dispenser"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "GBG",
+          "DMS",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:tank_controller_upgrade"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

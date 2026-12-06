@@ -1,0 +1,7 @@
+{
+  "color": "green",
+  "name": {
+    "fallback": "OpenOS (Operating System)",
+    "translate": "item.oc_overclocked.floppy_disk.openos"
+  }
+}

@@ -1,0 +1,52 @@
+package io.pengudev.opencomputers.api.event;
+
+import io.pengudev.opencomputers.api.internal.Agent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.eventbus.api.Cancelable;
+
+public abstract class RobotPlaceBlockEvent extends RobotEvent {
+  /**
+   * The item that is used to place the block
+   */
+  public final ItemStack stack;
+
+  /**
+   * The level in which the block will be placed
+   */
+  public final Level level;
+
+  /**
+   * The coordinates at which the block will be placed
+   */
+  public final BlockPos pos;
+
+  protected RobotPlaceBlockEvent(Agent agent, ItemStack stack, Level level, BlockPos pos) {
+    super(agent);
+    this.stack = stack;
+    this.level = level;
+    this.pos = pos;
+  }
+
+  /**
+   * Fired when a robot is about to place a block.
+   * <br>
+   * Canceling this event will prevent the block from being placed.
+   */
+  @Cancelable
+  public static class Pre extends RobotPlaceBlockEvent {
+    public Pre(Agent agent, ItemStack stack, Level level, BlockPos pos) {
+      super(agent, stack, level, pos);
+    }
+  }
+
+  /**
+   * Fired after a robot placed a block.
+   */
+  public static class Post extends RobotPlaceBlockEvent {
+    public Post(Agent agent, ItemStack stack, Level level, BlockPos pos) {
+      super(agent, stack, level, pos);
+    }
+  }
+}

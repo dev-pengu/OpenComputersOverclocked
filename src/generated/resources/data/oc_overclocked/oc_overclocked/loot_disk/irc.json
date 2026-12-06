@@ -1,0 +1,7 @@
+{
+  "color": "light_blue",
+  "name": {
+    "fallback": "OpenIRC (IRC Client)",
+    "translate": "item.oc_overclocked.floppy_disk.irc"
+  }
+}

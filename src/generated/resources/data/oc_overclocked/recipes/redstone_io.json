@@ -1,0 +1,90 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:redstone_card_0"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "tag": "forge:storage_blocks/redstone"
+          }
+        },
+        "pattern": [
+          "IMI",
+          "RCR",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:redstone_io"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "gtceu:activity_detector_cover"
+          },
+          "C": {
+            "item": "oc_overclocked:redstone_card_0"
+          },
+          "H": {
+            "item": "gtceu:mv_machine_casing"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "tag": "forge:plates/redstone"
+          }
+        },
+        "pattern": [
+          "RPR",
+          "AHC",
+          "MPM"
+        ],
+        "result": {
+          "item": "oc_overclocked:redstone_io"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

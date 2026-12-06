@@ -1,0 +1,84 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "E": {
+            "tag": "forge:gems/emerald"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "G G",
+          "MEM",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:experience_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "oc_overclocked:analyzer"
+          },
+          "E": {
+            "tag": "forge:gems/emerald"
+          },
+          "G": {
+            "tag": "forge:ingots/gold"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "GAG",
+          "MEM",
+          "GPG"
+        ],
+        "result": {
+          "item": "oc_overclocked:experience_upgrade"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

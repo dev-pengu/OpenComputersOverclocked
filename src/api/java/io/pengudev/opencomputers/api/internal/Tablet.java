@@ -1,0 +1,32 @@
+package io.pengudev.opencomputers.api.internal;
+
+import io.pengudev.opencomputers.api.machine.MachineHost;
+import io.pengudev.opencomputers.api.network.EnvironmentHost;
+import net.minecraft.world.entity.player.Player;
+
+/**
+ * This interface is implemented as a marker by tablets.
+ * <br>
+ * This is implemented by the class containing tablets' logic implementation,
+ * which is <em>not the tablet item</em>! The tablet class serves as its
+ * computer components' environment. That means you can use this to check for
+ * tablets by using
+ * <pre>
+ *     if (node.host() instanceof Tablet) {
+ * </pre>
+ * <br>
+ * This can also be used by {@link io.pengudev.opencomputers.api.driver.item.HostAware} item
+ * drivers to check if the provided environment class is a tablet by checking
+ * for assignability, which allows for items that make no sense in tablets to
+ * deny being placed into them in the assembler, for example.
+ * <br>
+ * The only purpose is to allow identifying block entities as tablets
+ * via the API, i.e. without having to link against internal classes. This
+ * also means that <em>you should not implement this</em>.
+ */
+public interface Tablet extends EnvironmentHost, MachineHost, Rotatable {
+  /**
+   * Returns the player last holding the tablet
+   */
+  Player player();
+}

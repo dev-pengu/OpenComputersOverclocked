@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "T": {
+      "item": "oc_overclocked:tank_controller_upgrade"
+    },
+    "V": {
+      "item": "oc_overclocked:inventory_controller_upgrade"
+    }
+  },
+  "pattern": [
+    "IVI",
+    "HBH",
+    "ITI"
+  ],
+  "result": {
+    "count": 4,
+    "item": "oc_overclocked:transposer"
+  },
+  "show_notification": true
+}

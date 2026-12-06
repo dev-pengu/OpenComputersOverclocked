@@ -1,0 +1,4 @@
+// 1.20.1	2026-12-05T11:40:47.683558	Tags for minecraft:damage_type mod id oc_overclocked
+384ad8501af423f5620964cccb5b94acc70b1882 data/minecraft/tags/damage_type/bypasses_armor.json
+384ad8501af423f5620964cccb5b94acc70b1882 data/minecraft/tags/damage_type/bypasses_enchantments.json
+384ad8501af423f5620964cccb5b94acc70b1882 data/minecraft/tags/damage_type/bypasses_resistance.json

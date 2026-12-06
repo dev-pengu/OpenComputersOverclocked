@@ -1,0 +1,140 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:clock"
+          },
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "GRG",
+          "TCT",
+          "GTG"
+        ],
+        "result": {
+          "item": "oc_overclocked:control_unit"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "minecraft:clock"
+          },
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "R": {
+            "item": "minecraft:redstone_torch"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          },
+          "X": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "GRG",
+          "TCT",
+          "GXG"
+        ],
+        "result": {
+          "item": "oc_overclocked:control_unit"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "gtceu:assembler",
+        "category": "gtceu:assembler",
+        "duration": 750,
+        "inputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "tag": "gtceu:circuits/iv"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 6,
+                "ingredient": {
+                  "item": "oc_overclocked:transistor"
+                }
+              }
+            }
+          ]
+        },
+        "outputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 3,
+                "ingredient": {
+                  "item": "oc_overclocked:control_unit"
+                }
+              }
+            }
+          ]
+        },
+        "tickInputs": {
+          "eu": [
+            {
+              "content": 30
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

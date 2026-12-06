@@ -1,0 +1,7 @@
+{
+  "color": "cyan",
+  "name": {
+    "fallback": "OPPM (Package Manager)",
+    "translate": "item.oc_overclocked.floppy_disk.oppm"
+  }
+}

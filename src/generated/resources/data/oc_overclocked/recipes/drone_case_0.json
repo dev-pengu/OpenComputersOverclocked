@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "oc_overclocked:component_bus_1"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "E": {
+      "tag": "forge:end_stones"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_0"
+    },
+    "X": {
+      "item": "oc_overclocked:microcontroller_case_0"
+    }
+  },
+  "pattern": [
+    "ECE",
+    "MXM",
+    "EBE"
+  ],
+  "result": {
+    "item": "oc_overclocked:drone_case_0"
+  },
+  "show_notification": true
+}

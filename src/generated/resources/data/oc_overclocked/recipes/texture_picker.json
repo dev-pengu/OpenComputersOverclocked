@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oc_overclocked:analyzer"
+    },
+    "B": {
+      "tag": "forge:dyes/blue"
+    },
+    "G": {
+      "tag": "forge:dyes/green"
+    },
+    "K": {
+      "tag": "forge:dyes/black"
+    },
+    "M": {
+      "tag": "forge:dyes/magenta"
+    },
+    "P": {
+      "tag": "forge:dyes/purple"
+    },
+    "R": {
+      "tag": "forge:dyes/red"
+    },
+    "W": {
+      "tag": "forge:dyes/white"
+    },
+    "Y": {
+      "tag": "forge:dyes/yellow"
+    }
+  },
+  "pattern": [
+    "KRG",
+    "BAP",
+    "YMW"
+  ],
+  "result": {
+    "item": "oc_overclocked:texture_picker"
+  },
+  "show_notification": true
+}

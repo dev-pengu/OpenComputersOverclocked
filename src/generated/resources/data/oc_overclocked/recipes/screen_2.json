@@ -1,0 +1,129 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "R": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "ORO",
+          "RMG",
+          "ORO"
+        ],
+        "result": {
+          "item": "oc_overclocked:screen_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "tag": "forge:rods/blaze"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "Q": {
+            "tag": "forge:gems/quartz"
+          },
+          "S": {
+            "item": "oc_overclocked:screen_1"
+          }
+        },
+        "pattern": [
+          "OPM",
+          "BQS",
+          "OPM"
+        ],
+        "result": {
+          "item": "oc_overclocked:screen_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "item": "oc_overclocked:screen_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "T": {
+            "tag": "forge:plates/titanium"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "TPW",
+          "MOM",
+          "TPX"
+        ],
+        "result": {
+          "item": "oc_overclocked:screen_2"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oc_overclocked:analyzer"
+    },
+    "C": {
+      "item": "oc_overclocked:control_unit"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    },
+    "S": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ]
+  },
+  "pattern": [
+    "CGA",
+    "S O",
+    "ILI"
+  ],
+  "result": {
+    "item": "oc_overclocked:disassembler"
+  },
+  "show_notification": true
+}

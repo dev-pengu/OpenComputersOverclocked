@@ -1,0 +1,7 @@
+{
+  "color": "yellow",
+  "name": {
+    "fallback": "Builder",
+    "translate": "item.oc_overclocked.floppy_disk.builder"
+  }
+}

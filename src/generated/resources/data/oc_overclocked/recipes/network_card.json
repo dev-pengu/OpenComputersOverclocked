@@ -1,0 +1,83 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:card_base"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "X": {
+            "item": "oc_overclocked:cable"
+          }
+        },
+        "pattern": [
+          "XM",
+          " C"
+        ],
+        "result": {
+          "item": "oc_overclocked:network_card"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:card_base"
+          },
+          "L": {
+            "item": "oc_overclocked:cable"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "R": {
+            "item": "oc_overclocked:cable"
+          },
+          "S": {
+            "tag": "forge:screws/stainless_steel"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "SMS",
+          "LBR",
+          "SXS"
+        ],
+        "result": {
+          "item": "oc_overclocked:network_card"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

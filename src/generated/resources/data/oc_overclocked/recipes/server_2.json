@@ -1,0 +1,135 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "oc_overclocked:component_bus_2"
+          },
+          "I": {
+            "tag": "forge:gems/diamond"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_5"
+          }
+        },
+        "pattern": [
+          "IRI",
+          "MBM",
+          "OPO"
+        ],
+        "result": {
+          "item": "oc_overclocked:server_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:case_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_5"
+          },
+          "S": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "T": {
+            "item": "oc_overclocked:microchip_2"
+          }
+        },
+        "pattern": [
+          "TRT",
+          "SCS",
+          "PPP"
+        ],
+        "result": {
+          "item": "oc_overclocked:server_2"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:case_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_5"
+          },
+          "S": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "T": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "TRT",
+          "SCS",
+          "XPW"
+        ],
+        "result": {
+          "item": "oc_overclocked:server_2"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

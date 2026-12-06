@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "down": "oc_overclocked:block/generic_top",
+    "east": "oc_overclocked:block/capacitor_side",
+    "north": "oc_overclocked:block/capacitor_side",
+    "particle": "oc_overclocked:block/capacitor_side",
+    "south": "oc_overclocked:block/capacitor_side",
+    "up": "oc_overclocked:block/carpeted_capacitor_top",
+    "west": "oc_overclocked:block/capacitor_side"
+  }
+}

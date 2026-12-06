@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "oc_overclocked:cpu1"
+    },
+    "D": {
+      "item": "minecraft:daylight_detector"
+    },
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "DCD",
+    "GPG"
+  ],
+  "result": {
+    "item": "oc_overclocked:motion_sensor"
+  },
+  "show_notification": true
+}

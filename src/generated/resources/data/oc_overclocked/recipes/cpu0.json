@@ -1,0 +1,90 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "oc_overclocked:alu"
+          },
+          "C": {
+            "item": "oc_overclocked:control_unit"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "N": {
+            "tag": "forge:nuggets/iron"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "NRN",
+          "MCM",
+          "NAN"
+        ],
+        "result": {
+          "item": "oc_overclocked:cpu0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "oc_overclocked:alu"
+          },
+          "C": {
+            "item": "oc_overclocked:control_unit"
+          },
+          "D": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "P": {
+            "tag": "forge:plates/aluminium"
+          },
+          "S": {
+            "tag": "forge:screws/aluminium"
+          }
+        },
+        "pattern": [
+          "MAM",
+          "PCP",
+          "SDS"
+        ],
+        "result": {
+          "item": "oc_overclocked:cpu0"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

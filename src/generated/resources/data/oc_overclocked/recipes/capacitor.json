@@ -1,0 +1,87 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:nuggets/gold"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "minecraft:paper"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "ITI",
+          "GRG",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:capacitor"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "tag": "gtceu:batteries/mv"
+          },
+          "H": {
+            "item": "gtceu:lv_machine_casing"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          }
+        },
+        "pattern": [
+          " B ",
+          "HTH",
+          "PWP"
+        ],
+        "result": {
+          "item": "oc_overclocked:capacitor"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

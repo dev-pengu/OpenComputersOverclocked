@@ -1,0 +1,135 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:storage_blocks/diamond"
+          },
+          "G": {
+            "tag": "forge:glass"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:dusts/glowstone"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "oc_overclocked:hologram_1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "G": {
+            "tag": "forge:glass"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "item": "minecraft:blaze_powder"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "oc_overclocked:hologram_1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "D": {
+            "tag": "forge:storage_blocks/diamond"
+          },
+          "G": {
+            "tag": "forge:glass"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "O": {
+            "tag": "forge:obsidian"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "item": "minecraft:blaze_powder"
+          }
+        },
+        "pattern": [
+          "MGM",
+          "PDP",
+          "OXO"
+        ],
+        "result": {
+          "item": "oc_overclocked:hologram_1"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

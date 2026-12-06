@@ -1,0 +1,123 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          }
+        },
+        "pattern": [
+          "IRI",
+          "RMG",
+          "IRI"
+        ],
+        "result": {
+          "item": "oc_overclocked:screen_0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "tag": "forge:glass"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          }
+        },
+        "pattern": [
+          "IIG",
+          "RTG",
+          "IIG"
+        ],
+        "result": {
+          "item": "oc_overclocked:screen_0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "tag": "forge:plates/aluminium"
+          },
+          "G": {
+            "tag": "forge:glass_panes"
+          },
+          "R": {
+            "tag": "forge:dusts/redstone"
+          },
+          "T": {
+            "item": "oc_overclocked:transistor"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "AAW",
+          "RTG",
+          "AAX"
+        ],
+        "result": {
+          "item": "oc_overclocked:screen_0"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

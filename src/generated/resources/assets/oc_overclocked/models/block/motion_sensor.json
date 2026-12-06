@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "oc_overclocked:block/motion_sensor_top",
+    "side": "oc_overclocked:block/motion_sensor_side"
+  }
+}

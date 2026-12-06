@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "oc_overclocked:keyboard"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_2"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "S": {
+      "item": "oc_overclocked:screen_1"
+    },
+    "U": {
+      "item": "oc_overclocked:solar_generator_upgrade"
+    },
+    "W": {
+      "item": "oc_overclocked:wireless_network_card_1"
+    }
+  },
+  "pattern": [
+    "NUN",
+    "MSW",
+    "NKN"
+  ],
+  "result": {
+    "item": "oc_overclocked:terminal"
+  },
+  "show_notification": true
+}

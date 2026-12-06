@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oc_overclocked:acid"
+    },
+    "C": {
+      "item": "oc_overclocked:chamelium"
+    },
+    "P": {
+      "item": "oc_overclocked:cpu1"
+    },
+    "R": {
+      "item": "oc_overclocked:memory_0"
+    },
+    "W": {
+      "item": "oc_overclocked:wireless_network_card_1"
+    },
+    "X": {
+      "item": "oc_overclocked:capacitor"
+    }
+  },
+  "pattern": [
+    "CWC",
+    "PAR",
+    "CXC"
+  ],
+  "result": {
+    "item": "oc_overclocked:nanomachines"
+  },
+  "show_notification": true
+}

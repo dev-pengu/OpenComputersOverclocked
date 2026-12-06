@@ -1,0 +1,109 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "item": "oc_overclocked:microchip_1"
+          }
+        },
+        "pattern": [
+          "MXM",
+          " P "
+        ],
+        "result": {
+          "item": "oc_overclocked:memory_1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_0"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "RPR"
+        ],
+        "result": {
+          "item": "oc_overclocked:memory_1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_0"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "RPR",
+          " W "
+        ],
+        "result": {
+          "item": "oc_overclocked:memory_1"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

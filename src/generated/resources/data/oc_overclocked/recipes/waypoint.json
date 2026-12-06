@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_0"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    },
+    "T": {
+      "item": "oc_overclocked:transistor"
+    },
+    "W": {
+      "item": "oc_overclocked:interweb"
+    }
+  },
+  "pattern": [
+    "IMI",
+    "TWT",
+    "IPI"
+  ],
+  "result": {
+    "item": "oc_overclocked:waypoint"
+  },
+  "show_notification": true
+}

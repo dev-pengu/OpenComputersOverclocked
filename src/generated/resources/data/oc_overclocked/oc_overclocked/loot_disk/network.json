@@ -1,0 +1,7 @@
+{
+  "color": "lime",
+  "name": {
+    "fallback": "Network (Network Stack)",
+    "translate": "item.oc_overclocked.floppy_disk.network"
+  }
+}

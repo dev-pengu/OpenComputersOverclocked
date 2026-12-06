@@ -1,0 +1,126 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "X": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "MXM",
+          " P "
+        ],
+        "result": {
+          "item": "oc_overclocked:memory_0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "MMM",
+          "PPP"
+        ],
+        "result": {
+          "item": "oc_overclocked:memory_0"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "gtceu:assembler",
+        "category": "gtceu:assembler",
+        "duration": 250,
+        "inputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 3,
+                "ingredient": {
+                  "item": "oc_overclocked:microchip_0"
+                }
+              }
+            },
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 3,
+                "ingredient": {
+                  "item": "oc_overclocked:printed_circuit_board"
+                }
+              }
+            }
+          ]
+        },
+        "outputs": {
+          "item": [
+            {
+              "content": {
+                "type": "gtceu:sized",
+                "count": 1,
+                "ingredient": {
+                  "item": "oc_overclocked:memory_0"
+                }
+              }
+            }
+          ]
+        },
+        "tickInputs": {
+          "eu": [
+            {
+              "content": 30
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

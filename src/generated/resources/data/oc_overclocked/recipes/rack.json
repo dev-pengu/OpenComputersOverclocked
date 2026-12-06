@@ -1,0 +1,147 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:iron_bars"
+          },
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "D": {
+            "tag": "forge:gems/diamond"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:relay"
+          },
+          "W": {
+            "item": "oc_overclocked:wireless_network_card_1"
+          },
+          "X": {
+            "item": "oc_overclocked:power_distributor"
+          }
+        },
+        "pattern": [
+          "DWD",
+          "BCB",
+          "RPX"
+        ],
+        "result": {
+          "item": "oc_overclocked:rack"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "B": {
+            "item": "minecraft:iron_bars"
+          },
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_2"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:relay"
+          },
+          "W": {
+            "item": "oc_overclocked:wireless_network_card_1"
+          },
+          "X": {
+            "item": "oc_overclocked:power_distributor"
+          }
+        },
+        "pattern": [
+          "MWM",
+          "BCB",
+          "RPX"
+        ],
+        "result": {
+          "item": "oc_overclocked:rack"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "D": {
+            "item": "oc_overclocked:power_distributor"
+          },
+          "M": {
+            "item": "gtceu:hv_electric_motor"
+          },
+          "N": {
+            "item": "oc_overclocked:wireless_network_card_1"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "R": {
+            "item": "oc_overclocked:relay"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          },
+          "X": {
+            "tag": "gtceu:tools/crafting_screwdrivers"
+          }
+        },
+        "pattern": [
+          "XNW",
+          "MCM",
+          "RPD"
+        ],
+        "result": {
+          "item": "oc_overclocked:rack"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

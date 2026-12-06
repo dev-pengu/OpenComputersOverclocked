@@ -1,0 +1,314 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        }
+      },
+      "from": [
+        14,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        }
+      },
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        }
+      },
+      "from": [
+        2,
+        4,
+        1
+      ],
+      "to": [
+        14,
+        14,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "north",
+          "texture": "#north",
+          "uv": [
+            14.0,
+            2.0,
+            2.0,
+            3.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        14,
+        0
+      ],
+      "to": [
+        14,
+        14,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "up": {
+          "cullface": "north",
+          "texture": "#north",
+          "uv": [
+            14.0,
+            11.0,
+            2.0,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        4,
+        0
+      ],
+      "to": [
+        14,
+        4,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "west": {
+          "cullface": "north",
+          "texture": "#north",
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        14,
+        4,
+        0
+      ],
+      "to": [
+        14,
+        14,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "cullface": "north",
+          "texture": "#north",
+          "uv": [
+            13.0,
+            2.0,
+            14.0,
+            12.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        4,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        1
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "cullface": "east",
+          "texture": "#east_trim",
+          "tintindex": 0
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north_trim",
+          "tintindex": 0
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south_trim",
+          "tintindex": 0
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west_trim",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        -0.005,
+        -0.005,
+        -0.005
+      ],
+      "to": [
+        16.005,
+        16.005,
+        16.005
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "cullface": "east",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#side_on"
+        },
+        "south": {
+          "cullface": "south",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#back_on"
+        },
+        "west": {
+          "cullface": "west",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#side_on"
+        }
+      },
+      "from": [
+        -0.01,
+        -0.01,
+        -0.01
+      ],
+      "shade": false,
+      "to": [
+        16.01,
+        16.01,
+        16.01
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "back_on": "oc_overclocked:block/case_back_on",
+    "down": "oc_overclocked:block/case_top",
+    "east": "oc_overclocked:block/case_side",
+    "east_trim": "oc_overclocked:block/case_side_trim",
+    "north": "oc_overclocked:block/case_front",
+    "north_trim": "oc_overclocked:block/case_front_trim",
+    "particle": "oc_overclocked:block/case_side",
+    "side_on": "oc_overclocked:block/case_side_on",
+    "south": "oc_overclocked:block/case_back",
+    "south_trim": "oc_overclocked:block/case_back_trim",
+    "up": "oc_overclocked:block/case_top",
+    "west": "oc_overclocked:block/case_side",
+    "west_trim": "oc_overclocked:block/case_side_trim"
+  }
+}

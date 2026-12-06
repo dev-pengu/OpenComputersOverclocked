@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:recipes/root",
+  "conditions": [
+    {
+      "type": "oc_overclocked:recipe_set",
+      "sets": [
+        "hard",
+        "gregtech"
+      ]
+    }
+  ],
+  "criteria": {
+    "has_raw_circuit_board": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "oc_overclocked:raw_circuit_board"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "oc_overclocked:circuit_board"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_circuit_board",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "oc_overclocked:circuit_board"
+    ]
+  },
+  "sends_telemetry_event": false
+}

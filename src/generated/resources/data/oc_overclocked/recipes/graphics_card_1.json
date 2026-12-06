@@ -1,0 +1,76 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "oc_overclocked:alu"
+          },
+          "C": {
+            "item": "oc_overclocked:card_base"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_2"
+          }
+        },
+        "pattern": [
+          "MAR",
+          " C "
+        ],
+        "result": {
+          "item": "oc_overclocked:graphics_card_1"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "G": {
+            "item": "oc_overclocked:graphics_card_0"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_1"
+          },
+          "R": {
+            "item": "oc_overclocked:memory_2"
+          }
+        },
+        "pattern": [
+          "MMR",
+          " G "
+        ],
+        "result": {
+          "item": "oc_overclocked:graphics_card_1"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

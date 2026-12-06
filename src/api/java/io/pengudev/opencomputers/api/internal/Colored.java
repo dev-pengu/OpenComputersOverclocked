@@ -1,0 +1,25 @@
+package io.pengudev.opencomputers.api.internal;
+
+/**
+ * This interface is implemented by block entities that can be colored by
+ * players, such as screens, computer cases and cables.
+ * <br>
+ * Colors are in the common <tt>RRGGBB</tt> format.
+ * <br>
+ * This interface is <em>not meant to be implemented</em>, just used.
+ */
+public interface Colored {
+  /**
+   * Get the current color value.
+   *
+   * @return the current color value.
+   */
+  int getColor();
+
+  /**
+   * Set the color value.
+   *
+   * @param value the new color value.
+   */
+  void setColor(int value);
+}

@@ -1,0 +1,15 @@
+{
+  "type": "oc_overclocked:lua_bios",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "oc_overclocked:eeprom"
+    },
+    {
+      "item": "oc_overclocked:data_pad"
+    }
+  ],
+  "result": {
+    "item": "oc_overclocked:eeprom"
+  }
+}

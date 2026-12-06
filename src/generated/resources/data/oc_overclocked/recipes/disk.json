@@ -1,0 +1,63 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "I": {
+            "tag": "forge:nuggets/iron"
+          }
+        },
+        "pattern": [
+          " I ",
+          "I I",
+          " I "
+        ],
+        "result": {
+          "item": "oc_overclocked:disk"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "P": {
+            "tag": "forge:plates/aluminium"
+          }
+        },
+        "pattern": [
+          " P ",
+          "P P",
+          " P "
+        ],
+        "result": {
+          "item": "oc_overclocked:disk"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

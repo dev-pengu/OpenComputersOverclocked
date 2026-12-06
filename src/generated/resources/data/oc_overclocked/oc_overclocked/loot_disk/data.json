@@ -1,0 +1,7 @@
+{
+  "color": "pink",
+  "name": {
+    "fallback": "Data Card Software",
+    "translate": "item.oc_overclocked.floppy_disk.data"
+  }
+}

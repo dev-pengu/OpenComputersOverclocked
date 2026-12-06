@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "oc_overclocked:alu"
+    },
+    "C": {
+      "item": "oc_overclocked:card_base"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_1"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "pattern": [
+    "NAM",
+    " C "
+  ],
+  "result": {
+    "item": "oc_overclocked:data_card_0"
+  },
+  "show_notification": true
+}

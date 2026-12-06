@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "oc_overclocked:block/disassembler"
+    },
+    "active=true": {
+      "model": "oc_overclocked:block/disassembler_active"
+    }
+  }
+}

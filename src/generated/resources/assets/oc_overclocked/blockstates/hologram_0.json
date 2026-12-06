@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "oc_overclocked:block/hologram_0",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "oc_overclocked:block/hologram_0"
+    },
+    "facing=south": {
+      "model": "oc_overclocked:block/hologram_0",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "oc_overclocked:block/hologram_0",
+      "y": 270
+    }
+  }
+}

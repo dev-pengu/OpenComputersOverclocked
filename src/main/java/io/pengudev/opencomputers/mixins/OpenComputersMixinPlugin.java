@@ -19,7 +19,8 @@ public class OpenComputersMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return false;
+        // Apply everything by default; gate integration mixins on their mod being present here.
+        return true;
     }
 
     @Override

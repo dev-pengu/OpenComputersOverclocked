@@ -1,0 +1,103 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "D": {
+            "item": "minecraft:dropper"
+          },
+          "H": {
+            "item": "minecraft:hopper"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ],
+          "W": {
+            "tag": "minecraft:planks"
+          }
+        },
+        "pattern": [
+          "WHW",
+          "DCS",
+          "WMW"
+        ],
+        "result": {
+          "item": "oc_overclocked:inventory_upgrade"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "hard",
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "tag": "forge:chests/wooden"
+          },
+          "D": {
+            "item": "minecraft:dispenser"
+          },
+          "H": {
+            "item": "minecraft:hopper"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "M": {
+            "item": "oc_overclocked:microchip_0"
+          },
+          "S": [
+            {
+              "item": "minecraft:piston"
+            },
+            {
+              "item": "minecraft:sticky_piston"
+            }
+          ]
+        },
+        "pattern": [
+          "IHI",
+          "DCS",
+          "IMI"
+        ],
+        "result": {
+          "item": "oc_overclocked:inventory_upgrade"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

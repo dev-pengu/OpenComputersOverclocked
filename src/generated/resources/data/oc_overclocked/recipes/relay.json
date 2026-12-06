@@ -1,0 +1,84 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "peaceful",
+            "default",
+            "hard"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:cable"
+          },
+          "I": {
+            "tag": "forge:ingots/iron"
+          },
+          "N": {
+            "item": "oc_overclocked:network_card"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          }
+        },
+        "pattern": [
+          "ICI",
+          "CNC",
+          "IPI"
+        ],
+        "result": {
+          "item": "oc_overclocked:relay"
+        },
+        "show_notification": true
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "oc_overclocked:recipe_set",
+          "sets": [
+            "gregtech"
+          ]
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "C": {
+            "item": "oc_overclocked:cable"
+          },
+          "H": {
+            "item": "gtceu:mv_machine_casing"
+          },
+          "N": {
+            "item": "oc_overclocked:network_card"
+          },
+          "P": {
+            "item": "oc_overclocked:printed_circuit_board"
+          },
+          "W": {
+            "tag": "gtceu:tools/crafting_wrenches"
+          }
+        },
+        "pattern": [
+          " N ",
+          "CHC",
+          "PWP"
+        ],
+        "result": {
+          "item": "oc_overclocked:relay"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

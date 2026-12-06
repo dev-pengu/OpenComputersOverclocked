@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "M": {
+      "item": "oc_overclocked:microchip_0"
+    },
+    "P": {
+      "item": "oc_overclocked:printed_circuit_board"
+    },
+    "S": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ],
+    "T": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "pattern": [
+    "ISI",
+    "TMT",
+    "IPI"
+  ],
+  "result": {
+    "item": "oc_overclocked:piston_upgrade"
+  },
+  "show_notification": true
+}

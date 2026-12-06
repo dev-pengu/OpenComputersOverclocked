@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "assembling=false": {
+      "model": "oc_overclocked:block/assembler"
+    },
+    "assembling=true": {
+      "model": "oc_overclocked:block/assembler_assembling"
+    }
+  }
+}

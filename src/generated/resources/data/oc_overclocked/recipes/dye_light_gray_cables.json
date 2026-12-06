@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "oc_overclocked:cable"
+    },
+    "X": {
+      "tag": "forge:dyes/light_gray"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "CXC",
+    "CCC"
+  ],
+  "result": {
+    "count": 8,
+    "item": "oc_overclocked:cable"
+  },
+  "show_notification": true
+}

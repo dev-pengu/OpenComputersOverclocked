@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:charcoal"
+    },
+    "G": {
+      "tag": "forge:gravel"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "GRG",
+    "RCR",
+    "GWG"
+  ],
+  "result": {
+    "count": 16,
+    "item": "oc_overclocked:chamelium"
+  },
+  "show_notification": true
+}
