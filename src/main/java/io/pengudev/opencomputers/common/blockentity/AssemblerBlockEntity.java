@@ -13,8 +13,10 @@ import io.pengudev.opencomputers.api.prefab.BlockEntityEnvironment;
 import io.pengudev.opencomputers.common.block.AssemblerBlock;
 import io.pengudev.opencomputers.common.menu.AssemblerMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
+import io.pengudev.opencomputers.common.registry.OCAssemblerTemplates;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
-import io.pengudev.opencomputers.common.template.AssemblerTemplates;
+import io.pengudev.opencomputers.common.registry.OCRegistries;
+import io.pengudev.opencomputers.common.template.Template;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
@@ -56,7 +58,7 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
     private static final String TAG_TOTAL = "oc:total";
     private static final String TAG_REMAINING = "oc:remaining";
 
-    private final NonNullList<ItemStack> items = NonNullList.withSize(AssemblerTemplates.SIZE, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> items = NonNullList.withSize(Template.SIZE, ItemStack.EMPTY);
     private ItemStack output = ItemStack.EMPTY;
     private double totalRequiredEnergy;
     private double requiredEnergy;
@@ -127,8 +129,8 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
         return output;
     }
 
-    public Optional<AssemblerTemplates.Template> template() {
-        return AssemblerTemplates.select(items.get(0));
+    public Optional<Template> template() {
+      return Optional.ofNullable(OCAssemblerTemplates.get(items.get(0)));
     }
 
     public boolean canAssemble() {
@@ -140,8 +142,8 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
         if (!canAssemble()) {
             return false;
         }
-        AssemblerTemplates.Template template = template().orElseThrow();
-        AssemblerTemplates.Result result = template.assemble(this);
+        Template template = template().orElseThrow();
+        Template.Result result = template.assemble(this);
         output = result.stack();
         totalRequiredEnergy = Math.max(1, result.energy());
         requiredEnergy = finishImmediately ? 0 : totalRequiredEnergy;
@@ -271,9 +273,9 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
             return false;
         }
         if (slot == 0) {
-            return AssemblerTemplates.select(stack).isPresent();
+          return OCAssemblerTemplates.get(stack) != null;
         }
-        return template().map(template -> AssemblerTemplates.slot(template, slot).accepts(stack)).orElse(false);
+        return template().map(template -> Template.slot(template, slot).accepts(stack)).orElse(false);
     }
 
     @Override

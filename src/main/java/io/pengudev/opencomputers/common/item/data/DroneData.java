@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.item.data;
 
 import io.pengudev.opencomputers.common.registry.OCItems;
 
+import io.pengudev.opencomputers.common.template.IDisassembleable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -15,7 +16,7 @@ import java.util.List;
  * What a drone is, kept in its item: its name, tier, the components it was assembled with (cards, CPU, memory,
  * EEPROM and upgrades) and its stored energy. The name is the item's custom name, a random one if it has none.
  */
-public final class DroneData {
+public final class DroneData implements IDisassembleable {
 
     private static final String TAG_TIER = "oc:tier";
     private static final String TAG_COMPONENTS = "oc:components";
@@ -78,4 +79,9 @@ public final class DroneData {
         }
         return stack;
     }
+
+  @Override
+  public List<ItemStack> getParts() {
+    return IDisassembleable.withCase(IDisassembleable.byTier(tier, OCItems.DRONE_CASE_0, OCItems.DRONE_CASE_1, OCItems.DRONE_CASE_3, OCItems.DRONE_CASE_3), components);
+  }
 }

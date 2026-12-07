@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.common.item.data;
 
+import io.pengudev.opencomputers.common.registry.OCItems;
+import io.pengudev.opencomputers.common.template.IDisassembleable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -12,7 +14,7 @@ import java.util.List;
  * What a tablet is made of and its state, kept in its item: its components (the first is its
  * screen), its container, tier, energy and whether it's running.
  */
-public final class TabletData {
+public final class TabletData implements IDisassembleable {
 
     public static final String TAG_ITEMS = "oc:items";
     public static final String TAG_RUNNING = "oc:isRunning";
@@ -89,4 +91,16 @@ public final class TabletData {
     public void save(ItemStack stack) {
         save(stack.getOrCreateTag());
     }
+
+  @Override
+  public List<ItemStack> getParts() {
+      List<ItemStack> parts = new ArrayList<>();
+     parts.add(new ItemStack(IDisassembleable.byTier(tier, OCItems.TABLET_CASE_0, OCItems.TABLET_CASE_1,
+          OCItems.TABLET_CASE_3, OCItems.TABLET_CASE_3)));
+     parts.add(container);
+     parts.add(containerContent);
+     parts.addAll(items.subList(Math.min(1, items.size()), items.size()));
+     parts.removeIf(ItemStack::isEmpty);
+     return parts;
+  }
 }

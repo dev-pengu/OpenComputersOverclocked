@@ -34,41 +34,43 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 
 @Getter
+// Content suppliers must stay lambdas, never method references: a method reference resolves its target class when
+// this enum initializes, and the Mod* classes link against their optional mod, so a missing mod would crash load.
+@SuppressWarnings("Convert2MethodRef")
 public enum ModIntegration {
 
-    AE2("ae2", ModAppEng::instance),
+    AE2("ae2", () -> ModAppEng.instance()),
     EMI("emi"),
     JEI("jei"),
     REI("roughlyenoughitems"),
     TOP("theoneprobe"),
     JADE("jade"),
-    POWAH("powah", false, null, PowahIntegration::instance),
-    COMPUTERCRAFT("computercraft", ModComputerCraft::instance),
-    MORERED("morered", ModMoreRed::instance),
-    WIRELESSREDSTONE("wirelessredstone", ModWirelessRedstone::instance),
-    CREATE("create", ModCreate::instance),
-    EXTENDEDAE("expatternprovider", true, ModIntegration.AE2::isEnabled, ModExtendedAE::instance),
-    GTCEU("gtceu", ModGregTech::instance),
-    FORESTRY("forestry", ModForestry::instance),
-    ENDERSTORAGE("enderstorage", ModEnderStorage::instance),
-    ADASTRA("ad_astra", ModAdAstra::instance),
-    MEKANISM("mekanism", ModMekanism::instance),
-    AGRICRAFT("agricraft", ModAgriCraft::instance),
-    COFH("cofh_core", ModCoFH::instance),
-    TCONSTRUCT("tconstruct", ModTinkersConstruct::instance),
-    BLOODMAGIC("bloodmagic", ModBloodMagic::instance),
-    PROJECTRED("projectred_core", ModProjectRed::instance),
-    RAILCRAFT("railcraft", ModRailcraft::instance),
-    TIS3D("tis3d", ModTIS3D::instance),
-    VANILLA("minecraft", false, null, ModVanilla::instance);
+    POWAH("powah", false, null, () -> PowahIntegration.instance()),
+    COMPUTERCRAFT("computercraft", () -> ModComputerCraft.instance()),
+    MORERED("morered", () -> ModMoreRed.instance()),
+    WIRELESSREDSTONE("wirelessredstone", () -> ModWirelessRedstone.instance()),
+    CREATE("create", () -> ModCreate.instance()),
+    EXTENDEDAE("expatternprovider", true, ModIntegration.AE2::isEnabled, () -> ModExtendedAE.instance()),
+    GTCEU("gtceu", () -> ModGregTech.instance()),
+    FORESTRY("forestry", () -> ModForestry.instance()),
+    ENDERSTORAGE("enderstorage", () -> ModEnderStorage.instance()),
+    ADASTRA("ad_astra", () -> ModAdAstra.instance()),
+    MEKANISM("mekanism", () -> ModMekanism.instance()),
+    AGRICRAFT("agricraft", () -> ModAgriCraft.instance()),
+    COFH("cofh_core", () -> ModCoFH.instance()),
+    TCONSTRUCT("tconstruct", () -> ModTinkersConstruct.instance()),
+    BLOODMAGIC("bloodmagic", () -> ModBloodMagic.instance()),
+    PROJECTRED("projectred_core", () -> ModProjectRed.instance()),
+    RAILCRAFT("railcraft", () -> ModRailcraft.instance()),
+    TIS3D("tis3d", () -> ModTIS3D.instance()),
+    VANILLA("minecraft", false, null, () -> ModVanilla.instance());
 
     private final String modId;
     @Nullable
     private final String manualFlag;
-    @Nullable
     private final Supplier<Boolean> additionalEnablementChecks;
     @Nullable
-    private final Supplier<ContentIntegration<? extends ContentIntegration<?>>> integration;
+    private final LazyInitializer<ContentIntegration<? extends ContentIntegration<?>>> integration;
 
     /** A display-only integration, always on while the mod is loaded. */
     ModIntegration(String modId) {
@@ -85,7 +87,7 @@ public enum ModIntegration {
         this.modId = modId;
         this.manualFlag = configurable ? manualFlag(modId) : null;
         this.additionalEnablementChecks = additionalEnablementChecks == null ? () -> true : additionalEnablementChecks;
-        this.integration = contentIntegration;
+        this.integration = contentIntegration == null ? null : new LazyInitializer<>(contentIntegration);
     }
 
     public boolean isLoaded() {

@@ -28,6 +28,8 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
     @Getter
     // Open for registration during mod loading, frozen once loading completes (see CommonProxy#loadComplete).
     protected boolean frozen = false;
+    @Getter
+    protected int version = 0;
 
     public OCRegistry(ResourceLocation registryName) {
         this.entries = new HashMap<>();
@@ -82,6 +84,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         }
         V newValue = entries.get(newKey);
         entries.put(oldKey, newValue);
+        version++;
     }
 
     @Nullable
@@ -95,6 +98,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         }
         entries.put(key, value);
         reversed.put(value, key);
+        version++;
         return value;
     }
 
@@ -127,6 +131,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         }
         entries.clear();
         reversed.clear();
+        version++;
     }
 
     @Nullable
@@ -160,6 +165,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         var value = entries.remove(name);
         if (value != null) {
             reversed.remove(value);
+            version++;
             return true;
         }
         return false;

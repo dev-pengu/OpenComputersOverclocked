@@ -2,9 +2,9 @@ package io.pengudev.opencomputers.client.gui;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.menu.AssemblerMenu;
-import io.pengudev.opencomputers.common.template.AssemblerTemplates;
 import io.pengudev.opencomputers.common.template.ComputerTemplate;
 
+import io.pengudev.opencomputers.common.template.Template;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -43,12 +43,12 @@ public class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu> {
         inventoryLabelY = imageHeight - 94;
     }
 
-    private @Nullable AssemblerTemplates.Validation validation() {
+    private @Nullable Template.Validation validation() {
         return menu.template().map(template -> template.validate(menu.container())).orElse(null);
     }
 
     private boolean canBuild() {
-        AssemblerTemplates.Validation validation = validation();
+        Template.Validation validation = validation();
         return !menu.isAssembling() && validation != null && validation.valid();
     }
 
@@ -64,7 +64,7 @@ public class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu> {
                 int x = leftPos + slot.x;
                 int y = topPos + slot.y;
                 graphics.blit(SLOT, x - 1, y - 1, 0, 0, 18, 18, 18, 18);
-                AssemblerTemplates.SlotSpec spec = part.spec();
+                Template.SlotSpec spec = part.spec();
                 if (!slot.hasItem() && spec.isEnabled()) {
                     graphics.blit(Constants.resource("textures/gui/icons/" + spec.kind().id() + ".png"),
                             x, y, 0, 0, 16, 16, 16, 16);
@@ -90,7 +90,7 @@ public class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu> {
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0x404040, false);
         if (!menu.isAssembling()) {
             Component message;
-            AssemblerTemplates.Validation validation = validation();
+            Template.Validation validation = validation();
             if (menu.container().getItem(0).isEmpty()) {
                 message = Component.translatable(ComputerTemplate.INSERT_TEMPLATE);
             } else if (validation != null && validation.progress() != null) {
@@ -110,7 +110,7 @@ public class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu> {
         if (!menu.isAssembling() && isOver(mouseX, mouseY, BUTTON_X, BUTTON_Y, BUTTON_SIZE, BUTTON_SIZE)) {
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(Component.translatable(ComputerTemplate.RUN));
-            AssemblerTemplates.Validation validation = validation();
+            Template.Validation validation = validation();
             if (validation != null && validation.valid()) {
                 tooltip.addAll(validation.warnings());
             }

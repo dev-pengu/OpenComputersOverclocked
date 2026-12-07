@@ -12,7 +12,8 @@ import io.pengudev.opencomputers.common.block.DisassemblerBlock;
 import io.pengudev.opencomputers.common.menu.DisassemblerMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
-import io.pengudev.opencomputers.common.template.DisassemblerTemplates;
+import io.pengudev.opencomputers.common.registry.OCDisassemblerTemplates;
+import io.pengudev.opencomputers.common.template.DisassemblerTemplate;
 import io.pengudev.opencomputers.common.template.RecipeIngredients;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
@@ -20,6 +21,7 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 import io.pengudev.opencomputers.util.WorldInventories;
 
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -186,11 +188,17 @@ public class DisassemblerBlockEntity extends BlockEntityEnvironment implements S
             return;
         }
         List<ItemStack> ingredients = RecipeIngredients.of(stack, level.getRecipeManager(), level.registryAccess());
-        DisassemblerTemplates.select(stack).ifPresentOrElse(template -> {
-            DisassemblerTemplates.Result result = template.disassemble().apply(stack, ingredients);
-            result.parts().stream().filter(part -> !part.isEmpty()).map(ItemStack::copy).forEach(queue::add);
-            result.drops().forEach(this::drop);
-        }, () -> ingredients.stream().map(ItemStack::copy).forEach(queue::add));
+    OCDisassemblerTemplates.get(stack)
+        .ifPresentOrElse(
+            template -> {
+              DisassemblerTemplate.Result result = template.disassemble().apply(stack, ingredients);
+              result.parts().stream()
+                  .filter(part -> !part.isEmpty())
+                  .map(ItemStack::copy)
+                  .forEach(queue::add);
+              result.drops().forEach(this::drop);
+            },
+            () -> ingredients.stream().map(ItemStack::copy).forEach(queue::add));
         PowerConfig power = ConfigModules.get(PowerConfig.class);
         totalRequiredEnergy = queue.size() * power.disassemblerItemCost;
         if (instant) {
@@ -225,7 +233,7 @@ public class DisassemblerBlockEntity extends BlockEntityEnvironment implements S
         if (stack.isEmpty() || stack.getTag() != null && stack.getTag().getBoolean(TAG_UNDISASSEMBLABLE)) {
             return false;
         }
-        if (DisassemblerTemplates.select(stack).isPresent()) {
+        if (OCDisassemblerTemplates.get(stack).isPresent()) {
             return true;
         }
         if (level == null) {

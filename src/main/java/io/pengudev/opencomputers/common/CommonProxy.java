@@ -13,26 +13,12 @@ import io.pengudev.opencomputers.common.loot.AddTableLootModifier;
 import io.pengudev.opencomputers.common.loot.LootDisk;
 import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.common.loot.SetLootDiskFunction;
-import io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl;
 import io.pengudev.opencomputers.common.nanomachines.NanomachinesEvents;
-import io.pengudev.opencomputers.common.nanomachines.behavior.DisintegrationProvider;
-import io.pengudev.opencomputers.common.nanomachines.behavior.HungryProvider;
-import io.pengudev.opencomputers.common.nanomachines.behavior.MagnetProvider;
-import io.pengudev.opencomputers.common.nanomachines.behavior.ParticleProvider;
-import io.pengudev.opencomputers.common.nanomachines.behavior.PotionProvider;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.recipe.RecipeSetEvents;
 import io.pengudev.opencomputers.common.registry.*;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCManuals;
-import io.pengudev.opencomputers.common.template.AssemblerTemplates;
-import io.pengudev.opencomputers.common.template.DisassemblerTemplates;
-import io.pengudev.opencomputers.common.template.DroneTemplate;
-import io.pengudev.opencomputers.common.template.MicrocontrollerTemplate;
-import io.pengudev.opencomputers.common.template.RobotTemplate;
-import io.pengudev.opencomputers.common.template.TabletTemplate;
-import io.pengudev.opencomputers.config.ConfigModules;
-import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
@@ -163,23 +149,12 @@ public class CommonProxy {
         ItemDrivers.register(DriverRegistry.INSTANCE);
         Arrays.stream(ModIntegration.values())
                 .forEach(modIntegration -> modIntegration.registerIfEnabled(DriverRegistry.INSTANCE));
-        NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
-        NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
-        NanomachinesAPIImpl.INSTANCE.addProvider(new ParticleProvider());
-        NanomachinesAPIImpl.INSTANCE.addProvider(new PotionProvider());
-        NanomachinesAPIImpl.INSTANCE.addProvider(new MagnetProvider());
-        DriverRegistry.INSTANCE.add(NanomachinesItem.CONVERTER);
+        OCNanomachines.init(DriverRegistry.INSTANCE);
         e.enqueueWork(ChunkloaderTickets::register);
         e.enqueueWork(() -> HoverBootsEvents.registerCauldronWashing(OCItems.HOVER_BOOTS.get()));
-        MicrocontrollerTemplate.register();
-        DroneTemplate.register();
         HostBlacklists.register(DriverRegistry.INSTANCE);
-        TabletTemplate.register();
-        RobotTemplate.register();
-        DisassemblerTemplates.registerDefaults();
-        AssemblerTemplates.addFilter(stack -> !Arrays.asList(
-                ConfigModules.get(ComputerConfig.class).assemblerBlacklist)
-                .contains(ForgeRegistries.ITEMS.getKey(stack.getItem()).toString()));
+        OCAssemblerTemplates.init();
+        OCDisassemblerTemplates.init();
     }
 
     @SubscribeEvent
