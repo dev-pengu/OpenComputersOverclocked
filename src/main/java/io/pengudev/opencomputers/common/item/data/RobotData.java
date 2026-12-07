@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item.data;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 
+import io.pengudev.opencomputers.common.template.IDisassembleable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -21,7 +22,7 @@ import java.util.concurrent.ThreadLocalRandom;
  * What a robot is, kept in its item: its name, tier, energy, the containers and components it
  * was assembled with, and the color of its light.
  */
-public final class RobotData {
+public final class RobotData implements IDisassembleable {
 
     private static final String TAG_ENERGY = "oc:storedEnergy";
     private static final String TAG_ROBOT_ENERGY = "oc:robotEnergy";
@@ -133,4 +134,13 @@ public final class RobotData {
         }
         return stack;
     }
+
+  @Override
+  public List<ItemStack> getParts() {
+    List<ItemStack> parts = new ArrayList<>();
+    parts.add(new ItemStack(IDisassembleable.byTier(tier, OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2, OCBlocks.CASE_3)));
+    parts.addAll(containers);
+    parts.addAll(components);
+    return parts;
+  }
 }

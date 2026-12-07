@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.common.item.data;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
 
+import io.pengudev.opencomputers.common.template.IDisassembleable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -15,7 +16,7 @@ import java.util.List;
  * What a microcontroller is made of, kept in its item: its tier, its components and its
  * stored energy. Components always have a last empty entry if there's no EEPROM, for swapping one in later.
  */
-public final class MicrocontrollerData {
+public final class MicrocontrollerData implements IDisassembleable {
 
     private static final String TAG_TIER = "oc:tier";
     private static final String TAG_COMPONENTS = "oc:components";
@@ -67,4 +68,11 @@ public final class MicrocontrollerData {
         save(stack.getOrCreateTag());
         return stack;
     }
+
+  @Override
+  public List<ItemStack> getParts() {
+    return IDisassembleable.withCase(IDisassembleable.byTier(tier, OCItems.MICROCONTROLLER_CASE_0,
+        OCItems.MICROCONTROLLER_CASE_1, OCItems.MICROCONTROLLER_CASE_3,
+        OCItems.MICROCONTROLLER_CASE_3), components);
+  }
 }

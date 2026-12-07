@@ -1,9 +1,11 @@
 package io.pengudev.opencomputers.common.menu;
 
 import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
+import io.pengudev.opencomputers.common.registry.OCAssemblerTemplates;
 import io.pengudev.opencomputers.common.registry.OCMenus;
-import io.pengudev.opencomputers.common.template.AssemblerTemplates;
+import io.pengudev.opencomputers.common.registry.OCRegistries;
 
+import io.pengudev.opencomputers.common.template.Template;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -66,14 +68,14 @@ public class AssemblerMenu extends AbstractContainerMenu {
                           @Nullable AssemblerBlockEntity assembler, ContainerData data) {
         super(type, id);
         this.assembler = assembler;
-        this.container = assembler != null ? assembler : new SimpleContainer(AssemblerTemplates.SIZE);
+        this.container = assembler != null ? assembler : new SimpleContainer(Template.SIZE);
         this.data = data;
         int index = 0;
         addSlot(new PartSlot(index++, 12, 12));
-        for (int i = 0; i < AssemblerTemplates.CONTAINER_SLOTS; i++) {
+        for (int i = 0; i < Template.CONTAINER_SLOTS; i++) {
             addSlot(new PartSlot(index++, 34 + i * 18, 70));
         }
-        for (int i = 0; i < AssemblerTemplates.UPGRADE_SLOTS; i++) {
+        for (int i = 0; i < Template.UPGRADE_SLOTS; i++) {
             addSlot(new PartSlot(index++, 34 + (i % 3) * 18, 12 + (i / 3) * 18));
         }
         for (int i = 0; i < 3; i++) {
@@ -113,16 +115,16 @@ public class AssemblerMenu extends AbstractContainerMenu {
         return data.get(2);
     }
 
-    public Optional<AssemblerTemplates.Template> template() {
-        return AssemblerTemplates.select(container.getItem(0));
+    public Optional<Template> template() {
+        return Optional.ofNullable(OCAssemblerTemplates.get(container.getItem(0)));
     }
 
-    public AssemblerTemplates.SlotSpec spec(int slot) {
+    public Template.SlotSpec spec(int slot) {
         if (slot == 0) {
-            return AssemblerTemplates.SlotSpec.NONE;
+            return Template.SlotSpec.NONE;
         }
-        return template().map(template -> AssemblerTemplates.slot(template, slot))
-                .orElse(AssemblerTemplates.SlotSpec.NONE);
+        return template().map(template -> Template.slot(template, slot))
+                .orElse(Template.SlotSpec.NONE);
     }
 
     @Override
@@ -141,13 +143,13 @@ public class AssemblerMenu extends AbstractContainerMenu {
         }
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        if (index < AssemblerTemplates.SIZE) {
-            if (!moveItemStackTo(stack, AssemblerTemplates.SIZE, slots.size(), true)) {
+        if (index < Template.SIZE) {
+            if (!moveItemStackTo(stack, Template.SIZE, slots.size(), true)) {
                 return ItemStack.EMPTY;
             }
         } else {
             boolean moved = false;
-            for (int i = 0; i < AssemblerTemplates.SIZE && !moved; i++) {
+            for (int i = 0; i < Template.SIZE && !moved; i++) {
                 Slot target = slots.get(i);
                 if (!target.hasItem() && target.mayPlace(stack)) {
                     target.set(stack.split(1));
@@ -177,7 +179,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
             super(AssemblerMenu.this.container, index, x, y);
         }
 
-        public AssemblerTemplates.SlotSpec spec() {
+        public Template.SlotSpec spec() {
             return AssemblerMenu.this.spec(getContainerSlot());
         }
 
@@ -192,7 +194,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
                 return false;
             }
             if (getContainerSlot() == 0) {
-                return AssemblerTemplates.select(stack).isPresent();
+              return OCAssemblerTemplates.get(stack) != null;
             }
             return spec().accepts(stack);
         }

@@ -1,7 +1,7 @@
 package io.pengudev.opencomputers.common.template;
 
 import io.pengudev.opencomputers.api.driver.item.Inventory;
-import io.pengudev.opencomputers.api.driver.item.Slot;
+import io.pengudev.opencomputers.api.driver.item.Slot.OCSlot;
 import io.pengudev.opencomputers.api.internal.Robot;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.common.inventory.InventorySlots;
@@ -11,63 +11,35 @@ import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import net.minecraft.util.Tuple;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import oshi.util.tuples.Triplet;
 
 /** Robots, from computer cases, tiers 1 to 3 and creative, with the original's slots. */
 public final class RobotTemplate extends ComputerTemplate {
 
-    private static final AssemblerTemplates.SlotSpec NONE = AssemblerTemplates.SlotSpec.NONE;
-
     private final int tier;
     private final Supplier<net.minecraft.world.item.Item> caseItem;
-    private final List<AssemblerTemplates.SlotSpec> containers;
-    private final List<AssemblerTemplates.SlotSpec> upgrades;
-    private final List<AssemblerTemplates.SlotSpec> components;
+    private final List<Template.SlotSpec> containers;
+    private final List<Template.SlotSpec> upgrades;
+    private final List<Template.SlotSpec> components;
 
-    private RobotTemplate(int tier, Supplier<net.minecraft.world.item.Item> caseItem, int[] containerTiers,
-                          int[] upgradeTiers, List<AssemblerTemplates.SlotSpec> components) {
+    private RobotTemplate(int tier, Supplier<net.minecraft.world.item.Item> caseItem, List<Template.SlotSpec> containers,
+                          List<Template.SlotSpec> upgrades, List<Template.SlotSpec> components) {
         this.tier = tier;
         this.caseItem = caseItem;
-        this.containers = AssemblerTemplates.slots(Slot.OCSlot.Container, Robot.class, containerTiers);
-        this.upgrades = AssemblerTemplates.slots(Slot.OCSlot.Upgrade, Robot.class, upgradeTiers);
+        this.containers = containers;
+        this.upgrades = upgrades;
         this.components = components;
-    }
-
-    private static AssemblerTemplates.SlotSpec spec(Slot kind, int tier) {
-        return new AssemblerTemplates.SlotSpec(kind, tier, Robot.class);
-    }
-
-    public static void register() {
-        Slot card = Slot.OCSlot.Card;
-        Slot cpu = Slot.OCSlot.CPU;
-        Slot memory = Slot.OCSlot.Memory;
-        Slot eeprom = Slot.OCSlot.EEPROM;
-        Slot hdd = Slot.OCSlot.HDD;
-        int any = InventorySlots.ANY_TIER;
-        AssemblerTemplates.register(new RobotTemplate(0, () -> OCBlocks.CASE_0.get().asItem(), new int[] { 1, 0, 0 },
-                new int[] { 0, 0, 0 },
-                Arrays.asList(spec(card, 0), NONE, NONE, spec(cpu, 0), spec(memory, 0), spec(memory, 0),
-                        spec(eeprom, any), spec(hdd, 0))));
-        AssemblerTemplates.register(new RobotTemplate(1, () -> OCBlocks.CASE_1.get().asItem(), new int[] { 2, 1, 0 },
-                new int[] { 1, 1, 1, 0, 0, 0 },
-                Arrays.asList(spec(card, 1), spec(card, 0), NONE, spec(cpu, 1), spec(memory, 1), spec(memory, 1),
-                        spec(eeprom, any), spec(hdd, 1))));
-        AssemblerTemplates.register(new RobotTemplate(2, () -> OCBlocks.CASE_2.get().asItem(), new int[] { 2, 1, 1 },
-                new int[] { 2, 2, 2, 1, 1, 1, 0, 0, 0 },
-                Arrays.asList(spec(card, 2), spec(card, 1), spec(card, 1), spec(cpu, 2), spec(memory, 2),
-                        spec(memory, 2), spec(eeprom, any), spec(hdd, 2), spec(hdd, 1))));
-        AssemblerTemplates.register(new RobotTemplate(3, () -> OCBlocks.CASE_3.get().asItem(), new int[] { 2, 2, 2 },
-                new int[] { 2, 2, 2, 2, 2, 2, 2, 2, 2 },
-                Arrays.asList(spec(card, 2), spec(card, 2), spec(card, 2), spec(cpu, 2), spec(memory, 2),
-                        spec(memory, 2), spec(eeprom, any), spec(hdd, 2), spec(hdd, 2))));
     }
 
     @Override
@@ -100,7 +72,7 @@ public final class RobotTemplate extends ComputerTemplate {
     }
 
     @Override
-    public AssemblerTemplates.Result assemble(Container inventory) {
+    public Template.Result assemble(Container inventory) {
         RobotData data = new RobotData();
         data.tier = tier;
         data.name = RobotData.randomName();
@@ -112,28 +84,112 @@ public final class RobotTemplate extends ComputerTemplate {
             if (stack.isEmpty()) {
                 continue;
             }
-            if (slot <= AssemblerTemplates.CONTAINER_SLOTS) {
+            if (slot <= Template.CONTAINER_SLOTS) {
                 data.containers.add(stack.copy());
             } else {
                 data.components.add(stack.copy());
             }
         }
         double energy = power.robotAssemblyBase + complexity(inventory) * power.robotAssemblyComplexity;
-        return new AssemblerTemplates.Result(data.createItemStack(), energy);
+        return new Template.Result(data.createItemStack(), energy);
     }
 
     @Override
-    public List<AssemblerTemplates.SlotSpec> containerSlots() {
+    public List<Template.SlotSpec> containerSlots() {
         return containers;
     }
 
     @Override
-    public List<AssemblerTemplates.SlotSpec> upgradeSlots() {
+    public List<Template.SlotSpec> upgradeSlots() {
         return upgrades;
     }
 
     @Override
-    public List<AssemblerTemplates.SlotSpec> componentSlots() {
+    public List<Template.SlotSpec> componentSlots() {
         return components;
+    }
+
+  public static Builder builder(int tier, Supplier<net.minecraft.world.item.Item> caseItem) {
+    return new Builder(tier, caseItem);
+  }
+
+    public static final class Builder implements Template.Builder<RobotTemplate> {
+      private final int tier;
+      private final Supplier<net.minecraft.world.item.Item> caseItem;
+      private final List<Integer> containerTiers = new ArrayList<>();
+      private final List<Integer> upgradeTiers = new ArrayList<>();
+      private final List<Template.SlotSpec> components;
+
+      public Builder(int tier, Supplier<net.minecraft.world.item.Item> caseItem) {
+        this.tier = tier;
+        this.caseItem = caseItem;
+        this.components = Arrays.asList(new Template.SlotSpec[9]);
+      }
+
+      @Override
+      public Class<? extends EnvironmentHost> getEnvironmentHost() {
+        return Robot.class;
+      }
+
+      @Override
+      public Builder withUpgradeSlot(int tier) {
+        this.upgradeTiers.add(tier);
+        return this;
+      }
+
+      @Override
+      public Builder withUpgradeSlots(int... tiers) {
+        for (int tier : tiers) {
+          this.upgradeTiers.add(tier);
+        }
+        return this;
+      }
+
+      public Builder withContainerSlot(int tier) {
+        this.containerTiers.add(tier);
+        return this;
+      }
+
+      public Builder withContainerSlots(int... tiers) {
+        for (int tier : tiers) {
+          this.containerTiers.add(tier);
+        }
+        return this;
+      }
+
+      public Builder withCardSlots(
+          Triplet<Integer, Integer, Integer> cardTiers) {
+        this.components.set(0, optionalSlotSpec(OCSlot.Card, cardTiers.getA()));
+        this.components.set(1, optionalSlotSpec(OCSlot.Card, cardTiers.getB()));
+        this.components.set(2, optionalSlotSpec(OCSlot.Card, cardTiers.getC()));
+        return this;
+      }
+
+      public Builder withCpu(int tier) {
+        this.components.set(3, spec(OCSlot.CPU, tier));
+        return this;
+      }
+
+      public Builder withMemory(Tuple<Integer, Integer> memoryTiers) {
+        this.components.set(4, optionalSlotSpec(OCSlot.Memory, memoryTiers.getA()));
+        this.components.set(5, optionalSlotSpec(OCSlot.Memory, memoryTiers.getB()));
+        return this;
+      }
+
+      public Builder withHdd(Tuple<Integer, Integer> hddTiers) {
+        this.components.set(7, optionalSlotSpec(OCSlot.HDD, hddTiers.getA()));
+        this.components.set(8, optionalSlotSpec(OCSlot.HDD, hddTiers.getB()));
+        return this;
+      }
+
+      public RobotTemplate build() {
+        this.components.set(6, spec(OCSlot.EEPROM, InventorySlots.ANY_TIER));
+      return new RobotTemplate(
+          tier,
+          caseItem,
+          slots(OCSlot.Container, containerTiers.stream().mapToInt(Integer::intValue).toArray()),
+          slots(OCSlot.Upgrade, upgradeTiers.stream().mapToInt(Integer::intValue).toArray()),
+          components);
+      }
     }
 }
