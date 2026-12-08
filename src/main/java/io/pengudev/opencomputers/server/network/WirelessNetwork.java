@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.network;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.network.WirelessEndpoint;
 
 import net.minecraft.core.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -21,6 +23,7 @@ import java.util.*;
 
 /** Registry of wireless endpoints (wireless network cards, access points, ...) per dimension. */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class WirelessNetwork {
 
     private static final Map<ResourceKey<Level>, Set<WirelessEndpoint>> DIMENSIONS = new HashMap<>();

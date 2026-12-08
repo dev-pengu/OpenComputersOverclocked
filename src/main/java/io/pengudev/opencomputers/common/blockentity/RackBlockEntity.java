@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.blockentity;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.component.RackBusConnectable;
 import io.pengudev.opencomputers.api.component.RackMountable;
 import io.pengudev.opencomputers.api.driver.Item;
@@ -47,6 +48,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -61,6 +63,7 @@ import java.util.Arrays;
  * <p>
  * Sides in the wiring are local: the front is south and never used.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class RackBlockEntity extends ComponentInventoryBlockEntity implements Rack, Analyzable, MenuProvider,
                              Hub.Owner, RedstoneSides.Holder {
 

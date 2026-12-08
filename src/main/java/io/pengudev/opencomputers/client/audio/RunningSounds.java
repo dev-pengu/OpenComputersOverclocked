@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.client.audio;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.registry.OCSounds;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ClientConfig;
@@ -9,8 +10,10 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -22,6 +25,7 @@ import java.util.Map;
  * stopping when it stops or goes away. Computers keep their loop alive each tick with {@link #keepAlive}, by a key
  * that stays the same while they run, e.g. a moving robot's id.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RunningSounds {
 
     private static final int TIMEOUT = 3;

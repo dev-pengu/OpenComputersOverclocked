@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.item;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 
@@ -24,6 +25,7 @@ import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.Map;
 import java.util.UUID;
@@ -42,6 +44,7 @@ import java.util.WeakHashMap;
  * <li>Empty boots slow the wearer down. Damage armor would take drains energy instead.</li>
  * </ul>
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class HoverBootsEvents {
 
     private static final UUID STEP_ASSIST = UUID.fromString("5d5c8f2a-6c86-4b6f-9a4e-2f7d0f7b1c31");

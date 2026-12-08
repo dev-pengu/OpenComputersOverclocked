@@ -7,14 +7,12 @@ import io.pengudev.opencomputers.common.facade.FacadeSet;
 import io.pengudev.opencomputers.common.facade.Facades;
 import io.pengudev.opencomputers.common.item.CreativeTabVariants;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
-import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -32,7 +30,6 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -46,7 +43,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -254,46 +250,6 @@ public class CableBlock extends BaseEntityBlock implements NetworkBlock, Creativ
             }
         }
         super.onRemove(state, level, pos, newState, isMoving);
-    }
-
-    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        Player player = event.getEntity();
-        Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        Facades.Held held = Facades.held(event.getItemStack());
-        if (held != null && held.ae2() && event.getFace() != null) {
-            InteractionResult result = Facades.place(level, pos, event.getFace(), player, event.getItemStack(), held);
-            if (result != InteractionResult.PASS) {
-                event.setCanceled(true);
-                event.setCancellationResult(result);
-            }
-            return;
-        }
-        if (!player.isShiftKeyDown() || !Wrenches.isWrench(event.getItemStack()) ||
-                !(level.getBlockEntity(pos) instanceof CableBlockEntity cable)) {
-            return;
-        }
-        BlockHitResult hit = event.getHitVec();
-        Direction side = Facades.hitSide(cable.facades(), hit.getLocation().subtract(Vec3.atLowerCornerOf(pos)),
-                hit.getDirection());
-        if (side == null) {
-            return;
-        }
-        event.setCanceled(true);
-        event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide()));
-        if (level.isClientSide() || !level.mayInteract(player, pos)) {
-            return;
-        }
-        BlockState facade = cable.facades().get(side);
-        ItemStack stack = Facades.stack(cable.facades(), side);
-        cable.setFacade(side, null);
-        if (!player.getInventory().add(stack)) {
-            Block.popResourceFromFace(level, pos, side, stack);
-        }
-        SoundType sound = facade.getSoundType(level, pos, player);
-        level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2,
-                sound.getPitch() * 0.8f);
-        Wrenches.used(player, event.getItemStack(), pos);
     }
 
     private VoxelShape cableShape(BlockState state) {

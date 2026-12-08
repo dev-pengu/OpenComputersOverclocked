@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.client.audio;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ClientConfig;
@@ -11,8 +12,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import org.lwjgl.BufferUtils;
 import org.lwjgl.openal.AL10;
@@ -30,6 +33,7 @@ import java.util.List;
  * Some sound cards run out of memory for sources; then beeps fall back to note block harp notes for the rest of the
  * session, as in the original.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Beeper {
 
     private static final int SAMPLE_RATE = 44100;

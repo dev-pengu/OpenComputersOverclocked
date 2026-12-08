@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 
@@ -7,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 
 import lombok.AccessLevel;
@@ -26,6 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * the end of each server tick (after things had a chance to save).
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class MachineExecutor {
 
     private static volatile ScheduledExecutorService pool;

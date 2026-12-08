@@ -152,7 +152,6 @@ public class AnalyzerItem extends Item {
         return null;
     }
 
-    /** Analyzes entities, like drones and robots, once there are some. */
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract e) {
         ItemStack stack = e.getItemStack();
         if (!stack.is(OCItems.ANALYZER.get())) {

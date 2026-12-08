@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.world.ForgeChunkManager;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -25,6 +26,7 @@ import java.util.UUID;
  * When the world loads, the upgrades that load chunks aren't back yet: their chunks are kept until they reclaim
  * them, and released at the next world save if they don't.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ChunkloaderTickets {
 
     public record Restored(ResourceKey<Level> dimension, LongSet chunks) {}

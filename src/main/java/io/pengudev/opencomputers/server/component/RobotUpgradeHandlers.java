@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.event.RobotAttackEntityEvent;
 import io.pengudev.opencomputers.api.event.RobotBreakBlockEvent;
 import io.pengudev.opencomputers.api.event.RobotExhaustionEvent;
@@ -19,6 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.function.Consumer;
 
@@ -26,6 +28,7 @@ import java.util.function.Consumer;
  * What robot upgrades do without being called: angel upgrades let robots place blocks in the air, experience
  * upgrades gain experience and speed robots up, hover upgrades raise how high robots can fly.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RobotUpgradeHandlers {
 
     private RobotUpgradeHandlers() {}
