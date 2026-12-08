@@ -2,63 +2,31 @@ package io.pengudev.opencomputers.common;
 
 import io.pengudev.opencomputers.common.apidoc.ComponentDocs;
 import io.pengudev.opencomputers.common.apidoc.CoreComponentDocs;
-import io.pengudev.opencomputers.common.block.CableBlock;
-import io.pengudev.opencomputers.common.block.DiskDriveBlock;
-import io.pengudev.opencomputers.common.block.RackBlock;
-import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
-import io.pengudev.opencomputers.common.item.AnalyzerItem;
 import io.pengudev.opencomputers.common.item.HoverBootsEvents;
-import io.pengudev.opencomputers.common.item.NanomachinesItem;
 import io.pengudev.opencomputers.common.loot.AddTableLootModifier;
 import io.pengudev.opencomputers.common.loot.LootDisk;
-import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.common.loot.SetLootDiskFunction;
 import io.pengudev.opencomputers.common.nanomachines.NanomachinesEvents;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.recipe.RecipeSetEvents;
 import io.pengudev.opencomputers.common.registry.*;
-import io.pengudev.opencomputers.common.registry.OCItems;
-import io.pengudev.opencomputers.common.registry.OCManuals;
 import io.pengudev.opencomputers.datagen.OCDatagen;
 import io.pengudev.opencomputers.integration.ModIntegration;
 import io.pengudev.opencomputers.integration.theoneprobe.TheOneProbePlugin;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
-import io.pengudev.opencomputers.server.command.DebugWhitelistCommand;
-import io.pengudev.opencomputers.server.command.NanomachinesCommand;
-import io.pengudev.opencomputers.server.command.NetworkProfilingCommand;
-import io.pengudev.opencomputers.server.command.PreventDisassemblingCommand;
-import io.pengudev.opencomputers.server.command.SendDebugMessageCommand;
-import io.pengudev.opencomputers.server.command.SpawnComputerCommand;
-import io.pengudev.opencomputers.server.command.WirelessRenderingCommand;
-import io.pengudev.opencomputers.server.component.RobotUpgradeHandlers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.HostBlacklists;
 import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
-import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
-import io.pengudev.opencomputers.server.internet.InternetFilter;
-import io.pengudev.opencomputers.server.machine.Callbacks;
-import io.pengudev.opencomputers.server.machine.MachineExecutor;
 import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
-import io.pengudev.opencomputers.server.network.WirelessNetwork;
-import io.pengudev.opencomputers.server.network.WirelessNetworkDebug;
-import io.pengudev.opencomputers.server.tablet.Tablets;
 
-import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.AddReloadListenerEvent;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.ForgeRegistries;
-
-import java.util.Arrays;
 
 public class CommonProxy {
 
@@ -77,66 +45,16 @@ public class CommonProxy {
         SetLootDiskFunction.init();
         AddTableLootModifier.init();
         eventBus.addListener(LootDisk::onNewRegistry);
-        Arrays.stream(ModIntegration.values())
-                .forEach(integration -> integration.registerIfEnabled(eventBus, MinecraftForge.EVENT_BUS));
+        ModIntegration.registerAll(eventBus, MinecraftForge.EVENT_BUS);
         eventBus.addListener(RecipeSetEvents::onRegister);
         MinecraftForge.EVENT_BUS.addListener(RecipeSetEvents::onDatapackSync);
         eventBus.addListener(NanomachinesEvents::onRegisterCapabilities);
-        MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.entity.Entity.class,
-                NanomachinesEvents::onAttachCapabilities);
-        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onPlayerTick);
-        MinecraftForge.EVENT_BUS.register(HoverBootsEvents.class);
-        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onClone);
-        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onLoggedOut);
-        MinecraftForge.EVENT_BUS.addListener(NanomachinesEvents::onStartTracking);
-        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> NanomachinesCommand
-                .register(e.getDispatcher()));
         OCMenus.init();
         OCManuals.init();
         OCDatagen.init();
         OCRegistration.REGISTRATE.registerRegistrate();
 
-        MinecraftForge.EVENT_BUS.register(WirelessNetwork.class);
-        MinecraftForge.EVENT_BUS.register(MachineExecutor.class);
-        MinecraftForge.EVENT_BUS.register(ChunkloaderTickets.class);
-        MinecraftForge.EVENT_BUS.register(Tablets.class);
-        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.common.blockentity.ComputerUsers.class);
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
-        MinecraftForge.EVENT_BUS.register(RobotUpgradeHandlers.class);
-        MinecraftForge.EVENT_BUS.addListener(AnalyzerItem::onEntityInteract);
-        MinecraftForge.EVENT_BUS.addListener(RackBlock::onRightClickBlock);
-        MinecraftForge.EVENT_BUS.register(RackBlockEntity.class);
-        MinecraftForge.EVENT_BUS.addListener(DiskDriveBlock::onRightClickBlock);
-        MinecraftForge.EVENT_BUS.addListener(CableBlock::onRightClickBlock);
-        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> DebugWhitelistCommand
-                .register(e.getDispatcher()));
-        MinecraftForge.EVENT_BUS
-                .addListener((RegisterCommandsEvent e) -> PreventDisassemblingCommand
-                        .register(e.getDispatcher()));
-        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SendDebugMessageCommand
-                .register(e.getDispatcher()));
-        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> SpawnComputerCommand
-                .register(e.getDispatcher()));
-        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> NetworkProfilingCommand
-                .register(e.getDispatcher()));
-        MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> WirelessRenderingCommand
-                .register(e.getDispatcher()));
-        MinecraftForge.EVENT_BUS.register(WirelessNetworkDebug.class);
-        MinecraftForge.EVENT_BUS.register(io.pengudev.opencomputers.server.PetVisibility.class);
-        MinecraftForge.EVENT_BUS.addListener(
-                (ServerStartingEvent e) -> InternetFilter.warnOnServerStart(e.getServer().isDedicatedServer()));
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> LootDisks.clearCache());
-        MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e
-                .addListener((ResourceManagerReloadListener) manager -> LootDisks
-                        .clearCache()));
-        // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {
-            // Hard drives and external state save in the background; make sure everything is on disk before the server
-            // is gone.
-            BufferedFileSystem.awaitPendingSaves();
-            SaveHandler.INSTANCE.awaitPendingSaves();
-            Callbacks.clear();
-        });
     }
 
     @SubscribeEvent
@@ -147,8 +65,7 @@ public class CommonProxy {
         // After every mod's common setup, so everyone's docs are in.
         e.enqueueWork(() -> ComponentDocs.freeze(OCManuals.MANUAL.get()));
         ItemDrivers.register(DriverRegistry.INSTANCE);
-        Arrays.stream(ModIntegration.values())
-                .forEach(modIntegration -> modIntegration.registerIfEnabled(DriverRegistry.INSTANCE));
+        ModIntegration.registerAll(DriverRegistry.INSTANCE);
         OCNanomachines.init(DriverRegistry.INSTANCE);
         e.enqueueWork(ChunkloaderTickets::register);
         e.enqueueWork(() -> HoverBootsEvents.registerCauldronWashing(OCItems.HOVER_BOOTS.get()));

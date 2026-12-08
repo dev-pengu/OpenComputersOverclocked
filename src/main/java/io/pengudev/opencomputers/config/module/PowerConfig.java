@@ -2,6 +2,8 @@ package io.pengudev.opencomputers.config.module;
 
 import io.pengudev.opencomputers.Constants;
 
+import net.minecraft.world.entity.player.Player;
+
 import dev.toma.configuration.config.Config;
 import dev.toma.configuration.config.Configurable;
 
@@ -20,6 +22,10 @@ public class PowerConfig {
             "is no failure case anymore. The converter will however not accept power from other mods."
     })
     public boolean ignorePower = false;
+
+    public boolean freeEnergy(Player player) {
+        return ignorePower || player.getAbilities().instabuild;
+    }
 
     @Configurable
     @Configurable.Comment({

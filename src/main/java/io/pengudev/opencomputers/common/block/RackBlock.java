@@ -127,15 +127,6 @@ public class RackBlock extends BaseEntityBlock implements NetworkBlock, ToolRota
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
-    public static void onRightClickBlock(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
-        if (e.getLevel().getBlockEntity(e.getPos()) instanceof RackBlockEntity rack) {
-            int slot = rack.slotAt(e.getHitVec().getDirection(), e.getHitVec().getLocation());
-            if (slot >= 0 && !rack.getItem(slot).isEmpty()) {
-                e.setUseBlock(net.minecraftforge.eventbus.api.Event.Result.ALLOW);
-            }
-        }
-    }
-
     private static float @Nullable [] localHit(RackBlockEntity rack, BlockHitResult hit, int slot) {
         Direction facing = rack.facing();
         Vec3 point = hit.getLocation().subtract(Vec3.atLowerCornerOf(rack.getBlockPos()));

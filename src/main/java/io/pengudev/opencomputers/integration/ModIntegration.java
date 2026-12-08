@@ -31,6 +31,7 @@ import net.minecraftforge.fml.ModList;
 import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
 import java.util.function.Supplier;
 
 @Getter
@@ -109,6 +110,16 @@ public enum ModIntegration {
         if (isEnabled() && integration != null) {
             integration.get().registerEvents(modBus, forgeBus);
         }
+    }
+
+    public static void registerAll(DriverRegistry registry) {
+        Arrays.stream(values())
+                .forEach(integration -> integration.registerIfEnabled(registry));
+    }
+
+    public static void registerAll(IEventBus modBus, IEventBus forgeBus) {
+        Arrays.stream(values())
+                .forEach(integration -> integration.registerIfEnabled(modBus, forgeBus));
     }
 
     private static String manualFlag(String modId) {

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.tablet;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.network.NetworkService;
@@ -16,6 +17,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -30,6 +32,7 @@ import java.util.UUID;
  * inventory; when it hasn't been for a while, it's stopped and saved to its item. Also which tablet's screen each
  * player is looking at.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class Tablets {
 
     private static final int TIMEOUT = 10 * 20;

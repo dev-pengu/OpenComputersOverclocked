@@ -1,7 +1,6 @@
 package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
-import io.pengudev.opencomputers.common.item.FloppyDiskItem;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 
@@ -28,8 +27,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.Event;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -122,14 +119,6 @@ public class DiskDriveBlock extends BaseEntityBlock implements NetworkBlock, Too
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
-    }
-
-    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock e) {
-        if (e.getEntity().isShiftKeyDown() && !(e.getItemStack().getItem() instanceof FloppyDiskItem) &&
-                e.getLevel().getBlockEntity(e.getPos()) instanceof DiskDriveBlockEntity drive &&
-                drive.canPlaceItem(0, e.getItemStack())) {
-            e.setUseBlock(Event.Result.ALLOW);
-        }
     }
 
     @Override

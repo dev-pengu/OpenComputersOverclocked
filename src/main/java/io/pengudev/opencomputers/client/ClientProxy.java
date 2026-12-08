@@ -1,17 +1,13 @@
 package io.pengudev.opencomputers.client;
 
 import io.pengudev.opencomputers.Constants;
-import io.pengudev.opencomputers.client.audio.Beeper;
-import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.client.datapad.DataPadLookup;
+import io.pengudev.opencomputers.client.gui.NanomachinesOverlay;
 import io.pengudev.opencomputers.client.model.FacadeItemModel;
 import io.pengudev.opencomputers.client.model.FacadedCableModel;
 import io.pengudev.opencomputers.client.model.PrintModel;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
-import io.pengudev.opencomputers.client.render.HologramRenderer;
 import io.pengudev.opencomputers.client.render.HoverBootsLayer;
-import io.pengudev.opencomputers.client.render.PetRenderer;
-import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 import io.pengudev.opencomputers.common.CommonProxy;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
@@ -34,7 +30,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -42,33 +39,14 @@ import java.util.stream.Stream;
 
 public class ClientProxy extends CommonProxy {
 
-    public ClientProxy() {
-        super();
-        MinecraftForge.EVENT_BUS.register(ClientEvents.class);
-        MinecraftForge.EVENT_BUS.register(RunningSounds.class);
-        MinecraftForge.EVENT_BUS.register(Beeper.class);
-        MinecraftForge.EVENT_BUS
-                .addListener(HologramRenderer::onRenderLevelStage);
-        MinecraftForge.EVENT_BUS.addListener(HologramRenderer::onLevelUnload);
-        MinecraftForge.EVENT_BUS.addListener(PetRenderer::onRenderPlayer);
-        MinecraftForge.EVENT_BUS.addListener(PetRenderer::onClientTick);
-        MinecraftForge.EVENT_BUS.addListener(PetRenderer::onLoggingIn);
-        MinecraftForge.EVENT_BUS.addListener(
-                WirelessNetworkDebugRenderer::onRenderLevelStage);
-        MinecraftForge.EVENT_BUS.addListener(
-                WirelessNetworkDebugRenderer::onLoggingOut);
-        MinecraftForge.EVENT_BUS.addListener(DataPadLookup::onClientTick);
-        MinecraftForge.EVENT_BUS.addListener(DataPadLookup::onItemTooltip);
-    }
-
     @SubscribeEvent
-    public void registerKeys(net.minecraftforge.client.event.RegisterKeyMappingsEvent e) {
+    public void registerKeys(RegisterKeyMappingsEvent e) {
         DataPadLookup.registerKeys(e);
     }
 
     @SubscribeEvent
-    public void registerOverlays(net.minecraftforge.client.event.RegisterGuiOverlaysEvent e) {
-        io.pengudev.opencomputers.client.gui.NanomachinesOverlay.register(e);
+    public void registerOverlays(RegisterGuiOverlaysEvent e) {
+        NanomachinesOverlay.register(e);
     }
 
     @SubscribeEvent
