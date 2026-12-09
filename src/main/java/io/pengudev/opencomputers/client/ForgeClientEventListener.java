@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.client.datapad.DataPadLookup;
 import io.pengudev.opencomputers.client.render.HologramRenderer;
 import io.pengudev.opencomputers.client.render.PetRenderer;
+import io.pengudev.opencomputers.client.render.ScreenRenderer;
 import io.pengudev.opencomputers.client.render.WirelessNetworkDebugRenderer;
 
 import net.minecraftforge.api.distmarker.Dist;
@@ -21,6 +22,7 @@ public class ForgeClientEventListener {
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
+        ScreenRenderer.onRenderLevelStage(event);
         HologramRenderer.onRenderLevelStage(event);
         WirelessNetworkDebugRenderer.onRenderLevelStage(event);
     }
@@ -39,6 +41,7 @@ public class ForgeClientEventListener {
     @SubscribeEvent
     public static void onLevelUnload(LevelEvent.Unload event) {
         HologramRenderer.onLevelUnload(event);
+        ScreenRenderer.onLevelUnload(event);
     }
 
     @SubscribeEvent
