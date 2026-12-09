@@ -213,6 +213,7 @@ public interface TextBufferProxy extends TextBuffer {
                 System.arraycopy(line, 0, data.buffer()[y], col, length);
             }
         }
+        data.markChanged();
     }
 
     @Override
@@ -227,6 +228,7 @@ public interface TextBufferProxy extends TextBuffer {
                 data.color()[y][x] = (short) (foreground | background);
             }
         }
+        data.markChanged();
     }
 
     @Override
@@ -240,5 +242,6 @@ public interface TextBufferProxy extends TextBuffer {
                 data.color()[y][x] = (short) (foreground | background);
             }
         }
+        data.markChanged();
     }
 }

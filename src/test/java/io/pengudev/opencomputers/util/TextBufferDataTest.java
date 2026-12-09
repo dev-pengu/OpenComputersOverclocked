@@ -149,4 +149,52 @@ class TextBufferDataTest {
         assertEquals(data.background(), loaded.background());
         assertEquals(data.color()[1][0], loaded.color()[1][0]);
     }
+
+    // Renderers cache a buffer's vertices until its version changes: a change that doesn't bump it leaves screens
+    // showing old contents, and a bump without a change rebuilds them for nothing.
+
+    @Test
+    void changesBumpTheVersion() {
+        TextBufferData data = buffer(4, 2);
+
+        assertBumps(data, () -> data.set(0, 0, "ab", false));
+        assertBumps(data, () -> data.fill(0, 0, 2, 1, 'x'));
+        assertBumps(data, () -> data.copy(0, 0, 2, 1, 0, 1));
+        assertBumps(data, () -> data.setSize(5, 3));
+        assertBumps(data, () -> data.setFormat(PackedColor.format(ColorDepth.FourBit)));
+        assertBumps(data, () -> data.rawCopy(1, 1, 2, 1, buffer(2, 1), 1, 1));
+        assertBumps(data, data::markChanged);
+
+        CompoundTag nbt = new CompoundTag();
+        buffer(2, 2).save(nbt);
+        assertBumps(data, () -> data.load(nbt));
+    }
+
+    @Test
+    void noChangeKeepsTheVersion() {
+        TextBufferData data = buffer(4, 2);
+        data.set(0, 0, "ab", false);
+        data.fill(0, 1, 4, 1, 'x');
+
+        assertKeeps(data, () -> data.set(0, 0, "ab", false));
+        assertKeeps(data, () -> data.fill(0, 1, 4, 1, 'x'));
+        assertKeeps(data, () -> data.setSize(4, 2));
+        assertKeeps(data, () -> data.setFormat(PackedColor.format(ColorDepth.EightBit)));
+        // Only affect later writes, not what's shown.
+        assertKeeps(data, () -> data.setForeground(new PackedColor.Color(0xFF0000)));
+        assertKeeps(data, () -> data.setBackground(new PackedColor.Color(0x00FF00)));
+        assertKeeps(data, () -> data.toString());
+    }
+
+    private static void assertBumps(TextBufferData data, Runnable change) {
+        int before = data.version();
+        change.run();
+        assertNotEquals(before, data.version());
+    }
+
+    private static void assertKeeps(TextBufferData data, Runnable noChange) {
+        int before = data.version();
+        noChange.run();
+        assertEquals(before, data.version());
+    }
 }

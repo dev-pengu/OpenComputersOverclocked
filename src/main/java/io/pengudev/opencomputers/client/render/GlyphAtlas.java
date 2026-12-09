@@ -71,17 +71,39 @@ public final class GlyphAtlas {
         return glyphs().containsKey(codePoint);
     }
 
-    /** The texture with the glyph of the code point. */
-    public static ResourceLocation page(int codePoint) {
-        return PAGES.computeIfAbsent(codePoint >> 8, GlyphAtlas::createPage);
+    /** The number of the texture with the glyph of the code point. */
+    public static int pageOf(int codePoint) {
+        return codePoint >> 8;
     }
 
-    /** The texture coordinates of the code point's cell: u0, v0, u1, v1 for a glyph of the width in pixels. */
-    public static float[] uv(int codePoint, int width) {
-        int index = codePoint & 0xFF;
-        float u0 = (index % CELLS) * GLYPH_HEIGHT / (float) SIZE;
-        float v0 = (index / CELLS) * GLYPH_HEIGHT / (float) SIZE;
-        return new float[] { u0, v0, u0 + width / (float) SIZE, v0 + GLYPH_HEIGHT / (float) SIZE };
+    /** The texture with the glyph of the code point. */
+    public static ResourceLocation page(int codePoint) {
+        return pageTexture(pageOf(codePoint));
+    }
+
+    /** The texture with the page's glyphs, by its number. */
+    public static ResourceLocation pageTexture(int page) {
+        return PAGES.computeIfAbsent(page, GlyphAtlas::createPage);
+    }
+
+    /** The left texture coordinate of the code point's cell. */
+    public static float u0(int codePoint) {
+        return ((codePoint & 0xFF) % CELLS) * GLYPH_HEIGHT / (float) SIZE;
+    }
+
+    /** The top texture coordinate of the code point's cell. */
+    public static float v0(int codePoint) {
+        return ((codePoint & 0xFF) / CELLS) * GLYPH_HEIGHT / (float) SIZE;
+    }
+
+    /** The right texture coordinate of a glyph of the width in pixels. */
+    public static float u1(int codePoint, int width) {
+        return u0(codePoint) + width / (float) SIZE;
+    }
+
+    /** The bottom texture coordinate of the code point's cell. */
+    public static float v1(int codePoint) {
+        return v0(codePoint) + GLYPH_HEIGHT / (float) SIZE;
     }
 
     private static ResourceLocation createPage(int page) {

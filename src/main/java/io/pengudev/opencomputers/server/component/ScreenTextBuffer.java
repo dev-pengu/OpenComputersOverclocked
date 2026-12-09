@@ -214,6 +214,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
                 default -> throw new IllegalStateException("unknown text buffer operation");
             }
         }
+        data.markChanged();
     }
 
     /** Records the characters and colors of an area, after changes that are easier to send than to replay. */
@@ -804,6 +805,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
             }
         }
         loadSettings(nbt);
+        data.markChanged();
     }
 
     @Override
