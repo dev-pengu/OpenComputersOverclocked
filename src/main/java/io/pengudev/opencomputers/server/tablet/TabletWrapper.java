@@ -15,6 +15,7 @@ import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 import io.pengudev.opencomputers.server.component.TabletComponent;
 import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -226,13 +227,7 @@ public final class TabletWrapper implements Tablet {
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack item : components.items()) {
-            if (!item.isEmpty()) {
-                result.add(item);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(components.items());
     }
 
     @Override
