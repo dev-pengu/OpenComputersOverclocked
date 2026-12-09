@@ -93,6 +93,26 @@ class PowerDistributionTest {
     }
 
     @Test
+    void splittingKeepsEachSidesEnergy() {
+        Connector c3 = connector("c3", 100);
+        TestHost bridge = TestHost.withNode("bridge", Visibility.None);
+        api.joinNewNetwork(c1);
+        c1.connect(c2);
+        c2.connect(bridge.node);
+        bridge.node.connect(c3);
+        c1.changeBuffer(240);
+        double left = c1.localBuffer() + c2.localBuffer();
+        double right = c3.localBuffer();
+
+        bridge.node.remove();
+
+        assertEquals(200, c1.globalBufferSize());
+        assertEquals(left, c1.globalBuffer(), 1e-9);
+        assertEquals(100, c3.globalBufferSize());
+        assertEquals(right, c3.globalBuffer(), 1e-9);
+    }
+
+    @Test
     void mergingNetworksCombinesBuffers() {
         api.joinNewNetwork(c1);
         api.joinNewNetwork(c2);
