@@ -19,7 +19,7 @@ import io.pengudev.opencomputers.common.registry.OCSounds;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
-import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
@@ -51,10 +51,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     private static final String TAG_COMPUTER = "oc:computer";
 
     private final int tier;
-    private @Nullable Machine machine;
-    private @Nullable CompoundTag pendingMachineNbt;
-    private boolean wasRunning;
-    private boolean hadError;
+    private final MachineSupport support = new MachineSupport(this, TAG_COMPUTER);
     private boolean unloading;
 
     private final RedstoneSides redstone = new RedstoneSides(
@@ -62,7 +59,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
             this::toGlobal,
             this::toLocal,
             change -> {
-                Machine current = machine;
+                Machine current = support.machine();
                 if (current != null && current.node() != null) {
                     current.node().sendToNeighbors("redstone.changed", change);
                 }
@@ -72,7 +69,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     private Map<String, String> deviceInfo;
 
     private final RfAcceptor rfAcceptor = new RfAcceptor(
-            side -> machine == null ? null : machine.node(),
+            side -> support.node(),
             this::getLevel,
             () -> ConfigModules.get(PowerConfig.class).caseRate(tier()));
 
@@ -113,12 +110,12 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
 
     @Override
     public @Nullable Machine machine() {
-        return machine;
+        return support.machine();
     }
 
     @Override
     public @Nullable Node node() {
-        return machine == null ? null : machine.node();
+        return support.node();
     }
 
     private final ComputerUsers users = new ComputerUsers();
@@ -130,6 +127,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
 
     @Override
     public void onUsersChanged() {
+        Machine machine = support.machine();
         if (machine != null) {
             ComputerUsers.send(level, worldPosition, machine);
         }
@@ -138,7 +136,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     @Override
     public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
-        ComputerUsers.save(tag, machine);
+        ComputerUsers.save(tag, support.machine());
         return tag;
     }
 
@@ -165,20 +163,15 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && !level.isClientSide() && machine == null) {
-            machine = MachineAPIImpl.INSTANCE.create(this);
-            if (pendingMachineNbt != null) {
-                machine.load(pendingMachineNbt);
-                pendingMachineNbt = null;
-            }
-            wasRunning = machine.isRunning();
+        if (level != null && !level.isClientSide()) {
+            support.create();
         }
     }
 
     public void serverTick() {
         super.serverTick();
         redstone.tick();
-        Machine machine = this.machine;
+        Machine machine = support.machine();
         if (machine == null || machine.node() == null || machine.node().network() == null) {
             // Not connected yet: give other block entities loaded with us a tick to join the network
             // first, so
@@ -190,12 +183,9 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
             // Creative cases generate power.
             connector.changeBuffer(Double.POSITIVE_INFINITY);
         }
-        machine.update();
-        boolean running = machine.isRunning();
-        boolean errored = machine.lastError() != null;
-        if (running != wasRunning || errored != hadError) {
-            wasRunning = running;
-            hadError = errored;
+        if (support.update()) {
+            boolean running = support.isRunning();
+            boolean errored = support.hasErrored();
             setChanged();
             BlockState state = getBlockState();
             if (state.hasProperty(CaseBlock.RUNNING) &&
@@ -206,7 +196,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
                         3);
             }
         }
-        redstone.setOutputEnabled(running && hasRedstoneCard());
+        redstone.setOutputEnabled(support.isRunning() && hasRedstoneCard());
         updateComponents();
     }
 
@@ -234,6 +224,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
         super.setRemoved();
         // Unloading chunks remove block entities too, but the machine was saved and continues once
         // loaded again.
+        Machine machine = support.machine();
         if (machine != null && !unloading) {
             machine.stop();
         }
@@ -295,6 +286,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
             if (slotType(slot) == Slot.OCSlot.Floppy) {
                 playSound(OCSounds.FLOPPY_EJECT.get());
             }
+            Machine machine = support.machine();
             if (slotType(slot) == Slot.OCSlot.CPU && machine != null) {
                 machine.stop();
             }
@@ -305,6 +297,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     /** The installed components changed: the machine re-checks its hardware. */
     private void onInventoryChanged() {
         markDirty();
+        Machine machine = support.machine();
         if (machine != null) {
             machine.onHostChanged();
         }
@@ -387,25 +380,14 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     public void load(CompoundTag tag) {
         super.load(tag);
         redstone.load(tag);
-        CompoundTag machineNbt = tag.getCompound(TAG_COMPUTER);
-        if (machine != null) {
-            machine.load(machineNbt);
-        } else {
-            pendingMachineNbt = machineNbt;
-        }
+        support.load(tag);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         redstone.save(tag);
-        if (machine != null) {
-            CompoundTag machineNbt = new CompoundTag();
-            machine.save(machineNbt);
-            tag.put(TAG_COMPUTER, machineNbt);
-        } else if (pendingMachineNbt != null) {
-            tag.put(TAG_COMPUTER, pendingMachineNbt);
-        }
+        support.save(tag);
     }
 
     // ----------------------------------------------------------------------- //

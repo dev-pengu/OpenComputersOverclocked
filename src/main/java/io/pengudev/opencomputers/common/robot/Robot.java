@@ -32,8 +32,7 @@ import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.driver.item.DriverKeyboard;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.driver.item.DriverScreen;
-import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
-import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
@@ -100,13 +99,14 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     private RobotBlockEntity proxy;
     private RobotData data = new RobotData();
 
-    private @Nullable Machine machine;
+    private final MachineSupport support = new MachineSupport(this, TAG_COMPUTER)
+            .costPerTick(power -> power.robotCost)
+            .ownsNoEnergy();
     private final ComputerUsers users = new ComputerUsers();
     private @Nullable RobotComponent bot;
     private @Nullable ItemComponents components;
     private @Nullable AgentPlayer player;
     private final BlockBreaking breaking = new BlockBreaking(this);
-    private @Nullable CompoundTag pendingMachineNbt;
     private @Nullable CompoundTag pendingBotNbt;
 
     private final NonNullList<ItemStack> equipment = NonNullList.withSize(EQUIPMENT_SLOTS, ItemStack.EMPTY);
@@ -149,6 +149,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public void onUsersChanged() {
+        Machine machine = support.machine();
         if (machine != null) {
             ComputerUsers.send(proxy.getLevel(), proxy.getBlockPos(), machine);
         }
@@ -215,26 +216,23 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     // ----------------------------------------------------------------------- //
 
     private @Nullable Machine ensureMachine() {
-        if (machine == null && isServer()) {
-            machine = MachineAPIImpl.INSTANCE.create(this);
-            machine.setCostPerTick(ConfigModules.get(PowerConfig.class).robotCost);
+        if (!isServer()) {
+            return support.machine();
+        }
+        if (bot == null) {
             bot = new RobotComponent(this);
             if (pendingBotNbt != null) {
                 bot.load(pendingBotNbt);
                 pendingBotNbt = null;
             }
-            if (pendingMachineNbt != null) {
-                machine.load(pendingMachineNbt);
-                pendingMachineNbt = null;
-            }
         }
-        return machine;
+        return support.create();
     }
 
     private ItemComponents components() {
         if (components == null) {
             components = new ItemComponents(this, io.pengudev.opencomputers.api.internal.Robot.class,
-                    () -> machine == null ? null : machine.node(), 3 + data.components.size());
+                    support::node, 3 + data.components.size());
             for (int i = 0; i < 3; i++) {
                 components.items().set(i, equipment.get(i + 1));
             }
@@ -250,17 +248,14 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     public void ensureNetwork() {
-        Machine machine = ensureMachine();
-        if (machine != null && machine.node() != null && machine.node().network() == null) {
-            NetworkAPIImpl.INSTANCE.joinNewNetwork(machine.node());
-        }
+        ensureMachine();
+        support.joinNetwork();
     }
 
     // ----------------------------------------------------------------------- //
 
     public void serverTick() {
         animation.tick();
-        Machine machine = ensureMachine();
         ensureNetwork();
         Level level = level();
         PowerConfig power = ConfigModules.get(PowerConfig.class);
@@ -274,14 +269,12 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             data.totalEnergy = (int) globalBuffer;
             data.robotEnergy = (int) connector.localBuffer();
         }
-        machine.update();
+        boolean changed = support.update();
         components().update();
         breaking.tick();
-        boolean nowRunning = machine.isRunning();
-        boolean nowErrored = machine.lastError() != null;
-        if (nowRunning != running || nowErrored != errored) {
-            running = nowRunning;
-            errored = nowErrored;
+        if (changed && (support.isRunning() != running || support.hasErrored() != errored)) {
+            running = support.isRunning();
+            errored = support.hasErrored();
             sync();
         }
         RobotScreens.update(this);
@@ -500,6 +493,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
                 if (!stack.isEmpty()) {
                     linkScreen(components.added(slot - 1, stack));
                 }
+                Machine machine = support.machine();
                 if (machine != null) {
                     machine.onHostChanged();
                 }
@@ -512,6 +506,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             }
         } else {
             main.set(slot - EQUIPMENT_SLOTS, stack);
+            Machine machine = support.machine();
             if (machine != null && isServer()) {
                 machine.signal("inventory_changed", slot - EQUIPMENT_SLOTS + 1);
             }
@@ -707,7 +702,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public @Nullable Machine machine() {
-        return machine;
+        return support.machine();
     }
 
     @Override
@@ -723,11 +718,8 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public void onMachineConnect(Node node) {
-        if (machine == null || node != machine.node()) {
+        if (!support.onMachineConnect(node)) {
             return;
-        }
-        if (node instanceof Connector connector) {
-            connector.setLocalBufferSize(0);
         }
         if (bot != null) {
             bot.connectTo(node);
@@ -741,7 +733,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public void onMachineDisconnect(Node node) {
-        if (machine != null && node == machine.node()) {
+        if (support.isMachineNode(node)) {
             if (bot != null) {
                 bot.disconnect();
             }
@@ -826,7 +818,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public @Nullable Node node() {
-        return machine == null ? null : machine.node();
+        return support.node();
     }
 
     @Override
@@ -938,7 +930,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     public boolean stillValid(@NotNull Player player) {
         return !proxy.isRemoved() && player.distanceToSqr(xPosition(), yPosition(), zPosition()) <= 64 &&
                 (!isCreative() || player.isCreative()) &&
-                (machine == null || machine.canInteract(player.getName().getString()));
+                (support.machine() == null || support.machine().canInteract(player.getName().getString()));
     }
 
     @Override
@@ -1032,6 +1024,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     public void dispose(boolean stop) {
+        Machine machine = support.machine();
         if (machine != null && stop) {
             machine.stop();
         }
@@ -1040,13 +1033,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     public void removeNodes() {
-        if (machine != null && machine.node() != null) {
-            List<Node> nodes = new ArrayList<>();
-            if (machine.node().network() != null) {
-                machine.node().network().nodes().forEach(nodes::add);
-            }
-            nodes.forEach(Node::remove);
-        }
+        support.removeNetwork();
     }
 
     public void load(CompoundTag tag) {
@@ -1080,11 +1067,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         } else {
             pendingBotNbt = tag.getCompound(TAG_ROBOT);
         }
-        if (machine != null) {
-            machine.load(tag.getCompound(TAG_COMPUTER));
-        } else {
-            pendingMachineNbt = tag.getCompound(TAG_COMPUTER);
-        }
+        support.load(tag);
         inventorySize = -1;
         updateInventorySize();
         selectedSlot = tag.getInt(TAG_SELECTED_SLOT);
@@ -1117,13 +1100,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         } else if (pendingBotNbt != null) {
             tag.put(TAG_ROBOT, pendingBotNbt);
         }
-        if (machine != null) {
-            CompoundTag machineTag = new CompoundTag();
-            machine.save(machineTag);
-            tag.put(TAG_COMPUTER, machineTag);
-        } else if (pendingMachineNbt != null) {
-            tag.put(TAG_COMPUTER, pendingMachineNbt);
-        }
+        support.save(tag);
     }
 
     public CompoundTag saveClient() {
@@ -1142,7 +1119,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         tag.putInt("oc:inventorySize", inventorySize);
         tag.putUUID("oc:id", id);
         tag.put(TAG_ANIMATION, animation.save());
-        ComputerUsers.save(tag, machine);
+        ComputerUsers.save(tag, support.machine());
         ClientItemData.strip(tag);
         return tag;
     }

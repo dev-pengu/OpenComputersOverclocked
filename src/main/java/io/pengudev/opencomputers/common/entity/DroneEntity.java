@@ -19,11 +19,9 @@ import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.config.module.IntegrationConfig;
-import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.component.DroneComponent;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
-import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
-import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
@@ -115,6 +113,9 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     private DroneData data = new DroneData();
 
     // Server side
+    private final MachineSupport support = new MachineSupport(this, TAG_MACHINE)
+            .costPerTick(power -> power.droneCost)
+            .ownsNoEnergy();
     private final @Nullable Machine machine;
     private final @Nullable DroneComponent control;
     private @Nullable ItemComponents components;
@@ -150,8 +151,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         ownerName = integration.fakePlayerName;
         ownerUUID = integration.fakePlayerProfile().getId();
         if (!level.isClientSide()) {
-            machine = MachineAPIImpl.INSTANCE.create(this);
-            machine.setCostPerTick(ConfigModules.get(PowerConfig.class).droneCost);
+            machine = support.create();
             control = new DroneComponent(this);
         } else {
             machine = null;
@@ -199,7 +199,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
 
     private ItemComponents components() {
         if (components == null) {
-            components = new ItemComponents(this, Drone.class, () -> machine == null ? null : machine.node(),
+            components = new ItemComponents(this, Drone.class, support::node,
                     data.components.size());
             for (int i = 0; i < data.components.size(); i++) {
                 components.items().set(i, data.components.get(i));
@@ -220,9 +220,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     }
 
     private void ensureNetwork() {
-        if (machine != null && machine.node() != null && machine.node().network() == null) {
-            NetworkAPIImpl.INSTANCE.joinNewNetwork(machine.node());
-        }
+        support.joinNetwork();
     }
 
     public boolean start() {
@@ -348,10 +346,10 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         if (isInWaterOrBubble() || isInLava()) {
             machine.stop();
         }
-        machine.update();
+        support.update();
         components().update();
         breaking.tick();
-        entityData.set(RUNNING, machine.isRunning());
+        entityData.set(RUNNING, support.isRunning());
         if (control != null && control.node() instanceof Connector connector) {
             int buffer = (int) Math.round(connector.globalBuffer());
             if (Math.abs(lastEnergyUpdate - buffer) > 1 || level().getGameTime() % 200 == 0) {
@@ -554,13 +552,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         } else if (reason.shouldDestroy() || reason == RemovalReason.CHANGED_DIMENSION) {
             machine.stop();
         }
-        if (machine.node() != null) {
-            List<Node> nodes = new ArrayList<>();
-            if (machine.node().network() != null) {
-                machine.node().network().nodes().forEach(nodes::add);
-            }
-            nodes.forEach(Node::remove);
-        }
+        support.removeNetwork();
     }
 
     @Override
@@ -591,7 +583,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         ContainerHelper.loadAllItems(tag.getCompound(TAG_INVENTORY), items);
         setInventorySize(computeInventorySize());
         if (machine != null) {
-            machine.load(tag.getCompound(TAG_MACHINE));
+            support.load(tag);
         }
         if (control != null) {
             control.load(tag.getCompound(TAG_CONTROL));
@@ -644,11 +636,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         data.save(info);
         tag.put(TAG_DATA, info);
         tag.put(TAG_INVENTORY, ContainerHelper.saveAllItems(new CompoundTag(), items));
-        if (machine != null) {
-            CompoundTag machineTag = new CompoundTag();
-            machine.save(machineTag);
-            tag.put(TAG_MACHINE, machineTag);
-        }
+        support.save(tag);
         if (control != null) {
             CompoundTag controlTag = new CompoundTag();
             control.save(controlTag);
@@ -706,11 +694,8 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
 
     @Override
     public void onMachineConnect(Node node) {
-        if (machine == null || node != machine.node()) {
+        if (!support.onMachineConnect(node)) {
             return;
-        }
-        if (node instanceof Connector connector) {
-            connector.setLocalBufferSize(0);
         }
         if (control != null && control.node() != null) {
             node.connect(control.node());
@@ -720,7 +705,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
 
     @Override
     public void onMachineDisconnect(Node node) {
-        if (machine != null && node == machine.node()) {
+        if (support.isMachineNode(node)) {
             if (control != null && control.node() != null) {
                 control.node().remove();
             }
