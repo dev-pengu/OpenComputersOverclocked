@@ -34,6 +34,7 @@ import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.driver.item.DriverScreen;
 import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -711,13 +712,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack stack : components().items()) {
-            if (!stack.isEmpty()) {
-                result.add(stack);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(components().items());
     }
 
     @Override
@@ -781,21 +776,11 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     public boolean hasKeyboard() {
-        for (ItemStack stack : internalComponents()) {
-            if (DriverKeyboard.INSTANCE.worksWith(stack)) {
-                return true;
-            }
-        }
-        return false;
+        return ItemStacks.anyWorksWith(components().items(), DriverKeyboard.INSTANCE);
     }
 
     public boolean hasRedstoneCard() {
-        for (ItemStack stack : internalComponents()) {
-            if (DriverRedstoneCard.INSTANCE.worksWith(stack)) {
-                return true;
-            }
-        }
-        return false;
+        return ItemStacks.anyWorksWith(components().items(), DriverRedstoneCard.INSTANCE);
     }
 
     // ----------------------------------------------------------------------- //

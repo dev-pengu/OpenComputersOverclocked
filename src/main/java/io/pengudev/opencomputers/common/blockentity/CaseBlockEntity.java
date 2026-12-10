@@ -20,6 +20,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,8 +42,6 @@ import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 public class CaseBlockEntity extends ComponentInventoryBlockEntity
@@ -245,13 +244,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack stack : items()) {
-            if (!stack.isEmpty()) {
-                result.add(stack);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(items());
     }
 
     @Override
@@ -333,12 +326,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     // Redstone
 
     private boolean hasRedstoneCard() {
-        for (ItemStack stack : items()) {
-            if (DriverRedstoneCard.INSTANCE.worksWith(stack)) {
-                return true;
-            }
-        }
-        return false;
+        return ItemStacks.anyWorksWith(items(), DriverRedstoneCard.INSTANCE);
     }
 
     public void checkRedstoneInputChanged() {

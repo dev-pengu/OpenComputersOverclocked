@@ -21,6 +21,7 @@ import io.pengudev.opencomputers.common.menu.ServerMenu;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -176,13 +177,7 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack stack : items) {
-            if (!stack.isEmpty()) {
-                result.add(stack);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(items);
     }
 
     @Override
@@ -227,7 +222,7 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
     }
 
     public boolean hasRedstoneCard() {
-        return items.stream().anyMatch(DriverRedstoneCard.INSTANCE::worksWith);
+        return ItemStacks.anyWorksWith(items, DriverRedstoneCard.INSTANCE);
     }
 
     // ----------------------------------------------------------------------- //

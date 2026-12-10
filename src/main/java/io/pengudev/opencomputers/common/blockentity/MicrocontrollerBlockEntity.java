@@ -25,6 +25,7 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,8 +47,6 @@ import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -228,7 +227,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     }
 
     private boolean hasRedstoneCard() {
-        return data.components.stream().anyMatch(DriverRedstoneCard.INSTANCE::worksWith);
+        return ItemStacks.anyWorksWith(data.components, DriverRedstoneCard.INSTANCE);
     }
 
     private void ensureInternalNetwork() {
@@ -392,13 +391,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack stack : data.components) {
-            if (!stack.isEmpty()) {
-                result.add(stack);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(data.components);
     }
 
     @Override
