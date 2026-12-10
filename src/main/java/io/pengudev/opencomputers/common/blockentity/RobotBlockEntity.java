@@ -235,7 +235,7 @@ public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnv
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return robot.canPlace(slot, stack);
+        return robot.canPlaceItem(slot, stack);
     }
 
     @Override

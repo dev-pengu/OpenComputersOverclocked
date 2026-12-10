@@ -12,6 +12,7 @@ import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.common.agent.AgentHost;
+import io.pengudev.opencomputers.common.agent.AgentInventory;
 import io.pengudev.opencomputers.common.agent.AgentPlayer;
 import io.pengudev.opencomputers.common.agent.BlockBreaking;
 import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
@@ -37,12 +38,10 @@ import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -63,7 +62,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Consumer;
 
 /**
  * A robot: a computer that moves. Its state lives here rather than in its block entity, since a robot gets a new
@@ -82,8 +80,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     public static final int SIZE = EQUIPMENT_SLOTS + MAX_INVENTORY;
 
     private static final String TAG_DATA = "oc:info";
-    private static final String TAG_EQUIPMENT = "oc:equipment";
-    private static final String TAG_MAIN = "oc:main";
+    private static final String TAG_INVENTORY = "oc:inventory";
     private static final String TAG_ROBOT = "oc:robot";
     private static final String TAG_COMPUTER = "oc:computer";
     private static final String TAG_OWNER = "oc:owner";
@@ -109,12 +106,10 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     private final BlockBreaking breaking = new BlockBreaking(this);
     private @Nullable CompoundTag pendingBotNbt;
 
-    private final NonNullList<ItemStack> equipment = NonNullList.withSize(EQUIPMENT_SLOTS, ItemStack.EMPTY);
-    private final NonNullList<ItemStack> main = NonNullList.withSize(MAX_INVENTORY, ItemStack.EMPTY);
-    private int inventorySize;
+    private final AgentInventory inventory = new AgentInventory(new InventoryListener(), EQUIPMENT_SLOTS,
+            MAX_INVENTORY);
 
     private Direction facing = Direction.SOUTH;
-    private int selectedSlot;
     private int selectedTank;
     private String ownerName;
     private UUID ownerUUID;
@@ -234,7 +229,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             components = new ItemComponents(this, io.pengudev.opencomputers.api.internal.Robot.class,
                     support::node, 3 + data.components.size());
             for (int i = 0; i < 3; i++) {
-                components.items().set(i, equipment.get(i + 1));
+                components.items().set(i, inventory.getItem(i + 1));
             }
             for (int i = 0; i < data.components.size(); i++) {
                 components.items().set(3 + i, data.components.get(i));
@@ -355,7 +350,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public void animateSwing(double seconds) {
-        if (!equipment.get(0).isEmpty()) {
+        if (!inventory.tool().isEmpty()) {
             animation.swing((int) (seconds * 20));
             sync();
         }
@@ -390,37 +385,9 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     // ----------------------------------------------------------------------- //
     // Inventory
 
-    public NonNullList<ItemStack> equipment() {
-        return equipment;
-    }
-
-    public NonNullList<ItemStack> main() {
-        return main;
-    }
-
     @Override
-    public int inventorySize() {
-        return inventorySize;
-    }
-
-    @Override
-    public ItemStack tool() {
-        return equipment.get(0);
-    }
-
-    @Override
-    public void setTool(ItemStack stack) {
-        setItem(0, stack);
-    }
-
-    @Override
-    public ItemStack inventoryItem(int slot) {
-        return slot >= 0 && slot < inventorySize ? main.get(slot) : ItemStack.EMPTY;
-    }
-
-    @Override
-    public void setInventoryItem(int slot, ItemStack stack) {
-        setItem(EQUIPMENT_SLOTS + slot, stack.isEmpty() ? ItemStack.EMPTY : stack);
+    public AgentInventory inventory() {
+        return inventory;
     }
 
     @Override
@@ -450,119 +417,19 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
                 DriverRegistry.INSTANCE.driverFor(stack, io.pengudev.opencomputers.api.internal.Robot.class);
     }
 
-    public boolean canPlace(int slot, ItemStack stack) {
-        if (slot == 0) {
-            return true;
-        }
-        if (slot < EQUIPMENT_SLOTS) {
-            Slot type = containerSlotType(slot);
-            Item driver = driverFor(stack);
-            return type != null && driver != null && driver != DriverScreen.INSTANCE &&
-                    driver != DriverKeyboard.INSTANCE && driver.slot(stack) == type &&
-                    driver.tier(stack) <= containerSlotTier(slot);
-        }
-        return slot - EQUIPMENT_SLOTS < inventorySize;
-    }
-
-    public @NotNull ItemStack getItem(int slot) {
-        if (slot < EQUIPMENT_SLOTS) {
-            return equipment.get(slot);
-        }
-        int index = slot - EQUIPMENT_SLOTS;
-        return index < MAX_INVENTORY ? main.get(index) : ItemStack.EMPTY;
-    }
-
-    public void setItem(int slot, @NotNull ItemStack stack) {
-        if (slot < EQUIPMENT_SLOTS) {
-            ItemStack old = equipment.get(slot);
-            if (old == stack) {
-                return;
-            }
-            if (slot > 0 && isServer()) {
-                ItemComponents components = components();
-                if (containerSlotType(slot) == Slot.OCSlot.Floppy && old.isEmpty() != stack.isEmpty()) {
-                    level().playSound(null, pos(), stack.isEmpty() ?
-                            io.pengudev.opencomputers.common.registry.OCSounds.FLOPPY_EJECT.get() :
-                            io.pengudev.opencomputers.common.registry.OCSounds.FLOPPY_INSERT.get(),
-                            net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
-                }
-                if (!old.isEmpty()) {
-                    components.removed(slot - 1, old);
-                }
-                equipment.set(slot, stack);
-                if (!stack.isEmpty()) {
-                    linkScreen(components.added(slot - 1, stack));
-                }
-                Machine machine = support.machine();
-                if (machine != null) {
-                    machine.onHostChanged();
-                }
-                updateInventorySize();
-            } else {
-                equipment.set(slot, stack);
-            }
-            if (slot == 0) {
-                sync();
-            }
-        } else {
-            main.set(slot - EQUIPMENT_SLOTS, stack);
-            Machine machine = support.machine();
-            if (machine != null && isServer()) {
-                machine.signal("inventory_changed", slot - EQUIPMENT_SLOTS + 1);
-            }
-        }
-        markDirty();
-    }
-
     public void updateInventorySize() {
         int size = 0;
-        List<ItemStack> parts = new ArrayList<>(equipment.subList(1, EQUIPMENT_SLOTS));
-        parts.addAll(data.components);
-        for (ItemStack part : parts) {
-            if (installedDriverFor(part) instanceof Inventory driver) {
-                size += driver.inventoryCapacity(part);
-            }
+        for (int slot = 1; slot < EQUIPMENT_SLOTS; slot++) {
+            size += inventoryCapacity(inventory.getItem(slot));
         }
-        size = Math.min(MAX_INVENTORY, size);
-        if (size == inventorySize) {
-            return;
+        for (ItemStack part : data.components) {
+            size += inventoryCapacity(part);
         }
-        inventorySize = size;
-        if (isServer()) {
-            for (int i = size; i < MAX_INVENTORY; i++) {
-                if (!main.get(i).isEmpty()) {
-                    spawnStack(main.get(i), null);
-                    main.set(i, ItemStack.EMPTY);
-                }
-            }
-        }
-        setSelectedSlot(selectedSlot);
-        markDirty();
+        inventory.setInventorySize(size);
     }
 
-    @Override
-    public ItemStack insert(ItemStack stack) {
-        if (stack.isEmpty() || inventorySize == 0) {
-            return stack;
-        }
-        for (int pass = 0; pass < 2 && !stack.isEmpty(); pass++) {
-            for (int i = 0; i < inventorySize && !stack.isEmpty(); i++) {
-                int slot = (selectedSlot + i) % inventorySize;
-                ItemStack existing = main.get(slot);
-                if (pass == 0 && !existing.isEmpty() && ItemStack.isSameItemSameTags(existing, stack)) {
-                    int moved = Math.min(stack.getCount(), existing.getMaxStackSize() - existing.getCount());
-                    if (moved > 0) {
-                        existing.grow(moved);
-                        stack.shrink(moved);
-                        setItem(EQUIPMENT_SLOTS + slot, existing);
-                    }
-                } else if (pass == 1 && existing.isEmpty()) {
-                    setItem(EQUIPMENT_SLOTS + slot, stack.copy());
-                    stack.setCount(0);
-                }
-            }
-        }
-        return stack;
+    private static int inventoryCapacity(ItemStack part) {
+        return installedDriverFor(part) instanceof Inventory driver ? driver.inventoryCapacity(part) : 0;
     }
 
     @Override
@@ -580,27 +447,81 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         level.addFreshEntity(entity);
     }
 
-    public List<ItemStack> allItems() {
-        List<ItemStack> result = new ArrayList<>(equipment);
-        result.addAll(main);
-        return result;
+    /** What its inventory's changes mean to a robot: container slots hold components, the tool is drawn. */
+    private final class InventoryListener implements AgentInventory.Listener {
+
+        @Override
+        public boolean canEquip(int slot, ItemStack stack) {
+            if (slot == AgentInventory.TOOL_SLOT) {
+                return true;
+            }
+            Slot type = containerSlotType(slot);
+            Item driver = driverFor(stack);
+            return type != null && driver != null && driver != DriverScreen.INSTANCE &&
+                    driver != DriverKeyboard.INSTANCE && driver.slot(stack) == type &&
+                    driver.tier(stack) <= containerSlotTier(slot);
+        }
+
+        @Override
+        public void onEquipmentChanged(int slot, ItemStack old, ItemStack stack) {
+            if (slot == AgentInventory.TOOL_SLOT) {
+                sync();
+                return;
+            }
+            if (!isServer()) {
+                return;
+            }
+            if (containerSlotType(slot) == Slot.OCSlot.Floppy && old.isEmpty() != stack.isEmpty()) {
+                level().playSound(null, pos(), stack.isEmpty() ?
+                        io.pengudev.opencomputers.common.registry.OCSounds.FLOPPY_EJECT.get() :
+                        io.pengudev.opencomputers.common.registry.OCSounds.FLOPPY_INSERT.get(),
+                        net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+            }
+            boolean existed = components != null;
+            ItemComponents components = components();
+            if (existed) {
+                if (!old.isEmpty()) {
+                    components.removed(slot - 1, old);
+                }
+                if (!stack.isEmpty()) {
+                    linkScreen(components.added(slot - 1, stack));
+                }
+            }
+            Machine machine = support.machine();
+            if (machine != null) {
+                machine.onHostChanged();
+            }
+            updateInventorySize();
+        }
+
+        @Override
+        public void onInventoryChanged(int slot) {
+            Machine machine = support.machine();
+            if (machine != null && isServer()) {
+                machine.signal("inventory_changed", slot + 1);
+            }
+        }
+
+        @Override
+        public void onOverflow(ItemStack stack) {
+            if (isServer()) {
+                spawnStack(stack, null);
+            }
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return Robot.this.stillValid(player);
+        }
+
+        @Override
+        public void markDirty() {
+            Robot.this.markDirty();
+        }
     }
 
     // ----------------------------------------------------------------------- //
     // Agent
-
-    private final net.minecraft.world.Container equipmentView = new RobotInventoryView(this, 0, EQUIPMENT_SLOTS);
-    private final net.minecraft.world.Container mainView = new RobotInventoryView(this, EQUIPMENT_SLOTS, -1);
-
-    @Override
-    public net.minecraft.world.Container equipmentInventory() {
-        return equipmentView;
-    }
-
-    @Override
-    public net.minecraft.world.Container mainInventory() {
-        return mainView;
-    }
 
     @Override
     public MultiTank tank() {
@@ -629,16 +550,6 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             }
         }
         return result;
-    }
-
-    @Override
-    public int selectedSlot() {
-        return selectedSlot;
-    }
-
-    @Override
-    public void setSelectedSlot(int index) {
-        selectedSlot = Math.max(0, Math.min(Math.max(0, inventorySize - 1), index));
     }
 
     @Override
@@ -851,7 +762,9 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     public java.util.List<ItemStack> upgradeStacks() {
         java.util.List<ItemStack> stacks = new java.util.ArrayList<>(data.components);
-        stacks.addAll(equipment.subList(1, EQUIPMENT_SLOTS));
+        for (int slot = 1; slot < EQUIPMENT_SLOTS; slot++) {
+            stacks.add(inventory.getItem(slot));
+        }
         return stacks;
     }
 
@@ -861,19 +774,21 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
     }
 
     // ----------------------------------------------------------------------- //
-    // WorldlyContainer: the tool from its left, containers from its right, else its inventory.
+    // WorldlyContainer: the tool from its left, containers from its right, else its inventory. The slots are its
+    // inventory's.
 
     @Override
     public int @NotNull [] getSlotsForFace(Direction side) {
         Direction local = toLocal(side);
         if (local == Direction.WEST) {
-            return new int[] { 0 };
+            return new int[] { AgentInventory.TOOL_SLOT };
         }
         if (local == Direction.EAST) {
             return new int[] { 1, 2, 3 };
         }
-        int[] slots = new int[inventorySize];
-        for (int i = 0; i < inventorySize; i++) {
+        int size = inventory.inventorySize();
+        int[] slots = new int[size];
+        for (int i = 0; i < size; i++) {
             slots[i] = EQUIPMENT_SLOTS + i;
         }
         return slots;
@@ -881,7 +796,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public boolean canPlaceItemThroughFace(int slot, @NotNull ItemStack stack, @Nullable Direction side) {
-        return canPlace(slot, stack);
+        return inventory.canPlaceItem(slot, stack);
     }
 
     @Override
@@ -891,34 +806,37 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public int getContainerSize() {
-        return SIZE;
+        return inventory.getContainerSize();
     }
 
     @Override
     public boolean isEmpty() {
-        return equipment.stream().allMatch(ItemStack::isEmpty) && main.stream().allMatch(ItemStack::isEmpty);
+        return inventory.isEmpty();
+    }
+
+    @Override
+    public @NotNull ItemStack getItem(int slot) {
+        return inventory.getItem(slot);
+    }
+
+    @Override
+    public void setItem(int slot, @NotNull ItemStack stack) {
+        inventory.setItem(slot, stack);
     }
 
     @Override
     public @NotNull ItemStack removeItem(int slot, int amount) {
-        ItemStack stack = getItem(slot);
-        if (stack.isEmpty() || amount <= 0) {
-            return ItemStack.EMPTY;
-        }
-        if (slot > 0 && slot < EQUIPMENT_SLOTS || amount >= stack.getCount()) {
-            setItem(slot, ItemStack.EMPTY);
-            return stack;
-        }
-        ItemStack result = stack.split(amount);
-        setItem(slot, stack);
-        return result;
+        return inventory.removeItem(slot, amount);
     }
 
     @Override
     public @NotNull ItemStack removeItemNoUpdate(int slot) {
-        ItemStack stack = getItem(slot);
-        setItem(slot, ItemStack.EMPTY);
-        return stack;
+        return inventory.removeItemNoUpdate(slot);
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
+        return inventory.canPlaceItem(slot, stack);
     }
 
     @Override
@@ -935,14 +853,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public void clearContent() {
-        for (int i = 0; i < SIZE; i++) {
-            setItem(i, ItemStack.EMPTY);
-        }
-    }
-
-    @Override
-    public int getMaxStackSize() {
-        return 64;
+        inventory.clearContent();
     }
 
     // ----------------------------------------------------------------------- //
@@ -1041,10 +952,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         data.load(tag.getCompound(TAG_DATA));
         data.name = tag.getCompound(TAG_DATA).getString("oc:name");
         components = null;
-        equipment.replaceAll(stack -> ItemStack.EMPTY);
-        main.replaceAll(stack -> ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag.getCompound(TAG_EQUIPMENT), equipment);
-        ContainerHelper.loadAllItems(tag.getCompound(TAG_MAIN), main);
+        inventory.load(tag.getCompound(TAG_INVENTORY));
         if (tag.contains(TAG_OWNER)) {
             ownerName = tag.getString(TAG_OWNER);
         }
@@ -1068,10 +976,8 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             pendingBotNbt = tag.getCompound(TAG_ROBOT);
         }
         support.load(tag);
-        inventorySize = -1;
         updateInventorySize();
-        selectedSlot = tag.getInt(TAG_SELECTED_SLOT);
-        setSelectedSlot(selectedSlot);
+        inventory.setSelectedSlot(tag.getInt(TAG_SELECTED_SLOT));
     }
 
     public void save(CompoundTag tag) {
@@ -1082,13 +988,12 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         data.save(info);
         info.putString("oc:name", data.name);
         tag.put(TAG_DATA, info);
-        tag.put(TAG_EQUIPMENT, ContainerHelper.saveAllItems(new CompoundTag(), equipment));
-        tag.put(TAG_MAIN, ContainerHelper.saveAllItems(new CompoundTag(), main));
+        tag.put(TAG_INVENTORY, inventory.save());
         tag.putString(TAG_OWNER, ownerName);
         tag.putUUID(TAG_OWNER_UUID, ownerUUID);
         tag.putByte(TAG_FACING, (byte) facing.get3DDataValue());
         tag.putUUID("oc:id", id);
-        tag.putInt(TAG_SELECTED_SLOT, selectedSlot);
+        tag.putInt(TAG_SELECTED_SLOT, inventory.selectedSlot());
         tag.putInt(TAG_SELECTED_TANK, selectedTank);
         tag.putBoolean(TAG_RUNNING, running);
         tag.putBoolean(TAG_ERROR, errored);
@@ -1109,14 +1014,14 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         data.save(info);
         info.putString("oc:name", data.name);
         tag.put(TAG_DATA, info);
-        tag.put("oc:tool", equipment.get(0).save(new CompoundTag()));
+        tag.put("oc:tool", inventory.tool().save(new CompoundTag()));
         for (int i = 1; i < EQUIPMENT_SLOTS; i++) {
-            tag.put("oc:container" + i, equipment.get(i).save(new CompoundTag()));
+            tag.put("oc:container" + i, inventory.getItem(i).save(new CompoundTag()));
         }
         tag.putByte(TAG_FACING, (byte) facing.get3DDataValue());
         tag.putBoolean(TAG_RUNNING, running);
         tag.putBoolean(TAG_ERROR, errored);
-        tag.putInt("oc:inventorySize", inventorySize);
+        tag.putInt("oc:inventorySize", inventory.inventorySize());
         tag.putUUID("oc:id", id);
         tag.put(TAG_ANIMATION, animation.save());
         ComputerUsers.save(tag, support.machine());
@@ -1129,9 +1034,9 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         data = new RobotData();
         data.load(tag.getCompound(TAG_DATA));
         data.name = tag.getCompound(TAG_DATA).getString("oc:name");
-        equipment.set(0, ItemStack.of(tag.getCompound("oc:tool")));
+        inventory.setItemSilently(AgentInventory.TOOL_SLOT, ItemStack.of(tag.getCompound("oc:tool")));
         for (int i = 1; i < EQUIPMENT_SLOTS; i++) {
-            equipment.set(i, ItemStack.of(tag.getCompound("oc:container" + i)));
+            inventory.setItemSilently(i, ItemStack.of(tag.getCompound("oc:container" + i)));
         }
         facing = Direction.from3DDataValue(tag.getByte(TAG_FACING));
         if (!facing.getAxis().isHorizontal()) {
@@ -1139,7 +1044,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
         }
         running = tag.getBoolean(TAG_RUNNING);
         errored = tag.getBoolean(TAG_ERROR);
-        inventorySize = tag.getInt("oc:inventorySize");
+        inventory.setInventorySize(tag.getInt("oc:inventorySize"));
         if (tag.hasUUID("oc:id")) {
             id = tag.getUUID("oc:id");
         }
@@ -1240,9 +1145,5 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             turnAxis = tag.getInt("turn");
             swinging = tag.getBoolean("swing");
         }
-    }
-
-    public void forEachItem(Consumer<ItemStack> consumer) {
-        allItems().forEach(consumer);
     }
 }

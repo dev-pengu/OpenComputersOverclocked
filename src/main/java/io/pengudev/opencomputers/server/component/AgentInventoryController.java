@@ -48,14 +48,14 @@ public class AgentInventoryController extends UpgradeInventoryController {
 
     private int checkInternalSlot(Arguments args, int n) {
         int slot = args.checkInteger(n) - 1;
-        if (slot < 0 || slot >= agent.inventorySize()) {
+        if (slot < 0 || slot >= agent.inventory().inventorySize()) {
             throw new IllegalArgumentException("invalid slot");
         }
         return slot;
     }
 
     private int optInternalSlot(Arguments args, int n) {
-        return args.count() > n && args.checkAny(n) != null ? checkInternalSlot(args, n) : agent.selectedSlot();
+        return args.count() > n && args.checkAny(n) != null ? checkInternalSlot(args, n) : agent.inventory().selectedSlot();
     }
 
     private static int checkDatabaseSlot(Database database, Arguments args, int n) {
@@ -71,20 +71,20 @@ public class AgentInventoryController extends UpgradeInventoryController {
         if (!inspectionAllowed()) {
             return NOT_ENABLED;
         }
-        ItemStack stack = agent.inventoryItem(optInternalSlot(args, 0));
+        ItemStack stack = agent.inventory().inventoryItem(optInternalSlot(args, 0));
         return new Object[] { stack.isEmpty() ? null : stack.copy() };
     }
 
     @Callback(doc = "function(otherSlot:number):boolean -- Get whether the stack in the selected slot is equivalent to the item in the specified slot (have shared item tags).")
     public Object[] isEquivalentTo(Context context, Arguments args) {
-        ItemStack a = agent.inventoryItem(agent.selectedSlot());
-        ItemStack b = agent.inventoryItem(checkInternalSlot(args, 0));
+        ItemStack a = agent.inventory().inventoryItem(agent.inventory().selectedSlot());
+        ItemStack b = agent.inventory().inventoryItem(checkInternalSlot(args, 0));
         return new Object[] { a.isEmpty() && b.isEmpty() || WorldInventories.areEquivalent(a, b) };
     }
 
     @Callback(doc = "function(slot:number, dbAddress:string, dbSlot:number):boolean -- Store an item stack description in the specified slot of the database with the specified address.")
     public Object[] storeInternal(Context context, Arguments args) throws Exception {
-        ItemStack stack = agent.inventoryItem(checkInternalSlot(args, 0));
+        ItemStack stack = agent.inventory().inventoryItem(checkInternalSlot(args, 0));
         Database database = DatabaseAccess.database(node(), args.checkString(1));
         int dbSlot = checkDatabaseSlot(database, args, 2);
         boolean nonEmpty = !database.getStackInSlot(dbSlot).isEmpty();
@@ -94,7 +94,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
 
     @Callback(doc = "function(slot:number, dbAddress:string, dbSlot:number[, checkNBT:boolean=false]):boolean -- Compare an item in the specified slot with one in the database with the specified address.")
     public Object[] compareToDatabase(Context context, Arguments args) throws Exception {
-        ItemStack stack = agent.inventoryItem(checkInternalSlot(args, 0));
+        ItemStack stack = agent.inventory().inventoryItem(checkInternalSlot(args, 0));
         Database database = DatabaseAccess.database(node(), args.checkString(1));
         int dbSlot = checkDatabaseSlot(database, args, 2);
         return new Object[] { WorldInventories.haveSameItemType(stack, database.getStackInSlot(dbSlot),
@@ -135,8 +135,8 @@ public class AgentInventoryController extends UpgradeInventoryController {
         Direction facing = checkSide(args, 0);
         int count = Math.max(0, Math.min(64, args.optInteger(2, 64)));
         Direction fromSide = optFromSide(args, 3, facing);
-        int selected = agent.selectedSlot();
-        ItemStack stack = agent.inventoryItem(selected);
+        int selected = agent.inventory().selectedSlot();
+        ItemStack stack = agent.inventory().inventoryItem(selected);
         if (stack.isEmpty()) {
             return new Object[] { false };
         }
@@ -149,7 +149,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
             return new Object[] { false, "inventory full/invalid slot" };
         }
         stack.shrink(moved);
-        agent.setInventoryItem(selected, stack);
+        agent.inventory().setInventoryItem(selected, stack);
         context.pause(RobotConfig.delay(ConfigModules.get(RobotConfig.class).dropDelay));
         return new Object[] { true };
     }
@@ -166,7 +166,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
             return new Object[] { false };
         }
         int size = taken.getCount();
-        ItemStack rest = agent.insert(taken);
+        ItemStack rest = agent.inventory().insert(taken);
         if (!rest.isEmpty()) {
             agent.spawnStack(inventory.insertItem(slot, rest, false), null);
         }
@@ -201,22 +201,22 @@ public class AgentInventoryController extends UpgradeInventoryController {
 
     @Callback(doc = "function(slot:number):number -- The size of an item inventory in the specified slot.")
     public Object[] getItemInventorySize(Context context, Arguments args) {
-        IItemHandler inventory = itemInventory(agent.inventoryItem(checkInternalSlot(args, 0)));
+        IItemHandler inventory = itemInventory(agent.inventory().inventoryItem(checkInternalSlot(args, 0)));
         return inventory == null ? new Object[] { 0, "no item inventory" } : new Object[] { inventory.getSlots() };
     }
 
     @Callback(doc = "function(inventorySlot:number, slot:number[, count:number=64]):number -- Drops an item into the specified slot in the item inventory.")
     public Object[] dropIntoItemInventory(Context context, Arguments args) {
         int inventorySlot = checkInternalSlot(args, 0);
-        ItemStack container = agent.inventoryItem(inventorySlot);
+        ItemStack container = agent.inventory().inventoryItem(inventorySlot);
         IItemHandler inventory = itemInventory(container);
         if (inventory == null) {
             return new Object[] { 0, "no item inventory" };
         }
         int slot = checkSlot(inventory, args, 1, true);
         int count = optItemCount(args, 2);
-        int selected = agent.selectedSlot();
-        ItemStack stack = agent.inventoryItem(selected);
+        int selected = agent.inventory().selectedSlot();
+        ItemStack stack = agent.inventory().inventoryItem(selected);
         if (selected == inventorySlot || stack.isEmpty() || count == 0) {
             return new Object[] { 0 };
         }
@@ -224,8 +224,8 @@ public class AgentInventoryController extends UpgradeInventoryController {
         int moved = offered.getCount() - inventory.insertItem(slot, offered, false).getCount();
         if (moved > 0) {
             stack.shrink(moved);
-            agent.setInventoryItem(selected, stack);
-            agent.setInventoryItem(inventorySlot, container);
+            agent.inventory().setInventoryItem(selected, stack);
+            agent.inventory().setInventoryItem(inventorySlot, container);
         }
         return new Object[] { moved };
     }
@@ -233,7 +233,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
     @Callback(doc = "function(inventorySlot:number, slot:number[, count:number=64]):number -- Sucks an item out of the specified slot in the item inventory.")
     public Object[] suckFromItemInventory(Context context, Arguments args) {
         int inventorySlot = checkInternalSlot(args, 0);
-        ItemStack container = agent.inventoryItem(inventorySlot);
+        ItemStack container = agent.inventory().inventoryItem(inventorySlot);
         IItemHandler inventory = itemInventory(container);
         if (inventory == null) {
             return new Object[] { 0, "no item inventory" };
@@ -248,11 +248,11 @@ public class AgentInventoryController extends UpgradeInventoryController {
             return new Object[] { 0 };
         }
         int size = taken.getCount();
-        ItemStack rest = agent.insert(taken);
+        ItemStack rest = agent.inventory().insert(taken);
         if (!rest.isEmpty()) {
             agent.spawnStack(inventory.insertItem(slot, rest, false), null);
         }
-        agent.setInventoryItem(inventorySlot, container);
+        agent.inventory().setInventoryItem(inventorySlot, container);
         return new Object[] { size - rest.getCount() };
     }
 }

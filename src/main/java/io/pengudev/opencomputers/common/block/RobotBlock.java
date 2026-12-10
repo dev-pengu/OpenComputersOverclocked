@@ -175,13 +175,8 @@ public class RobotBlock extends BaseEntityBlock implements NetworkBlock, Creativ
         if (!state.is(newState.getBlock()) && !level.isClientSide() &&
                 level.getBlockEntity(pos) instanceof RobotBlockEntity proxy && !proxy.isMovedAway() &&
                 proxy.robot().proxy() == proxy) {
-            for (ItemStack stack : proxy.robot().allItems()) {
-                if (!stack.isEmpty()) {
-                    Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
-                }
-            }
-            proxy.robot().equipment().replaceAll(stack -> ItemStack.EMPTY);
-            proxy.robot().main().replaceAll(stack -> ItemStack.EMPTY);
+            proxy.robot().inventory().dropAll(
+                    stack -> Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack));
         }
         super.onRemove(state, level, pos, newState, isMoving);
     }

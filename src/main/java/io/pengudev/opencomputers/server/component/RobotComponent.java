@@ -116,7 +116,7 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
 
     @Callback(doc = "function():number -- Get the durability of the currently equipped tool.")
     public Object[] durability(Context context, Arguments args) {
-        ItemStack tool = robot.equipment().get(0);
+        ItemStack tool = robot.inventory().tool();
         if (tool.isEmpty()) {
             return new Object[] { null, "no tool equipped" };
         }

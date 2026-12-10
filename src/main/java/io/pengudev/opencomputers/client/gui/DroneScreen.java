@@ -76,7 +76,7 @@ public class DroneScreen extends AbstractContainerScreen<DroneMenu> {
 
     private void renderSelection(GuiGraphics graphics) {
         DroneEntity drone = menu.drone();
-        if (drone == null || drone.inventorySize() <= 0) {
+        if (drone == null || drone.inventory().inventorySize() <= 0) {
             return;
         }
         int slot = drone.selectedSlot();

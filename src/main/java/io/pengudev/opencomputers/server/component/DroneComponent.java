@@ -46,7 +46,7 @@ public class DroneComponent extends AgentComponent implements DeviceInfo {
                 DeviceAttribute.Description, "Drone",
                 DeviceAttribute.Vendor, Constants.DeviceInfo.DEFAULT_VENDOR,
                 DeviceAttribute.Product, "Overwatcher",
-                DeviceAttribute.Capacity, String.valueOf(drone.inventorySize()));
+                DeviceAttribute.Capacity, String.valueOf(drone.inventory().inventorySize()));
     }
 
     @Override

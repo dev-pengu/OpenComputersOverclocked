@@ -43,16 +43,16 @@ public class AgentTankController extends UpgradeTankController {
     private int optSlot(Arguments args, int n) {
         if (args.count() > n && args.checkAny(n) != null) {
             int slot = args.checkInteger(n) - 1;
-            if (slot < 0 || slot >= agent.inventorySize()) {
+            if (slot < 0 || slot >= agent.inventory().inventorySize()) {
                 throw new IllegalArgumentException("invalid slot");
             }
             return slot;
         }
-        return agent.selectedSlot();
+        return agent.inventory().selectedSlot();
     }
 
     private Optional<IFluidHandlerItem> handlerIn(int slot) {
-        ItemStack stack = agent.inventoryItem(slot);
+        ItemStack stack = agent.inventory().inventoryItem(slot);
         return stack.isEmpty() ? Optional.empty() : FluidUtil.getFluidHandler(stack.copyWithCount(1)).resolve();
     }
 
@@ -95,8 +95,8 @@ public class AgentTankController extends UpgradeTankController {
         if (tank == null) {
             return new Object[] { null, "no tank selected" };
         }
-        int slot = agent.selectedSlot();
-        ItemStack stack = agent.inventoryItem(slot);
+        int slot = agent.inventory().selectedSlot();
+        ItemStack stack = agent.inventory().inventoryItem(slot);
         if (stack.isEmpty()) {
             return new Object[] { null, "nothing selected" };
         }
@@ -124,11 +124,11 @@ public class AgentTankController extends UpgradeTankController {
         }
         ItemStack result = item.getContainer();
         stack.shrink(1);
-        agent.setInventoryItem(slot, stack);
+        agent.inventory().setInventoryItem(slot, stack);
         if (stack.isEmpty()) {
-            agent.setInventoryItem(slot, result);
+            agent.inventory().setInventoryItem(slot, result);
         } else {
-            agent.spawnStack(agent.insert(result), null);
+            agent.spawnStack(agent.inventory().insert(result), null);
         }
         return new Object[] { true, moved };
     }

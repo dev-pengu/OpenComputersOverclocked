@@ -146,7 +146,9 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
         var renderers = new UpgradeRenderer[points.length];
         List<ItemStack> wildcards = new ArrayList<>();
         List<ItemStack> parts = new ArrayList<>(robot.data().components);
-        parts.addAll(robot.equipment().subList(1, Robot.EQUIPMENT_SLOTS));
+        for (int slot = 1; slot < Robot.EQUIPMENT_SLOTS; slot++) {
+            parts.add(robot.inventory().getItem(slot));
+        }
         for (ItemStack stack : parts) {
             var renderer = RobotUpgradeRenderer.rendererFor(stack);
             if (stack.isEmpty() || renderer == null) {
@@ -221,7 +223,7 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
     /** The tool, held by the head: just below the visor's front, nodding with the head. */
     private void renderTool(RobotBlockEntity proxy, Robot robot, float headPitch, PoseStack pose,
                             MultiBufferSource buffers, int light, int overlay) {
-        ItemStack tool = robot.equipment().get(0);
+        ItemStack tool = robot.inventory().tool();
         if (tool.isEmpty() || proxy.getLevel() == null) {
             return;
         }

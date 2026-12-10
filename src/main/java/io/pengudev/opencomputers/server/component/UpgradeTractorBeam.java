@@ -41,7 +41,7 @@ public class UpgradeTractorBeam extends ManagedEnvironment implements DeviceInfo
 
     public UpgradeTractorBeam(AgentHost agent) {
         this(agent, item -> {
-            ItemStack rest = agent.insert(item.getItem().copy());
+            ItemStack rest = agent.inventory().insert(item.getItem());
             if (rest.isEmpty()) {
                 item.discard();
             } else {

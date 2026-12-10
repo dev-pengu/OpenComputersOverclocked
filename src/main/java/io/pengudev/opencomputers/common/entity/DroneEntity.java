@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.common.agent.AgentHost;
+import io.pengudev.opencomputers.common.agent.AgentInventory;
 import io.pengudev.opencomputers.common.agent.AgentPlayer;
 import io.pengudev.opencomputers.common.agent.BlockBreaking;
 import io.pengudev.opencomputers.common.inventory.ItemComponents;
@@ -26,7 +27,6 @@ import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
@@ -36,11 +36,8 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -57,7 +54,6 @@ import net.minecraftforge.common.util.ITeleporter;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.network.NetworkHooks;
 
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
@@ -121,9 +117,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     private @Nullable ItemComponents components;
     private @Nullable AgentPlayer player;
     private final BlockBreaking breaking = new BlockBreaking(this);
-    private final NonNullList<ItemStack> items = NonNullList.withSize(MAX_INVENTORY, ItemStack.EMPTY);
-    private final Container mainInventory = new MainInventory();
-    private final Container equipmentInventory = new SimpleContainer(0);
+    private final AgentInventory inventory = new AgentInventory(new InventoryListener(), 0, MAX_INVENTORY);
     private int selectedTank;
     private String ownerName;
     private UUID ownerUUID;
@@ -314,8 +308,19 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     }
 
     private void setInventorySize(int size) {
-        entityData.set(INVENTORY_SIZE, size);
-        setSelectedSlot(selectedSlot());
+        inventory.setInventorySize(size);
+        entityData.set(INVENTORY_SIZE, inventory.inventorySize());
+        entityData.set(SELECTED_SLOT, inventory.selectedSlot());
+    }
+
+    /** On clients, its inventory's size and selected slot are what the server synced. */
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (level().isClientSide() && (key == INVENTORY_SIZE || key == SELECTED_SLOT)) {
+            inventory.setInventorySize(entityData.get(INVENTORY_SIZE));
+            inventory.setSelectedSlot(entityData.get(SELECTED_SLOT));
+        }
     }
 
     // ----------------------------------------------------------------------- //
@@ -517,10 +522,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
             ItemEntity entity = new ItemEntity(level(), getX(), getY(), getZ(), createItemStack());
             entity.setPickUpDelay(15);
             level().addFreshEntity(entity);
-            for (int i = 0; i < items.size(); i++) {
-                spawnStack(items.get(i), null);
-                items.set(i, ItemStack.EMPTY);
-            }
+            inventory.dropAll(stack -> spawnStack(stack, null));
         }
         super.kill();
     }
@@ -579,8 +581,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         data = new DroneData();
         data.load(tag.getCompound(TAG_DATA));
         components = null;
-        items.replaceAll(stack -> ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag.getCompound(TAG_INVENTORY), items);
+        inventory.load(tag.getCompound(TAG_INVENTORY));
         setInventorySize(computeInventorySize());
         if (machine != null) {
             support.load(tag);
@@ -635,7 +636,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
         CompoundTag info = new CompoundTag();
         data.save(info);
         tag.put(TAG_DATA, info);
-        tag.put(TAG_INVENTORY, ContainerHelper.saveAllItems(new CompoundTag(), items));
+        tag.put(TAG_INVENTORY, inventory.save());
         support.save(tag);
         if (control != null) {
             CompoundTag controlTag = new CompoundTag();
@@ -740,16 +741,6 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     // ----------------------------------------------------------------------- //
 
     @Override
-    public Container equipmentInventory() {
-        return equipmentInventory;
-    }
-
-    @Override
-    public Container mainInventory() {
-        return mainInventory;
-    }
-
-    @Override
     public MultiTank tank() {
         return new MultiTank() {
 
@@ -779,13 +770,9 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     }
 
     @Override
-    public int selectedSlot() {
-        return entityData.get(SELECTED_SLOT);
-    }
-
-    @Override
     public void setSelectedSlot(int index) {
-        entityData.set(SELECTED_SLOT, Math.max(0, Math.min(Math.max(0, inventorySize() - 1), index)));
+        inventory.setSelectedSlot(index);
+        entityData.set(SELECTED_SLOT, inventory.selectedSlot());
     }
 
     @Override
@@ -835,58 +822,8 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
     }
 
     @Override
-    public ItemStack tool() {
-        return ItemStack.EMPTY;
-    }
-
-    @Override
-    public void setTool(ItemStack stack) {
-        if (!stack.isEmpty()) {
-            spawnStack(insert(stack), null);
-        }
-    }
-
-    @Override
-    public int inventorySize() {
-        return entityData.get(INVENTORY_SIZE);
-    }
-
-    @Override
-    public ItemStack inventoryItem(int slot) {
-        return slot >= 0 && slot < inventorySize() ? items.get(slot) : ItemStack.EMPTY;
-    }
-
-    @Override
-    public void setInventoryItem(int slot, ItemStack stack) {
-        if (slot >= 0 && slot < MAX_INVENTORY) {
-            items.set(slot, stack.isEmpty() ? ItemStack.EMPTY : stack);
-        }
-    }
-
-    @Override
-    public ItemStack insert(ItemStack stack) {
-        int size = inventorySize();
-        if (stack.isEmpty() || size == 0) {
-            return stack;
-        }
-        int selected = selectedSlot();
-        for (int pass = 0; pass < 2 && !stack.isEmpty(); pass++) {
-            for (int i = 0; i < size && !stack.isEmpty(); i++) {
-                int slot = (selected + i) % size;
-                ItemStack existing = items.get(slot);
-                if (pass == 0 && !existing.isEmpty() && ItemStack.isSameItemSameTags(existing, stack)) {
-                    int moved = Math.min(stack.getCount(), existing.getMaxStackSize() - existing.getCount());
-                    if (moved > 0) {
-                        existing.grow(moved);
-                        stack.shrink(moved);
-                    }
-                } else if (pass == 1 && existing.isEmpty()) {
-                    items.set(slot, stack.copy());
-                    stack.setCount(0);
-                }
-            }
-        }
-        return stack;
+    public AgentInventory inventory() {
+        return inventory;
     }
 
     @Override
@@ -910,56 +847,38 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
 
     // ----------------------------------------------------------------------- //
 
-    private final class MainInventory implements Container {
+    /** What its inventory's changes mean to a drone: it has no equipment, so only its main inventory changes. */
+    private final class InventoryListener implements AgentInventory.Listener {
 
         @Override
-        public int getContainerSize() {
-            return inventorySize();
+        public boolean canEquip(int slot, ItemStack stack) {
+            return false;
         }
 
         @Override
-        public boolean isEmpty() {
-            return items.stream().allMatch(ItemStack::isEmpty);
+        public void onEquipmentChanged(int slot, ItemStack old, ItemStack stack) {}
+
+        @Override
+        public void onInventoryChanged(int slot) {
+            if (machine != null) {
+                machine.signal("inventory_changed", slot + 1);
+            }
         }
 
         @Override
-        public @NotNull ItemStack getItem(int slot) {
-            return inventoryItem(slot);
+        public void onOverflow(ItemStack stack) {
+            if (!level().isClientSide()) {
+                spawnStack(stack, null);
+            }
         }
 
         @Override
-        public @NotNull ItemStack removeItem(int slot, int amount) {
-            return slot >= 0 && slot < inventorySize() ? ContainerHelper.removeItem(items, slot, amount) :
-                    ItemStack.EMPTY;
-        }
-
-        @Override
-        public @NotNull ItemStack removeItemNoUpdate(int slot) {
-            return slot >= 0 && slot < inventorySize() ? ContainerHelper.takeItem(items, slot) : ItemStack.EMPTY;
-        }
-
-        @Override
-        public void setItem(int slot, @NotNull ItemStack stack) {
-            setInventoryItem(slot, stack);
-        }
-
-        @Override
-        public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
-            return slot >= 0 && slot < inventorySize();
-        }
-
-        @Override
-        public void setChanged() {}
-
-        @Override
-        public boolean stillValid(@NotNull Player player) {
+        public boolean stillValid(Player player) {
             return isAlive() && player.distanceToSqr(DroneEntity.this) < 64 &&
                     (machine == null || machine.canInteract(player.getName().getString()));
         }
 
         @Override
-        public void clearContent() {
-            items.replaceAll(stack -> ItemStack.EMPTY);
-        }
+        public void markDirty() {}
     }
 }
