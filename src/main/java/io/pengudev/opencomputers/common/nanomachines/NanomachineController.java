@@ -28,6 +28,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.energy.IEnergyStorage;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -64,6 +66,7 @@ public final class NanomachineController implements Controller, WirelessEndpoint
     private boolean hadPower = true;
 
     private final AtomicReference<Command> command = new AtomicReference<>();
+    private LazyOptional<IEnergyStorage> energyCapability = newEnergyCapability();
     private @Nullable Runnable response;
     private int responseDelay;
 
@@ -512,6 +515,33 @@ public final class NanomachineController implements Controller, WirelessEndpoint
     void dispose() {
         reset();
         leaveWireless();
+        invalidateEnergyCapability();
+    }
+
+    /** The nanomachines as RF storage; see {@link NanomachineEnergy}. */
+    public LazyOptional<IEnergyStorage> energyCapability() {
+        return energyCapability;
+    }
+
+    private LazyOptional<IEnergyStorage> newEnergyCapability() {
+        return LazyOptional.of(() -> new NanomachineEnergy(this));
+    }
+
+    /**
+     * Invalidates handles others may have cached, and hands out a new one from then on: the player's capabilities
+     * are invalidated whenever it changes dimension, but the controller stays in use.
+     */
+    void invalidateEnergyCapability() {
+        energyCapability.invalidate();
+        energyCapability = newEnergyCapability();
+    }
+
+    /**
+     * Sends the whole state again on the next tick. Needed after changing dimension: the player keeps this
+     * controller, but its client gets a new player entity without nanomachines.
+     */
+    void resync() {
+        configurationDirty = true;
     }
 
     void leaveWireless() {

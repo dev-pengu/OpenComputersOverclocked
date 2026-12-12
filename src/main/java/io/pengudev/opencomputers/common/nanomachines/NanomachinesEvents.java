@@ -61,6 +61,14 @@ public final class NanomachinesEvents {
     }
 
     @SubscribeEvent
+    public static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent e) {
+        NanomachineController controller = NanomachinesAPIImpl.INSTANCE.getController(e.getEntity());
+        if (controller != null) {
+            controller.resync();
+        }
+    }
+
+    @SubscribeEvent
     public static void onLoggedOut(PlayerEvent.PlayerLoggedOutEvent e) {
         NanomachineController controller = NanomachinesAPIImpl.INSTANCE.getController(e.getEntity());
         if (controller != null) {
