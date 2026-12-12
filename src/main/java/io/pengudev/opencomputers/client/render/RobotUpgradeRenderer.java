@@ -6,7 +6,6 @@ import io.pengudev.opencomputers.api.event.RobotRenderEvent;
 import io.pengudev.opencomputers.api.internal.Robot;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
 
-import java.util.Optional;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -76,8 +76,8 @@ public final class RobotUpgradeRenderer implements UpgradeRenderer {
             return;
         }
         Optional<CompoundTag> dataTag = Optional.ofNullable(ItemTooltips.dataTag(stack));
-        float frontOffset = kind.equals("generator") && dataTag.isPresent()
-            && dataTag.get().getInt("remainingTicks") > 0 ? 0.5f : 0;
+        float frontOffset = kind.equals("generator") && dataTag.isPresent() &&
+                dataTag.get().getInt("remainingTicks") > 0 ? 0.5f : 0;
         ResourceLocation texture = Constants.resource("textures/model/upgrade_" + kind + ".png");
         pose.pushPose();
         if (mountPoint.rotation.w() != 0) {

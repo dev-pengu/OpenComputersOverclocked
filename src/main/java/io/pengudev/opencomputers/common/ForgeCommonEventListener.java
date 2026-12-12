@@ -1,7 +1,10 @@
 package io.pengudev.opencomputers.common;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
+import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
 import io.pengudev.opencomputers.common.blockentity.CableBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
 import io.pengudev.opencomputers.common.blockentity.DiskDriveBlockEntity;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.facade.Facades;
@@ -12,6 +15,8 @@ import io.pengudev.opencomputers.common.registry.OCCommands;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.server.SaveHandler;
 import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
+import io.pengudev.opencomputers.server.component.DiskDriveMountable;
+import io.pengudev.opencomputers.server.component.RackServer;
 import io.pengudev.opencomputers.server.component.TerminalServer;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
 import io.pengudev.opencomputers.server.internet.InternetFilter;
@@ -35,6 +40,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -137,5 +143,42 @@ public class ForgeCommonEventListener {
         level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1) / 2,
                 sound.getPitch() * 0.8f);
         Wrenches.used(player, event.getItemStack(), pos);
+    }
+
+    @SubscribeEvent
+    public static void onBlockBreakProtectOwnership(BlockEvent.BreakEvent e) {
+        if (e.getLevel() instanceof Level level &&
+                !ComputerUsers.canBreak(level, level.getBlockEntity(e.getPos()), e.getPlayer())) {
+            e.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRackFileSystemAccess(FileSystemAccessEvent.Server e) {
+        if (e.getBlockEntity() instanceof RackBlockEntity rack && e.getNode() != null) {
+            for (int slot = 0; slot < RackBlockEntity.SLOTS; slot++) {
+                if (rack.getMountable(slot) instanceof RackServer server &&
+                        server.componentSlot(e.getNode().address()) >= 0) {
+                    server.lastFileSystemAccess = System.currentTimeMillis();
+                    rack.markChanged(slot);
+                } else if (rack.getMountable(slot) instanceof DiskDriveMountable drive && drive.isFloppy(e.getNode())) {
+                    drive.lastAccess = System.currentTimeMillis();
+                    rack.markChanged(slot);
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRackNetworkActivity(NetworkActivityEvent.Server e) {
+        if (e.getBlockEntity() instanceof RackBlockEntity rack && e.getNode() != null) {
+            for (int slot = 0; slot < RackBlockEntity.SLOTS; slot++) {
+                if (rack.getMountable(slot) instanceof RackServer server &&
+                        server.componentSlot(e.getNode().address()) >= 0) {
+                    server.lastNetworkActivity = System.currentTimeMillis();
+                    rack.markChanged(slot);
+                }
+            }
+        }
     }
 }

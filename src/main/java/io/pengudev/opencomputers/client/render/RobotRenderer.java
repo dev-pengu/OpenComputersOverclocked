@@ -1,6 +1,5 @@
 package io.pengudev.opencomputers.client.render;
 
-import com.google.common.util.concurrent.AtomicDouble;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.driver.item.UpgradeRenderer;
 import io.pengudev.opencomputers.api.event.RobotRenderEvent;
@@ -13,7 +12,6 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ClientConfig;
 import io.pengudev.opencomputers.server.component.UpgradeExperience;
 
-import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.geom.ModelPart;
@@ -36,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -45,6 +44,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Robots: a small box body on two hover pods, with a neck and a visor head that holds the robot's tool. While running
@@ -246,8 +246,8 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
         for (ItemStack stack : robot.upgradeStacks()) {
             if (stack.is(OCItems.EXPERIENCE_UPGRADE.get())) {
                 Optional.ofNullable(ItemTooltips.dataTag(stack))
-                    .ifPresent(tag -> experience.addAndGet(tag
-                        .getDouble(UpgradeExperience.TAG_XP)));
+                        .ifPresent(tag -> experience.addAndGet(tag
+                                .getDouble(UpgradeExperience.TAG_XP)));
             }
         }
         if (experience.get() <= 0) {

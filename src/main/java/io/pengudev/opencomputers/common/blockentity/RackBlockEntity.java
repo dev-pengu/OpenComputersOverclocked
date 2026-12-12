@@ -1,12 +1,9 @@
 package io.pengudev.opencomputers.common.blockentity;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.component.RackBusConnectable;
 import io.pengudev.opencomputers.api.component.RackMountable;
 import io.pengudev.opencomputers.api.driver.Item;
 import io.pengudev.opencomputers.api.driver.item.Slot;
-import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
-import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
 import io.pengudev.opencomputers.api.internal.Rack;
 import io.pengudev.opencomputers.api.network.Analyzable;
 import io.pengudev.opencomputers.api.network.Connector;
@@ -23,7 +20,6 @@ import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
-import io.pengudev.opencomputers.server.component.DiskDriveMountable;
 import io.pengudev.opencomputers.server.component.RackServer;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 import io.pengudev.opencomputers.util.PowerUtils;
@@ -48,8 +44,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -65,7 +59,6 @@ import java.util.List;
  * <p>
  * Sides in the wiring are local: the front is south and never used.
  */
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class RackBlockEntity extends ComponentInventoryBlockEntity implements Rack, Analyzable, MenuProvider,
                              Hub.Owner, RedstoneSides.Holder {
 
@@ -718,37 +711,5 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new RackMenu(id, inventory, this);
-    }
-
-    // ----------------------------------------------------------------------- //
-    // Activity of servers' components, reported as the rack's, see FileSystemComponent and NetworkCard.
-
-    @SubscribeEvent
-    public static void onFileSystemAccess(FileSystemAccessEvent.Server e) {
-        if (e.getBlockEntity() instanceof RackBlockEntity rack && e.getNode() != null) {
-            for (int slot = 0; slot < SLOTS; slot++) {
-                if (rack.getMountable(slot) instanceof RackServer server &&
-                        server.componentSlot(e.getNode().address()) >= 0) {
-                    server.lastFileSystemAccess = System.currentTimeMillis();
-                    rack.markChanged(slot);
-                } else if (rack.getMountable(slot) instanceof DiskDriveMountable drive && drive.isFloppy(e.getNode())) {
-                    drive.lastAccess = System.currentTimeMillis();
-                    rack.markChanged(slot);
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onNetworkActivity(NetworkActivityEvent.Server e) {
-        if (e.getBlockEntity() instanceof RackBlockEntity rack && e.getNode() != null) {
-            for (int slot = 0; slot < SLOTS; slot++) {
-                if (rack.getMountable(slot) instanceof RackServer server &&
-                        server.componentSlot(e.getNode().address()) >= 0) {
-                    server.lastNetworkActivity = System.currentTimeMillis();
-                    rack.markChanged(slot);
-                }
-            }
-        }
     }
 }

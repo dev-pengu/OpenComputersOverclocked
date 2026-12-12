@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.api.internal.Rotatable;
 import io.pengudev.opencomputers.api.internal.Server;
 import io.pengudev.opencomputers.api.internal.Tablet;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
+
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -24,51 +25,54 @@ import net.minecraft.world.item.ItemStack;
  * @see io.pengudev.opencomputers.api.network.ManagedEnvironment
  */
 public abstract class DriverItem implements io.pengudev.opencomputers.api.driver.Item {
-  protected final ItemStack[] items;
 
-  protected DriverItem(final ItemStack... items) { this.items = items.clone(); }
+    protected final ItemStack[] items;
 
-  @Override
-  public boolean worksWith(ItemStack stack) {
-    if (stack != null) {
-      for (ItemStack item : items) {
-        if (item != null && item.is(stack.getItem())) {
-          return true;
-        }
-      }
+    protected DriverItem(final ItemStack... items) {
+        this.items = items.clone();
     }
 
-    return false;
-  }
+    @Override
+    public boolean worksWith(ItemStack stack) {
+        if (stack != null) {
+            for (ItemStack item : items) {
+                if (item != null && item.is(stack.getItem())) {
+                    return true;
+                }
+            }
+        }
 
-  @Override
-  public int tier(ItemStack stack) {
-    return 0;
-  }
+        return false;
+    }
 
-  // Convenience methods
+    @Override
+    public int tier(ItemStack stack) {
+        return 0;
+    }
 
-  protected boolean isAdapter(Class<? extends EnvironmentHost> host) {
-    return Adapter.class.isAssignableFrom(host);
-  }
+    // Convenience methods
 
-  protected boolean isComputer(Class<? extends EnvironmentHost> host) {
-    return Case.class.isAssignableFrom(host);
-  }
+    protected boolean isAdapter(Class<? extends EnvironmentHost> host) {
+        return Adapter.class.isAssignableFrom(host);
+    }
 
-  protected boolean isRobot(Class<? extends EnvironmentHost> host) {
-    return Robot.class.isAssignableFrom(host);
-  }
+    protected boolean isComputer(Class<? extends EnvironmentHost> host) {
+        return Case.class.isAssignableFrom(host);
+    }
 
-  protected boolean isRotatable(Class<? extends EnvironmentHost> host) {
-    return Rotatable.class.isAssignableFrom(host);
-  }
+    protected boolean isRobot(Class<? extends EnvironmentHost> host) {
+        return Robot.class.isAssignableFrom(host);
+    }
 
-  protected boolean isServer(Class<? extends EnvironmentHost> host) {
-    return Server.class.isAssignableFrom(host);
-  }
+    protected boolean isRotatable(Class<? extends EnvironmentHost> host) {
+        return Rotatable.class.isAssignableFrom(host);
+    }
 
-  protected boolean isTablet(Class<? extends EnvironmentHost> host) {
-    return Tablet.class.isAssignableFrom(host);
-  }
+    protected boolean isServer(Class<? extends EnvironmentHost> host) {
+        return Server.class.isAssignableFrom(host);
+    }
+
+    protected boolean isTablet(Class<? extends EnvironmentHost> host) {
+        return Tablet.class.isAssignableFrom(host);
+    }
 }
