@@ -75,7 +75,7 @@ final class TrainEnvironments {
             return new Object[] { target.getState().toString() };
         }
 
-        @Callback(direct = true, doc = "function():boolean -- Get whether the signal is forced red.")
+        @Callback(doc = "function():boolean -- Get whether the signal is forced red.")
         public Object[] isForcedRed(Context context, Arguments args) {
             return new Object[] { target.getBlockState().getValue(SignalBlock.POWERED) };
         }
