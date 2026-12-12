@@ -6,9 +6,11 @@ import io.pengudev.opencomputers.api.event.RobotRenderEvent;
 import io.pengudev.opencomputers.api.internal.Robot;
 import io.pengudev.opencomputers.common.item.ItemTooltips;
 
+import java.util.Optional;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -73,8 +75,9 @@ public final class RobotUpgradeRenderer implements UpgradeRenderer {
         if (kind == null) {
             return;
         }
-        float frontOffset = kind.equals("generator") &&
-                ItemTooltips.dataTag(stack).getInt("remainingTicks") > 0 ? 0.5f : 0;
+        Optional<CompoundTag> dataTag = Optional.ofNullable(ItemTooltips.dataTag(stack));
+        float frontOffset = kind.equals("generator") && dataTag.isPresent()
+            && dataTag.get().getInt("remainingTicks") > 0 ? 0.5f : 0;
         ResourceLocation texture = Constants.resource("textures/model/upgrade_" + kind + ".png");
         pose.pushPose();
         if (mountPoint.rotation.w() != 0) {

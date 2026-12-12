@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.client.render;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.driver.item.UpgradeRenderer;
 import io.pengudev.opencomputers.api.event.RobotRenderEvent;
@@ -12,6 +13,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ClientConfig;
 import io.pengudev.opencomputers.server.component.UpgradeExperience;
 
+import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.geom.ModelPart;
@@ -240,17 +242,18 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
     }
 
     private static int experienceTint(Robot robot) {
-        double experience = 0;
+        AtomicDouble experience = new AtomicDouble(0);
         for (ItemStack stack : robot.upgradeStacks()) {
             if (stack.is(OCItems.EXPERIENCE_UPGRADE.get())) {
-                experience += ItemTooltips.dataTag(stack)
-                        .getDouble(UpgradeExperience.TAG_XP);
+                Optional.ofNullable(ItemTooltips.dataTag(stack))
+                    .ifPresent(tag -> experience.addAndGet(tag
+                        .getDouble(UpgradeExperience.TAG_XP)));
             }
         }
-        if (experience <= 0) {
+        if (experience.get() <= 0) {
             return 0xFFFFFF;
         }
-        int level = UpgradeExperience.levelFor(experience);
+        int level = UpgradeExperience.levelFor(experience.get());
         return level > 19 ? 0x66FFFF : level > 9 ? 0xFFFF66 : 0xFFFFFF;
     }
 

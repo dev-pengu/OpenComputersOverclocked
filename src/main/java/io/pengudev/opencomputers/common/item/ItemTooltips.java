@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public final class ItemTooltips {
 
@@ -48,7 +49,7 @@ public final class ItemTooltips {
             new String[] { DISK_DRIVE_CC, "ComputerCraft floppies are §asupported§7." });
 
     /** The tag item component data is stored under, see {@link io.pengudev.opencomputers.api.prefab.DriverItem}. */
-    public static final String TAG_DATA = "oc:data";
+    public static final String TAG_DATA = io.pengudev.opencomputers.api.driver.Item.DATA_TAG;
 
     private ItemTooltips() {}
 
@@ -65,7 +66,7 @@ public final class ItemTooltips {
     }
 
     /** The item's component data, or null if it has none. */
-    public static CompoundTag dataTag(ItemStack stack) {
+    public static @Nullable CompoundTag dataTag(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag != null && tag.contains(TAG_DATA, Tag.TAG_COMPOUND) ? tag.getCompound(TAG_DATA) : null;
     }
