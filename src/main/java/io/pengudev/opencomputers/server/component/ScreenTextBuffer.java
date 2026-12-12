@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -589,7 +590,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     @Override
     public synchronized boolean setResolution(int w, int h) {
         if (w < 1 || h < 1 || w > maxWidth || h > maxHeight || w * h > maxWidth * maxHeight) {
-            throw new IllegalArgumentException("unsupported resolution");
+            throw new IllegalArgumentException(ErrorMessage.UNSUPPORTED_RESOLUTION);
         }
         FriendlyByteBuf buffer = record(OP_RESOLUTION);
         if (buffer != null) {

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -35,7 +36,7 @@ public class AgentTankController extends UpgradeTankController {
     public Direction checkSide(Arguments args, int index) {
         int side = args.checkInteger(index);
         if (side < 0 || side > 5) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         return agent.toGlobal(Direction.from3DDataValue(side));
     }
@@ -44,7 +45,7 @@ public class AgentTankController extends UpgradeTankController {
         if (args.count() > n && args.checkAny(n) != null) {
             int slot = args.checkInteger(n) - 1;
             if (slot < 0 || slot >= agent.inventory().inventorySize()) {
-                throw new IllegalArgumentException("invalid slot");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
             }
             return slot;
         }
@@ -75,7 +76,7 @@ public class AgentTankController extends UpgradeTankController {
         return handlerIn(optSlot(args, 0))
                 .map(handler -> new Object[] { new FluidTankInfo(handler.getFluidInTank(0).copy(),
                         handler.getTankCapacity(0)) })
-                .orElse(new Object[] { null, "no tank" });
+                .orElse(new Object[] { null, ErrorMessage.NO_TANK });
     }
 
     @Callback(doc = "function([tank:number]):table -- Get a description of the fluid in the tank in the specified slot or the selected slot.")
@@ -85,7 +86,7 @@ public class AgentTankController extends UpgradeTankController {
         }
         int index = args.count() > 0 && args.checkAny(0) != null ? args.checkInteger(0) - 1 : agent.selectedTank();
         IFluidTank tank = agent.tank().getFluidTank(index);
-        return tank == null ? new Object[] { null, "no tank" } :
+        return tank == null ? new Object[] { null, ErrorMessage.NO_TANK } :
                 new Object[] { new FluidTankInfo(tank.getFluid().copy(), tank.getCapacity()) };
     }
 
@@ -93,17 +94,17 @@ public class AgentTankController extends UpgradeTankController {
         int amount = Math.max(0, args.optInteger(0, 1000));
         IFluidTank tank = agent.tank().getFluidTank(agent.selectedTank());
         if (tank == null) {
-            return new Object[] { null, "no tank selected" };
+            return new Object[] { null, ErrorMessage.NO_TANK_SELECTED };
         }
         int slot = agent.inventory().selectedSlot();
         ItemStack stack = agent.inventory().inventoryItem(slot);
         if (stack.isEmpty()) {
-            return new Object[] { null, "nothing selected" };
+            return new Object[] { null, ErrorMessage.NOTHING_SELECTED };
         }
         ItemStack single = stack.copyWithCount(1);
         Optional<IFluidHandlerItem> found = FluidUtil.getFluidHandler(single).resolve();
         if (found.isEmpty()) {
-            return new Object[] { null, "item is not a fluid container" };
+            return new Object[] { null, ErrorMessage.NOT_A_FLUID_CONTAINER };
         }
         IFluidHandlerItem item = found.get();
         int moved;
@@ -111,14 +112,14 @@ public class AgentTankController extends UpgradeTankController {
             FluidStack drained = item.drain(amount, IFluidHandler.FluidAction.SIMULATE);
             moved = tank.fill(drained, IFluidHandler.FluidAction.SIMULATE);
             if (moved <= 0) {
-                return new Object[] { null, "incompatible or no fluid" };
+                return new Object[] { null, ErrorMessage.INCOMPATIBLE_OR_NO_FLUID };
             }
             tank.fill(item.drain(moved, IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
         } else {
             FluidStack offered = tank.drain(amount, IFluidHandler.FluidAction.SIMULATE);
             moved = item.fill(offered, IFluidHandler.FluidAction.EXECUTE);
             if (moved <= 0) {
-                return new Object[] { null, "incompatible or no space" };
+                return new Object[] { null, ErrorMessage.INCOMPATIBLE_OR_NO_SPACE };
             }
             tank.drain(moved, IFluidHandler.FluidAction.EXECUTE);
         }

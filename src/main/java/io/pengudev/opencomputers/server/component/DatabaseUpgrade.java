@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Database;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -81,7 +82,7 @@ public class DatabaseUpgrade extends ManagedEnvironment implements Database, Dev
     private int checkSlot(Arguments args, int index) {
         int slot = args.checkInteger(index) - 1;
         if (slot < 0 || slot >= size()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -118,7 +119,7 @@ public class DatabaseUpgrade extends ManagedEnvironment implements Database, Dev
         Database target = args.count() > 2 ? DatabaseAccess.database(node(), args.checkString(2)) : this;
         int toSlot = args.checkInteger(1) - 1;
         if (toSlot < 0 || toSlot >= target.size()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         boolean nonEmpty = !target.getStackInSlot(toSlot).isEmpty();
         target.setStackInSlot(toSlot, entry.copy());

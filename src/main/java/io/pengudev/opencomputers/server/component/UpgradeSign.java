@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.event.SignChangeEvent;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
@@ -93,14 +94,14 @@ public abstract class UpgradeSign extends ManagedEnvironment implements DeviceIn
 
     protected Object[] getValue(@Nullable SignBlockEntity sign) {
         if (sign == null) {
-            return new Object[] { null, "no sign" };
+            return new Object[] { null, ErrorMessage.NO_SIGN };
         }
         return new Object[] { join(sign.getText(isFacingFront(sign))) };
     }
 
     protected Object[] setValue(@Nullable SignBlockEntity sign, String text) {
         if (sign == null) {
-            return new Object[] { null, "no sign" };
+            return new Object[] { null, ErrorMessage.NO_SIGN };
         }
         String[] lines = new String[4];
         String[] given = text.split("\\R", -1);
@@ -109,7 +110,7 @@ public abstract class UpgradeSign extends ManagedEnvironment implements DeviceIn
             lines[i] = line.length() > MAX_LINE_LENGTH ? line.substring(0, MAX_LINE_LENGTH) : line;
         }
         if (!canChangeSign(sign, lines)) {
-            return new Object[] { null, "not allowed" };
+            return new Object[] { null, ErrorMessage.NOT_ALLOWED };
         }
         boolean front = isFacingFront(sign);
         SignText signText = sign.getText(front);

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -48,7 +49,7 @@ public interface WirelessRedstoneCallbacks {
         int old = wireless().frequency();
         int frequency = args.checkInteger(0);
         if (!WirelessRedstone.isValidFrequency(frequency)) {
-            throw new IllegalArgumentException("invalid frequency");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_FREQUENCY);
         }
         if (frequency != old) {
             wireless().setFrequency(frequency);

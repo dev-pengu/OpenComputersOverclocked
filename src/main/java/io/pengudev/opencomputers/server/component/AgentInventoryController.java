@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.Database;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -41,7 +42,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
     public Direction checkSide(Arguments args, int index) {
         int side = args.checkInteger(index);
         if (side < 0 || side > 5) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         return agent.toGlobal(Direction.from3DDataValue(side));
     }
@@ -49,7 +50,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
     private int checkInternalSlot(Arguments args, int n) {
         int slot = args.checkInteger(n) - 1;
         if (slot < 0 || slot >= agent.inventory().inventorySize()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -62,7 +63,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
     private static int checkDatabaseSlot(Database database, Arguments args, int n) {
         int slot = args.checkInteger(n) - 1;
         if (slot < 0 || slot >= database.size()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -107,7 +108,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
         WorldInventories.Source source = WorldInventories.inventoryAt(agent.level(), pos, fromSide);
         if (source == null || !WorldInventories.mayInteract(agent.level(), Vec3.atCenterOf(position()), source,
                 fromSide)) {
-            throw new IllegalArgumentException("no inventory");
+            throw new IllegalArgumentException(ErrorMessage.NO_INVENTORY);
         }
         return source.inventory();
     }
@@ -115,7 +116,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
     private static int checkSlot(IItemHandler inventory, Arguments args, int n, boolean unused) {
         int slot = args.checkInteger(n) - 1;
         if (slot < 0 || slot >= inventory.getSlots()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -124,7 +125,7 @@ public class AgentInventoryController extends UpgradeInventoryController {
         if (args.count() > n && args.checkAny(n) != null) {
             int side = args.checkInteger(n);
             if (side < 0 || side > 5) {
-                throw new IllegalArgumentException("invalid side");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
             }
             return Direction.from3DDataValue(side);
         }

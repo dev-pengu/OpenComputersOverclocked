@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -143,7 +144,7 @@ public abstract class WirelessNetworkCard extends NetworkCard implements Wireles
         }
         double cost = wirelessCostPerRange() * strength;
         if (cost > 0 && node() instanceof Connector connector && !connector.tryChangeBuffer(-cost)) {
-            throw new IllegalStateException("not enough energy");
+            throw new IllegalStateException(ErrorMessage.NOT_ENOUGH_ENERGY);
         }
         if (level() != null) {
             NetworkAPIImpl.INSTANCE.sendWirelessPacket(this, strength, packet);

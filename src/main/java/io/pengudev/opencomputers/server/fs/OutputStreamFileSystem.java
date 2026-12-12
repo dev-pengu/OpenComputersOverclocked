@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.fs;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.fs.Handle;
 import io.pengudev.opencomputers.api.fs.Mode;
 
@@ -91,7 +92,7 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
      * reported unchecked. Callers presenting errors to users (i.e. the machine) should unwrap it.
      */
     static UncheckedIOException notEnoughSpace() {
-        return new UncheckedIOException("not enough space", new IOException("not enough space"));
+        return new UncheckedIOException(ErrorMessage.NOT_ENOUGH_SPACE, new IOException(ErrorMessage.NOT_ENOUGH_SPACE));
     }
 
     // ----------------------------------------------------------------------- //
@@ -325,7 +326,7 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
                     throw new IOException("file is closed");
                 }
                 if (!hasSpaceFor(value.length)) {
-                    throw new IOException("not enough space");
+                    throw new IOException(ErrorMessage.NOT_ENOUGH_SPACE);
                 }
                 long before = used();
                 writeBytes(value);
@@ -335,12 +336,12 @@ public abstract class OutputStreamFileSystem extends InputStreamFileSystem {
 
         @Override
         public int read(byte[] into) throws IOException {
-            throw new IOException("bad file descriptor");
+            throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
         }
 
         @Override
         public long seek(long to) throws IOException {
-            throw new IOException("bad file descriptor");
+            throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
         }
 
         protected abstract void writeBytes(byte[] value) throws IOException;

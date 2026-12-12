@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.integration.extendedae;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
+
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.add;
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.group;
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.icon;
@@ -16,11 +18,11 @@ final class ExtendedAEComponentDocs {
                         "storage, export or import bus on it.")
                 .summary("ExtendedAE's tag and mod buses: read and set the tag or mod expression filtering them, " +
                         "on each side of the block.")
-                .raises(null, "invalid side", "the side isn't 0 to 5.")
-                .raises("getTagFilter", "no tag bus on that side", "the block has no tag bus on the side.")
-                .raises("setTagFilter", "no tag bus on that side", "the block has no tag bus on the side.")
-                .raises("getModFilter", "no mod bus on that side", "the block has no mod bus on the side.")
-                .raises("setModFilter", "no mod bus on that side", "the block has no mod bus on the side.")
+                .raises(null, ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                .raises("getTagFilter", ErrorMessage.NO_TAG_BUS, "the block has no tag bus on the side.")
+                .raises("setTagFilter", ErrorMessage.NO_TAG_BUS, "the block has no tag bus on the side.")
+                .raises("getModFilter", ErrorMessage.NO_MOD_BUS, "the block has no mod bus on the side.")
+                .raises("setModFilter", ErrorMessage.NO_MOD_BUS, "the block has no mod bus on the side.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local sides = require(\"sides\")\n" +

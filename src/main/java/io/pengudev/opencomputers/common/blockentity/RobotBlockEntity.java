@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.blockentity;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.event.RobotAnalyzeEvent;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -169,7 +170,7 @@ public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnv
         String old = robot.name();
         String name = args.checkString(0);
         if (robot.isRunning()) {
-            return new Object[] { null, "is running" };
+            return new Object[] { null, ErrorMessage.IS_RUNNING };
         }
         robot.setName(name);
         robot.sync();

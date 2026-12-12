@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -93,14 +94,14 @@ public class EEPROM extends ManagedEnvironment implements DeviceInfo {
     @Callback(doc = "function(data:string) -- Overwrite the currently stored byte array.")
     public synchronized Object[] set(Context context, Arguments args) {
         if (readonly) {
-            return new Object[] { null, "storage is readonly" };
+            return new Object[] { null, ErrorMessage.READONLY_STORAGE };
         }
         if (!consumeWriteEnergy()) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         byte[] newData = args.optByteArray(0, new byte[0]);
         if (newData.length > config().eepromSize) {
-            throw new IllegalArgumentException("not enough space");
+            throw new IllegalArgumentException(ErrorMessage.NOT_ENOUGH_SPACE);
         }
         codeData = newData;
         context.pause(2); // Deliberately slow to discourage use as a normal storage medium.
@@ -115,7 +116,7 @@ public class EEPROM extends ManagedEnvironment implements DeviceInfo {
     @Callback(doc = "function(data:string):string -- Set the label of the EEPROM.")
     public synchronized Object[] setLabel(Context context, Arguments args) {
         if (readonly) {
-            return new Object[] { null, "storage is readonly" };
+            return new Object[] { null, ErrorMessage.READONLY_STORAGE };
         }
         label = cleanLabel(args.optString(0, DEFAULT_LABEL));
         return new Object[] { label };
@@ -138,7 +139,7 @@ public class EEPROM extends ManagedEnvironment implements DeviceInfo {
             readonly = true;
             return new Object[] { true };
         }
-        return new Object[] { null, "incorrect checksum" };
+        return new Object[] { null, ErrorMessage.INCORRECT_CHECKSUM };
     }
 
     @Callback(direct = true, doc = "function():number -- Get the storage capacity of this EEPROM.")
@@ -154,11 +155,11 @@ public class EEPROM extends ManagedEnvironment implements DeviceInfo {
     @Callback(doc = "function(data:string) -- Overwrite the currently stored byte array.")
     public synchronized Object[] setData(Context context, Arguments args) {
         if (!consumeWriteEnergy()) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         byte[] newData = args.optByteArray(0, new byte[0]);
         if (newData.length > config().eepromDataSize) {
-            throw new IllegalArgumentException("not enough space");
+            throw new IllegalArgumentException(ErrorMessage.NOT_ENOUGH_SPACE);
         }
         volatileData = newData;
         context.pause(1); // Deliberately slow to discourage use as a normal storage medium.

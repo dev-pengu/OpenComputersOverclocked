@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.util;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.TextBuffer.ColorDepth;
 
 import net.minecraft.nbt.CompoundTag;
@@ -179,7 +180,7 @@ public final class PackedColor {
         @Override
         public void validate(Color value) {
             if (value.isPalette() && (value.value() < 0 || value.value() >= palette.length)) {
-                throw new IllegalArgumentException("invalid palette index");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_PALETTE_INDEX);
             }
         }
 

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine.luaj;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Machine;
@@ -41,7 +42,7 @@ final class LuaJLibraries {
     }
 
     private static Varargs noSuchComponent() {
-        return LuaValue.varargsOf(LuaValue.NIL, LuaValue.valueOf("no such component"));
+        return LuaValue.varargsOf(LuaValue.NIL, LuaValue.valueOf(ErrorMessage.NO_SUCH_COMPONENT));
     }
 
     // ----------------------------------------------------------------------- //

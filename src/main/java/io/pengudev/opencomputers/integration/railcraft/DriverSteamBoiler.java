@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.railcraft;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -53,7 +54,7 @@ public final class DriverSteamBoiler extends DriverSidedBlockEntity {
         }
 
         private static Object[] notFormed() {
-            return new Object[] { null, "boiler is not formed" };
+            return new Object[] { null, ErrorMessage.BOILER_NOT_FORMED };
         }
 
         @Callback(doc = "function():boolean -- Get whether the boiler is formed (a complete multiblock).")

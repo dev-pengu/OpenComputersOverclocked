@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.fs;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.fs.FileSystem;
 import io.pengudev.opencomputers.api.fs.Handle;
 import io.pengudev.opencomputers.api.fs.Mode;
@@ -314,7 +315,7 @@ public abstract class InputStreamFileSystem implements FileSystem {
 
         @Override
         public void write(byte[] value) throws IOException {
-            throw new IOException("bad file descriptor");
+            throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
         }
     }
 }

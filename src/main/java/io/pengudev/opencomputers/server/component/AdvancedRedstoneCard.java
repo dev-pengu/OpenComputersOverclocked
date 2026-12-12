@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -291,7 +292,7 @@ public class AdvancedRedstoneCard extends RedstoneCard
     private static int checkColor(Arguments args, int index) {
         int color = args.checkInteger(index);
         if (color < 0 || color >= COLORS) {
-            throw new IllegalArgumentException("invalid color");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_COLOR);
         }
         return color;
     }

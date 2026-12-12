@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
@@ -13,8 +14,8 @@ import net.minecraft.world.level.Level;
 /** Base of components that look at the world around their host, by sides (the world's directions). */
 public abstract class WorldAware extends ManagedEnvironment {
 
-    public static final Object[] NO_INVENTORY = { null, "no inventory" };
-    public static final Object[] NOT_ENABLED = { null, "not enabled in config" };
+    public static final Object[] NO_INVENTORY = { null, ErrorMessage.NO_INVENTORY };
+    public static final Object[] NOT_ENABLED = { null, ErrorMessage.NOT_ENABLED_IN_CONFIG };
 
     protected final EnvironmentHost host;
 
@@ -37,7 +38,7 @@ public abstract class WorldAware extends ManagedEnvironment {
     public Direction checkSide(Arguments args, int index) {
         int side = args.checkInteger(index);
         if (side < 0 || side > 5) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         return Direction.from3DDataValue(side);
     }

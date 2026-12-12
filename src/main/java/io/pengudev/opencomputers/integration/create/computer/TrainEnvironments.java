@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.create.computer;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -62,7 +63,7 @@ final class TrainEnvironments {
         private SignalBoundary signal() {
             SignalBoundary signal = target.getSignal();
             if (signal == null) {
-                throw new IllegalStateException("no signal");
+                throw new IllegalStateException(ErrorMessage.NO_SIGNAL);
             }
             return signal;
         }
@@ -175,7 +176,7 @@ final class TrainEnvironments {
         private GlobalStation station() {
             GlobalStation station = target.getStation();
             if (station == null) {
-                throw new IllegalStateException("station is not connected to a track");
+                throw new IllegalStateException(ErrorMessage.STATION_NOT_ON_TRACK);
             }
             return station;
         }
@@ -183,7 +184,7 @@ final class TrainEnvironments {
         private Train train() {
             Train train = station().getPresentTrain();
             if (train == null) {
-                throw new IllegalStateException("there is no train present");
+                throw new IllegalStateException(ErrorMessage.NO_TRAIN_PRESENT);
             }
             return train;
         }
@@ -191,14 +192,14 @@ final class TrainEnvironments {
         @Callback(doc = "function() -- Assemble the train in assembly mode, and leave assembly mode.")
         public Object[] assemble(Context context, Arguments args) {
             if (!target.isAssembling()) {
-                throw new IllegalStateException("station must be in assembly mode");
+                throw new IllegalStateException(ErrorMessage.NOT_IN_ASSEMBLY_MODE);
             }
             target.assemble(null);
             if (target.getStation() == null || target.getStation().getPresentTrain() == null) {
-                throw new IllegalStateException("failed to assemble train");
+                throw new IllegalStateException(ErrorMessage.CANNOT_ASSEMBLE_TRAIN);
             }
             if (!target.exitAssemblyMode()) {
-                throw new IllegalStateException("failed to exit assembly mode");
+                throw new IllegalStateException(ErrorMessage.CANNOT_EXIT_ASSEMBLY_MODE);
             }
             return null;
         }
@@ -206,11 +207,11 @@ final class TrainEnvironments {
         @Callback(doc = "function() -- Disassemble the present train, entering assembly mode.")
         public Object[] disassemble(Context context, Arguments args) {
             if (target.isAssembling()) {
-                throw new IllegalStateException("station must not be in assembly mode");
+                throw new IllegalStateException(ErrorMessage.IN_ASSEMBLY_MODE);
             }
             train();
             if (!target.enterAssemblyMode(null)) {
-                throw new IllegalStateException("could not disassemble train");
+                throw new IllegalStateException(ErrorMessage.CANNOT_DISASSEMBLE_TRAIN);
             }
             return null;
         }
@@ -219,10 +220,10 @@ final class TrainEnvironments {
         public Object[] setAssemblyMode(Context context, Arguments args) {
             if (args.checkBoolean(0)) {
                 if (!target.enterAssemblyMode(null)) {
-                    throw new IllegalStateException("failed to enter assembly mode");
+                    throw new IllegalStateException(ErrorMessage.CANNOT_ENTER_ASSEMBLY_MODE);
                 }
             } else if (!target.exitAssemblyMode()) {
-                throw new IllegalStateException("failed to exit assembly mode");
+                throw new IllegalStateException(ErrorMessage.CANNOT_EXIT_ASSEMBLY_MODE);
             }
             return null;
         }
@@ -240,7 +241,7 @@ final class TrainEnvironments {
         @Callback(doc = "function(name:string) -- Set the station's name.")
         public Object[] setStationName(Context context, Arguments args) {
             if (!target.updateName(args.checkString(0))) {
-                throw new IllegalStateException("could not set station name");
+                throw new IllegalStateException(ErrorMessage.CANNOT_SET_STATION_NAME);
             }
             return null;
         }
@@ -285,7 +286,7 @@ final class TrainEnvironments {
         public Object[] getSchedule(Context context, Arguments args) {
             Schedule schedule = train().runtime.getSchedule();
             if (schedule == null) {
-                throw new IllegalStateException("train doesn't have a schedule");
+                throw new IllegalStateException(ErrorMessage.NO_SCHEDULE);
             }
             return new Object[] { fromTag(null, schedule.write()) };
         }
@@ -295,7 +296,7 @@ final class TrainEnvironments {
             Train train = train();
             Schedule schedule = Schedule.fromTag((CompoundTag) toTag(null, Tables.normalize(args.checkTable(0))));
             if (schedule.entries.isEmpty()) {
-                throw new IllegalArgumentException("schedule must have at least one entry");
+                throw new IllegalArgumentException(ErrorMessage.EMPTY_SCHEDULE);
             }
             boolean autoSchedule = train.runtime.getSchedule() == null || train.runtime.isAutoSchedule;
             train.runtime.setSchedule(schedule, autoSchedule);
@@ -309,7 +310,7 @@ final class TrainEnvironments {
             if (path.path != null) {
                 return new Object[] { true, null };
             }
-            return new Object[] { false, path.anyMatch ? "cannot-reach" : "no-target" };
+            return new Object[] { false, path.anyMatch ? ErrorMessage.CANNOT_REACH : ErrorMessage.NO_TARGET };
         }
 
         @Callback(doc = "function(destination:string):number[, string] -- Get the present train's distance to a " +
@@ -319,7 +320,7 @@ final class TrainEnvironments {
             if (path.path != null) {
                 return new Object[] { path.path.distance, null };
             }
-            return new Object[] { null, path.anyMatch ? "cannot-reach" : "no-target" };
+            return new Object[] { null, path.anyMatch ? ErrorMessage.CANNOT_REACH : ErrorMessage.NO_TARGET };
         }
 
         private record Path(DiscoveredPath path, boolean anyMatch) {}

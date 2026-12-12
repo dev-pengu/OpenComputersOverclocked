@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.event.RobotPlaceInAirEvent;
 import io.pengudev.opencomputers.api.internal.Drone;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -85,7 +86,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
                 }
             }
         }
-        throw new IllegalArgumentException("invalid side");
+        throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
     }
 
     protected abstract Direction checkSideForAction(Arguments args, int n);
@@ -346,7 +347,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
         boolean sneaky = args.isBoolean(2) && args.checkBoolean(2);
         int slot = agent.inventory().selectedSlot();
         if (stackIn(slot).isEmpty()) {
-            return new Object[] { null, "nothing selected" };
+            return new Object[] { null, ErrorMessage.NOTHING_SELECTED };
         }
         for (Direction side : sidesFor(args, facing)) {
             AgentPlayer player = rotatedPlayer(facing, side);
@@ -373,7 +374,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
     protected int checkSlot(Arguments args, int n) {
         int slot = args.checkInteger(n) - 1;
         if (slot < 0 || slot >= agent.inventory().inventorySize()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -385,7 +386,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
     private static int optItemCount(Arguments args, int n) {
         int count = args.optInteger(n, 64);
         if (count < 0 || count > 64) {
-            throw new IllegalArgumentException("invalid count");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_COUNT);
         }
         return count;
     }
@@ -583,7 +584,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
     private int checkTank(Arguments args, int n) {
         int tank = args.checkInteger(n) - 1;
         if (tank < 0 || tank >= agent.tank().tankCount()) {
-            throw new IllegalArgumentException("invalid tank index");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_TANK_INDEX);
         }
         return tank;
     }
@@ -670,7 +671,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
             from.fill(swap, IFluidHandler.FluidAction.EXECUTE);
             return new Object[] { true };
         }
-        return new Object[] { null, "incompatible or no fluid" };
+        return new Object[] { null, ErrorMessage.INCOMPATIBLE_OR_NO_FLUID };
     }
 
     private @Nullable IFluidHandler fluidHandlerOn(Direction side) {
@@ -689,7 +690,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
         if (args.count() > 1 && args.checkAny(1) != null) {
             int tank = args.checkInteger(1) - 1;
             if (tank < 0 || tank >= handler.getTanks()) {
-                throw new IllegalArgumentException("invalid tank index");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_TANK_INDEX);
             }
             return new Object[] { stack.isFluidEqual(handler.getFluidInTank(tank)) };
         }
@@ -708,7 +709,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
         int count = optFluidCount(args, 1);
         IFluidTank tank = tank(agent.selectedTank());
         if (tank == null) {
-            return new Object[] { null, "no tank selected" };
+            return new Object[] { null, ErrorMessage.NO_TANK_SELECTED };
         }
         int amount = Math.min(count, tank.getCapacity() - tank.getFluidAmount());
         if (count >= 1 && amount <= 0) {
@@ -716,14 +717,14 @@ public abstract class AgentComponent extends ManagedEnvironment {
         }
         IFluidHandler handler = fluidHandlerOn(side);
         if (handler == null) {
-            return new Object[] { null, "incompatible or no fluid" };
+            return new Object[] { null, ErrorMessage.INCOMPATIBLE_OR_NO_FLUID };
         }
         FluidStack drained = tank.getFluid().isEmpty() ? handler.drain(amount, IFluidHandler.FluidAction.SIMULATE) :
                 handler.drain(
                         new FluidStack(tank.getFluid(), amount), IFluidHandler.FluidAction.SIMULATE);
         int filled = tank.fill(drained, IFluidHandler.FluidAction.SIMULATE);
         if (filled <= 0 && amount > 0) {
-            return new Object[] { null, "incompatible or no fluid" };
+            return new Object[] { null, ErrorMessage.INCOMPATIBLE_OR_NO_FLUID };
         }
         FluidStack taken = handler.drain(new FluidStack(drained, filled), IFluidHandler.FluidAction.EXECUTE);
         return new Object[] { true, tank.fill(taken, IFluidHandler.FluidAction.EXECUTE) };
@@ -736,7 +737,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
         int count = optFluidCount(args, 1);
         IFluidTank tank = tank(agent.selectedTank());
         if (tank == null) {
-            return new Object[] { null, "no tank selected" };
+            return new Object[] { null, ErrorMessage.NO_TANK_SELECTED };
         }
         int amount = Math.min(count, tank.getFluidAmount());
         if (count >= 1 && amount <= 0) {
@@ -748,7 +749,7 @@ public abstract class AgentComponent extends ManagedEnvironment {
         }
         int filled = handler.fill(new FluidStack(tank.getFluid(), amount), IFluidHandler.FluidAction.EXECUTE);
         if (filled <= 0 && amount > 0) {
-            return new Object[] { null, "incompatible or no fluid" };
+            return new Object[] { null, ErrorMessage.INCOMPATIBLE_OR_NO_FLUID };
         }
         tank.drain(filled, IFluidHandler.FluidAction.EXECUTE);
         return new Object[] { true, filled };

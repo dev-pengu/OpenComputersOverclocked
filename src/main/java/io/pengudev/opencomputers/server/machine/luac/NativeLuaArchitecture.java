@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine.luac;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.machine.Architecture;
 import io.pengudev.opencomputers.api.machine.ExecutionResult;
@@ -234,7 +235,7 @@ public abstract class NativeLuaArchitecture implements Architecture {
         } catch (LuaMemoryAllocationException e) {
             // Can happen when running out of memory while converting a Java exception to a string (which is
             // necessary, since userdata on the stack can't be persisted).
-            throw new OutOfMemoryError("not enough memory");
+            throw new OutOfMemoryError(ErrorMessage.NOT_ENOUGH_ENERGY);
         }
     }
 
@@ -312,10 +313,10 @@ public abstract class NativeLuaArchitecture implements Architecture {
             return new ExecutionResult.Error(e.getMessage() != null ? "kernel panic:\n" + e.getMessage() :
                     "kernel panic:\nerror in garbage collection metamethod");
         } catch (LuaMemoryAllocationException e) {
-            return new ExecutionResult.Error("not enough memory");
+            return new ExecutionResult.Error(ErrorMessage.NOT_ENOUGH_MEMORY);
         } catch (Error e) {
-            if ("not enough memory".equals(e.getMessage())) {
-                return new ExecutionResult.Error("not enough memory");
+            if (ErrorMessage.NOT_ENOUGH_MEMORY.equals(e.getMessage())) {
+                return new ExecutionResult.Error(ErrorMessage.NOT_ENOUGH_MEMORY);
             }
             throw e;
         }

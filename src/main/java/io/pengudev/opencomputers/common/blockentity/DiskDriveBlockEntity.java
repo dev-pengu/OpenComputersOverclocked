@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.driver.Item;
 import io.pengudev.opencomputers.api.driver.item.Slot;
@@ -100,7 +101,7 @@ public class DiskDriveBlockEntity extends ComponentInventoryBlockEntity implemen
     public Object[] media(Context context, Arguments args) {
         ManagedEnvironment component = component(0);
         if (component == null || component.node() == null) {
-            return new Object[] { null, "drive is empty" };
+            return new Object[] { null, ErrorMessage.DRIVE_IS_EMPTY };
         }
         return new Object[] { component.node().address() };
     }

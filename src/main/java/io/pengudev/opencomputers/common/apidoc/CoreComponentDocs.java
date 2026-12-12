@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.apidoc;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.manual.ComponentGroups;
 import io.pengudev.opencomputers.api.prefab.ItemStackArrayValue;
 import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
@@ -84,7 +85,7 @@ public final class CoreComponentDocs {
                         "$(code)computer$() always means the one the program runs on.")
                 .signal("component_added", "address, componentType", "A component became available.")
                 .signal("component_removed", "address, componentType", "A component went away.")
-                .raises("beep", "invalid frequency, must be in [20, 2000]", "the frequency is outside 20 to 2000 Hz.")
+                .raises("beep", ErrorMessage.INVALID_BEEP_FREQUENCY, "the frequency is outside 20 to 2000 Hz.")
                 .example(
                         "local computer = require(\"component\").computer\n" +
                                 "-- What the computer is built from, by address.\n" +
@@ -96,13 +97,13 @@ public final class CoreComponentDocs {
         add(COMPUTERS, "eeprom", doc -> doc.from(EEPROM.class)
                 .summary("The BIOS chip: holds the code a computer runs when it starts, and a little data, such as " +
                         "which file system to boot from.")
-                .raises("set", "not enough space", "the code is longer than getSize().")
-                .fails("set", "storage is readonly", "the EEPROM was made read only.")
-                .fails("setLabel", "storage is readonly", "the EEPROM was made read only.")
-                .fails("makeReadonly", "incorrect checksum",
+                .raises("set", ErrorMessage.NOT_ENOUGH_SPACE, "the code is longer than getSize().")
+                .fails("set", ErrorMessage.READONLY_STORAGE, "the EEPROM was made read only.")
+                .fails("setLabel", ErrorMessage.READONLY_STORAGE, "the EEPROM was made read only.")
+                .fails("makeReadonly", ErrorMessage.INCORRECT_CHECKSUM,
                         "the checksum isn't getChecksum()'s, a safeguard against locking the wrong EEPROM.")
-                .raises("setData", "not enough space", "the data is longer than getDataSize().")
-                .fails(null, "not enough energy", "writing, when the computer is out of energy.")
+                .raises("setData", ErrorMessage.NOT_ENOUGH_SPACE, "the data is longer than getDataSize().")
+                .fails(null, ErrorMessage.NOT_ENOUGH_ENERGY, "writing, when the computer is out of energy.")
                 .example(
                         "local eeprom = require(\"component\").eeprom\n" +
                                 "print(eeprom.getLabel(), #eeprom.get() .. \"/\" .. eeprom.getSize() .. \" bytes\")\n" +
@@ -115,14 +116,16 @@ public final class CoreComponentDocs {
                         "Files are opened as handles, read and written in chunks, and closed. Programs usually " +
                         "use OpenOS's $(code)filesystem$() and $(code)io$() libraries instead.")
                 .fails("open", "<path>", "there is no such file to read; the reason is the path.")
-                .fails("open", "too many open handles", "too many files are open on this file system.")
-                .raises("open", "unsupported mode", "the mode isn't r, rb, w, wb, a or ab.")
-                .fails("read", "bad file descriptor", "the handle isn't open on this file system.")
-                .fails("write", "bad file descriptor", "the handle isn't open on this file system, or not for writing.")
-                .fails("seek", "bad file descriptor", "the handle isn't open on this file system.")
-                .raises("seek", "invalid mode", "whence isn't set, cur or end.")
-                .fails("setLabel", "drive does not support labeling", "the file system can't be labelled, e.g. tmpfs.")
-                .fails(null, "not enough energy", "reading or writing, when the computer is out of energy.")
+                .fails("open", ErrorMessage.TOO_MANY_OPEN_HANDLES, "too many files are open on this file system.")
+                .raises("open", ErrorMessage.UNSUPPORTED_MODE, "the mode isn't r, rb, w, wb, a or ab.")
+                .fails("read", ErrorMessage.BAD_FILE_DESCRIPTOR, "the handle isn't open on this file system.")
+                .fails("write", ErrorMessage.BAD_FILE_DESCRIPTOR,
+                        "the handle isn't open on this file system, or not for writing.")
+                .fails("seek", ErrorMessage.BAD_FILE_DESCRIPTOR, "the handle isn't open on this file system.")
+                .raises("seek", ErrorMessage.INVALID_MODE, "whence isn't set, cur or end.")
+                .fails("setLabel", ErrorMessage.DOES_NOT_SUPPORT_LABELING,
+                        "the file system can't be labelled, e.g. tmpfs.")
+                .fails(null, ErrorMessage.NOT_ENOUGH_ENERGY, "reading or writing, when the computer is out of energy.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "-- The file system the computer booted from.\n" +
@@ -135,11 +138,11 @@ public final class CoreComponentDocs {
         add(COMPUTERS, "drive", doc -> doc.from(Drive.class)
                 .summary("A hard disk drive or floppy disk in unmanaged mode: raw bytes and sectors, with no file " +
                         "system, for programs that bring their own.")
-                .raises(null, "invalid offset, not in a usable sector",
+                .raises(null, ErrorMessage.INVALID_OFFSET,
                         "a sector or byte is outside the drive; both count from 1.")
-                .fails("writeSector", "drive is read only", "the drive is read only.")
-                .fails("writeByte", "drive is read only", "the drive is read only.")
-                .fails("setLabel", "drive is read only", "the drive is read only.")
+                .fails("writeSector", ErrorMessage.READONLY_DRIVE, "the drive is read only.")
+                .fails("writeByte", ErrorMessage.READONLY_DRIVE, "the drive is read only.")
+                .fails("setLabel", ErrorMessage.READONLY_DRIVE, "the drive is read only.")
                 .example(
                         "local drive = require(\"component\").drive\n" +
                                 "local size = drive.getSectorSize()\n" +
@@ -152,14 +155,16 @@ public final class CoreComponentDocs {
                 .summary("The robot a program runs in: moving, turning, using tools, placing blocks, and handling " +
                         "its inventory and tanks. OpenOS's $(code)robot$() library wraps it.")
                 .signal("inventory_changed", "slot", "An inventory slot's contents changed.")
-                .fails("move", "impossible move", "something is in the way, or the robot would leave loaded chunks.")
-                .fails("move", "already moving", "the robot is still moving.")
-                .fails(null, "not enough energy", "moving, turning or acting, when the robot is out of energy.")
-                .fails("durability", "no tool equipped", "no tool is equipped.")
-                .fails("place", "nothing selected", "the selected slot is empty.")
-                .raises(null, "invalid slot", "a slot number is outside the inventory.")
-                .raises("drop", "invalid count", "the count is below 0 or above 64.")
-                .raises("suck", "invalid count", "the count is below 0 or above 64.")
+                .fails("move", ErrorMessage.IMPOSSIBLE_MOVE,
+                        "something is in the way, or the robot would leave loaded chunks.")
+                .fails("move", ErrorMessage.ALREADY_MOVING, "the robot is still moving.")
+                .fails(null, ErrorMessage.NOT_ENOUGH_ENERGY,
+                        "moving, turning or acting, when the robot is out of energy.")
+                .fails("durability", ErrorMessage.NO_TOOL_EQUIPPED, "no tool is equipped.")
+                .fails("place", ErrorMessage.NOTHING_SELECTED, "the selected slot is empty.")
+                .raises(null, ErrorMessage.INVALID_SLOT, "a slot number is outside the inventory.")
+                .raises("drop", ErrorMessage.INVALID_COUNT, "the count is below 0 or above 64.")
+                .raises("suck", ErrorMessage.INVALID_COUNT, "the count is below 0 or above 64.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local robot = require(\"robot\") -- OpenOS's library, over this component\n" +
@@ -196,8 +201,8 @@ public final class CoreComponentDocs {
         add(COMPUTERS, "microcontroller", doc -> doc.from(MicrocontrollerBlockEntity.class)
                 .summary("A microcontroller, seen from a computer next to it: start and stop it, read its last " +
                         "error, and choose which of its sides pass network messages.")
-                .raises("isSideOpen", "invalid side", "the side isn't 0 to 5.")
-                .raises("setSideOpen", "invalid side", "the side isn't 0 to 5.")
+                .raises("isSideOpen", ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                .raises("setSideOpen", ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
                 .example(
                         "-- On a computer next to the microcontroller.\n" +
                                 "local mc = require(\"component\").microcontroller\n" +
@@ -213,19 +218,21 @@ public final class CoreComponentDocs {
                 .summary("The graphics card: draws text and colours on the screen it's bound to. Its tier decides " +
                         "the largest resolution and colour depth, and how fast it draws; tier 2 and up also have " +
                         "video memory buffers to draw in off screen.")
-                .fails(null, "no screen", "drawing on or reading the screen while none is bound.")
-                .fails("bind", "invalid address", "there is no component with the address.")
-                .fails("bind", "not a screen", "the component isn't a screen.")
-                .raises("setResolution", "unsupported resolution",
+                .fails(null, ErrorMessage.NO_SCREEN, "drawing on or reading the screen while none is bound.")
+                .fails("bind", ErrorMessage.INVALID_ADDRESS, "there is no component with the address.")
+                .fails("bind", ErrorMessage.NOT_A_SCREEN, "the component isn't a screen.")
+                .raises("setResolution", ErrorMessage.UNSUPPORTED_RESOLUTION,
                         "the size is below 1, or above the screen's or card's maximum.")
-                .raises("setViewport", "unsupported viewport size", "the size is below 1 or above the resolution.")
-                .raises("setDepth", "unsupported depth", "the card or screen doesn't support the depth.")
-                .raises("getPaletteColor", "invalid palette index", "the index isn't 0 to 15.")
-                .raises("setPaletteColor", "invalid palette index", "the index isn't 0 to 15.")
-                .fails("setActiveBuffer", "invalid buffer index", "there is no buffer with the index.")
-                .fails("allocateBuffer", "not enough video memory", "the buffer doesn't fit in freeMemory().")
-                .fails("freeBuffer", "no buffer at index", "there is no buffer with the index.")
-                .fails(null, "not enough energy", "drawing, when the computer is out of energy.")
+                .raises("setViewport", ErrorMessage.UNSUPPORTED_VIEWPORT_SIZE,
+                        "the size is below 1 or above the resolution.")
+                .raises("setDepth", ErrorMessage.UNSUPPORTED_DEPTH, "the card or screen doesn't support the depth.")
+                .raises("getPaletteColor", ErrorMessage.INVALID_PALETTE_INDEX, "the index isn't 0 to 15.")
+                .raises("setPaletteColor", ErrorMessage.INVALID_PALETTE_INDEX, "the index isn't 0 to 15.")
+                .fails("setActiveBuffer", ErrorMessage.INVALID_BUFFER_INDEX, "there is no buffer with the index.")
+                .fails("allocateBuffer", ErrorMessage.NOT_ENOUGH_VIDEO_MEMORY,
+                        "the buffer doesn't fit in freeMemory().")
+                .fails("freeBuffer", ErrorMessage.NO_BUFFER_AT_INDEX, "there is no buffer with the index.")
+                .fails(null, ErrorMessage.NOT_ENOUGH_ENERGY, "drawing, when the computer is out of energy.")
                 .example(
                         "local gpu = require(\"component\").gpu\n" +
                                 "local w, h = gpu.getResolution()\n" +
@@ -272,9 +279,9 @@ public final class CoreComponentDocs {
         add(IO, "hologram", doc -> doc.from(HologramBlockEntity.class)
                 .summary("A hologram projector: sets voxels in a 3D grid above it, in a few colours (more with " +
                         "tier 2), and scales, moves and rotates the projection.")
-                .raises("fill", "interval is empty", "minY is above maxY.")
-                .fails("setRotation", "not supported", "on a tier 1 projector.")
-                .fails("setRotationSpeed", "not supported", "on a tier 1 projector.")
+                .raises("fill", ErrorMessage.INTERVAL_IS_EMPTY, "minY is above maxY.")
+                .fails("setRotation", ErrorMessage.NOT_SUPPORTED, "on a tier 1 projector.")
+                .fails("setRotationSpeed", ErrorMessage.NOT_SUPPORTED, "on a tier 1 projector.")
                 .example(
                         "local holo = require(\"component\").hologram\n" +
                                 "holo.clear()\n" +
@@ -289,7 +296,7 @@ public final class CoreComponentDocs {
                 .from("Rack", DiskDriveMountable.class)
                 .summary("A floppy disk drive: whether a disk is in it, and ejecting it. The disk itself shows up " +
                         "as its own $(l:api:filesystem)filesystem$(/l).")
-                .fails("media", "drive is empty", "there is no disk in the drive.")
+                .fails("media", ErrorMessage.DRIVE_IS_EMPTY, "there is no disk in the drive.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local drive = component.disk_drive\n" +
@@ -309,8 +316,9 @@ public final class CoreComponentDocs {
                         "hidden.")
                 .signal("redstone_changed", "address, side, oldValue, newValue[, color]",
                         "An input changed; color is set for bundled inputs.")
-                .raises(null, "invalid side", "a side isn't 0 to 5 (see OpenOS's $(code)sides$()).")
-                .raises("setBundledOutput", "invalid color", "a colour isn't 0 to 15 (see OpenOS's $(code)colors$()).")
+                .raises(null, ErrorMessage.INVALID_SIDE, "a side isn't 0 to 5 (see OpenOS's $(code)sides$()).")
+                .raises("setBundledOutput", ErrorMessage.INVALID_COLOR,
+                        "a colour isn't 0 to 15 (see OpenOS's $(code)colors$()).")
                 .example(
                         "local event = require(\"event\")\n" +
                                 "local sides = require(\"sides\")\n" +
@@ -323,9 +331,9 @@ public final class CoreComponentDocs {
         add(IO, "printer3d", doc -> doc.from(PrinterBlockEntity.class)
                 .summary("A 3D printer: describe a print as boxes (shapes) with textures, for its off and on " +
                         "states, then print it from chamelium and ink.")
-                .raises("addShape", "empty block", "the box has no volume.")
-                .fails("addShape", "model too complex", "there are already getMaxShapeCount() shapes.")
-                .fails("commit", "model invalid", "there is nothing to print in the off state.")
+                .raises("addShape", ErrorMessage.EMPTY_BLOCK, "the box has no volume.")
+                .fails("addShape", ErrorMessage.MODEL_TOO_COMPLEX, "there are already getMaxShapeCount() shapes.")
+                .fails("commit", ErrorMessage.MODEL_INVALID, "there is nothing to print in the off state.")
                 .example(
                         "local printer = require(\"component\").printer3d\n" +
                                 "printer.reset()\n" +
@@ -346,13 +354,15 @@ public final class CoreComponentDocs {
                         DataCard.ECUserdata.class)
                 .summary("Data processing: base64, compression and hashes; tier 2 adds encryption and random " +
                         "bytes, tier 3 elliptic curve keys, key exchange and signatures.")
-                .raises(null, "data size limit exceeded", "the data is longer than getLimit().")
-                .fails(null, "not enough energy", "the computer is out of energy.")
-                .raises("random", "length must be in range [1..1024]", "the length is outside 1 to 1024.")
-                .raises("encrypt", "expected a 128-bit AES key", "the key isn't 16 bytes; the IV must be 16 bytes too.")
-                .raises("decrypt", "expected a 128-bit AES key", "the key isn't 16 bytes; the IV must be 16 bytes too.")
-                .raises("generateKeyPair", "invalid key length, must be 256 or 384", "the key length isn't 256 or 384.")
-                .raises("deserializeKey", "invalid key type, must be ec-public or ec-private",
+                .raises(null, ErrorMessage.DATA_SIZE_LIMIT_EXCEEDED, "the data is longer than getLimit().")
+                .fails(null, ErrorMessage.NOT_ENOUGH_ENERGY, "the computer is out of energy.")
+                .raises("random", ErrorMessage.INVALID_RANDOM_LENGTH, "the length is outside 1 to 1024.")
+                .raises("encrypt", ErrorMessage.EXPECTED_AES_KEY,
+                        "the key isn't 16 bytes; the IV must be 16 bytes too.")
+                .raises("decrypt", ErrorMessage.EXPECTED_AES_KEY,
+                        "the key isn't 16 bytes; the IV must be 16 bytes too.")
+                .raises("generateKeyPair", ErrorMessage.INVALID_KEY_LENGTH, "the key length isn't 256 or 384.")
+                .raises("deserializeKey", ErrorMessage.INVALID_KEY_TYPE,
                         "the type isn't ec-public or ec-private.")
                 .example(
                         "local data = require(\"component\").data\n" +
@@ -370,8 +380,8 @@ public final class CoreComponentDocs {
                 .value("Test value", "A value for testing how values behave.", DebugCard.TestValue.class)
                 .summary("Creative only: reads and changes the world and players directly, and runs commands. " +
                         "For map makers and testing.")
-                .raises("getWorld", "no such world", "there is no world with the id.")
-                .fails("connectToBlock", "no node found at this position", "there is no component at the position.")
+                .raises("getWorld", ErrorMessage.NO_SUCH_WORLD, "there is no world with the id.")
+                .fails("connectToBlock", ErrorMessage.NO_NODE_FOUND, "there is no component at the position.")
                 .example(
                         "local debug = require(\"component\").debug\n" +
                                 "local world = debug.getWorld()\n" +
@@ -385,11 +395,12 @@ public final class CoreComponentDocs {
                 .summary("HTTP requests and TCP connections to the real internet, as far as the server allows. " +
                         "OpenOS's $(code)internet$() library wraps it.")
                 .signal("internet_ready", "address, id", "A connection can be read from.")
-                .fails("request", "internet access is unavailable", "the server turned the internet off.")
-                .fails("request", "http requests are unavailable", "the server turned HTTP off.")
-                .fails("connect", "tcp connections are unavailable", "the server turned TCP off.")
-                .fails(null, "too many open connections", "opening one more connection than the server allows.")
-                .fails("read", "connection lost", "the connection closed or failed.")
+                .fails("request", ErrorMessage.INTERNET_UNAVAILABLE, "the server turned the internet off.")
+                .fails("request", ErrorMessage.HTTP_UNAVAILABLE, "the server turned HTTP off.")
+                .fails("connect", ErrorMessage.TCP_UNAVAILABLE, "the server turned TCP off.")
+                .fails(null, ErrorMessage.TOO_MANY_OPEN_CONNECTIONS,
+                        "opening one more connection than the server allows.")
+                .fails("read", ErrorMessage.CONNECTION_LOST, "the connection closed or failed.")
                 .example(
                         "local internet = require(\"component\").internet\n" +
                                 "local request, reason = internet.request(\"https://example.com\")\n" +
@@ -407,9 +418,9 @@ public final class CoreComponentDocs {
                         "open ports.")
                 .signal("modem_message", "receiver, sender, port, distance, ...", "A message arrived on an " +
                         "open port; distance is 0 over cables.")
-                .fails("open", "too many open ports", "opening more ports than allowed at once.")
-                .raises(null, "invalid port number", "a port isn't 1 to 65535.")
-                .fails(null, "not enough energy", "sending wirelessly, when the computer is out of energy.")
+                .fails("open", ErrorMessage.TOO_MANY_OPEN_PORTS, "opening more ports than allowed at once.")
+                .raises(null, ErrorMessage.INVALID_PORT, "a port isn't 1 to 65535.")
+                .fails(null, ErrorMessage.NOT_ENOUGH_ENERGY, "sending wirelessly, when the computer is out of energy.")
                 .example(
                         "local event = require(\"event\")\n" +
                                 "local modem = require(\"component\").modem\n" +
@@ -424,7 +435,7 @@ public final class CoreComponentDocs {
                 .summary("A linked card, which talks only to its twin, wherever it is, even in another dimension.")
                 .signal("modem_message", "receiver, sender, port, distance, ...", "A message arrived from the " +
                         "twin card; port and distance are 0.")
-                .fails("send", "not enough energy", "the computer is out of energy.")
+                .fails("send", ErrorMessage.NOT_ENOUGH_ENERGY, "the computer is out of energy.")
                 .example(
                         "local event = require(\"event\")\n" +
                                 "local tunnel = require(\"component\").tunnel\n" +
@@ -447,7 +458,7 @@ public final class CoreComponentDocs {
     private static void upgrades() {
         add(UPGRADES, "chunkloader", doc -> doc.from(UpgradeChunkloader.class)
                 .summary("Keeps the chunk the robot or computer is in loaded, while it's active.")
-                .fails("setActive", "this dimension is blacklisted",
+                .fails("setActive", ErrorMessage.DIMENSION_BLACKLISTED,
                         "turning it on in a dimension the server doesn't allow chunk loading in.")
                 .example(
                         "local chunkloader = require(\"component\").chunkloader\n" +
@@ -475,14 +486,14 @@ public final class CoreComponentDocs {
                 .summary("Stores item descriptions, set up by hand or by inventory controllers and geolyzers, " +
                         "which other components compare items to or configure filters with. Its slots are " +
                         "numbered from 1; $(code)get$() and $(code)computeHash$() return nothing for an empty one.")
-                .raises("get", "invalid slot", "the slot isn't one of the database's.")
-                .raises("computeHash", "invalid slot", "the slot isn't one of the database's.")
-                .raises("clear", "invalid slot", "the slot isn't one of the database's.")
-                .raises("copy", "invalid slot", "either slot isn't one of its database's.")
-                .raises("copy", "no such component", "there's no component with the address.")
-                .raises("copy", "not a database", "the component with the address isn't a database.")
-                .raises("clone", "no such component", "there's no component with the address.")
-                .raises("clone", "not a database", "the component with the address isn't a database.")
+                .raises("get", ErrorMessage.INVALID_SLOT, "the slot isn't one of the database's.")
+                .raises("computeHash", ErrorMessage.INVALID_SLOT, "the slot isn't one of the database's.")
+                .raises("clear", ErrorMessage.INVALID_SLOT, "the slot isn't one of the database's.")
+                .raises("copy", ErrorMessage.INVALID_SLOT, "either slot isn't one of its database's.")
+                .raises("copy", ErrorMessage.NO_SUCH_COMPONENT, "there's no component with the address.")
+                .raises("copy", ErrorMessage.NOT_A_DATABASE, "the component with the address isn't a database.")
+                .raises("clone", ErrorMessage.NO_SUCH_COMPONENT, "there's no component with the address.")
+                .raises("clone", ErrorMessage.NOT_A_DATABASE, "the component with the address isn't a database.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local sides = require(\"sides\")\n" +
@@ -499,11 +510,11 @@ public final class CoreComponentDocs {
                 .summary("Gathers experience as the robot works, which makes it more efficient; feeding it " +
                         "enchanted items or bottles o' enchanting adds more. $(code)level$() has the progress " +
                         "to the next level after the point.")
-                .fails("consume", "max level", "the upgrade is at its highest level.")
-                .fails("consume", "no item", "the selected slot is empty.")
-                .fails("consume", "could not extract experience from item",
+                .fails("consume", ErrorMessage.MAX_LEVEL, "the upgrade is at its highest level.")
+                .fails("consume", ErrorMessage.NO_ITEM, "the selected slot is empty.")
+                .fails("consume", ErrorMessage.CANNOT_EXTRACT_EXPERIENCE,
                         "the selected item isn't enchanted or a bottle o' enchanting.")
-                .fails("consume", "could not consume item", "the item can't be taken out of the slot.")
+                .fails("consume", ErrorMessage.CANNOT_CONSUME_ITEM, "the item can't be taken out of the slot.")
                 .example(
                         "local experience = require(\"component\").experience\n" +
                                 "local robot = require(\"robot\")\n" +
@@ -519,10 +530,10 @@ public final class CoreComponentDocs {
                 .summary("Burns fuel from the robot's inventory for energy. Fuel is put in its queue from the " +
                         "selected slot, one kind at a time, and burnt an item at a time; $(code)insert$() and " +
                         "$(code)remove$() return $(code)true$() and how many items they moved.")
-                .fails("insert", "selected slot is empty", "there's nothing in the selected slot.")
-                .fails("insert", "selected slot does not contain fuel", "the selected item doesn't burn.")
-                .fails("insert", "different fuel type already queued", "the queue holds another kind of fuel.")
-                .fails("insert", "queue is full", "the queue holds a full stack.")
+                .fails("insert", ErrorMessage.SELECTED_SLOT_EMPTY, "there's nothing in the selected slot.")
+                .fails("insert", ErrorMessage.NOT_FUEL, "the selected item doesn't burn.")
+                .fails("insert", ErrorMessage.DIFFERENT_FUEL_QUEUED, "the queue holds another kind of fuel.")
+                .fails("insert", ErrorMessage.QUEUE_FULL, "the queue holds a full stack.")
                 .failsWith("insert", "false", "no space in inventory for fuel containers",
                         "the fuel leaves containers behind, like lava buckets, and there's no room for them.")
                 .failsWith("remove", "false", "queue is empty", "there's no fuel in the queue.")
@@ -551,9 +562,9 @@ public final class CoreComponentDocs {
                     .summary("Looks into inventories next to it, slot by slot, and, in robots and drones, moves " +
                             "items between them and its own inventory precisely. Sides are relative to robots' " +
                             "facing; slots are numbered from 1.")
-                    .raises(null, "invalid side", "the side isn't 0 to 5.")
-                    .raises("dropIntoSlot", "no inventory", "there's no inventory on the side.")
-                    .raises("suckFromSlot", "no inventory", "there's no inventory on the side.")
+                    .raises(null, ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                    .raises("dropIntoSlot", ErrorMessage.NO_INVENTORY, "there's no inventory on the side.")
+                    .raises("suckFromSlot", ErrorMessage.NO_INVENTORY, "there's no inventory on the side.")
                     .failsWith("dropIntoSlot", "false", "inventory full/invalid slot",
                             "the slot can't take any of the selected stack.")
                     .failsWith("getItemInventorySize", "0", "no item inventory",
@@ -563,7 +574,7 @@ public final class CoreComponentDocs {
                     .failsWith("suckFromItemInventory", "0", "no item inventory",
                             "the item in the slot has no inventory of its own.");
             inventoryErrors(doc);
-            doc.fails("getStackInInternalSlot", "not enabled in config",
+            doc.fails("getStackInInternalSlot", ErrorMessage.NOT_ENABLED_IN_CONFIG,
                     "the server turned off looking into inventories.");
             databaseErrors(doc, "storeInternal", "compareToDatabase");
             doc.example(
@@ -588,25 +599,26 @@ public final class CoreComponentDocs {
                     .summary("Looks into fluid tanks next to it, and, in robots and drones, moves fluids between " +
                             "tank items in the selected slot and the selected tank. Amounts are in millibuckets; " +
                             "$(code)drain$() and $(code)fill$() return $(code)true$() and how much they moved.")
-                    .raises(null, "invalid side", "the side isn't 0 to 5.")
-                    .fails("getFluidInTankInSlot", "not enabled in config",
+                    .raises(null, ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                    .fails("getFluidInTankInSlot", ErrorMessage.NOT_ENABLED_IN_CONFIG,
                             "the server turned off looking into tanks.")
-                    .fails("getFluidInTankInSlot", "no tank", "the item in the slot holds no fluid.")
-                    .fails("getFluidInInternalTank", "not enabled in config",
+                    .fails("getFluidInTankInSlot", ErrorMessage.NO_TANK, "the item in the slot holds no fluid.")
+                    .fails("getFluidInInternalTank", ErrorMessage.NOT_ENABLED_IN_CONFIG,
                             "the server turned off looking into tanks.")
-                    .fails("getFluidInInternalTank", "no tank", "there's no tank with the index.");
+                    .fails("getFluidInInternalTank", ErrorMessage.NO_TANK, "there's no tank with the index.");
             tankErrors(doc);
             for (String method : List.of("getTankLevelInSlot", "getTankCapacityInSlot", "getFluidInTankInSlot")) {
-                doc.raises(method, "invalid slot", "the slot isn't one of the inventory's.");
+                doc.raises(method, ErrorMessage.INVALID_SLOT, "the slot isn't one of the inventory's.");
             }
             for (String method : List.of("drain", "fill")) {
-                doc.fails(method, "no tank selected", "the robot or drone has no tank upgrade selected.");
-                doc.fails(method, "nothing selected", "the selected slot is empty.");
-                doc.fails(method, "item is not a fluid container", "the selected item holds no fluids.");
+                doc.fails(method, ErrorMessage.NO_TANK_SELECTED, "the robot or drone has no tank upgrade selected.");
+                doc.fails(method, ErrorMessage.NOTHING_SELECTED, "the selected slot is empty.");
+                doc.fails(method, ErrorMessage.NOT_A_FLUID_CONTAINER, "the selected item holds no fluids.");
             }
-            doc.fails("drain", "incompatible or no fluid",
+            doc.fails("drain", ErrorMessage.INCOMPATIBLE_OR_NO_FLUID,
                     "the item is empty, or the tank can't take its fluid.")
-                    .fails("fill", "incompatible or no space", "the tank is empty, or the item can't take its fluid.")
+                    .fails("fill", ErrorMessage.INCOMPATIBLE_OR_NO_SPACE,
+                            "the tank is empty, or the item can't take its fluid.")
                     .example(
                             "local component = require(\"component\")\n" +
                                     "local sides = require(\"sides\")\n" +
@@ -623,9 +635,9 @@ public final class CoreComponentDocs {
         });
         add(UPGRADES, "leash", doc -> doc.from(UpgradeLeash.class)
                 .summary("Lets a drone lead animals around on leashes, up to 8 at a time.")
-                .raises("leash", "invalid side", "the side isn't 0 to 5.")
-                .fails("leash", "too many leashed entities", "it already leads 8 animals.")
-                .fails("leash", "no unleashed entity", "there's no animal on the side that can be leashed.")
+                .raises("leash", ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                .fails("leash", ErrorMessage.TOO_MANY_LEASHED_ENTITIES, "it already leads 8 animals.")
+                .fails("leash", ErrorMessage.NO_UNLEASHED_ENTITY, "there's no animal on the side that can be leashed.")
                 .example(
                         "-- A drone's EEPROM: take an animal below it for a walk.\n" +
                                 "local drone = component.proxy(component.list(\"drone\")())\n" +
@@ -643,10 +655,12 @@ public final class CoreComponentDocs {
                         "made with, and the waypoints in range. Waypoints come as tables with " +
                         "$(code)position$() (relative to the device), $(code)label$(), $(code)redstone$() and " +
                         "$(code)address$().")
-                .raises("getPosition", "invalid map", "the upgrade's map is gone, e.g. made in another dimension.")
-                .raises("getRange", "invalid map", "the upgrade's map is gone, e.g. made in another dimension.")
-                .fails("getPosition", "out of range", "the device is outside the area of the map.")
-                .fails("findWaypoints", "not enough energy", "the device can't pay for searching that far.")
+                .raises("getPosition", ErrorMessage.INVALID_MAP,
+                        "the upgrade's map is gone, e.g. made in another dimension.")
+                .raises("getRange", ErrorMessage.INVALID_MAP,
+                        "the upgrade's map is gone, e.g. made in another dimension.")
+                .fails("getPosition", ErrorMessage.OUT_OF_RANGE, "the device is outside the area of the map.")
+                .fails("findWaypoints", ErrorMessage.NOT_ENOUGH_ENERGY, "the device can't pay for searching that far.")
                 .example(
                         "local nav = require(\"component\").navigation\n" +
                                 "local x, y, z = nav.getPosition()\n" +
@@ -662,7 +676,7 @@ public final class CoreComponentDocs {
         add(UPGRADES, "piston", doc -> doc.from(UpgradePiston.class)
                 .summary("Pushes the block in front of it, like a piston; returns $(code)false$() when there's " +
                         "nothing to push, it can't be moved, or there's not enough energy.")
-                .raises("push", "invalid side", "the side isn't 0 to 5.")
+                .raises("push", ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local sides = require(\"sides\")\n" +
@@ -676,9 +690,10 @@ public final class CoreComponentDocs {
                 .summary("Reads and writes the text of a sign in front of it, or, in adapters, on a side. Lines " +
                         "are separated by $(code)\\n$(); $(code)setValue$() returns the text the sign ends up " +
                         "with.")
-                .raises(null, "invalid side", "in adapters: the side isn't 0 to 5.")
-                .fails(null, "no sign", "there's no sign there.")
-                .fails("setValue", "not allowed", "the sign is protected from the device's owner, e.g. by a claim.")
+                .raises(null, ErrorMessage.INVALID_SIDE, "in adapters: the side isn't 0 to 5.")
+                .fails(null, ErrorMessage.NO_SIGN, "there's no sign there.")
+                .fails("setValue", ErrorMessage.NOT_ALLOWED,
+                        "the sign is protected from the device's owner, e.g. by a claim.")
                 .example(
                         "local sign = require(\"component\").sign\n" +
                                 "-- In an adapter, give the side first: sign.getValue(sides.north)\n" +
@@ -752,21 +767,21 @@ public final class CoreComponentDocs {
                         "returns whether the block is in the way, and what it is: $(code)\"entity\"$(), " +
                         "$(code)\"air\"$(), $(code)\"liquid\"$(), $(code)\"replaceable\"$() or " +
                         "$(code)\"solid\"$().")
-                .raises(null, "invalid side", "the side isn't 0 to 5.")
-                .raises("scan", "volume too large (maximum is 64)", "the area holds more than 64 blocks.")
-                .raises("scan", "location out of bounds", "part of the area is further away than the " +
+                .raises(null, ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                .raises("scan", ErrorMessage.VOLUME_TOO_LARGE, "the area holds more than 64 blocks.")
+                .raises("scan", ErrorMessage.LOCATION_OUT_OF_BOUNDS, "part of the area is further away than the " +
                         "geolyzer's range.")
-                .raises("store", "invalid slot", "the slot isn't one of the database's.")
-                .fails("analyze", "not enabled in config", "the server turned off analyzing blocks.")
-                .fails("scan", "not enough energy", "the computer can't pay for the scan.")
-                .fails("analyze", "not enough energy", "the computer can't pay for the scan.")
-                .fails("store", "not enough energy", "the computer can't pay for the scan.")
-                .fails("scan", "scan was canceled", "another mod, e.g. a claim's, stopped it.")
-                .fails("analyze", "scan was canceled", "another mod, e.g. a claim's, stopped it.")
-                .fails("store", "block has no registered item representation",
+                .raises("store", ErrorMessage.INVALID_SLOT, "the slot isn't one of the database's.")
+                .fails("analyze", ErrorMessage.NOT_ENABLED_IN_CONFIG, "the server turned off analyzing blocks.")
+                .fails("scan", ErrorMessage.NOT_ENOUGH_ENERGY, "the computer can't pay for the scan.")
+                .fails("analyze", ErrorMessage.NOT_ENOUGH_ENERGY, "the computer can't pay for the scan.")
+                .fails("store", ErrorMessage.NOT_ENOUGH_ENERGY, "the computer can't pay for the scan.")
+                .fails("scan", ErrorMessage.SCAN_CANCELED, "another mod, e.g. a claim's, stopped it.")
+                .fails("analyze", ErrorMessage.SCAN_CANCELED, "another mod, e.g. a claim's, stopped it.")
+                .fails("store", ErrorMessage.NO_ITEM_REPRESENTATION,
                         "the block has no item, e.g. air or fire.")
-                .raises("store", "no such component", "there's no component with the address.")
-                .raises("store", "not a database", "the component with the address isn't a database.")
+                .raises("store", ErrorMessage.NO_SUCH_COMPONENT, "there's no component with the address.")
+                .raises("store", ErrorMessage.NOT_A_DATABASE, "the component with the address isn't a database.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local sides = require(\"sides\")\n" +
@@ -799,8 +814,8 @@ public final class CoreComponentDocs {
                 .summary("A net splitter: opens and closes its sides, connecting and separating the networks on " +
                         "them. Sides are tables indexed by side number, 0 to 5; $(code)setSides$() closes sides " +
                         "the table doesn't open.")
-                .fails("open", "invalid direction", "the side isn't 0 to 5.")
-                .fails("close", "invalid direction", "the side isn't 0 to 5.")
+                .fails("open", ErrorMessage.INVALID_DIRECTION, "the side isn't 0 to 5.")
+                .fails("close", ErrorMessage.INVALID_DIRECTION, "the side isn't 0 to 5.")
                 .example(
                         "local splitter = require(\"component\").net_splitter\n" +
                                 "local sides = require(\"sides\")\n" +
@@ -823,7 +838,7 @@ public final class CoreComponentDocs {
         add(BLOCKS, "robot", doc -> doc.from(RobotBlockEntity.class)
                 .summary("A robot, seen from a computer next to it: start and stop it, and its name. Inside the " +
                         "robot, $(l:api:robot)robot$(/l) is the robot itself.")
-                .fails("setName", "is running", "the robot is running; stop it first.")
+                .fails("setName", ErrorMessage.IS_RUNNING, "the robot is running; stop it first.")
                 .example(
                         "-- On a computer next to the robot.\n" +
                                 "local robot = require(\"component\").robot\n" +
@@ -839,12 +854,12 @@ public final class CoreComponentDocs {
                     .summary("Moves items and fluids between the inventories and tanks around it, and looks into " +
                             "them. Slots are numbered from 1; $(code)transferFluid$()'s source tank from 0. " +
                             "Transfers return how much they moved.")
-                    .raises(null, "invalid side", "the side isn't 0 to 5.")
-                    .raises("transferItem", "no inventory",
+                    .raises(null, ErrorMessage.INVALID_SIDE, "the side isn't 0 to 5.")
+                    .raises("transferItem", ErrorMessage.NO_INVENTORY,
                             "slots are given, and there's no inventory on one of the sides.")
-                    .fails("transferItem", "no inventory", "there's no inventory on one of the sides.")
-                    .fails("transferItem", "not enough energy", "the computer can't pay for the transfer.")
-                    .fails("transferFluid", "not enough energy", "the computer can't pay for the transfer.");
+                    .fails("transferItem", ErrorMessage.NO_INVENTORY, "there's no inventory on one of the sides.")
+                    .fails("transferItem", ErrorMessage.NOT_ENOUGH_ENERGY, "the computer can't pay for the transfer.")
+                    .fails("transferFluid", ErrorMessage.NOT_ENOUGH_ENERGY, "the computer can't pay for the transfer.");
             inventoryErrors(doc);
             tankErrors(doc);
             doc.example(
@@ -873,14 +888,14 @@ public final class CoreComponentDocs {
 
     /** The errors of looking into the inventories on the device's sides, besides invalid sides. */
     private static void inventoryErrors(ComponentDoc.Builder doc) {
-        doc.raises(null, "invalid slot", "the slot isn't one of the inventory's.");
+        doc.raises(null, ErrorMessage.INVALID_SLOT, "the slot isn't one of the inventory's.");
         for (String method : List.of("getInventorySize", "getSlotStackSize", "getSlotMaxStackSize",
                 "compareStacks", "compareStackToDatabase", "areStacksEquivalent", "getStackInSlot",
                 "getAllStacks", "getInventoryName", "store")) {
-            doc.fails(method, "no inventory", "there's no inventory on the side.");
+            doc.fails(method, ErrorMessage.NO_INVENTORY, "there's no inventory on the side.");
         }
         for (String method : List.of("getStackInSlot", "getAllStacks", "getInventoryName")) {
-            doc.fails(method, "not enabled in config", "the server turned off looking into inventories.");
+            doc.fails(method, ErrorMessage.NOT_ENABLED_IN_CONFIG, "the server turned off looking into inventories.");
         }
         databaseErrors(doc, "store", "compareStackToDatabase");
     }
@@ -888,19 +903,19 @@ public final class CoreComponentDocs {
     /** The errors of looking into the tanks on the device's sides, besides invalid sides. */
     private static void tankErrors(ComponentDoc.Builder doc) {
         for (String method : List.of("getTankLevel", "getTankCapacity", "getFluidInTank")) {
-            doc.raises(method, "invalid tank index", "the block has no tank with the index.");
+            doc.raises(method, ErrorMessage.INVALID_TANK_INDEX, "the block has no tank with the index.");
         }
         for (String method : List.of("getTankLevel", "getTankCapacity", "getFluidInTank", "getTankCount")) {
-            doc.fails(method, "no tank", "there's no block with tanks on the side.");
+            doc.fails(method, ErrorMessage.NO_TANK, "there's no block with tanks on the side.");
         }
-        doc.fails("getFluidInTank", "not enabled in config", "the server turned off looking into tanks.");
+        doc.fails("getFluidInTank", ErrorMessage.NOT_ENABLED_IN_CONFIG, "the server turned off looking into tanks.");
     }
 
     /** The errors of methods taking a database's address. */
     private static void databaseErrors(ComponentDoc.Builder doc, String... methods) {
         for (String method : methods) {
-            doc.raises(method, "no such component", "there's no component with the address.");
-            doc.raises(method, "not a database", "the component with the address isn't a database.");
+            doc.raises(method, ErrorMessage.NO_SUCH_COMPONENT, "there's no component with the address.");
+            doc.raises(method, ErrorMessage.NOT_A_DATABASE, "the component with the address isn't a database.");
         }
     }
 }

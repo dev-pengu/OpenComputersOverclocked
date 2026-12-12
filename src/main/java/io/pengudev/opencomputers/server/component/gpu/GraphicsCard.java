@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component.gpu;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.TextBuffer;
 import io.pengudev.opencomputers.api.internal.TextBuffer.ColorDepth;
@@ -137,7 +138,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         if (index == VideoRam.RESERVED_SCREEN_INDEX) {
             TextBuffer screen = screenInstance;
             if (screen == null) {
-                return new Object[] { null, "no screen" };
+                return new Object[] { null, ErrorMessage.NO_SCREEN };
             }
             synchronized (screen) {
                 return function.apply(screen);
@@ -145,7 +146,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         }
         GpuTextBuffer buffer = videoRam.get(index);
         if (buffer == null) {
-            return new Object[] { null, "invalid buffer index" };
+            return new Object[] { null, ErrorMessage.INVALID_BUFFER_INDEX };
         }
         return function.apply(buffer);
     }
@@ -212,7 +213,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         int previous = bufferIndex;
         int index = args.checkInteger(0);
         if (index != VideoRam.RESERVED_SCREEN_INDEX && videoRam.get(index) == null) {
-            return new Object[] { null, "invalid buffer index" };
+            return new Object[] { null, ErrorMessage.INVALID_BUFFER_INDEX };
         }
         bufferIndex = index;
         return new Object[] { previous };
@@ -232,7 +233,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
             return new Object[] { null, "invalid page dimensions: must be greater than zero" };
         }
         if ((long) width * height > totalVideoRam() - videoRam.usedMemory()) {
-            return new Object[] { null, "not enough video memory" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_VIDEO_MEMORY };
         }
         if (node() == null || node().address() == null) {
             return new Object[] { null, "graphics card appears disconnected" };
@@ -254,7 +255,8 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
               doc = "function(index: number): boolean -- Closes buffer at `index`. Returns true if a buffer closed. If the current buffer is closed, index moves to 0")
     public synchronized Object[] freeBuffer(Context context, Arguments args) {
         int index = args.optInteger(0, bufferIndex);
-        return videoRam.remove(index) == 1 ? new Object[] { true } : new Object[] { null, "no buffer at index" };
+        return videoRam.remove(index) == 1 ? new Object[] { true } :
+                new Object[] { null, ErrorMessage.NO_BUFFER_AT_INDEX };
     }
 
     @Callback(direct = true,
@@ -324,7 +326,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
                 budgetExhausted = false;
 
                 if (!consumeCosts(dstIndex, context, budgetCost, w * h, energyCost)) {
-                    return new Object[] { null, "not enough energy" };
+                    return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
                 }
                 if (dstIndex == srcIndex) {
                     dst.copy(fromCol - 1, fromRow - 1, w, h, col - fromCol, row - fromRow);
@@ -347,10 +349,10 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         boolean reset = args.optBoolean(1, true);
         Node node = node() == null || node().network() == null ? null : node().network().node(address);
         if (node == null) {
-            return new Object[] { null, "invalid address" };
+            return new Object[] { null, ErrorMessage.INVALID_ADDRESS };
         }
         if (!(node.host() instanceof TextBuffer screen)) {
-            return new Object[] { null, "not a screen" };
+            return new Object[] { null, ErrorMessage.NOT_A_SCREEN };
         }
         screenAddress = address;
         screenInstance = screen;
@@ -425,7 +427,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
             try {
                 return new Object[] { s.getPaletteColor(index) };
             } catch (ArrayIndexOutOfBoundsException e) {
-                throw new IllegalArgumentException("invalid palette index");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_PALETTE_INDEX);
             }
         });
     }
@@ -445,7 +447,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
                 s.setPaletteColor(index, color);
                 return new Object[] { oldColor };
             } catch (ArrayIndexOutOfBoundsException e) {
-                throw new IllegalArgumentException("invalid palette index");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_PALETTE_INDEX);
             }
         });
     }
@@ -467,7 +469,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
                 default -> null;
             };
             if (newDepth == null || newDepth.ordinal() > maxDepth.ordinal()) {
-                throw new IllegalArgumentException("unsupported depth");
+                throw new IllegalArgumentException(ErrorMessage.UNSUPPORTED_DEPTH);
             }
             s.setColorDepth(newDepth);
             return new Object[] { PackedColor.bits(oldDepth) };
@@ -495,7 +497,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
     public synchronized Object[] setResolution(Context context, Arguments args) throws Exception {
         int w = args.checkInteger(0);
         int h = args.checkInteger(1);
-        checkSize(w, h, "unsupported resolution");
+        checkSize(w, h, ErrorMessage.UNSUPPORTED_RESOLUTION);
         return buffer(s -> new Object[] { s.setResolution(w, h) });
     }
 
@@ -514,10 +516,10 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
     public synchronized Object[] setViewport(Context context, Arguments args) throws Exception {
         int w = args.checkInteger(0);
         int h = args.checkInteger(1);
-        checkSize(w, h, "unsupported viewport size");
+        checkSize(w, h, ErrorMessage.UNSUPPORTED_VIEWPORT_SIZE);
         return buffer(s -> {
             if (w > s.getWidth() || h > s.getHeight()) {
-                throw new IllegalArgumentException("unsupported viewport size");
+                throw new IllegalArgumentException(ErrorMessage.UNSUPPORTED_VIEWPORT_SIZE);
             }
             return new Object[] { s.setViewport(w, h) };
         });
@@ -552,7 +554,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         return buffer(s -> {
             if (!consumeCosts(bufferIndex, context, SET_COSTS[tier], value.codePointCount(0, value.length()),
                     perCharacter(power().gpuSetCost))) {
-                return new Object[] { null, "not enough energy" };
+                return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
             }
             s.set(x, y, value, vertical);
             return new Object[] { true };
@@ -570,7 +572,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         int ty = args.checkInteger(5);
         return buffer(s -> {
             if (!consumeCosts(bufferIndex, context, COPY_COSTS[tier], w * h, perCharacter(power().gpuCopyCost))) {
-                return new Object[] { null, "not enough energy" };
+                return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
             }
             s.copy(x, y, w, h, tx, ty);
             return new Object[] { true };
@@ -592,7 +594,7 @@ public class GraphicsCard extends ManagedEnvironment implements DeviceInfo {
         double cost = perCharacter(c == ' ' ? power().gpuClearCost : power().gpuFillCost);
         return buffer(s -> {
             if (!consumeCosts(bufferIndex, context, FILL_COSTS[tier], w * h, cost)) {
-                return new Object[] { null, "not enough energy" };
+                return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
             }
             s.fill(x, y, w, h, c);
             return new Object[] { true };

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.appeng;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -67,15 +68,15 @@ public final class DriverExportBus extends PartEnvironment.Driver {
             IItemHandler inventory = neighbor == null ? null :
                     neighbor.getCapability(ForgeCapabilities.ITEM_HANDLER, side.getOpposite()).orElse(null);
             if (inventory == null) {
-                return new Object[] { null, "no inventory" };
+                return new Object[] { null, ErrorMessage.NO_INVENTORY };
             }
             int slot = args.checkInteger(1) - 1;
             if (slot < 0 || slot >= inventory.getSlots()) {
-                throw new IllegalArgumentException("invalid slot");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
             }
             IGrid grid = bus.getMainNode().getGrid();
             if (grid == null) {
-                return new Object[] { null, "not connected to a network" };
+                return new Object[] { null, ErrorMessage.NOT_CONNECTED_TO_NETWORK };
             }
             MEStorage storage = grid.getStorageService().getInventory();
             IActionSource source = IActionSource.ofMachine(bus);

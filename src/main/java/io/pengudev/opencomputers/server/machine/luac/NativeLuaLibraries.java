@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine.luac;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.Persistable;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -56,7 +57,7 @@ final class NativeLuaLibraries {
 
     private static int noSuchComponent(LuaState lua) {
         lua.pushNil();
-        lua.pushString("no such component");
+        lua.pushString(ErrorMessage.NO_SUCH_COMPONENT);
         return 2;
     }
 

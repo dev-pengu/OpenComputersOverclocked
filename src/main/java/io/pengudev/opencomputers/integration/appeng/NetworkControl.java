@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.appeng;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.internal.Database;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -110,7 +111,7 @@ public abstract class NetworkControl extends ManagedBlockEntityEnvironment<Block
         Database database = DatabaseAccess.database(node(), args.checkString(1));
         int slot = args.optInteger(2, 1) - 1;
         if (slot < 0 || slot >= database.size()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         int count = args.optInteger(3, Integer.MAX_VALUE);
         for (Object2LongMap.Entry<AEKey> entry : grid().getStorageService().getCachedInventory()) {

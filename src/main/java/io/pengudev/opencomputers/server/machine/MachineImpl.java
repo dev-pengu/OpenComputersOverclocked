@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.driver.item.CallBudget;
@@ -616,7 +617,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             }
             return component.invoke(method, this, args);
         }
-        throw new IllegalArgumentException("no such component");
+        throw new IllegalArgumentException(ErrorMessage.NO_SUCH_COMPONENT);
     }
 
     @Override
@@ -695,7 +696,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         } else {
             int frequency = args.optInteger(0, 440);
             if (frequency < 20 || frequency > 2000) {
-                throw new IllegalArgumentException("invalid frequency, must be in [20, 2000]");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_BEEP_FREQUENCY);
             }
             double duration = args.optDouble(1, 0.1);
             int durationInMilliseconds = Math.max(50, Math.min(5000, (int) (duration * 1000)));
@@ -879,7 +880,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 }
             }
         } catch (Throwable t) {
-            if (t instanceof Error && "not enough memory".equals(t.getMessage())) {
+            if (t instanceof Error && ErrorMessage.NOT_ENOUGH_MEMORY.equals(t.getMessage())) {
                 crash("gui.Error.OutOfMemory");
             } else {
                 OpenComputers.log().warn("Faulty architecture implementation for synchronized calls.", t);

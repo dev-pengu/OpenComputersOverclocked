@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Microcontroller;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -316,7 +317,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     private Direction checkSide(Arguments args) {
         int side = args.checkInteger(0);
         if (side < 0 || side > 5 || Direction.from3DDataValue(side) == facing()) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         return Direction.from3DDataValue(side);
     }

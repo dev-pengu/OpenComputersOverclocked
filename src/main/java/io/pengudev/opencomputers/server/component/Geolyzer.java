@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.event.GeolyzerEvent;
 import io.pengudev.opencomputers.api.internal.Database;
@@ -91,7 +92,7 @@ public class Geolyzer extends ManagedEnvironment implements DeviceInfo {
     private Direction checkSide(Arguments args, int index) {
         int side = args.checkInteger(index);
         if (side < 0 || side > 5) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         Direction direction = Direction.from3DDataValue(side);
         return host instanceof Rotatable rotatable ? rotatable.toGlobal(direction) : direction;
@@ -178,7 +179,7 @@ public class Geolyzer extends ManagedEnvironment implements DeviceInfo {
         }
         long volume = (long) (maxX - minX + 1) * (maxZ - minZ + 1) * (maxY - minY + 1);
         if (volume > 64) {
-            throw new IllegalArgumentException("volume too large (maximum is 64)");
+            throw new IllegalArgumentException(ErrorMessage.VOLUME_TOO_LARGE);
         }
         Map<?, ?> options = args.isBoolean(optionsIndex) ?
                 Map.of("includeReplaceable", !args.checkBoolean(optionsIndex)) :
@@ -186,30 +187,30 @@ public class Geolyzer extends ManagedEnvironment implements DeviceInfo {
         int range = ConfigModules.get(ComputerConfig.class).geolyzerRange;
         for (int value : new int[] { minX, maxX, minY, maxY, minZ, maxZ }) {
             if (Math.abs(value) > range) {
-                throw new IllegalArgumentException("location out of bounds");
+                throw new IllegalArgumentException(ErrorMessage.LOCATION_OUT_OF_BOUNDS);
             }
         }
         if (!consumeEnergy()) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         GeolyzerEvent.Scan event = new GeolyzerEvent.Scan(host, options, minX, minY, minZ, maxX, maxY, maxZ);
         eventPoster.accept(event);
-        return event.isCanceled() ? new Object[] { null, "scan was canceled" } : new Object[] { event.data };
+        return event.isCanceled() ? new Object[] { null, ErrorMessage.SCAN_CANCELED } : new Object[] { event.data };
     }
 
     @Callback(doc = "function(side:number[,options:table]):table -- Get some information on a directly adjacent block.")
     public Object[] analyze(Context context, Arguments args) {
         if (!ConfigModules.get(IntegrationConfig.class).allowItemStackInspection) {
-            return new Object[] { null, "not enabled in config" };
+            return new Object[] { null, ErrorMessage.NOT_ENABLED_IN_CONFIG };
         }
         Direction side = checkSide(args, 0);
         Map<?, ?> options = args.optTable(1, Map.of());
         if (!consumeEnergy()) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         GeolyzerEvent.Analyze event = new GeolyzerEvent.Analyze(host, options, position().relative(side));
         eventPoster.accept(event);
-        return event.isCanceled() ? new Object[] { null, "scan was canceled" } :
+        return event.isCanceled() ? new Object[] { null, ErrorMessage.SCAN_CANCELED } :
                 new Object[] { new HashMap<>(event.data) };
     }
 
@@ -218,19 +219,19 @@ public class Geolyzer extends ManagedEnvironment implements DeviceInfo {
         Direction side = checkSide(args, 0);
         Level level = level();
         if (!consumeEnergy()) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         BlockPos pos = position().relative(side);
         BlockState state = level.getBlockState(pos);
         ItemStack stack = state.isAir() ? ItemStack.EMPTY : state.getCloneItemStack(
                 new BlockHitResult(Vec3.atCenterOf(pos), side.getOpposite(), pos, false), level, pos, null);
         if (stack.isEmpty()) {
-            return new Object[] { null, "block has no registered item representation" };
+            return new Object[] { null, ErrorMessage.NO_ITEM_REPRESENTATION };
         }
         Database database = DatabaseAccess.database(node(), args.checkString(1));
         int slot = args.checkInteger(2) - 1;
         if (slot < 0 || slot >= database.size()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         boolean nonEmpty = !database.getStackInSlot(slot).isEmpty();
         database.setStackInSlot(slot, stack.copyWithCount(1));

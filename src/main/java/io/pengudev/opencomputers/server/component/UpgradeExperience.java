@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Agent;
 import io.pengudev.opencomputers.api.internal.Robot;
@@ -109,12 +110,12 @@ public class UpgradeExperience extends ManagedEnvironment implements DeviceInfo 
     @Callback(doc = "function():boolean -- Tries to consume an enchanted item to add experience to the upgrade.")
     public Object[] consume(Context context, Arguments args) {
         if (level >= MAX_LEVEL) {
-            return new Object[] { null, "max level" };
+            return new Object[] { null, ErrorMessage.MAX_LEVEL };
         }
         int slot = host.selectedSlot();
         ItemStack stack = host.mainInventory().getItem(slot);
         if (stack.isEmpty()) {
-            return new Object[] { null, "no item" };
+            return new Object[] { null, ErrorMessage.NO_ITEM };
         }
         int xp = 0;
         if (stack.is(Items.EXPERIENCE_BOTTLE)) {
@@ -124,12 +125,12 @@ public class UpgradeExperience extends ManagedEnvironment implements DeviceInfo 
                 xp += entry.getKey().getMinCost(entry.getValue());
             }
             if (xp <= 0) {
-                return new Object[] { null, "could not extract experience from item" };
+                return new Object[] { null, ErrorMessage.CANNOT_EXTRACT_EXPERIENCE };
             }
         }
         ItemStack consumed = host.mainInventory().removeItem(slot, 1);
         if (consumed.isEmpty()) {
-            return new Object[] { null, "could not consume item" };
+            return new Object[] { null, ErrorMessage.CANNOT_CONSUME_ITEM };
         }
         addExperience(xp * config().xpConstantGrowth);
         return new Object[] { true };

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.cofh;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.SidedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -52,7 +53,7 @@ public final class DriverSecureTile implements SidedBlock {
             if (target.getAccess().isPrivate()) {
                 return new Object[] { false };
             }
-            return new Object[] { null, "player is not online" };
+            return new Object[] { null, ErrorMessage.PLAYER_NOT_ONLINE };
         }
 
         @Callback(doc = "function():string -- Returns the type of the access: PUBLIC, PRIVATE, FRIENDS or TEAM.")

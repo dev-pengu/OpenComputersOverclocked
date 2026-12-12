@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine.luac;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.LuaConfig;
@@ -371,13 +372,13 @@ public abstract class LuaStateFactory {
                     case 0 -> lua.pushNumber(r);
                     case 1 -> {
                         double upper = lua.checkNumber(1);
-                        lua.checkArg(1, 1 <= upper, "interval is empty");
+                        lua.checkArg(1, 1 <= upper, ErrorMessage.INTERVAL_IS_EMPTY);
                         lua.pushNumber(Math.floor(r * upper) + 1);
                     }
                     case 2 -> {
                         double lower = lua.checkNumber(1);
                         double upper = lua.checkNumber(2);
-                        lua.checkArg(2, lower <= upper, "interval is empty");
+                        lua.checkArg(2, lower <= upper, ErrorMessage.INTERVAL_IS_EMPTY);
                         lua.pushNumber(Math.floor(r * (upper - lower + 1)) + lower);
                     }
                     default -> throw new IllegalArgumentException("wrong number of arguments");

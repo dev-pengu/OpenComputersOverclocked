@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.event.RobotToolDurabilityEvent;
@@ -118,7 +119,7 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
     public Object[] durability(Context context, Arguments args) {
         ItemStack tool = robot.inventory().tool();
         if (tool.isEmpty()) {
-            return new Object[] { null, "no tool equipped" };
+            return new Object[] { null, ErrorMessage.NO_TOOL_EQUIPPED };
         }
         var event = new RobotToolDurabilityEvent(robot, tool, defaultDurability(tool));
         MinecraftForge.EVENT_BUS.post(event);
@@ -143,7 +144,7 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
     public Object[] move(Context context, Arguments args) {
         Direction direction = checkSideForMovement(args, 0);
         if (robot.animation().isMoving()) {
-            return new Object[] { null, "already moving" };
+            return new Object[] { null, ErrorMessage.ALREADY_MOVING };
         }
         Object[] content = blockContent(direction);
         if ((Boolean) content[0]) {
@@ -153,7 +154,7 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
         }
         double cost = ConfigModules.get(PowerConfig.class).robotMoveCost;
         if (!connector().tryChangeBuffer(-cost)) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         if (robot.move(direction)) {
             context.pause(RobotConfig.delay(config().moveDelay));
@@ -162,7 +163,7 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
         connector().changeBuffer(cost);
         context.pause(0.4);
         crit(direction);
-        return new Object[] { null, "impossible move" };
+        return new Object[] { null, ErrorMessage.IMPOSSIBLE_MOVE };
     }
 
     private void crit(Direction direction) {
@@ -177,7 +178,7 @@ public class RobotComponent extends AgentComponent implements DeviceInfo {
     public Object[] turn(Context context, Arguments args) {
         boolean clockwise = args.checkBoolean(0);
         if (!connector().tryChangeBuffer(-ConfigModules.get(PowerConfig.class).robotTurnCost)) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         robot.turn(clockwise);
         context.pause(RobotConfig.delay(config().turnDelay));

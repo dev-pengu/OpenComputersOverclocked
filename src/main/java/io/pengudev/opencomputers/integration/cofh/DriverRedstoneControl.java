@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.cofh;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.SidedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -43,14 +44,14 @@ public final class DriverRedstoneControl implements SidedBlock {
             if (args.isInteger(index)) {
                 int ordinal = args.checkInteger(index);
                 if (ordinal < 0 || ordinal >= ControlMode.VALUES.length) {
-                    throw new IllegalArgumentException("invalid control setting");
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_CONTROL_SETTING);
                 }
                 return ControlMode.VALUES[ordinal];
             }
             try {
                 return ControlMode.valueOf(args.checkString(index).toUpperCase(Locale.ROOT));
             } catch (IllegalArgumentException e) {
-                throw new IllegalArgumentException("invalid control setting");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_CONTROL_SETTING);
             }
         }
 
@@ -100,7 +101,7 @@ public final class DriverRedstoneControl implements SidedBlock {
             ControlMode mode = mode(args, 0);
             int threshold = args.optInteger(1, target.getThreshold());
             if (threshold < 0 || threshold > 15) {
-                throw new IllegalArgumentException("invalid threshold");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_THRESHOLD);
             }
             target.setControl(threshold, mode);
             return new Object[] { true };

@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -213,7 +214,7 @@ public class HologramBlockEntity extends BlockEntityEnvironment implements Sided
             value = checkValue(args, 3);
         }
         if (minY > maxY) {
-            throw new IllegalArgumentException("interval is empty");
+            throw new IllegalArgumentException(ErrorMessage.INTERVAL_IS_EMPTY);
         }
         int mask = (0xFFFFFFFF >>> (31 - (maxY - minY))) << (minY - 1);
         volume.fill(HologramVolume.column(x, z), mask, value);
@@ -358,7 +359,7 @@ public class HologramBlockEntity extends BlockEntityEnvironment implements Sided
             "displayed hologram.")
     public synchronized Object[] setRotation(Context context, Arguments args) {
         if (tier == 0) {
-            return new Object[] { null, "not supported" };
+            return new Object[] { null, ErrorMessage.NOT_SUPPORTED };
         }
         rotation[0] = (float) (args.checkDouble(0) % 360);
         rotation[1] = (float) args.checkDouble(1);
@@ -372,7 +373,7 @@ public class HologramBlockEntity extends BlockEntityEnvironment implements Sided
             "the displayed hologram.")
     public synchronized Object[] setRotationSpeed(Context context, Arguments args) {
         if (tier == 0) {
-            return new Object[] { null, "not supported" };
+            return new Object[] { null, ErrorMessage.NOT_SUPPORTED };
         }
         rotationSpeed[0] = (float) Math.max(-360 * 4, Math.min(360 * 4, args.checkDouble(0)));
         rotationSpeed[1] = (float) args.checkDouble(1);
