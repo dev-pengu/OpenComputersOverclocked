@@ -9,9 +9,9 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 
-import lombok.Getter;
 import net.minecraft.nbt.CompoundTag;
 
+import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

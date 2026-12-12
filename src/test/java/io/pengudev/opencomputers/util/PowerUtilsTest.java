@@ -16,7 +16,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(ServerSideExtension.class)
-class PowerBalancerTest {
+class PowerUtilsTest {
 
     private static Connector connector(double buffer) {
         Environment host = new Environment() {
@@ -47,7 +47,7 @@ class PowerBalancerTest {
         Connector empty = connector(300);
         full.changeBuffer(100);
 
-        PowerBalancer.Totals totals = PowerBalancer.balance(List.of(full, empty));
+        PowerUtils.Totals totals = PowerUtils.balance(List.of(full, empty));
         assertEquals(100, totals.buffer(), 1e-9);
         assertEquals(400, totals.size(), 1e-9);
         assertEquals(0.25, totals.ratio(), 1e-9);
@@ -62,7 +62,7 @@ class PowerBalancerTest {
         a.connect(b);
         a.changeBuffer(100);
 
-        PowerBalancer.Totals totals = PowerBalancer.balance(List.of(a, b));
+        PowerUtils.Totals totals = PowerUtils.balance(List.of(a, b));
         assertEquals(200, totals.size(), 1e-9, "one network, counted once");
         assertEquals(100, a.globalBuffer(), 1e-9, "nothing to balance");
     }

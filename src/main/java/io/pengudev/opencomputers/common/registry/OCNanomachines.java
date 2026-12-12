@@ -11,12 +11,12 @@ import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 public class OCNanomachines {
 
-  public static void init(DriverRegistry drivers) {
-    NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
-    NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
-    NanomachinesAPIImpl.INSTANCE.addProvider(new ParticleProvider());
-    NanomachinesAPIImpl.INSTANCE.addProvider(new PotionProvider());
-    NanomachinesAPIImpl.INSTANCE.addProvider(new MagnetProvider());
-    drivers.add(NanomachinesItem.CONVERTER);
-  }
+    public static void init(DriverRegistry drivers) {
+        NanomachinesAPIImpl.INSTANCE.addProvider(new DisintegrationProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new HungryProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new ParticleProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new PotionProvider());
+        NanomachinesAPIImpl.INSTANCE.addProvider(new MagnetProvider());
+        drivers.add(NanomachinesItem.CONVERTER);
+    }
 }

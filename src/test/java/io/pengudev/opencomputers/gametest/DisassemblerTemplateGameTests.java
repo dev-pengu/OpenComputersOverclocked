@@ -6,9 +6,6 @@ import io.pengudev.opencomputers.common.registry.OCDisassemblerTemplates;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.template.DisassemblerTemplate;
 
-import java.util.List;
-import java.util.Map;
-
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -16,6 +13,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+import java.util.Map;
 
 /** Disassembler template selection: priority ordering and the built-in templates. */
 @GameTestHolder(Constants.MOD_ID)
@@ -25,7 +25,8 @@ public final class DisassemblerTemplateGameTests {
     private DisassemblerTemplateGameTests() {}
 
     private static DisassemblerTemplate matchingAll(int priority) {
-        return new DisassemblerTemplate(priority, stack -> true, (stack, ingredients) -> DisassemblerTemplate.Result.of(List.of()));
+        return new DisassemblerTemplate(priority, stack -> true,
+                (stack, ingredients) -> DisassemblerTemplate.Result.of(List.of()));
     }
 
     @GameTest(template = "empty")
@@ -55,10 +56,10 @@ public final class DisassemblerTemplateGameTests {
 
     @GameTest(template = "empty")
     public static void builtInTemplatesMatchTheirItems(GameTestHelper helper) {
-        helper.assertTrue(OCDisassemblerTemplates.get(new ItemStack(OCBlocks.ROBOT.asItem())).orElse(null)
-                == OCDisassemblerTemplates.ROBOT, "robot template");
-        helper.assertTrue(OCDisassemblerTemplates.get(new ItemStack(OCItems.SERVER_2.asItem())).orElse(null)
-                == OCDisassemblerTemplates.SERVER, "server template");
+        helper.assertTrue(OCDisassemblerTemplates.get(new ItemStack(OCBlocks.ROBOT.asItem())).orElse(null) ==
+                OCDisassemblerTemplates.ROBOT, "robot template");
+        helper.assertTrue(OCDisassemblerTemplates.get(new ItemStack(OCItems.SERVER_2.asItem())).orElse(null) ==
+                OCDisassemblerTemplates.SERVER, "server template");
         helper.assertTrue(OCDisassemblerTemplates.get(new ItemStack(Items.DIRT)).isEmpty(), "no template for dirt");
         helper.succeed();
     }

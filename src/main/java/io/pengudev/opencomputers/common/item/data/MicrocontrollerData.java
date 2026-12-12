@@ -2,8 +2,8 @@ package io.pengudev.opencomputers.common.item.data;
 
 import io.pengudev.opencomputers.common.registry.OCBlocks;
 import io.pengudev.opencomputers.common.registry.OCItems;
-
 import io.pengudev.opencomputers.common.template.IDisassembleable;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -69,10 +69,10 @@ public final class MicrocontrollerData implements IDisassembleable {
         return stack;
     }
 
-  @Override
-  public List<ItemStack> getParts() {
-    return IDisassembleable.withCase(IDisassembleable.byTier(tier, OCItems.MICROCONTROLLER_CASE_0,
-        OCItems.MICROCONTROLLER_CASE_1, OCItems.MICROCONTROLLER_CASE_3,
-        OCItems.MICROCONTROLLER_CASE_3), components);
-  }
+    @Override
+    public List<ItemStack> getParts() {
+        return IDisassembleable.withCase(IDisassembleable.byTier(tier, OCItems.MICROCONTROLLER_CASE_0,
+                OCItems.MICROCONTROLLER_CASE_1, OCItems.MICROCONTROLLER_CASE_3,
+                OCItems.MICROCONTROLLER_CASE_3), components);
+    }
 }

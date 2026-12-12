@@ -26,6 +26,7 @@ import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 import io.pengudev.opencomputers.util.ItemStacks;
+import io.pengudev.opencomputers.util.PowerUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -194,15 +195,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         redstone.tick();
         PowerConfig power = ConfigModules.get(PowerConfig.class);
         if (level.getGameTime() % (long) power.tickFrequency == 0 && snooper instanceof Connector internal) {
-            for (Connector outside : hub.connectors()) {
-                double demand = internal.globalBufferSize() - internal.globalBuffer();
-                if (demand <= 0) {
-                    break;
-                }
-                double available = demand + outside.changeBuffer(-demand);
-                double rejected = internal.changeBuffer(available);
-                outside.changeBuffer(rejected);
-            }
+            PowerUtils.pullFrom(hub.connectors(), internal, internal.globalBufferSize() - internal.globalBuffer());
         }
         if (support.update() && (support.isRunning() != running || support.hasErrored() != errored)) {
             running = support.isRunning();

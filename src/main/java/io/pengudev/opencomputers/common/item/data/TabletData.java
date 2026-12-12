@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.item.data;
 
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.template.IDisassembleable;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -92,15 +93,15 @@ public final class TabletData implements IDisassembleable {
         save(stack.getOrCreateTag());
     }
 
-  @Override
-  public List<ItemStack> getParts() {
-      List<ItemStack> parts = new ArrayList<>();
-     parts.add(new ItemStack(IDisassembleable.byTier(tier, OCItems.TABLET_CASE_0, OCItems.TABLET_CASE_1,
-          OCItems.TABLET_CASE_3, OCItems.TABLET_CASE_3)));
-     parts.add(container);
-     parts.add(containerContent);
-     parts.addAll(items.subList(Math.min(1, items.size()), items.size()));
-     parts.removeIf(ItemStack::isEmpty);
-     return parts;
-  }
+    @Override
+    public List<ItemStack> getParts() {
+        List<ItemStack> parts = new ArrayList<>();
+        parts.add(new ItemStack(IDisassembleable.byTier(tier, OCItems.TABLET_CASE_0, OCItems.TABLET_CASE_1,
+                OCItems.TABLET_CASE_3, OCItems.TABLET_CASE_3)));
+        parts.add(container);
+        parts.add(containerContent);
+        parts.addAll(items.subList(Math.min(1, items.size()), items.size()));
+        parts.removeIf(ItemStack::isEmpty);
+        return parts;
+    }
 }

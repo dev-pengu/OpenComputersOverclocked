@@ -1,8 +1,8 @@
 package io.pengudev.opencomputers.common.item.data;
 
 import io.pengudev.opencomputers.common.registry.OCItems;
-
 import io.pengudev.opencomputers.common.template.IDisassembleable;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -80,8 +80,9 @@ public final class DroneData implements IDisassembleable {
         return stack;
     }
 
-  @Override
-  public List<ItemStack> getParts() {
-    return IDisassembleable.withCase(IDisassembleable.byTier(tier, OCItems.DRONE_CASE_0, OCItems.DRONE_CASE_1, OCItems.DRONE_CASE_3, OCItems.DRONE_CASE_3), components);
-  }
+    @Override
+    public List<ItemStack> getParts() {
+        return IDisassembleable.withCase(IDisassembleable.byTier(tier, OCItems.DRONE_CASE_0, OCItems.DRONE_CASE_1,
+                OCItems.DRONE_CASE_3, OCItems.DRONE_CASE_3), components);
+    }
 }

@@ -15,7 +15,6 @@ import io.pengudev.opencomputers.common.menu.AssemblerMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
 import io.pengudev.opencomputers.common.registry.OCAssemblerTemplates;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
-import io.pengudev.opencomputers.common.registry.OCRegistries;
 import io.pengudev.opencomputers.common.template.Template;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
@@ -130,7 +129,7 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
     }
 
     public Optional<Template> template() {
-      return Optional.ofNullable(OCAssemblerTemplates.get(items.get(0)));
+        return Optional.ofNullable(OCAssemblerTemplates.get(items.get(0)));
     }
 
     public boolean canAssemble() {
@@ -273,7 +272,7 @@ public class AssemblerBlockEntity extends BlockEntityEnvironment implements Side
             return false;
         }
         if (slot == 0) {
-          return OCAssemblerTemplates.get(stack) != null;
+            return OCAssemblerTemplates.get(stack) != null;
         }
         return template().map(template -> Template.slot(template, slot).accepts(stack)).orElse(false);
     }

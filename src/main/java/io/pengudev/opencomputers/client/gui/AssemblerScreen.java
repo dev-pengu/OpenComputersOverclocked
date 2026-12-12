@@ -3,8 +3,8 @@ package io.pengudev.opencomputers.client.gui;
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.menu.AssemblerMenu;
 import io.pengudev.opencomputers.common.template.ComputerTemplate;
-
 import io.pengudev.opencomputers.common.template.Template;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;

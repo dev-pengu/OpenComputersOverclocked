@@ -55,7 +55,8 @@ public class AgentInventoryController extends UpgradeInventoryController {
     }
 
     private int optInternalSlot(Arguments args, int n) {
-        return args.count() > n && args.checkAny(n) != null ? checkInternalSlot(args, n) : agent.inventory().selectedSlot();
+        return args.count() > n && args.checkAny(n) != null ? checkInternalSlot(args, n) :
+                agent.inventory().selectedSlot();
     }
 
     private static int checkDatabaseSlot(Database database, Arguments args, int n) {

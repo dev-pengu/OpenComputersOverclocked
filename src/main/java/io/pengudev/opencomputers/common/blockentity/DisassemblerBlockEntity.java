@@ -21,7 +21,6 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
 import io.pengudev.opencomputers.util.WorldInventories;
 
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -188,17 +187,17 @@ public class DisassemblerBlockEntity extends BlockEntityEnvironment implements S
             return;
         }
         List<ItemStack> ingredients = RecipeIngredients.of(stack, level.getRecipeManager(), level.registryAccess());
-    OCDisassemblerTemplates.get(stack)
-        .ifPresentOrElse(
-            template -> {
-              DisassemblerTemplate.Result result = template.disassemble().apply(stack, ingredients);
-              result.parts().stream()
-                  .filter(part -> !part.isEmpty())
-                  .map(ItemStack::copy)
-                  .forEach(queue::add);
-              result.drops().forEach(this::drop);
-            },
-            () -> ingredients.stream().map(ItemStack::copy).forEach(queue::add));
+        OCDisassemblerTemplates.get(stack)
+                .ifPresentOrElse(
+                        template -> {
+                            DisassemblerTemplate.Result result = template.disassemble().apply(stack, ingredients);
+                            result.parts().stream()
+                                    .filter(part -> !part.isEmpty())
+                                    .map(ItemStack::copy)
+                                    .forEach(queue::add);
+                            result.drops().forEach(this::drop);
+                        },
+                        () -> ingredients.stream().map(ItemStack::copy).forEach(queue::add));
         PowerConfig power = ConfigModules.get(PowerConfig.class);
         totalRequiredEnergy = queue.size() * power.disassemblerItemCost;
         if (instant) {

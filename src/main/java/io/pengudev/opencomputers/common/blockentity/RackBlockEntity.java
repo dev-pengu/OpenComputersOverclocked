@@ -26,6 +26,7 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.component.DiskDriveMountable;
 import io.pengudev.opencomputers.server.component.RackServer;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.PowerUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -54,6 +55,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * The rack: holds up to four mountables, like servers. Like a hub, it has a node on each side but its front, and
@@ -456,7 +458,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         hub.tick(level.getGameTime());
         boolean synced = false;
         boolean redstoneOutput = false;
-        Connector[] connectors = connectors();
+        List<Connector> connectors = hub.connectors();
         double rate = ConfigModules.get(PowerConfig.class).serverRackRate;
         for (int slot = 0; slot < SLOTS; slot++) {
             RackMountable mountable = getMountable(slot);
@@ -477,16 +479,8 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
                 redstoneOutput = true;
             }
             if (mountable.node() instanceof Connector connector) {
-                double remaining = rate;
-                for (Connector outside : connectors) {
-                    if (remaining <= 0) {
-                        break;
-                    }
-                    double received = remaining + outside.changeBuffer(-remaining);
-                    double rejected = connector.changeBuffer(received);
-                    outside.changeBuffer(rejected);
-                    remaining -= received - rejected;
-                }
+
+                PowerUtils.pullFrom(connectors, connector, rate);
             }
         }
         redstone.setOutputEnabled(redstoneOutput);
@@ -497,15 +491,11 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         }
     }
 
-    private Connector[] connectors() {
-        return hub.connectors().toArray(Connector[]::new);
-    }
-
-    private void balancePower(Connector[] connectors) {
+    private void balancePower(List<Connector> connectors) {
         if (level.getGameTime() % (long) ConfigModules.get(PowerConfig.class).tickFrequency != 0) {
             return;
         }
-        io.pengudev.opencomputers.util.PowerBalancer.balance(Arrays.asList(connectors));
+        PowerUtils.balance(connectors);
     }
 
     private void updatePresence(int slot, @Nullable RackMountable mountable) {
