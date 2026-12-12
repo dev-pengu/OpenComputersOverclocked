@@ -53,6 +53,12 @@ public final class ChunkloaderTickets {
         }
     }
 
+    public static void clear() {
+        synchronized (RESTORED) {
+            RESTORED.clear();
+        }
+    }
+
     public static void force(ServerLevel level, UUID owner, long chunk, boolean add) {
         ChunkPos pos = new ChunkPos(chunk);
         ForgeChunkManager.forceChunk(level, Constants.MOD_ID, owner, pos.x, pos.z, add, true);

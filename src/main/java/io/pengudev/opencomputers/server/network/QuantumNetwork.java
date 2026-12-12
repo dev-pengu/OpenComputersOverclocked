@@ -41,6 +41,10 @@ public final class QuantumNetwork {
         }
     }
 
+    public static synchronized void clear() {
+        TUNNELS.clear();
+    }
+
     /** The endpoints of the tunnel, as a copy, so receivers may join or leave while they're sent to. */
     public static synchronized List<QuantumNode> endpoints(String tunnel) {
         Set<QuantumNode> nodes = TUNNELS.get(tunnel);

@@ -85,6 +85,10 @@ public class TerminalServer implements RackMountable, EnvironmentHost, Analyzabl
         return LOADED.get(address);
     }
 
+    public static synchronized void clear() {
+        LOADED.clear();
+    }
+
     @Override
     public Map<String, String> getDeviceInfo() {
         return DEVICE_INFO;

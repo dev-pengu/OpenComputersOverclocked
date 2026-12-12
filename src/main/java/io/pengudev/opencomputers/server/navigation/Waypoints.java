@@ -42,6 +42,10 @@ public final class Waypoints {
         WAYPOINTS.remove(waypoint);
     }
 
+    public static void clear() {
+        WAYPOINTS.clear();
+    }
+
     public static List<Waypoint> find(Level level, Vec3 position, double range) {
         List<Waypoint> result = new ArrayList<>();
         double rangeSq = range * range;

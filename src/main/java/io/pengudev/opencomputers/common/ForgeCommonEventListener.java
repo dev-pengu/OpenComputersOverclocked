@@ -11,9 +11,13 @@ import io.pengudev.opencomputers.common.loot.LootDisks;
 import io.pengudev.opencomputers.common.registry.OCCommands;
 import io.pengudev.opencomputers.common.tool.Wrenches;
 import io.pengudev.opencomputers.server.SaveHandler;
+import io.pengudev.opencomputers.server.chunkloading.ChunkloaderTickets;
+import io.pengudev.opencomputers.server.component.TerminalServer;
 import io.pengudev.opencomputers.server.fs.BufferedFileSystem;
 import io.pengudev.opencomputers.server.internet.InternetFilter;
 import io.pengudev.opencomputers.server.machine.Callbacks;
+import io.pengudev.opencomputers.server.navigation.Waypoints;
+import io.pengudev.opencomputers.server.network.QuantumNetwork;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,6 +63,10 @@ public class ForgeCommonEventListener {
         // Config changes may influence which callbacks are enabled, so re-scan them for the next server.
         Callbacks.clear();
         LootDisks.clearCache();
+        TerminalServer.clear();
+        QuantumNetwork.clear();
+        Waypoints.clear();
+        ChunkloaderTickets.clear();
     }
 
     @SubscribeEvent
