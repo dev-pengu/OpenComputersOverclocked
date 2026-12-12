@@ -38,7 +38,7 @@ public final class DriverFurnace extends DriverSidedBlockEntity {
         }
 
         private int data(int index) {
-            return ContainerDataAccess.get(target, AbstractFurnaceBlockEntity.class, index);
+            return target.dataAccess.get(index);
         }
 
         @Callback(doc = "function():number -- The number of ticks that the furnace will keep burning from the last consumed fuel.")

@@ -39,7 +39,7 @@ public final class DriverBeacon extends DriverSidedBlockEntity {
         }
 
         private int data(int index) {
-            return ContainerDataAccess.get(target, BeaconBlockEntity.class, index);
+            return target.dataAccess.get(index);
         }
 
         @Callback(doc = "function():number -- Get the number of levels for this beacon.")
