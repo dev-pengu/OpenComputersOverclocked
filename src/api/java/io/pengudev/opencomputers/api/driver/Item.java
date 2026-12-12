@@ -12,6 +12,9 @@ import net.minecraft.world.item.ItemStack;
  */
 public interface Item extends Driver {
 
+    /** The child of an item's tag that built-in components keep their data in. */
+    String DATA_TAG = "oc:data";
+
     /**
      * Used to determine the item types this driver handles. Used to determine which driver to use for
      * an item when it should be installed in a computer.
@@ -58,18 +61,31 @@ public interface Item extends Driver {
     int tier(ItemStack stack);
 
     /**
-     * Get the compound tag based on the item stack to use for persisting the environment associated
-     * with the specified item stack. This is only used if the item has an environment. This must
-     * always be a child tag of the item stack's own compound tag, it will not be saved otherwise.
-     * Built-in components use a child compound tag with the name <tt>oc:data</tt> which will also be
-     * used if this returns <tt>null</tt>.
+     * The read-only view of the item's environment data, passed to the environment's <tt>load</tt>
+     * method. This must never change the stack: an item with an empty tag no longer stacks or matches
+     * recipes with the same item without one. If the item has no data yet, return a new, empty
+     * compound that is not attached to the stack.
      * <br>
-     * This tag will be passed to the environment's <tt>save</tt> and <tt>load</tt> methods when
-     * appropriate (world save / load and when removed from their hosting inventory).
-     * 
-     * @param stack the item to get the child tag from
-     * @return the tag to use for saving and loading, or <tt>null</tt> to use the default tag
-     *         <tt>oc:data</tt>
+     * Override this together with {@link #getOrCreateDataTag(ItemStack)} to keep the data somewhere
+     * other than the default <tt>oc:data</tt> child of the stack's tag.
+     *
+     * @param stack the item to read the data of
+     * @return the item's data; changes to it are only kept if the item already had data
      */
-    CompoundTag dataTag(ItemStack stack);
+    default CompoundTag dataTag(ItemStack stack) {
+        CompoundTag data = stack.getTagElement(DATA_TAG);
+        return data != null ? data : new CompoundTag();
+    }
+
+    /**
+     * The item's environment data for writing, passed to the environment's <tt>save</tt> method (on
+     * world save and when the item is removed from its host). Creates the data, attached to the stack,
+     * if the item has none yet; only call this when actually saving to the item.
+     *
+     * @param stack the item to get the data of
+     * @return the item's data, attached to the stack
+     */
+    default CompoundTag getOrCreateDataTag(ItemStack stack) {
+        return stack.getOrCreateTagElement(DATA_TAG);
+    }
 }

@@ -193,7 +193,7 @@ public class RaidBlockEntity extends ComponentInventoryBlockEntity implements Me
         if (driver == null || !(driver.createEnvironment(drive, this) instanceof FileSystemComponent component)) {
             return;
         }
-        CompoundTag data = driver.dataTag(drive);
+        CompoundTag data = driver.getOrCreateDataTag(drive);
         component.load(data);
         clear(component.fileSystem());
         component.save(data);

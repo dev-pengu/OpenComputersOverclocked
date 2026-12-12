@@ -38,7 +38,7 @@ public class DebugCardItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
         if (!level.isClientSide()) {
-            CompoundTag data = DriverDebugCard.INSTANCE.dataTag(stack);
+            CompoundTag data = DriverDebugCard.INSTANCE.getOrCreateDataTag(stack);
             DebugCardAccess.Context access = DebugCard.loadAccess(data);
             String name = player.getGameProfile().getName();
             if (access != null && access.player().equals(name)) {

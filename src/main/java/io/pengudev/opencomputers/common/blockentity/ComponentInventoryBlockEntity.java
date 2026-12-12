@@ -203,7 +203,7 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
             return;
         }
         try {
-            CompoundTag tag = driver.dataTag(stack);
+            CompoundTag tag = driver.getOrCreateDataTag(stack);
             for (String key : List.copyOf(tag.getAllKeys())) {
                 tag.remove(key);
             }

@@ -6,7 +6,6 @@ import io.pengudev.opencomputers.api.fs.FileSystem;
 import io.pengudev.opencomputers.api.fs.Label;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
-import io.pengudev.opencomputers.common.item.ItemTooltips;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.server.fs.FileSystemAPIImpl;
 
@@ -65,15 +64,6 @@ final class DriverComputerCraftMedia implements Item {
     @Override
     public int tier(ItemStack stack) {
         return 0;
-    }
-
-    @Override
-    public CompoundTag dataTag(ItemStack stack) {
-        CompoundTag tag = stack.getOrCreateTag();
-        if (!tag.contains(ItemTooltips.TAG_DATA, Tag.TAG_COMPOUND)) {
-            tag.put(ItemTooltips.TAG_DATA, new CompoundTag());
-        }
-        return tag.getCompound(ItemTooltips.TAG_DATA);
     }
 
     private static String address(CompoundTag data) {

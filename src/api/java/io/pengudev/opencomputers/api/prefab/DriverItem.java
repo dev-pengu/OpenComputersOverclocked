@@ -7,7 +7,6 @@ import io.pengudev.opencomputers.api.internal.Rotatable;
 import io.pengudev.opencomputers.api.internal.Server;
 import io.pengudev.opencomputers.api.internal.Tablet;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -16,8 +15,8 @@ import net.minecraft.world.item.ItemStack;
  * <br>
  * This prefab allows creating a driver that works for a specified list of item
  * stacks (to support different items with the same id but different damage
- * values). It also takes care of creating and getting the tag compound on an
- * item stack to save data to or load data from.
+ * values). Item data is kept in the default <tt>oc:data</tt> tag; see
+ * {@link io.pengudev.opencomputers.api.driver.Item#dataTag(ItemStack)}.
  * <br>
  * You still have to specify your component's slot type and provide the
  * implementation for creating its environment, if any.
@@ -45,17 +44,6 @@ public abstract class DriverItem implements io.pengudev.opencomputers.api.driver
   @Override
   public int tier(ItemStack stack) {
     return 0;
-  }
-
-  @Override
-  public CompoundTag dataTag(ItemStack stack) {
-    CompoundTag nbt = stack.getOrCreateTag();
-    // This is the suggested key under which to store item component data.
-    // You are free to change this as you please.
-    if (!nbt.contains("oc:data")) {
-      nbt.put("oc:data", new CompoundTag());
-    }
-    return nbt.getCompound("oc:data");
   }
 
   // Convenience methods

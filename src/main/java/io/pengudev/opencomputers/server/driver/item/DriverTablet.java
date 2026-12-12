@@ -75,15 +75,25 @@ public class DriverTablet extends ItemDriver {
             return null;
         }
         component.setVisibility(Visibility.Network);
-        CompoundTag data = dataTag(stack);
+        CompoundTag data = getOrCreateDataTag(stack);
         CompoundTag node = data.getCompound("node");
         node.putInt("visibility", Visibility.Network.ordinal());
         data.put("node", node);
         return environment;
     }
 
+    /** The data of the tablet's drive, which lives in the tablet's stored items rather than in its own tag. */
     @Override
     public CompoundTag dataTag(ItemStack stack) {
+        return driveData(stack, false);
+    }
+
+    @Override
+    public CompoundTag getOrCreateDataTag(ItemStack stack) {
+        return driveData(stack, true);
+    }
+
+    private CompoundTag driveData(ItemStack stack, boolean create) {
         int index = driveIndex(stack);
         CompoundTag tag = stack.getTag();
         if (index < 0 || tag == null) {
@@ -96,11 +106,13 @@ public class DriverTablet extends ItemDriver {
                 continue;
             }
             CompoundTag item = slot.getCompound("item");
-            slot.put("item", item);
             CompoundTag itemTag = item.getCompound("tag");
-            item.put("tag", itemTag);
             CompoundTag data = itemTag.getCompound(ItemTooltips.TAG_DATA);
-            itemTag.put(ItemTooltips.TAG_DATA, data);
+            if (create) {
+                slot.put("item", item);
+                item.put("tag", itemTag);
+                itemTag.put(ItemTooltips.TAG_DATA, data);
+            }
             return data;
         }
         return new CompoundTag();
