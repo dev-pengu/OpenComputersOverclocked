@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.blockentity;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.event.RobotAnalyzeEvent;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -51,7 +52,7 @@ import org.jetbrains.annotations.Nullable;
  * {@link #MOVING} when it's created.
  */
 public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnvironment, WorldlyContainer,
-                              MenuProvider, Analyzable, RedstoneSides.Holder {
+                              MenuProvider, Analyzable, RedstoneSides.Holder, ComputerUsers.Holder {
 
     public static final ThreadLocal<Robot> MOVING = new ThreadLocal<>();
 
@@ -85,6 +86,16 @@ public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnv
 
     public Robot robot() {
         return robot;
+    }
+
+    @Override
+    public ComputerUsers users() {
+        return robot.users();
+    }
+
+    @Override
+    public @Nullable Machine machine() {
+        return robot.machine();
     }
 
     @Override
@@ -159,7 +170,7 @@ public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnv
         String old = robot.name();
         String name = args.checkString(0);
         if (robot.isRunning()) {
-            return new Object[] { null, "is running" };
+            return new Object[] { null, ErrorMessage.IS_RUNNING };
         }
         robot.setName(name);
         robot.sync();
@@ -225,7 +236,7 @@ public class RobotBlockEntity extends BlockEntityEnvironment implements SidedEnv
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return robot.canPlace(slot, stack);
+        return robot.canPlaceItem(slot, stack);
     }
 
     @Override

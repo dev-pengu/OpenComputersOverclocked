@@ -112,7 +112,7 @@ public final class NanomachinesAPIImpl implements NanomachinesAPI {
 
         private final Player player;
         private @Nullable NanomachineController controller;
-        private final LazyOptional<Holder> optional = LazyOptional.of(() -> this);
+        private LazyOptional<Holder> optional = LazyOptional.of(() -> this);
 
         public Holder(Player player) {
             this.player = player;
@@ -136,6 +136,9 @@ public final class NanomachinesAPIImpl implements NanomachinesAPI {
         @Override
         public void deserializeNBT(CompoundTag tag) {
             if (tag.isEmpty()) {
+                if (controller != null) {
+                    controller.invalidateEnergyCapability();
+                }
                 controller = null;
                 return;
             }
@@ -147,6 +150,10 @@ public final class NanomachinesAPIImpl implements NanomachinesAPI {
 
         public void invalidate() {
             optional.invalidate();
+            optional = LazyOptional.of(() -> this);
+            if (controller != null) {
+                controller.invalidateEnergyCapability();
+            }
         }
     }
 }

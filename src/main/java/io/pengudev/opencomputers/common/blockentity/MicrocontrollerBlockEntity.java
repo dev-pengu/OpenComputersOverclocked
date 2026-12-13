@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Microcontroller;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -23,8 +24,10 @@ import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
-import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.ItemStacks;
+import io.pengudev.opencomputers.util.PowerUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,8 +49,6 @@ import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -69,16 +70,18 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
 
     private MicrocontrollerData data = new MicrocontrollerData();
     private @Nullable ItemComponents components;
-    private @Nullable Machine machine;
-    private @Nullable CompoundTag pendingMachineNbt;
+    private final MachineSupport support = new MachineSupport(this, TAG_COMPUTER)
+            .costPerTick(power -> power.microcontrollerCost)
+            .ownsNoEnergy();
 
     private final Hub hub;
     private final Node snooper;
     private final Node[] componentNodes = new Node[6];
     private final boolean[] outputSides = { true, true, true, true, true, true };
     private final RedstoneSides redstone = new RedstoneSides(this, this::toGlobal, this::toLocal, change -> {
-        if (machine != null && machine.node() != null) {
-            machine.node().sendToNeighbors("redstone.changed", change);
+        Node node = support.node();
+        if (node != null) {
+            node.sendToNeighbors("redstone.changed", change);
         }
     });
 
@@ -88,7 +91,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     private boolean errored;
 
     private final RfAcceptor rfAcceptor = new RfAcceptor(
-            side -> machine == null ? null : machine.node(), this::getLevel,
+            side -> support.node(), this::getLevel,
             () -> ConfigModules.get(PowerConfig.class).caseRate(0));
 
     @Override
@@ -149,7 +152,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     private ItemComponents components() {
         if (components == null) {
             components = new ItemComponents(this, Microcontroller.class,
-                    () -> machine == null ? null : machine.node(), data.components.size());
+                    support::node, data.components.size());
             for (int i = 0; i < data.components.size(); i++) {
                 components.items().set(i, data.components.get(i));
             }
@@ -158,18 +161,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     }
 
     private @Nullable Machine ensureMachine() {
-        if (machine == null && isServer()) {
-            machine = MachineAPIImpl.INSTANCE.create(this);
-            if (machine.node() instanceof Connector connector) {
-                connector.setLocalBufferSize(0);
-            }
-            machine.setCostPerTick(ConfigModules.get(PowerConfig.class).microcontrollerCost);
-            if (pendingMachineNbt != null) {
-                machine.load(pendingMachineNbt);
-                pendingMachineNbt = null;
-            }
-        }
-        return machine;
+        return isServer() ? support.create() : support.machine();
     }
 
     public void loadFromStack(ItemStack stack) {
@@ -195,7 +187,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     // Ticking
 
     public void serverTick() {
-        Machine machine = ensureMachine();
+        ensureMachine();
         if (!addedToNetwork) {
             addedToNetwork = true;
             ensureInternalNetwork();
@@ -204,38 +196,26 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         redstone.tick();
         PowerConfig power = ConfigModules.get(PowerConfig.class);
         if (level.getGameTime() % (long) power.tickFrequency == 0 && snooper instanceof Connector internal) {
-            for (Connector outside : hub.connectors()) {
-                double demand = internal.globalBufferSize() - internal.globalBuffer();
-                if (demand <= 0) {
-                    break;
-                }
-                double available = demand + outside.changeBuffer(-demand);
-                double rejected = internal.changeBuffer(available);
-                outside.changeBuffer(rejected);
-            }
+            PowerUtils.pullFrom(hub.connectors(), internal, internal.globalBufferSize() - internal.globalBuffer());
         }
-        machine.update();
-        boolean nowRunning = machine.isRunning();
-        boolean nowErrored = machine.lastError() != null;
-        if (nowRunning != running || nowErrored != errored) {
-            running = nowRunning;
-            errored = nowErrored;
+        if (support.update() && (support.isRunning() != running || support.hasErrored() != errored)) {
+            running = support.isRunning();
+            errored = support.hasErrored();
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
-        redstone.setOutputEnabled(nowRunning && hasRedstoneCard());
+        redstone.setOutputEnabled(running && hasRedstoneCard());
         components().update();
     }
 
     private boolean hasRedstoneCard() {
-        return data.components.stream().anyMatch(DriverRedstoneCard.INSTANCE::worksWith);
+        return ItemStacks.anyWorksWith(data.components, DriverRedstoneCard.INSTANCE);
     }
 
     private void ensureInternalNetwork() {
-        Machine machine = ensureMachine();
-        if (machine != null && machine.node() != null && machine.node().network() == null) {
-            NetworkAPIImpl.INSTANCE.joinNewNetwork(machine.node());
-            machine.node().connect(snooper);
+        ensureMachine();
+        if (support.joinNetwork()) {
+            support.node().connect(snooper);
         }
     }
 
@@ -323,19 +303,21 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
 
     @Callback(direct = true, doc = "function():boolean -- Returns whether the microcontroller is running.")
     public Object[] isRunning(Context context, Arguments args) {
+        Machine machine = support.machine();
         return new Object[] { machine != null && machine.isRunning() };
     }
 
     @Callback(direct = true,
               doc = "function():string -- Returns the reason the microcontroller crashed, if applicable.")
     public Object[] lastError(Context context, Arguments args) {
+        Machine machine = support.machine();
         return new Object[] { machine == null ? null : machine.lastError() };
     }
 
     private Direction checkSide(Arguments args) {
         int side = args.checkInteger(0);
         if (side < 0 || side > 5 || Direction.from3DDataValue(side) == facing()) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         return Direction.from3DDataValue(side);
     }
@@ -375,6 +357,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         }
         data.components.set(index, eeprom);
         components.added(index, eeprom);
+        Machine machine = support.machine();
         if (machine != null) {
             machine.onHostChanged();
         }
@@ -387,18 +370,12 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
 
     @Override
     public @Nullable Machine machine() {
-        return machine;
+        return support.machine();
     }
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack stack : data.components) {
-            if (!stack.isEmpty()) {
-                result.add(stack);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(data.components);
     }
 
     @Override
@@ -408,14 +385,14 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
 
     @Override
     public void onMachineConnect(Node node) {
-        if (machine != null && node == machine.node()) {
+        if (support.onMachineConnect(node)) {
             components().connect();
         }
     }
 
     @Override
     public void onMachineDisconnect(Node node) {
-        if (machine != null && node == machine.node() && components != null) {
+        if (support.isMachineNode(node) && components != null) {
             components.disconnect();
         }
     }
@@ -518,7 +495,8 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         if (side != facing()) {
             return new Node[] { componentNodes[side.get3DDataValue()] };
         }
-        return machine == null ? new Node[0] : new Node[] { machine.node() };
+        Node node = support.node();
+        return node == null ? new Node[0] : new Node[] { node };
     }
 
     // ----------------------------------------------------------------------- //
@@ -534,8 +512,9 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         if (snooper != null) {
             snooper.remove();
         }
-        if (machine != null && machine.node() != null) {
-            machine.node().remove();
+        Node node = support.node();
+        if (node != null) {
+            node.remove();
         }
     }
 
@@ -549,6 +528,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
     @Override
     public void setRemoved() {
         super.setRemoved();
+        Machine machine = support.machine();
         if (machine != null && !unloading) {
             machine.stop();
         }
@@ -576,11 +556,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         }
         hub.load(tag);
         redstone.load(tag);
-        if (machine != null) {
-            machine.load(tag.getCompound(TAG_COMPUTER));
-        } else {
-            pendingMachineNbt = tag.getCompound(TAG_COMPUTER);
-        }
+        support.load(tag);
         running = tag.getBoolean(TAG_RUNNING);
         errored = tag.getBoolean(TAG_ERROR);
     }
@@ -617,13 +593,7 @@ public class MicrocontrollerBlockEntity extends BlockEntity implements Microcont
         }
         hub.save(tag);
         redstone.save(tag);
-        if (machine != null) {
-            CompoundTag machineTag = new CompoundTag();
-            machine.save(machineTag);
-            tag.put(TAG_COMPUTER, machineTag);
-        } else if (pendingMachineNbt != null) {
-            tag.put(TAG_COMPUTER, pendingMachineNbt);
-        }
+        support.save(tag);
         tag.putBoolean(TAG_RUNNING, running);
         tag.putBoolean(TAG_ERROR, errored);
     }

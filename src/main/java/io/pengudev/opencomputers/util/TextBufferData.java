@@ -27,6 +27,7 @@ public final class TextBufferData {
 
     private int[][] buffer;
     private short[][] color;
+    private int version;
 
     public TextBufferData(int width, int height, PackedColor.ColorFormat format) {
         this.width = Math.max(1, width);
@@ -51,6 +52,19 @@ public final class TextBufferData {
             Arrays.fill(line, packed);
         }
         return result;
+    }
+
+    /** Changes whenever the characters, colors, size or format change. */
+    public int version() {
+        return version;
+    }
+
+    /**
+     * Marks the buffer as changed. The changing methods of this class call this themselves; it's for code that
+     * writes {@link #buffer()} or {@link #color()} directly, or changes the palette of the format.
+     */
+    public void markChanged() {
+        version++;
     }
 
     public int width() {
@@ -107,6 +121,7 @@ public final class TextBufferData {
         }
         format = value;
         packed = PackedColor.pack(foreground, background, format);
+        markChanged();
         return true;
     }
 
@@ -135,6 +150,7 @@ public final class TextBufferData {
         color = newColor;
         width = w;
         height = h;
+        markChanged();
         return true;
     }
 
@@ -180,6 +196,9 @@ public final class TextBufferData {
                 cx = s.offsetByCodePoints(cx, 1);
             }
         }
+        if (changed) {
+            markChanged();
+        }
         return changed;
     }
 
@@ -200,6 +219,9 @@ public final class TextBufferData {
                 changed |= line[x] != c || lineColor[x] != packed;
                 setChar(line, lineColor, x, c);
             }
+        }
+        if (changed) {
+            markChanged();
         }
         return changed;
     }
@@ -256,6 +278,9 @@ public final class TextBufferData {
                 changed = true;
             }
         }
+        if (changed) {
+            markChanged();
+        }
         return changed;
     }
 
@@ -281,6 +306,9 @@ public final class TextBufferData {
                     dstColors[x] = srcColor;
                 }
             }
+        }
+        if (changed) {
+            markChanged();
         }
         return changed;
     }
@@ -343,6 +371,7 @@ public final class TextBufferData {
                 }
             }
         }
+        markChanged();
     }
 
     public void save(CompoundTag nbt) {

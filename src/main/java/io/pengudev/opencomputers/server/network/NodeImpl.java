@@ -22,9 +22,9 @@ public class NodeImpl implements Node {
     private final Environment host;
     private final Visibility reachability;
 
-    // Both are assigned by the network this node is added to.
     String address;
-    ComponentNetwork network;
+    volatile ComponentNetwork network;
+    volatile NodeImpl[] links = ComponentNetwork.NO_NODES;
 
     NodeImpl(Environment host, Visibility reachability) {
         this.host = host;
@@ -53,17 +53,10 @@ public class NodeImpl implements Node {
 
     // ----------------------------------------------------------------------- //
 
+    /** Checked on every component call, so it allocates nothing and doesn't look anything up. */
     @Override
     public boolean isNeighborOf(Node other) {
-        if (!isInSameNetwork(other)) {
-            return false;
-        }
-        for (Node neighbor : network.neighbors(this)) {
-            if (neighbor == other) {
-                return true;
-            }
-        }
-        return false;
+        return other instanceof NodeImpl node && isInSameNetwork(other) && ComponentNetwork.areLinked(this, node);
     }
 
     @Override
@@ -77,20 +70,21 @@ public class NodeImpl implements Node {
 
     @Override
     public Iterable<Node> neighbors() {
+        ComponentNetwork network = this.network;
         return network == null ? List.of() : network.neighbors(this);
     }
 
     @Override
     public Iterable<Node> reachableNodes() {
+        ComponentNetwork network = this.network;
         return network == null ? List.of() : network.nodes(this);
     }
 
     // ----------------------------------------------------------------------- //
 
-    // A node should be in a network before it connects to another node, but some mods create nodes and connect
-    // them before the network is ready. Don't crash on that: the nodes get connected once the network is created.
     @Override
     public void connect(Node node) {
+        ComponentNetwork network = this.network;
         if (network != null) {
             network.connect(this, node);
         }
@@ -98,13 +92,15 @@ public class NodeImpl implements Node {
 
     @Override
     public void disconnect(Node node) {
-        if (network != null && isInSameNetwork(node)) {
+        ComponentNetwork network = this.network;
+        if (network != null && network == node.network()) {
             network.disconnect(this, node);
         }
     }
 
     @Override
     public void remove() {
+        ComponentNetwork network = this.network;
         if (network != null) {
             network.remove(this);
         }
@@ -114,6 +110,7 @@ public class NodeImpl implements Node {
 
     @Override
     public void sendToAddress(String target, String name, Object... data) {
+        ComponentNetwork network = this.network;
         if (network != null) {
             network.sendToAddress(this, target, name, data);
         }
@@ -121,6 +118,7 @@ public class NodeImpl implements Node {
 
     @Override
     public void sendToNeighbors(String name, Object... data) {
+        ComponentNetwork network = this.network;
         if (network != null) {
             network.sendToNeighbors(this, name, data);
         }
@@ -128,6 +126,7 @@ public class NodeImpl implements Node {
 
     @Override
     public void sendToReachable(String name, Object... data) {
+        ComponentNetwork network = this.network;
         if (network != null) {
             network.sendToReachable(this, name, data);
         }
@@ -135,6 +134,7 @@ public class NodeImpl implements Node {
 
     @Override
     public void sendToVisible(String name, Object... data) {
+        ComponentNetwork network = this.network;
         if (network != null) {
             network.sendToVisible(this, name, data);
         }
@@ -163,6 +163,7 @@ public class NodeImpl implements Node {
     }
 
     private boolean isInSameNetwork(Node other) {
+        ComponentNetwork network = this.network;
         return network != null && other != null && network == other.network();
     }
 
@@ -173,6 +174,7 @@ public class NodeImpl implements Node {
         if (nbt.contains(TAG_ADDRESS, Tag.TAG_STRING)) {
             String newAddress = nbt.getString(TAG_ADDRESS);
             if (!newAddress.isEmpty() && !newAddress.equals(address)) {
+                ComponentNetwork network = this.network;
                 if (network != null) {
                     network.remap(this, newAddress);
                 } else {

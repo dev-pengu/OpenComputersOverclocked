@@ -124,7 +124,7 @@ public final class AgentPlayer extends FakePlayer {
 
     private <T> T withItem(boolean tool, int slot, Function<ItemStack, T> action, boolean repair) {
         Set<ItemEntity> itemsBefore = new HashSet<>(nearbyItems());
-        ItemStack stack = tool ? agent.tool() : agent.inventoryItem(slot);
+        ItemStack stack = tool ? agent.inventory().tool() : agent.inventory().inventoryItem(slot);
         ItemStack before = stack.copy();
         getInventory().clearContent();
         getInventory().selected = 0;
@@ -143,14 +143,14 @@ public final class AgentPlayer extends FakePlayer {
                 applyDamageRate(before, after);
             }
             if (tool) {
-                agent.setTool(after);
+                agent.inventory().setTool(after);
             } else {
-                agent.setInventoryItem(slot, after);
+                agent.inventory().setInventoryItem(slot, after);
             }
             for (int i = 0; i < getInventory().getContainerSize(); i++) {
                 ItemStack other = getInventory().getItem(i);
                 if (!other.isEmpty()) {
-                    agent.spawnStack(agent.insert(other), null);
+                    agent.spawnStack(agent.inventory().insert(other), null);
                 }
             }
             getInventory().clearContent();
@@ -165,7 +165,7 @@ public final class AgentPlayer extends FakePlayer {
     private void collectDroppedItems(Set<ItemEntity> before) {
         for (ItemEntity item : nearbyItems()) {
             if (!before.contains(item) && item.isAlive()) {
-                ItemStack rest = agent.insert(item.getItem().copy());
+                ItemStack rest = agent.inventory().insert(item.getItem());
                 if (rest.isEmpty()) {
                     item.discard();
                 } else {

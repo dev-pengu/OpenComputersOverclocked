@@ -13,8 +13,8 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.component.Keyboard;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 import io.pengudev.opencomputers.server.component.TabletComponent;
-import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
-import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineSupport;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -25,9 +25,6 @@ import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * A tablet that's in a player's inventory, on the server: its computer, in a network of its own with its
  * components and its {@code tablet} component. It lives while its item is ticked, see {@link Tablets}, and keeps
@@ -35,7 +32,6 @@ import java.util.List;
  */
 public final class TabletWrapper implements Tablet {
 
-    private static final String TAG_COMPONENT = "oc:component";
     private static final String TAG_MACHINE = "oc:data";
 
     final String id;
@@ -44,6 +40,7 @@ public final class TabletWrapper implements Tablet {
     private ServerPlayer player;
 
     private final TabletData data;
+    private final MachineSupport support = new MachineSupport(this, TAG_MACHINE);
     private final Machine machine;
     private final TabletComponent tablet;
     private final ItemComponents components;
@@ -65,13 +62,12 @@ public final class TabletWrapper implements Tablet {
             components.items().set(i, data.items.get(i));
         }
         components.items().set(containerIndex(), data.containerContent);
-        this.machine = MachineAPIImpl.INSTANCE.create(this);
-        CompoundTag tag = stack.getOrCreateTag();
+        this.machine = support.create();
         if (tablet.node() != null) {
-            tablet.load(tag.getCompound(TAG_COMPONENT));
+            tablet.load(TabletData.componentState(stack));
         }
-        machine.load(tag.getCompound(TAG_MACHINE));
-        NetworkAPIImpl.INSTANCE.joinNewNetwork(machine.node());
+        support.load(TabletData.machineTag(stack));
+        support.joinNetwork();
         if (tablet.node() instanceof Connector connector) {
             connector.changeBuffer(Math.max(0, data.energy - connector.globalBuffer()));
         }
@@ -105,7 +101,7 @@ public final class TabletWrapper implements Tablet {
     }
 
     private @Nullable Node machineNode() {
-        return machine == null ? null : machine.node();
+        return support.node();
     }
 
     public TabletData data() {
@@ -139,10 +135,10 @@ public final class TabletWrapper implements Tablet {
         if (isCreative() && now % (long) power.tickFrequency == 0 && machine.node() instanceof Connector connector) {
             connector.changeBuffer(Double.POSITIVE_INFINITY);
         }
-        machine.update();
+        support.update();
         components.update();
         Tablets.sendScreen(this, player);
-        boolean running = machine.isRunning();
+        boolean running = support.isRunning();
         if (tablet.node() instanceof Connector connector) {
             data.energy = connector.globalBuffer();
             data.maxEnergy = connector.globalBufferSize();
@@ -168,10 +164,7 @@ public final class TabletWrapper implements Tablet {
 
     private void syncToStack() {
         ticksSinceSync = 0;
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putBoolean(TabletData.TAG_RUNNING, data.isRunning);
-        tag.putDouble(TabletData.TAG_ENERGY, data.energy);
-        tag.putDouble(TabletData.TAG_MAX_ENERGY, data.maxEnergy);
+        data.saveStatus(stack);
     }
 
     private void saveComponents() {
@@ -181,32 +174,24 @@ public final class TabletWrapper implements Tablet {
             data.energy = connector.globalBuffer();
             data.maxEnergy = connector.globalBufferSize();
         }
-        CompoundTag tag = stack.getOrCreateTag();
-        data.save(tag);
+        data.save(stack);
         CompoundTag tabletTag = new CompoundTag();
         tablet.save(tabletTag);
-        tag.put(TAG_COMPONENT, tabletTag);
+        TabletData.setComponentState(stack, tabletTag);
     }
 
     void writeToStack() {
         saveComponents();
-        CompoundTag tag = stack.getOrCreateTag();
-        CompoundTag machineTag = new CompoundTag();
-        machine.save(machineTag);
-        machineTag.remove("state");
-        tag.put(TAG_MACHINE, machineTag);
+        CompoundTag tag = TabletData.machineTag(stack);
+        support.save(tag);
+        tag.getCompound(TAG_MACHINE).remove("state");
     }
 
     void dispose() {
         machine.stop();
         data.isRunning = false;
         writeToStack();
-        Node node = machine.node();
-        if (node != null && node.network() != null) {
-            List<Node> nodes = new ArrayList<>();
-            node.network().nodes().forEach(nodes::add);
-            nodes.forEach(Node::remove);
-        }
+        support.removeNetwork();
     }
 
     public double charge(double amount) {
@@ -226,13 +211,7 @@ public final class TabletWrapper implements Tablet {
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack item : components.items()) {
-            if (!item.isEmpty()) {
-                result.add(item);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(components.items());
     }
 
     @Override
@@ -242,7 +221,7 @@ public final class TabletWrapper implements Tablet {
 
     @Override
     public void onMachineConnect(Node node) {
-        if (node != machine.node()) {
+        if (!support.onMachineConnect(node)) {
             return;
         }
         components.connect();
@@ -263,7 +242,7 @@ public final class TabletWrapper implements Tablet {
 
     @Override
     public void onMachineDisconnect(Node node) {
-        if (node == machine.node()) {
+        if (support.isMachineNode(node)) {
             components.disconnect();
             if (tablet.node() != null) {
                 tablet.node().remove();

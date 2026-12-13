@@ -60,7 +60,7 @@ public class DroneMenu extends AbstractContainerMenu {
     }
 
     public int inventorySize() {
-        return drone == null ? 0 : drone.inventorySize();
+        return drone == null ? 0 : drone.inventory().inventorySize();
     }
 
     @Override

@@ -7,6 +7,7 @@ import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.ScreenInputPacket;
 import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -74,8 +75,7 @@ public class ScreenGui extends Screen {
 
         @Override
         public boolean isValid(Player player) {
-            return !screen.isRemoved() &&
-                    player.distanceToSqr(screen.xPosition(), screen.yPosition(), screen.zPosition()) <= 64;
+            return !screen.isRemoved() && Reach.canReach(player, screen.bounds());
         }
     }
 

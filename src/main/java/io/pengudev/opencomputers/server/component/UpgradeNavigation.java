@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Rotatable;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -10,7 +11,7 @@ import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
-import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.data.NavigationUpgradeData;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
@@ -71,7 +72,7 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
     private MapItemSavedData checkMap() {
         MapItemSavedData data = mapData();
         if (data == null) {
-            throw new IllegalArgumentException("invalid map");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_MAP);
         }
         return data;
     }
@@ -91,7 +92,7 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
         if (Math.abs(relativeX) <= size / 2.0 && Math.abs(relativeZ) <= size / 2.0) {
             return new Object[] { relativeX, host.yPosition(), relativeZ };
         }
-        return new Object[] { null, "out of range" };
+        return new Object[] { null, ErrorMessage.OUT_OF_RANGE };
     }
 
     @Callback(doc = "function():number -- Get the current orientation of the robot.")
@@ -113,7 +114,7 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
         }
         double cost = range * ConfigModules.get(PowerConfig.class).wirelessCostPerRange(1) * 0.25;
         if (!(node() instanceof Connector connector) || !connector.tryChangeBuffer(-cost)) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         context.pause(0.5);
         Level level = host.level();
@@ -150,8 +151,8 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
     @Override
     public void load(CompoundTag nbt) {
         super.load(nbt);
-        map = nbt.contains(NavigationUpgradeItem.TAG_MAP) ?
-                ItemStack.of(nbt.getCompound(NavigationUpgradeItem.TAG_MAP)) :
+        map = nbt.contains(NavigationUpgradeData.TAG_MAP) ?
+                ItemStack.of(nbt.getCompound(NavigationUpgradeData.TAG_MAP)) :
                 ItemStack.EMPTY;
     }
 
@@ -159,7 +160,7 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
     public void save(CompoundTag nbt) {
         super.save(nbt);
         if (!map.isEmpty()) {
-            nbt.put(NavigationUpgradeItem.TAG_MAP, map.save(new CompoundTag()));
+            nbt.put(NavigationUpgradeData.TAG_MAP, map.save(new CompoundTag()));
         }
     }
 }

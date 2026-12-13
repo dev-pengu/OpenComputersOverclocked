@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.vanilla;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -43,7 +44,7 @@ public final class DriverNoteBlock extends DriverSidedBlock {
         private BlockState state() throws Exception {
             BlockState state = target.level().getBlockState(target.pos());
             if (!(state.getBlock() instanceof NoteBlock)) {
-                throw new Exception("note block is gone");
+                throw new Exception(ErrorMessage.NOTE_BLOCK_IS_GONE);
             }
             return state;
         }
@@ -78,7 +79,7 @@ public final class DriverNoteBlock extends DriverSidedBlock {
 
         private void setPitch(int value) throws Exception {
             if (value < 1 || value > 25) {
-                throw new IllegalArgumentException("invalid pitch");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_PITCH);
             }
             target.level().setBlock(target.pos(), state().setValue(NoteBlock.NOTE, value - 1), Block.UPDATE_ALL);
         }

@@ -2,13 +2,15 @@ package io.pengudev.opencomputers.util;
 
 import io.pengudev.opencomputers.api.internal.TextBuffer.ColorDepth;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /** The resolutions and color depths of the three tiers of screens and graphics cards. */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ScreenTiers {
 
     private static final int[][] RESOLUTIONS = { { 50, 16 }, { 80, 25 }, { 160, 50 } };
     private static final ColorDepth[] DEPTHS = { ColorDepth.OneBit, ColorDepth.FourBit, ColorDepth.EightBit };
-
-    private ScreenTiers() {}
 
     private static int clamp(int tier) {
         return Math.max(0, Math.min(RESOLUTIONS.length - 1, tier));

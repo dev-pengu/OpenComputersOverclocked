@@ -26,6 +26,8 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
@@ -34,9 +36,8 @@ import java.util.Objects;
  * Inventories and tanks in the world, through Forge's capabilities: of block entities, and of entities like chest
  * minecarts in the block's space. Used by components that move items and fluids, like the transposer.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class WorldInventories {
-
-    private WorldInventories() {}
 
     public record Source(IItemHandler inventory, BlockPos pos, @Nullable BlockEntity blockEntity,
                          @Nullable Entity entity) {}

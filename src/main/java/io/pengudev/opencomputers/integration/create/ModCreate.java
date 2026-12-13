@@ -1,19 +1,22 @@
 package io.pengudev.opencomputers.integration.create;
 
 import io.pengudev.opencomputers.common.tool.Wrenches;
+import io.pengudev.opencomputers.integration.ContentIntegration;
 import io.pengudev.opencomputers.integration.create.computer.CreateComputers;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.Create;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * Create integration: tier two redstone cards are redstone links; Create's blocks with computer support are
@@ -21,14 +24,27 @@ import com.simibubi.create.Create;
  * Only loaded with Create present. Our blocks with block entities are tagged {@code forge:relocation_not_supported},
  * so contraptions leave them in place.
  */
-public final class ModCreate {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModCreate implements ContentIntegration<ModCreate> {
 
-    private ModCreate() {}
+    private static ModCreate INSTANCE;
 
-    public static void register(DriverRegistry drivers) {
+    public static ModCreate instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModCreate();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         CreateRedstoneLinks.register();
         CreateComputers.register(drivers);
-        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, ModCreate::onRightClickBlock);
+    }
+
+    @Override
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
+        forgeBus.addListener(EventPriority.LOW, ModCreate::onRightClickBlock);
     }
 
     private static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {

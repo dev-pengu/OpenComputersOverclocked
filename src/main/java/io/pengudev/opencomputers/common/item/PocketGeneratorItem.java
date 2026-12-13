@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.item;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.common.item.data.PocketGeneratorData;
 import io.pengudev.opencomputers.common.menu.PocketGeneratorMenu;
 import io.pengudev.opencomputers.common.nanomachines.NanomachineController;
 import io.pengudev.opencomputers.common.nanomachines.NanomachinesAPIImpl;
@@ -11,7 +12,6 @@ import io.pengudev.opencomputers.config.module.PowerConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -45,13 +45,6 @@ public class PocketGeneratorItem extends Item {
 
     public static final String LIT_PROPERTY = "lit";
 
-    private static final String TAG_ENERGY = "oc:energy";
-    private static final String TAG_BURN = "oc:burn";
-    private static final String TAG_BURN_TOTAL = "oc:burnTotal";
-    private static final String TAG_LIT = "oc:lit";
-    private static final String TAG_FUEL = "oc:fuel";
-    private static final String TAG_CHARGING_OFF = "oc:chargingOff";
-
     private static final String PREFIX = "item." + Constants.MOD_ID + ".pocket_generator.";
     public static final String ENERGY = PREFIX + "energy";
     public static final String FUEL = PREFIX + "fuel";
@@ -78,60 +71,8 @@ public class PocketGeneratorItem extends Item {
 
     // ----------------------------------------------------------------------- //
 
-    public static int energy(ItemStack stack) {
-        return stack.getTag() == null ? 0 : stack.getTag().getInt(TAG_ENERGY);
-    }
-
-    public static void setEnergy(ItemStack stack, int energy) {
-        if (energy != energy(stack)) {
-            stack.getOrCreateTag().putInt(TAG_ENERGY, energy);
-        }
-    }
-
     public static int capacity() {
         return config().pocketGeneratorCapacity;
-    }
-
-    public static boolean isLit(ItemStack stack) {
-        return stack.getTag() != null && stack.getTag().getBoolean(TAG_LIT);
-    }
-
-    public static float burnProgress(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        int total = tag == null ? 0 : tag.getInt(TAG_BURN_TOTAL);
-        return total <= 0 ? 0 : Math.min(1, tag.getInt(TAG_BURN) / (float) total);
-    }
-
-    public static boolean isCharging(ItemStack stack) {
-        return stack.getTag() == null || !stack.getTag().getBoolean(TAG_CHARGING_OFF);
-    }
-
-    public static void toggleCharging(ItemStack stack) {
-        if (isCharging(stack)) {
-            stack.getOrCreateTag().putBoolean(TAG_CHARGING_OFF, true);
-        } else {
-            stack.removeTagKey(TAG_CHARGING_OFF);
-        }
-    }
-
-    public static @Nullable CompoundTag fuelTag(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
-        return tag != null && tag.contains(TAG_FUEL, Tag.TAG_COMPOUND) ? tag.getCompound(TAG_FUEL) : null;
-    }
-
-    public static ItemStack fuel(ItemStack stack) {
-        CompoundTag tag = fuelTag(stack);
-        return tag == null ? ItemStack.EMPTY : ItemStack.of(tag);
-    }
-
-    public static @Nullable CompoundTag setFuel(ItemStack stack, ItemStack fuel) {
-        if (fuel.isEmpty()) {
-            stack.removeTagKey(TAG_FUEL);
-            return null;
-        }
-        CompoundTag tag = fuel.save(new CompoundTag());
-        stack.getOrCreateTag().put(TAG_FUEL, tag);
-        return tag;
     }
 
     public static boolean isFuel(ItemStack stack) {
@@ -154,9 +95,8 @@ public class PocketGeneratorItem extends Item {
     static void update(ItemStack stack, Player player, int ticks) {
         PowerConfig config = config();
         int capacity = config.pocketGeneratorCapacity;
-        int energy = Math.min(energy(stack), capacity);
-        CompoundTag tag = stack.getOrCreateTag();
-        int burn = tag.getInt(TAG_BURN);
+        int energy = Math.min(PocketGeneratorData.energy(stack), capacity);
+        int burn = PocketGeneratorData.burn(stack);
         boolean lit = false;
 
         int remaining = ticks;
@@ -179,21 +119,16 @@ public class PocketGeneratorItem extends Item {
         int before = energy;
         energy -= chargeNanomachines(player, Math.min(budget, energy));
         budget -= before - energy;
-        if (isCharging(stack)) {
+        if (PocketGeneratorData.isCharging(stack)) {
             energy -= chargeItems(stack, player, Math.min(budget, energy), ticks);
         }
 
-        setEnergy(stack, energy);
-        if (burn != tag.getInt(TAG_BURN)) {
-            tag.putInt(TAG_BURN, burn);
-        }
-        if (lit != tag.getBoolean(TAG_LIT)) {
-            tag.putBoolean(TAG_LIT, lit);
-        }
+        PocketGeneratorData.setEnergy(stack, energy);
+        PocketGeneratorData.setBurn(stack, burn, lit);
     }
 
     private static int burnFuel(ItemStack stack, Player player) {
-        ItemStack fuel = fuel(stack);
+        ItemStack fuel = PocketGeneratorData.fuel(stack);
         int burnTime = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, null);
         if (burnTime <= 0) {
             return 0;
@@ -205,8 +140,8 @@ public class PocketGeneratorItem extends Item {
         } else if (!leftover.isEmpty()) {
             player.getInventory().placeItemBackInInventory(leftover);
         }
-        setFuel(stack, fuel);
-        stack.getOrCreateTag().putInt(TAG_BURN_TOTAL, burnTime);
+        PocketGeneratorData.setFuel(stack, fuel);
+        PocketGeneratorData.setBurnTotal(stack, burnTime);
         return burnTime;
     }
 
@@ -269,8 +204,9 @@ public class PocketGeneratorItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer serverPlayer) {
             if (player.isShiftKeyDown()) {
-                toggleCharging(stack);
-                player.displayClientMessage(Component.translatable(isCharging(stack) ? CHARGING_ON : CHARGING_OFF),
+                PocketGeneratorData.toggleCharging(stack);
+                player.displayClientMessage(
+                        Component.translatable(PocketGeneratorData.isCharging(stack) ? CHARGING_ON : CHARGING_OFF),
                         true);
             } else {
                 NetworkHooks.openScreen(serverPlayer, new SimpleMenuProvider(
@@ -287,9 +223,9 @@ public class PocketGeneratorItem extends Item {
         if (action != ClickAction.SECONDARY || other.isEmpty() || !slot.allowModification(player) || !isFuel(other)) {
             return false;
         }
-        ItemStack fuel = fuel(stack);
+        ItemStack fuel = PocketGeneratorData.fuel(stack);
         if (fuel.isEmpty()) {
-            setFuel(stack, other.split(other.getCount()));
+            PocketGeneratorData.setFuel(stack, other.split(other.getCount()));
         } else if (ItemStack.isSameItemSameTags(fuel, other)) {
             int moved = Math.min(other.getCount(), fuel.getMaxStackSize() - fuel.getCount());
             if (moved <= 0) {
@@ -297,7 +233,7 @@ public class PocketGeneratorItem extends Item {
             }
             fuel.grow(moved);
             other.shrink(moved);
-            setFuel(stack, fuel);
+            PocketGeneratorData.setFuel(stack, fuel);
         } else {
             return false;
         }
@@ -328,7 +264,7 @@ public class PocketGeneratorItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.round(13f * Math.min(1, energy(stack) / (float) Math.max(1, capacity())));
+        return Math.round(13f * Math.min(1, PocketGeneratorData.energy(stack) / (float) Math.max(1, capacity())));
     }
 
     @Override
@@ -338,11 +274,12 @@ public class PocketGeneratorItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(ItemTooltips.line(ENERGY, String.format("%,d", energy(stack)), String.format("%,d", capacity())));
-        ItemStack fuel = fuel(stack);
+        tooltip.add(ItemTooltips.line(ENERGY, String.format("%,d", PocketGeneratorData.energy(stack)),
+                String.format("%,d", capacity())));
+        ItemStack fuel = PocketGeneratorData.fuel(stack);
         tooltip.add(fuel.isEmpty() ? ItemTooltips.line(NO_FUEL) :
                 ItemTooltips.line(FUEL, fuel.getCount() + "x", fuel.getHoverName().getString()));
-        tooltip.add(ItemTooltips.line(isCharging(stack) ? CHARGING_ON : CHARGING_OFF));
+        tooltip.add(ItemTooltips.line(PocketGeneratorData.isCharging(stack) ? CHARGING_ON : CHARGING_OFF));
         tooltip.add(Component.translatable(TOGGLE_HINT).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

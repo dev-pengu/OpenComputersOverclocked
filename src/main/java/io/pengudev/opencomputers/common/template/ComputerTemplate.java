@@ -25,7 +25,7 @@ import java.util.function.Predicate;
  * Base of templates of devices that are computers: they need a CPU and, mostly, RAM, and their parts' complexity
  * is limited by their case's and CPU's tiers.
  */
-public abstract class ComputerTemplate implements AssemblerTemplates.Template {
+public abstract class ComputerTemplate implements Template {
 
     public static final String PREFIX = "gui." + Constants.MOD_ID + ".assembler.";
     public static final String COLLECT_RESULT = PREFIX + "collect_result";
@@ -69,7 +69,7 @@ public abstract class ComputerTemplate implements AssemblerTemplates.Template {
     }
 
     @Override
-    public AssemblerTemplates.Validation validate(Container inventory) {
+    public Template.Validation validate(Container inventory) {
         boolean hasCPU = hasCPU(inventory);
         boolean hasRAM = hasRAM(inventory);
         boolean requiresRAM = requiresRAM(inventory);
@@ -89,7 +89,7 @@ public abstract class ComputerTemplate implements AssemblerTemplates.Template {
         if (!warnings.isEmpty()) {
             warnings.add(0, Component.translatable(WARNINGS));
         }
-        return new AssemblerTemplates.Validation(valid, progress, warnings);
+        return new Template.Validation(valid, progress, warnings);
     }
 
     protected static List<ItemStack> parts(Container inventory) {

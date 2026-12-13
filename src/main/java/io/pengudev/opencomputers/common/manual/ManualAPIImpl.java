@@ -19,8 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -57,7 +55,7 @@ public final class ManualAPIImpl implements ManualAPI {
         if (player instanceof ServerPlayer serverPlayer) {
             NetworkService.sendToPlayer(serverPlayer, new OpenManualPacket(Optional.ofNullable(location)));
         } else if (player.level().isClientSide()) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DataPadScreen.open(location));
+            DataPadScreen.open(location);
         }
     }
 

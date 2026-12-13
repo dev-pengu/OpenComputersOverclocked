@@ -129,6 +129,82 @@ class ComponentNetworkTest {
         }
 
         @Test
+        void removingHubSplitsIntoEveryBranch() {
+            // A hub with three branches of different lengths, one of them a loop back to itself.
+            TestHost hub = withNode("hub", Visibility.Network);
+            TestHost a1 = withNode("a1", Visibility.Network);
+            TestHost b1 = withNode("b1", Visibility.Network);
+            TestHost b2 = withNode("b2", Visibility.Network);
+            TestHost c1 = withNode("c1", Visibility.Network);
+            TestHost c2 = withNode("c2", Visibility.Network);
+            TestHost c3 = withNode("c3", Visibility.Network);
+            api.joinNewNetwork(hub.node);
+            hub.node.connect(a1.node);
+            hub.node.connect(b1.node);
+            b1.node.connect(b2.node);
+            hub.node.connect(c1.node);
+            c1.node.connect(c2.node);
+            c2.node.connect(c3.node);
+            c3.node.connect(c1.node);
+
+            hub.node.remove();
+
+            assertNotSame(a1.node.network(), b1.node.network());
+            assertNotSame(b1.node.network(), c1.node.network());
+            assertNotSame(a1.node.network(), c1.node.network());
+            assertSame(b1.node.network(), b2.node.network());
+            assertSame(c1.node.network(), c3.node.network());
+            assertEquals(1, size(a1.node.network().nodes()));
+            assertEquals(2, size(b1.node.network().nodes()));
+            assertEquals(3, size(c1.node.network().nodes()));
+            assertEquals(1, a1.disconnects("b2"), "split is seen across every pair of parts");
+            assertEquals(1, c3.disconnects("a1"), "split is seen across every pair of parts");
+            assertEquals(1, b2.disconnects("c2"), "split is seen across every pair of parts");
+            assertEquals(0, c1.disconnects("c3"), "nodes that stay together aren't told anything");
+        }
+
+        @Test
+        void removingNodeWhoseNeighborsMeetElsewhereKeepsNetwork() {
+            // A ring: removing one node leaves the others connected the long way round.
+            TestHost[] ring = new TestHost[6];
+            for (int i = 0; i < ring.length; i++) {
+                ring[i] = withNode("r" + i, Visibility.Network);
+            }
+            api.joinNewNetwork(ring[0].node);
+            for (int i = 1; i < ring.length; i++) {
+                ring[i - 1].node.connect(ring[i].node);
+            }
+            ring[ring.length - 1].node.connect(ring[0].node);
+
+            ring[0].node.remove();
+
+            assertSame(ring[1].node.network(), ring[ring.length - 1].node.network());
+            assertEquals(ring.length - 1, size(ring[1].node.network().nodes()));
+            assertEquals(0, ring[1].disconnects("r5"));
+            assertEquals(1, ring[1].disconnects("r0"));
+        }
+
+        @Test
+        void neighborsAndNodesStayCorrectAfterSplitAndRejoin() {
+            TestHost a = withNode("A", Visibility.Network);
+            TestHost b = withNode("B", Visibility.Network);
+            TestHost c = withNode("C", Visibility.Network);
+            api.joinNewNetwork(a.node);
+            a.node.connect(b.node);
+            b.node.connect(c.node);
+
+            a.node.disconnect(b.node);
+            c.node.connect(a.node);
+
+            assertSame(a.node.network(), b.node.network());
+            assertEquals(3, size(a.node.network().nodes()));
+            assertTrue(a.node.isNeighborOf(c.node) && c.node.isNeighborOf(a.node));
+            assertFalse(a.node.isNeighborOf(b.node));
+            assertEquals(1, size(a.node.neighbors()));
+            assertEquals(2, size(c.node.neighbors()));
+        }
+
+        @Test
         void connectingExistingEdgeAgainIsNoop() {
             TestHost a = withNode("A", Visibility.Network);
             TestHost b = withNode("B", Visibility.Network);
@@ -229,8 +305,22 @@ class ComponentNetworkTest {
 
     @Test
     void abortStopsMessageDelivery() {
+        // Delivery order isn't defined, so both receivers abort: whichever gets the message first stops it.
         TestHost source = withNode("s", Visibility.Network);
-        TestHost aborting = new TestHost("x1") {
+        TestHost first = abortingHost("x1");
+        TestHost second = abortingHost("x2");
+        api.joinNewNetwork(source.node);
+        source.node.connect(first.node);
+        source.node.connect(second.node);
+
+        source.node.sendToReachable("stop");
+
+        assertTrue(first.messages.contains("stop") ^ second.messages.contains("stop"),
+                "exactly one receiver got the message");
+    }
+
+    private TestHost abortingHost(String label) {
+        TestHost host = new TestHost(label) {
 
             @Override
             public void onMessage(Message message) {
@@ -238,16 +328,8 @@ class ComponentNetworkTest {
                 message.abort();
             }
         };
-        aborting.node = api.newNode(aborting, Visibility.Network).create();
-        TestHost other = withNode("x2", Visibility.Network);
-        api.joinNewNetwork(source.node);
-        source.node.connect(aborting.node);
-        source.node.connect(other.node);
-
-        source.node.sendToReachable("stop");
-
-        assertTrue(aborting.messages.contains("stop") ^ other.messages.contains("stop"),
-                "exactly one receiver got the message");
+        host.node = api.newNode(host, Visibility.Network).create();
+        return host;
     }
 
     @Test

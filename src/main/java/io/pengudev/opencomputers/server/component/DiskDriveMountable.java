@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.StateAware;
 import io.pengudev.opencomputers.api.component.RackBusConnectable;
 import io.pengudev.opencomputers.api.component.RackMountable;
@@ -99,7 +100,7 @@ public class DiskDriveMountable implements RackMountable, EnvironmentHost, Analy
     @Callback(doc = "function(): string -- Return the internal floppy disk address")
     public Object[] media(Context context, Arguments args) {
         Node node = filesystemNode();
-        return node == null ? new Object[] { null, "drive is empty" } : new Object[] { node.address() };
+        return node == null ? new Object[] { null, ErrorMessage.DRIVE_IS_EMPTY } : new Object[] { node.address() };
     }
 
     private boolean eject(double velocity) {

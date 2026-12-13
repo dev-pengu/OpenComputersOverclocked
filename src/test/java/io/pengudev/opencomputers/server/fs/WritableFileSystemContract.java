@@ -146,6 +146,8 @@ abstract class WritableFileSystemContract {
 
         assertThrows(IOException.class, () -> reader.write(new byte[] { 1 }));
         assertThrows(IOException.class, () -> writer.read(new byte[1]));
+
+        fs.close();
     }
 
     @Test
@@ -201,6 +203,8 @@ abstract class WritableFileSystemContract {
         handle.write(new byte[10]);
         IOException e = assertThrows(IOException.class, () -> handle.write(new byte[1]));
         assertEquals("not enough space", e.getMessage());
+
+        fs.close();
     }
 
     @Test

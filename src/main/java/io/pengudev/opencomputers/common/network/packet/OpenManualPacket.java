@@ -1,13 +1,9 @@
 package io.pengudev.opencomputers.common.network.packet;
 
 import io.pengudev.opencomputers.api.manual.ManualLocation;
-import io.pengudev.opencomputers.client.ClientPacketHandler;
 import io.pengudev.opencomputers.common.network.NetworkService;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
 import java.util.Optional;
 
@@ -24,10 +20,5 @@ public record OpenManualPacket(Optional<ManualLocation> location) implements Net
             b.writeUtf(l.entry());
             b.writeVarInt(l.page());
         });
-    }
-
-    @Override
-    public void execute(NetworkEvent.Context context) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.onOpenManual(this));
     }
 }

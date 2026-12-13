@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.block;
 
 import io.pengudev.opencomputers.common.blockentity.CaseBlockEntity;
+import io.pengudev.opencomputers.common.blockentity.ComputerUsers;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 
 import org.jetbrains.annotations.Nullable;
@@ -145,6 +147,21 @@ public class CaseBlock extends BaseEntityBlock implements NetworkBlock, ToolRota
         return level.isClientSide() ?
                 createTickerHelper(type, OCBlockEntities.CASE.get(), (l, pos, s, computer) -> computer.clientTick()) :
                 createTickerHelper(type, OCBlockEntities.CASE.get(), (l, pos, s, computer) -> computer.serverTick());
+    }
+
+    @Override
+    public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        if (!ComputerUsers.canBreak(player.level(), level.getBlockEntity(pos), player)) {
+            return 0;
+        }
+        return super.getDestroyProgress(state, player, level, pos);
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest,
+                                       FluidState fluid) {
+        return ComputerUsers.canBreak(level, level.getBlockEntity(pos), player) &&
+                super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
 
     @Override

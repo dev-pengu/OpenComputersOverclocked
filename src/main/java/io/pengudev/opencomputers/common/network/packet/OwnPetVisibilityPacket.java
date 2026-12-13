@@ -5,10 +5,9 @@ import io.pengudev.opencomputers.server.PetVisibility;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 /** A client telling the server whether it wants its own pet shown to others (the {@code hideOwnPet} option). */
-public record OwnPetVisibilityPacket(boolean visible) implements NetworkService.NetPacket {
+public record OwnPetVisibilityPacket(boolean visible) implements NetworkService.ServerboundPacket {
 
     public static OwnPetVisibilityPacket decode(FriendlyByteBuf buffer) {
         return new OwnPetVisibilityPacket(buffer.readBoolean());
@@ -20,10 +19,7 @@ public record OwnPetVisibilityPacket(boolean visible) implements NetworkService.
     }
 
     @Override
-    public void execute(NetworkEvent.Context context) {
-        ServerPlayer player = context.getSender();
-        if (player != null) {
-            PetVisibility.set(player, visible);
-        }
+    public void handle(ServerPlayer player) {
+        PetVisibility.set(player, visible);
     }
 }

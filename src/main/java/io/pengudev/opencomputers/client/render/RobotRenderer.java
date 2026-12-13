@@ -34,6 +34,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -43,6 +44,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Robots: a small box body on two hover pods, with a neck and a visor head that holds the robot's tool. While running
@@ -146,7 +148,9 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
         var renderers = new UpgradeRenderer[points.length];
         List<ItemStack> wildcards = new ArrayList<>();
         List<ItemStack> parts = new ArrayList<>(robot.data().components);
-        parts.addAll(robot.equipment().subList(1, Robot.EQUIPMENT_SLOTS));
+        for (int slot = 1; slot < Robot.EQUIPMENT_SLOTS; slot++) {
+            parts.add(robot.inventory().getItem(slot));
+        }
         for (ItemStack stack : parts) {
             var renderer = RobotUpgradeRenderer.rendererFor(stack);
             if (stack.isEmpty() || renderer == null) {
@@ -221,7 +225,7 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
     /** The tool, held by the head: just below the visor's front, nodding with the head. */
     private void renderTool(RobotBlockEntity proxy, Robot robot, float headPitch, PoseStack pose,
                             MultiBufferSource buffers, int light, int overlay) {
-        ItemStack tool = robot.equipment().get(0);
+        ItemStack tool = robot.inventory().tool();
         if (tool.isEmpty() || proxy.getLevel() == null) {
             return;
         }
@@ -238,17 +242,18 @@ public class RobotRenderer implements BlockEntityRenderer<RobotBlockEntity> {
     }
 
     private static int experienceTint(Robot robot) {
-        double experience = 0;
+        AtomicDouble experience = new AtomicDouble(0);
         for (ItemStack stack : robot.upgradeStacks()) {
             if (stack.is(OCItems.EXPERIENCE_UPGRADE.get())) {
-                experience += ItemTooltips.dataTag(stack)
-                        .getDouble(UpgradeExperience.TAG_XP);
+                Optional.ofNullable(ItemTooltips.dataTag(stack))
+                        .ifPresent(tag -> experience.addAndGet(tag
+                                .getDouble(UpgradeExperience.TAG_XP)));
             }
         }
-        if (experience <= 0) {
+        if (experience.get() <= 0) {
             return 0xFFFFFF;
         }
-        int level = UpgradeExperience.levelFor(experience);
+        int level = UpgradeExperience.levelFor(experience.get());
         return level > 19 ? 0x66FFFF : level > 9 ? 0xFFFF66 : 0xFFFFFF;
     }
 

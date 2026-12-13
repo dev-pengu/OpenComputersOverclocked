@@ -11,4 +11,6 @@ dependencies {
     implementation(pluginDependency(libs.plugins.modDevGradle))
     implementation(pluginDependency(libs.plugins.spotless))
     implementation(pluginDependency(libs.plugins.lombok))
+    implementation(pluginDependency(libs.plugins.minotaur))
+    implementation(pluginDependency(libs.plugins.curseForgeGradle))
 }

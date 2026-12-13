@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.component.RackBusConnectable;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
@@ -101,7 +102,7 @@ public class NetworkCard extends WakeMessageAware implements DeviceInfo, RackBus
             return new Object[] { false };
         }
         if (openPorts.size() >= maxOpenPorts()) {
-            throw new IOException("too many open ports");
+            throw new IOException(ErrorMessage.TOO_MANY_OPEN_PORTS);
         }
         return new Object[] { openPorts.add(port) };
     }
@@ -155,7 +156,7 @@ public class NetworkCard extends WakeMessageAware implements DeviceInfo, RackBus
 
     protected static int checkPort(int port) {
         if (port < 1 || port > 0xFFFF) {
-            throw new IllegalArgumentException("invalid port number");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_PORT);
         }
         return port;
     }

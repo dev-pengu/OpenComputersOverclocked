@@ -29,6 +29,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -857,6 +858,16 @@ class MachineTest {
             assertEquals("OPPM", ProgramLocations.getMappings("Fake Lua").get("oppm"));
             assertEquals("LuaDisk", ProgramLocations.getMappings("Fake Lua").get("lua-only"));
             assertNull(ProgramLocations.getMappings("Other").get("lua-only"));
+        }
+
+        @Test
+        void programLocationsReachLuaAsPairs() {
+            ProgramLocations.addMapping("oppm", "OPPM");
+
+            Object[][] pairs = (Object[][]) new TestMachine().getProgramLocations(null, null)[0];
+
+            assertTrue(Arrays.stream(pairs).anyMatch(pair -> pair.length == 2 && "oppm".equals(pair[0]) &&
+                    "OPPM".equals(pair[1])));
         }
     }
 }

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.appeng;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -60,7 +61,7 @@ public final class Craftable extends AbstractValue {
     @Callback(doc = "function([amount:int[, prioritizePower:boolean[, cpuName:string]]]):userdata -- Requests the item to be crafted, returning an object that allows tracking the crafting status.")
     public Object[] request(Context context, Arguments args) {
         if (level == null || key == null) {
-            return new Object[] { null, "no network" };
+            return new Object[] { null, ErrorMessage.NO_NETWORK };
         }
         IGrid grid = AEUtil.grid(level, pos);
         long amount = Math.max(1, args.optInteger(0, 1));
@@ -74,7 +75,7 @@ public final class Craftable extends AbstractValue {
                 }
             }
             if (cpu == null) {
-                return new Object[] { null, "no such cpu" };
+                return new Object[] { null, ErrorMessage.NO_SUCH_CPU };
             }
         }
 

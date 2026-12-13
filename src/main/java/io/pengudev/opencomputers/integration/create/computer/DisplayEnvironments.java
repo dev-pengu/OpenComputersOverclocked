@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.create.computer;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -89,7 +90,7 @@ final class DisplayEnvironments {
         private static DyeColor color(String name) {
             DyeColor color = DyeColor.byName(name.equals("grey") ? "gray" : name, null);
             if (color == null) {
-                throw new IllegalArgumentException("unknown color: " + name);
+                throw new IllegalArgumentException(ErrorMessage.UNKNOWN_COLOR.formatted(name));
             }
             return color;
         }
@@ -154,11 +155,11 @@ final class DisplayEnvironments {
 
         private static byte constrain(String name, int min, int max, Object value) {
             if (!(value instanceof Number number)) {
-                throw new IllegalArgumentException("bad field " + name + " (number expected)");
+                throw new IllegalArgumentException(ErrorMessage.BAD_NUMBER_FIELD.formatted(name));
             }
             int n = number.intValue();
             if (n < min || n > max) {
-                throw new IllegalArgumentException("field " + name + " must be in range " + min + "-" + max);
+                throw new IllegalArgumentException(ErrorMessage.FIELD_OUT_OF_RANGE.formatted(name, min, max));
             }
             return (byte) n;
         }
@@ -220,7 +221,7 @@ final class DisplayEnvironments {
             if (args.isTable(0)) {
                 List<Object> values = Tables.asList(Tables.normalize(args.checkTable(0)));
                 if (values == null) {
-                    throw new IllegalArgumentException("bad argument #1 (list of bytes expected)");
+                    throw new IllegalArgumentException(ErrorMessage.BAD_BYTE_LIST);
                 }
                 bytes = new byte[values.size()];
                 for (int i = 0; i < bytes.length; i++) {

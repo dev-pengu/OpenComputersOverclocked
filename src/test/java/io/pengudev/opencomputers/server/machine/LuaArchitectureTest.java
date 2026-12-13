@@ -233,12 +233,55 @@ class LuaArchitectureTest {
             end
             """;
 
+    private static final String MATH_AND_COROUTINES = """
+            local probe = component.list("probe")()
+            local wrong = {}
+            local function check(label, ok)
+              if not ok then wrong[#wrong + 1] = label end
+            end
+            local function frexp(x, m, e)
+              local gotM, gotE = math.frexp(x)
+              check("frexp(" .. tostring(x) .. ")=" .. tostring(gotM) .. "," .. tostring(gotE), gotM == m and gotE == e)
+            end
+            frexp(8, 0.5, 4) frexp(-3, -0.75, 2) frexp(0, 0, 0)
+            frexp(1.7976931348623157e308, 0.99999999999999989, 1024)
+            if _VERSION ~= "Luaj" then -- LuaJ's own frexp is wrong for subnormals
+              frexp(5e-324, 0.5, -1073)
+            end
+            check("cosh", math.abs(math.cosh(1) - 1.5430806348152437) < 1e-15 and math.cosh(0) == 1)
+            check("sinh", math.abs(math.sinh(1) - 1.1752011936438014) < 1e-15 and math.sinh(0) == 0)
+            check("tanh", math.abs(math.tanh(0.5) - 0.46211715726000974) < 1e-15 and math.tanh(100) == 1 and
+                math.tanh(-100) == -1)
+            local closed = "n/a"
+            if coroutine.close then
+              local co = coroutine.create(function() coroutine.yield() end)
+              coroutine.resume(co)
+              closed = tostring(coroutine.close(co)) .. " " .. coroutine.status(co)
+            end
+            component.invoke(probe, "report", table.concat(wrong, "; "), closed)
+            while true do computer.pullSignal() end
+            """;
+
     /** Tests every architecture runs. */
     abstract static class Common {
 
         abstract Class<? extends Architecture> architecture();
 
         void assumeAvailable() {}
+
+        @Test
+        void oldMathFunctionsAndCoroutineCloseWork() {
+            assumeAvailable();
+            Rig rig = boot(architecture(), MATH_AND_COROUTINES);
+
+            tickUntil(rig.machine(), () -> !rig.probe().reports.isEmpty());
+
+            Object[] report = rig.probe().reports.get(0);
+            assertEquals("", string(report[0]));
+            String closed = string(report[1]);
+            assertEquals(architecture().getSimpleName().contains("54") ? "true dead" :
+                    "n/a", closed);
+        }
 
         @Test
         void bootsBiosWithSandboxedApis() {

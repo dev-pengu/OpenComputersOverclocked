@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component.gpu;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.TextBuffer;
 import io.pengudev.opencomputers.util.PackedColor;
 import io.pengudev.opencomputers.util.TextBufferData;
@@ -35,7 +36,7 @@ public interface TextBufferProxy extends TextBuffer {
     @Override
     default boolean setColorDepth(ColorDepth depth) {
         if (depth.ordinal() > getMaximumColorDepth().ordinal()) {
-            throw new IllegalArgumentException("unsupported depth");
+            throw new IllegalArgumentException(ErrorMessage.UNSUPPORTED_DEPTH);
         }
         return data().setFormat(PackedColor.format(depth));
     }
@@ -213,6 +214,7 @@ public interface TextBufferProxy extends TextBuffer {
                 System.arraycopy(line, 0, data.buffer()[y], col, length);
             }
         }
+        data.markChanged();
     }
 
     @Override
@@ -227,6 +229,7 @@ public interface TextBufferProxy extends TextBuffer {
                 data.color()[y][x] = (short) (foreground | background);
             }
         }
+        data.markChanged();
     }
 
     @Override
@@ -240,5 +243,6 @@ public interface TextBufferProxy extends TextBuffer {
                 data.color()[y][x] = (short) (foreground | background);
             }
         }
+        data.markChanged();
     }
 }

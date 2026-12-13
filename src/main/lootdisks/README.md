@@ -89,7 +89,8 @@ Most programs need at most `label`.
 
 Runs when the disk is inserted, if the player has autorun enabled. It gets the disk's filesystem proxy as
 its first argument. Keep it harmless and quick: it's best used to make the disk's programs runnable, like
-`network/autorun.lua` adding the disk to the shell path. Never install or change anything without asking.
+`openloader/autorun.lua` adding the disk's `bin` folder to the shell path. Never install or change anything
+without asking.
 
 ## What we're looking for
 

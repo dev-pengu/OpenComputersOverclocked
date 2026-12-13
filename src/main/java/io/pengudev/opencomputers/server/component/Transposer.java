@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -60,7 +61,7 @@ public class Transposer extends WorldInventoryAnalytics implements WorldTankAnal
     /** The energy for a transfer; null if there was enough, else the error. */
     private @Nullable Object[] payForTransfer() {
         if (!((Connector) node()).tryChangeBuffer(-ConfigModules.get(PowerConfig.class).transposerCost)) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         onTransfer.run();
         return null;
@@ -83,7 +84,7 @@ public class Transposer extends WorldInventoryAnalytics implements WorldTankAnal
                 sinkSide.getOpposite());
         if (args.count() > 3) {
             if (source == null || sink == null) {
-                throw new IllegalArgumentException("no inventory");
+                throw new IllegalArgumentException(ErrorMessage.NO_INVENTORY);
             }
             int sourceSlot = checkSlot(source.inventory(), args, 3);
             int sinkSlot = args.count() > 4 && args.checkAny(4) != null ? checkSlot(sink.inventory(), args, 4) : -1;

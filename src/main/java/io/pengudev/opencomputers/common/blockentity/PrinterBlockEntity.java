@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.StateAware;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -314,14 +315,14 @@ public class PrinterBlockEntity extends BlockEntityEnvironment implements SidedE
         Integer tint = args.isInteger(7) ? Integer.valueOf(args.checkInteger(7)) :
                 args.isInteger(8) ? Integer.valueOf(args.checkInteger(8)) : null;
         if (x0 == x1 || y0 == y1 || z0 == z1) {
-            throw new IllegalArgumentException("empty block");
+            throw new IllegalArgumentException(ErrorMessage.EMPTY_BLOCK);
         }
         PrintShape shape = new PrintShape(Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1),
                 Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1), texture == null ? "" : texture, tint);
         int max = config().maxShapes;
         synchronized (lock) {
             if ((state ? data.on() : data.off()).size() >= max) {
-                return new Object[] { null, "model too complex" };
+                return new Object[] { null, ErrorMessage.MODEL_TOO_COMPLEX };
             }
             setData(data.withShape(shape, state));
         }
@@ -345,7 +346,7 @@ public class PrinterBlockEntity extends BlockEntityEnvironment implements SidedE
     public Object[] commit(Context context, Arguments args) {
         synchronized (lock) {
             if (!data.isPrintable()) {
-                return new Object[] { null, "model invalid" };
+                return new Object[] { null, ErrorMessage.MODEL_INVALID };
             }
             limit = (int) Math.max(0, Math.min(Integer.MAX_VALUE, args.optDouble(0, 1)));
             active = limit > 0;

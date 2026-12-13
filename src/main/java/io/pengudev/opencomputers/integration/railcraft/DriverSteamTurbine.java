@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.railcraft;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -48,7 +49,7 @@ public final class DriverSteamTurbine extends DriverSidedBlockEntity {
         }
 
         private static Object[] notFormed() {
-            return new Object[] { null, "turbine is not formed" };
+            return new Object[] { null, ErrorMessage.TURBINE_NOT_FORMED };
         }
 
         @Callback(doc = "function():boolean -- Get whether the turbine is formed (a complete multiblock).")

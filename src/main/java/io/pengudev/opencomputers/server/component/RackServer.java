@@ -20,7 +20,8 @@ import io.pengudev.opencomputers.common.item.ServerItem;
 import io.pengudev.opencomputers.common.menu.ServerMenu;
 import io.pengudev.opencomputers.common.redstone.RedstoneAware;
 import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
-import io.pengudev.opencomputers.server.machine.MachineAPIImpl;
+import io.pengudev.opencomputers.server.machine.MachineSupport;
+import io.pengudev.opencomputers.util.ItemStacks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,13 +52,12 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
     private final RackBlockEntity rack;
     private final int slot;
     private final int tier;
+    private final MachineSupport support;
     private final Machine machine;
     private final ItemComponents slots;
     private final NonNullList<ItemStack> items;
     private final Map<String, String> deviceInfo;
 
-    private boolean wasRunning;
-    private boolean hadErrored;
     public volatile long lastFileSystemAccess;
     public volatile long lastNetworkActivity;
 
@@ -65,7 +65,8 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
         this.rack = rack;
         this.slot = slot;
         this.tier = ServerItem.tier(stack);
-        machine = MachineAPIImpl.INSTANCE.create(this);
+        support = new MachineSupport(this, TAG_MACHINE);
+        machine = support.create();
         slots = new ItemComponents(this, Server.class, machine::node, InventorySlots.server(tier).size());
         items = slots.items();
         ServerItemInventory.load(stack, items);
@@ -131,12 +132,7 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
         if (isCreative() && node() instanceof Connector connector) {
             connector.changeBuffer(Double.POSITIVE_INFINITY);
         }
-        machine.update();
-        boolean running = machine.isRunning();
-        boolean errored = machine.lastError() != null;
-        if (running != wasRunning || errored != hadErrored) {
-            wasRunning = running;
-            hadErrored = errored;
+        if (support.update()) {
             rack.markChanged(slot);
         }
         slots.update();
@@ -154,17 +150,14 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
     @Override
     public void load(CompoundTag nbt) {
         ServerItemInventory.load(stack(), items);
-        machine.load(nbt.getCompound(TAG_MACHINE));
-        wasRunning = machine.isRunning();
+        support.load(nbt);
     }
 
     @Override
     public void save(CompoundTag nbt) {
         slots.saveAll();
         ServerItemInventory.save(stack(), items);
-        CompoundTag machineNbt = new CompoundTag();
-        machine.save(machineNbt);
-        nbt.put(TAG_MACHINE, machineNbt);
+        support.save(nbt);
     }
 
     public void dispose() {
@@ -176,13 +169,7 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
 
     @Override
     public Iterable<ItemStack> internalComponents() {
-        List<ItemStack> result = new ArrayList<>();
-        for (ItemStack stack : items) {
-            if (!stack.isEmpty()) {
-                result.add(stack);
-            }
-        }
-        return result;
+        return ItemStacks.copyNonEmpty(items);
     }
 
     @Override
@@ -192,14 +179,14 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
 
     @Override
     public void onMachineConnect(Node node) {
-        if (node == machine.node()) {
+        if (support.onMachineConnect(node)) {
             slots.connect();
         }
     }
 
     @Override
     public void onMachineDisconnect(Node node) {
-        if (node == machine.node()) {
+        if (support.isMachineNode(node)) {
             slots.disconnect();
         }
     }
@@ -227,7 +214,7 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
     }
 
     public boolean hasRedstoneCard() {
-        return items.stream().anyMatch(DriverRedstoneCard.INSTANCE::worksWith);
+        return ItemStacks.anyWorksWith(items, DriverRedstoneCard.INSTANCE);
     }
 
     // ----------------------------------------------------------------------- //
@@ -310,8 +297,8 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
     @Override
     public CompoundTag getData() {
         CompoundTag nbt = new CompoundTag();
-        nbt.putBoolean("isRunning", wasRunning);
-        nbt.putBoolean("hasErrored", hadErrored);
+        nbt.putBoolean("isRunning", support.isRunning());
+        nbt.putBoolean("hasErrored", support.hasErrored());
         nbt.putLong("lastFileSystemAccess", lastFileSystemAccess);
         nbt.putLong("lastNetworkActivity", lastNetworkActivity);
         return nbt;
@@ -345,8 +332,7 @@ public class RackServer implements Server, RedstoneAware, Analyzable, DeviceInfo
         }
         if (player.isShiftKeyDown()) {
             if (!machine.isRunning() && stillValid(player)) {
-                wasRunning = false;
-                hadErrored = false;
+                support.reportOnNextUpdate();
                 machine.start();
             }
         } else if (stillValid(player)) {

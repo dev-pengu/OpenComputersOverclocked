@@ -12,8 +12,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -32,7 +30,7 @@ public class DataPadItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide()) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DataPadScreen.open(null));
+            DataPadScreen.open(null);
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
@@ -51,7 +49,7 @@ public class DataPadItem extends Item {
         if (context.getLevel().isClientSide()) {
             var state = context.getLevel().getBlockState(context.getClickedPos());
             var stack = state.getBlock().getCloneItemStack(context.getLevel(), context.getClickedPos(), state);
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> DataPadScreen.open(location.get(), stack));
+            DataPadScreen.open(location.get(), stack);
         }
         return InteractionResult.sidedSuccess(context.getLevel().isClientSide());
     }

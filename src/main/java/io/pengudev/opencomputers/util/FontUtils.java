@@ -2,6 +2,9 @@ package io.pengudev.opencomputers.util;
 
 import io.pengudev.opencomputers.OpenComputers;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,6 +16,7 @@ import java.util.BitSet;
  * Character widths for text on screens: whether a character takes one or two columns. Based on musl's wcwidth,
  * with overrides from the font ({@code font.hex}) if present, so widths match the glyphs drawn.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class FontUtils {
 
     /** The theoretical Unicode maximum. */
@@ -20,9 +24,6 @@ public final class FontUtils {
 
     private static final String FONT = "/assets/oc_overclocked/font.hex";
 
-    private FontUtils() {}
-
-    // Computed on first use (it takes a moment), and after the tables below are initialized.
     private static final class Widths {
 
         static final BitSet DOUBLE_WIDE = computeDoubleWide();

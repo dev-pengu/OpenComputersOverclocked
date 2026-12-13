@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.vanilla;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -68,7 +69,7 @@ public final class DriverCommandBlock extends DriverSidedBlockEntity {
             context.pause(0.1);
             Level level = target.getLevel();
             if (level == null || level.getServer() == null || !level.getServer().isCommandBlockEnabled()) {
-                return new Object[] { null, "command blocks are disabled" };
+                return new Object[] { null, ErrorMessage.COMMAND_BLOCKS_DISABLED };
             }
             BaseCommandBlock commandBlock = target.getCommandBlock();
             commandBlock.performCommand(level);

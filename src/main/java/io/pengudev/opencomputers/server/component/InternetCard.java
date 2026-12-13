@@ -1,6 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
-import io.pengudev.opencomputers.OpenComputers;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -14,47 +14,43 @@ import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.FileSystemConfig;
 import io.pengudev.opencomputers.config.module.InternetConfig;
 import io.pengudev.opencomputers.server.internet.InternetFilter;
+import io.pengudev.opencomputers.server.internet.InternetHttp;
 import io.pengudev.opencomputers.server.internet.InternetThreads;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
-
-import net.minecraft.server.MinecraftServer;
 
 import org.jetbrains.annotations.Nullable;
 
 import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
+import java.net.ConnectException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.MalformedURLException;
-import java.net.Proxy;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
-import java.net.URLConnection;
 import java.net.UnknownHostException;
+import java.net.http.HttpClient;
+import java.net.http.HttpResponse;
 import java.nio.ByteBuffer;
 import java.nio.channels.SocketChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.CompletionStage;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Flow;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
-/**
- * The {@code internet} component: HTTP requests and TCP connections, from the computer it's installed in, to the
- * addresses the filtering rules allow (see the internet config). Connections are userdata; they're closed when the
- * computer stops.
- */
 public class InternetCard extends ManagedEnvironment implements DeviceInfo {
 
     private static final Map<String, String> DEVICE_INFO = Map.of(
@@ -98,13 +94,13 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
         checkOwner(context);
         String address = args.checkString(0);
         if (!InternetFilter.isAccessAllowed()) {
-            return new Object[] { null, "internet access is unavailable" };
+            return new Object[] { null, ErrorMessage.INTERNET_UNAVAILABLE };
         }
         if (!config().enableHttp) {
-            return new Object[] { null, "http requests are unavailable" };
+            return new Object[] { null, ErrorMessage.HTTP_UNAVAILABLE };
         }
         if (connections.size() >= config().maxTcpConnections) {
-            throw new IOException("too many open connections");
+            throw new IOException(ErrorMessage.TOO_MANY_OPEN_CONNECTIONS);
         }
         String post = args.isString(1) ? args.checkString(1) : null;
         Map<String, String> headers = new HashMap<>();
@@ -120,7 +116,7 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
             return new Object[] { null, "http request headers are unavailable" };
         }
         String method = args.isString(3) ? args.checkString(3) : null;
-        HttpRequest request = new HttpRequest(this, checkAddress(address), post, headers, method);
+        HttpRequest request = new HttpRequest(this, InternetHttp.request(checkAddress(address), post, headers, method));
         connections.add(request);
         return new Object[] { request };
     }
@@ -137,13 +133,13 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
         String address = args.checkString(0);
         int port = args.optInteger(1, -1);
         if (!InternetFilter.isAccessAllowed()) {
-            return new Object[] { null, "internet access is unavailable" };
+            return new Object[] { null, ErrorMessage.INTERNET_UNAVAILABLE };
         }
         if (!config().enableTcp) {
-            return new Object[] { null, "tcp connections are unavailable" };
+            return new Object[] { null, ErrorMessage.TCP_UNAVAILABLE };
         }
         if (connections.size() >= config().maxTcpConnections) {
-            throw new IOException("too many open connections");
+            throw new IOException(ErrorMessage.TOO_MANY_OPEN_CONNECTIONS);
         }
         TcpSocket socket = new TcpSocket(this, checkUri(address, port), port);
         connections.add(socket);
@@ -241,17 +237,8 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
         throw new IllegalArgumentException("address could not be parsed or no valid port given");
     }
 
-    static URL checkAddress(String address) throws FileNotFoundException {
-        URL url;
-        try {
-            url = new URL(address);
-        } catch (MalformedURLException e) {
-            throw new FileNotFoundException("invalid address");
-        }
-        if (!url.getProtocol().matches("^https?$")) {
-            throw new FileNotFoundException("unsupported protocol");
-        }
-        return url;
+    static URI checkAddress(String address) throws FileNotFoundException {
+        return InternetHttp.parse(address);
     }
 
     private static int maxReadBuffer() {
@@ -376,7 +363,7 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
 
         private boolean checkConnected() throws IOException {
             if (owner == null || channel == null || address == null) {
-                throw new IOException("connection lost");
+                throw new IOException(ErrorMessage.CONNECTION_LOST);
             }
             try {
                 if (isAddressResolved) {
@@ -403,64 +390,160 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
     public static class HttpRequest extends AbstractValue implements Connection {
 
         private @Nullable InternetCard owner;
-        private @Nullable Future<InputStream> stream;
-        private @Nullable Future<?> reader;
+        private @Nullable CompletableFuture<Void> connected;
+        private @Nullable Flow.Subscription subscription;
         private @Nullable Object[] response;
         private final ArrayDeque<byte[]> received = new ArrayDeque<>();
         private int headOffset;
-        private volatile boolean eof;
+        /** Whether more of the body was asked for and hasn't come yet. */
+        private boolean pending;
+        /** Counts the asks for more of the body, so a read timeout knows whether its ask was answered. */
+        private int asks;
+        private boolean eof;
+        private @Nullable IOException failure;
 
         public HttpRequest() {}
 
-        HttpRequest(InternetCard owner, URL url, @Nullable String post, Map<String, String> headers,
-                    @Nullable String method) {
+        HttpRequest(InternetCard owner, java.net.http.HttpRequest request) {
             this.owner = owner;
-            this.stream = InternetThreads.pool().submit(() -> send(url, post, headers, method));
+            this.connected = send(request, 0);
         }
 
-        private InputStream send(URL url, @Nullable String post, Map<String, String> headers,
-                                 @Nullable String method) throws IOException {
-            try {
-                InternetFilter.check(InetAddress.getByName(url.getHost()), url.getHost());
-                MinecraftServer server = OpenComputers.getMinecraftServer();
-                Proxy proxy = server != null && server.getProxy() != null ? server.getProxy() : Proxy.NO_PROXY;
-                URLConnection connection = url.openConnection(proxy);
-                if (!(connection instanceof HttpURLConnection http)) {
-                    throw new IOException("unexpected connection type");
-                }
-                try {
-                    int timeout = ConfigModules.get(InternetConfig.class).requestTimeout * 1000;
-                    http.setConnectTimeout(timeout);
-                    http.setReadTimeout(timeout);
-                    http.setDoInput(true);
-                    http.setDoOutput(post != null);
-                    http.setRequestMethod(method != null ? method : post != null ? "POST" : "GET");
-                    headers.forEach(http::setRequestProperty);
-                    if (post != null) {
-                        try (OutputStream out = http.getOutputStream()) {
-                            out.write(post.getBytes(StandardCharsets.UTF_8));
+        /** Sends the request, following redirects, and completes when the final response's headers are in. */
+        private CompletableFuture<Void> send(java.net.http.HttpRequest request, int redirects) {
+            URI uri = request.uri();
+            return CompletableFuture.runAsync(() -> checkAllowed(uri), InternetThreads.pool())
+                    .thenCompose(ignored -> client().sendAsync(request, info -> subscriber(request, info)))
+                    .thenCompose(reply -> {
+                        Optional<java.net.http.HttpRequest> next = InternetHttp.redirect(request, reply.statusCode(),
+                                reply.headers());
+                        if (next.isPresent()) {
+                            if (redirects >= InternetHttp.MAX_REDIRECTS) {
+                                throw new CompletionException(new IOException("too many redirects"));
+                            }
+                            return send(next.get(), redirects + 1);
                         }
-                    }
-                    Map<String, String[]> responseHeaders = new HashMap<>();
-                    http.getHeaderFields().forEach((key, values) -> {
-                        if (key != null) {
-                            responseHeaders.put(key, values.toArray(new String[0]));
+                        if (reply.statusCode() >= 400) {
+                            throw new CompletionException(InternetHttp.statusError(uri, reply.statusCode()));
                         }
+                        return CompletableFuture.completedFuture(null);
                     });
-                    synchronized (this) {
-                        response = new Object[] { http.getResponseCode(), http.getResponseMessage(),
-                                responseHeaders };
-                    }
-                    return http.getInputStream();
-                } catch (IOException | RuntimeException e) {
-                    http.disconnect();
-                    throw e;
-                }
+        }
+
+        private static void checkAllowed(URI uri) {
+            try {
+                InternetFilter.check(InetAddress.getByName(uri.getHost()), uri.getHost());
             } catch (UnknownHostException e) {
-                throw new IOException("unknown host: " + (e.getMessage() != null ? e.getMessage() : e.toString()));
+                throw new CompletionException(new IOException("unknown host: " +
+                        (e.getMessage() != null ? e.getMessage() : e.toString())));
             } catch (IOException e) {
-                throw new IOException(e.getMessage() != null ? e.getMessage() : e.toString(), e);
+                throw new CompletionException(e);
             }
+        }
+
+        private static HttpClient client() {
+            try {
+                return InternetHttp.client();
+            } catch (IOException e) {
+                throw new CompletionException(e);
+            }
+        }
+
+        private HttpResponse.BodySubscriber<Void> subscriber(java.net.http.HttpRequest request,
+                                                             HttpResponse.ResponseInfo info) {
+            if (InternetHttp.redirect(request, info.statusCode(), info.headers()).isPresent() ||
+                    info.statusCode() >= 400) {
+                if (info.statusCode() >= 400) {
+                    setResponse(info);
+                }
+                return HttpResponse.BodySubscribers.discarding();
+            }
+            setResponse(info);
+            return new Body();
+        }
+
+        private synchronized void setResponse(HttpResponse.ResponseInfo info) {
+            Map<String, String[]> headers = new HashMap<>();
+            info.headers().map()
+                    .forEach((key, values) -> headers.put(InternetHttp.headerName(key), values.toArray(new String[0])));
+            response = new Object[] { info.statusCode(), InternetHttp.reasonPhrase(info.statusCode()), headers };
+        }
+
+        /** Takes the body as it arrives, a piece at a time, when the computer has read what came before. */
+        private final class Body implements HttpResponse.BodySubscriber<Void> {
+
+            @Override
+            public CompletionStage<Void> getBody() {
+                return CompletableFuture.completedStage(null);
+            }
+
+            @Override
+            public void onSubscribe(Flow.Subscription subscription) {
+                synchronized (HttpRequest.this) {
+                    if (owner == null) {
+                        subscription.cancel();
+                        return;
+                    }
+                    HttpRequest.this.subscription = subscription;
+                    askForMore();
+                }
+            }
+
+            @Override
+            public void onNext(List<ByteBuffer> items) {
+                synchronized (HttpRequest.this) {
+                    pending = false;
+                    for (ByteBuffer item : items) {
+                        byte[] bytes = new byte[item.remaining()];
+                        item.get(bytes);
+                        if (bytes.length > 0) {
+                            received.add(bytes);
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onError(Throwable error) {
+                synchronized (HttpRequest.this) {
+                    pending = false;
+                    eof = true;
+                    if (failure == null) {
+                        failure = asIOException(error);
+                    }
+                }
+            }
+
+            @Override
+            public void onComplete() {
+                synchronized (HttpRequest.this) {
+                    pending = false;
+                    eof = true;
+                }
+            }
+        }
+
+        private synchronized void askForMore() {
+            if (pending || eof || subscription == null || owner == null) {
+                return;
+            }
+            pending = true;
+            int ask = ++asks;
+            Flow.Subscription current = subscription;
+            int timeout = ConfigModules.get(InternetConfig.class).requestTimeout;
+            if (timeout > 0) {
+                CompletableFuture.delayedExecutor(timeout, TimeUnit.SECONDS, InternetThreads.pool()).execute(() -> {
+                    synchronized (this) {
+                        if (pending && asks == ask) {
+                            pending = false;
+                            eof = true;
+                            failure = new IOException("read timed out");
+                            current.cancel();
+                        }
+                    }
+                });
+            }
+            current.request(1);
         }
 
         @Callback(doc = "function():boolean -- Ensures a response is available. Errors if the connection failed.")
@@ -480,25 +563,24 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
                 return new Object[] { new byte[0] };
             }
             ByteArrayOutputStream result = new ByteArrayOutputStream();
-            boolean empty;
-            synchronized (received) {
-                while (result.size() < n && !received.isEmpty()) {
-                    byte[] head = received.peek();
-                    int count = Math.min(n - result.size(), head.length - headOffset);
-                    result.write(head, headOffset, count);
-                    headOffset += count;
-                    if (headOffset == head.length) {
-                        received.poll();
-                        headOffset = 0;
-                    }
+            while (result.size() < n && !received.isEmpty()) {
+                byte[] head = received.peek();
+                int count = Math.min(n - result.size(), head.length - headOffset);
+                result.write(head, headOffset, count);
+                headOffset += count;
+                if (headOffset == head.length) {
+                    received.poll();
+                    headOffset = 0;
                 }
-                empty = received.isEmpty();
             }
-            if (eof && empty && result.size() == 0) {
+            if (received.isEmpty()) {
+                askForMore();
+            }
+            if (result.size() == 0 && eof) {
+                if (failure != null) {
+                    throw failure;
+                }
                 return new Object[] { null };
-            }
-            if (result.size() == 0) {
-                readMore();
             }
             return new Object[] { result.toByteArray() };
         }
@@ -524,56 +606,48 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
                     return;
                 }
                 owner = null;
-                if (stream != null) {
-                    stream.cancel(true);
+                if (connected != null) {
+                    connected.cancel(true);
                 }
-                if (reader != null) {
-                    reader.cancel(true);
+                if (subscription != null) {
+                    subscription.cancel();
                 }
-                stream = null;
-                reader = null;
+                connected = null;
+                subscription = null;
+                received.clear();
             }
             card.remove(this);
         }
 
         private boolean checkResponse() throws IOException {
-            if (owner == null || stream == null) {
-                throw new IOException("connection lost");
+            if (owner == null || connected == null) {
+                throw new IOException(ErrorMessage.CONNECTION_LOST);
             }
-            if (!stream.isDone()) {
+            if (!connected.isDone()) {
                 return false;
             }
-            if (reader == null) {
-                try {
-                    stream.get();
-                } catch (ExecutionException e) {
-                    throw unwrap(e);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                    throw new IOException("interrupted");
-                }
-                readMore();
+            try {
+                connected.join();
+            } catch (CompletionException | CancellationException e) {
+                throw asIOException(e);
             }
             return true;
         }
 
-        private void readMore() {
-            if (eof || stream == null || (reader != null && !reader.isDone())) {
-                return;
+        private static IOException asIOException(Throwable error) {
+            Throwable cause = error;
+            while ((cause instanceof CompletionException || cause instanceof ExecutionException) &&
+                    cause.getCause() != null) {
+                cause = cause.getCause();
             }
-            Future<InputStream> source = stream;
-            reader = InternetThreads.pool().submit(() -> {
-                byte[] buffer = new byte[maxReadBuffer()];
-                int count = source.get().read(buffer);
-                if (count < 0) {
-                    eof = true;
-                } else {
-                    synchronized (received) {
-                        received.add(Arrays.copyOf(buffer, count));
-                    }
-                }
-                return null;
-            });
+            if (cause instanceof FileNotFoundException notFound) {
+                return notFound;
+            }
+            String message = cause.getMessage();
+            if (cause instanceof ConnectException && message == null) {
+                message = "connection refused";
+            }
+            return new IOException(message != null ? message : cause.toString(), cause);
         }
     }
 }

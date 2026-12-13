@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.Database;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -31,7 +32,7 @@ public abstract class WorldInventoryAnalytics extends WorldAware {
     protected static int checkSlot(IItemHandler inventory, Arguments args, int index) {
         int slot = args.checkInteger(index) - 1;
         if (slot < 0 || slot >= inventory.getSlots()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -107,7 +108,7 @@ public abstract class WorldInventoryAnalytics extends WorldAware {
                     Database database = DatabaseAccess.database(node(), args.checkString(2));
                     int dbSlot = args.checkInteger(3) - 1;
                     if (dbSlot < 0 || dbSlot >= database.size()) {
-                        throw new IllegalArgumentException("invalid slot");
+                        throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
                     }
                     return new Object[] {
                             WorldInventories.haveSameItemType(
@@ -187,7 +188,7 @@ public abstract class WorldInventoryAnalytics extends WorldAware {
                     Database database = DatabaseAccess.database(node(), args.checkString(2));
                     int dbSlot = args.checkInteger(3) - 1;
                     if (dbSlot < 0 || dbSlot >= database.size()) {
-                        throw new IllegalArgumentException("invalid slot");
+                        throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
                     }
                     boolean nonEmpty = !database.getStackInSlot(dbSlot).isEmpty();
                     database.setStackInSlot(dbSlot, stack.copy());

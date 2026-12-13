@@ -1,10 +1,13 @@
 package io.pengudev.opencomputers.common.network;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.client.ClientPacketHandler;
 import io.pengudev.opencomputers.common.network.packet.AnalyzePacket;
+import io.pengudev.opencomputers.common.network.packet.BeepPacket;
 import io.pengudev.opencomputers.common.network.packet.BlockActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.ClipboardPacket;
 import io.pengudev.opencomputers.common.network.packet.ComputerPowerPacket;
+import io.pengudev.opencomputers.common.network.packet.ComputerUsersPacket;
 import io.pengudev.opencomputers.common.network.packet.FileSystemActivityPacket;
 import io.pengudev.opencomputers.common.network.packet.HologramStatePacket;
 import io.pengudev.opencomputers.common.network.packet.HologramVolumePacket;
@@ -32,6 +35,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkRegistry;
@@ -41,8 +45,12 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import io.netty.buffer.Unpooled;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 
 public class NetworkService {
@@ -117,23 +125,50 @@ public class NetworkService {
         INSTANCE.send(PacketDistributor.PLAYER.with(() -> player), packet);
     }
 
-    public static void reply(NetworkEvent.Context context, NetPacket packet) {
-        profile(packet, "reply");
-        INSTANCE.reply(packet, context);
-    }
-
+    /**
+     * A packet. Ones sent to clients are handled by {@link ClientPacketHandler}, which holds all client side packet
+     * logic; ones sent to the server are {@link ServerboundPacket}s and handle themselves.
+     */
     public interface NetPacket {
 
         void encode(FriendlyByteBuf buffer);
-
-        void execute(NetworkEvent.Context context);
     }
 
-    public static <T extends NetPacket> void register(Class<T> clazz, Function<FriendlyByteBuf, T> decode,
-                                                      NetworkDirection direction) {
-        INSTANCE.registerMessage(nextPacketId++, clazz, NetPacket::encode, decode, (msg, ctx) -> {
-            ctx.get().enqueueWork(() -> msg.execute(ctx.get()));
-            ctx.get().setPacketHandled(true);
+    /** A packet sent to the server, handled on the server thread for the player who sent it. */
+    public interface ServerboundPacket extends NetPacket {
+
+        void handle(ServerPlayer sender);
+    }
+
+    /** The packets that may be sent to clients, for {@link ClientPacketHandler} to check it handles them all. */
+    private static final Set<Class<? extends NetPacket>> CLIENTBOUND = new HashSet<>();
+
+    public static Set<Class<? extends NetPacket>> clientbound() {
+        return Collections.unmodifiableSet(CLIENTBOUND);
+    }
+
+    /** Registers a packet; a null direction means it goes both ways. */
+    private static <T extends NetPacket> void register(Class<T> clazz, Function<FriendlyByteBuf, T> decode,
+                                                       @Nullable NetworkDirection direction) {
+        if (direction != NetworkDirection.PLAY_TO_SERVER) {
+            CLIENTBOUND.add(clazz);
+        }
+        if (direction != NetworkDirection.PLAY_TO_CLIENT && !ServerboundPacket.class.isAssignableFrom(clazz)) {
+            throw new IllegalArgumentException(clazz.getSimpleName() + " is sent to the server but can't handle it");
+        }
+        INSTANCE.registerMessage(nextPacketId++, clazz, NetPacket::encode, decode, (packet, supplier) -> {
+            NetworkEvent.Context context = supplier.get();
+            ServerPlayer sender = context.getSender();
+            context.enqueueWork(() -> {
+                if (sender != null) {
+                    if (packet instanceof ServerboundPacket serverbound) {
+                        serverbound.handle(sender);
+                    }
+                } else if (FMLEnvironment.dist.isClient()) {
+                    ClientPacketHandler.handle(packet);
+                }
+            });
+            context.setPacketHandled(true);
         }, Optional.ofNullable(direction));
     }
 
@@ -163,5 +198,7 @@ public class NetworkService {
                 NetworkDirection.PLAY_TO_CLIENT);
         register(PetVisibilityPacket.class, PetVisibilityPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
         register(OwnPetVisibilityPacket.class, OwnPetVisibilityPacket::decode, NetworkDirection.PLAY_TO_SERVER);
+        register(BeepPacket.class, BeepPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
+        register(ComputerUsersPacket.class, ComputerUsersPacket::decode, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

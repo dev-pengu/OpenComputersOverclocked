@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.Agent;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -124,7 +125,7 @@ public final class Trade extends AbstractValue {
             return new Object[] { false, "trader died" };
         }
         if (!isInRange()) {
-            return new Object[] { false, "out of range" };
+            return new Object[] { false, ErrorMessage.OUT_OF_RANGE };
         }
         MerchantOffer offer = offer();
         if (offer == null) {

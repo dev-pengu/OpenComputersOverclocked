@@ -1,11 +1,13 @@
 package io.pengudev.opencomputers.server;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.PetVisibilityPacket;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -17,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Which players asked for their pet to be hidden (their client's {@code hideOwnPet} option), relayed to everyone so
  * their pet is hidden on all clients, not just their own. Keyed by UUID.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PetVisibility {
 
     private static final Set<UUID> HIDDEN = ConcurrentHashMap.newKeySet();

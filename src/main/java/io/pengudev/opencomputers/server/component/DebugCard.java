@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -163,14 +164,14 @@ public class DebugCard extends ManagedEnvironment implements DebugNetwork.DebugN
                 case 0 -> Level.OVERWORLD.location();
                 case -1 -> Level.NETHER.location();
                 case 1 -> Level.END.location();
-                default -> throw new IllegalArgumentException("no such world");
+                default -> throw new IllegalArgumentException(ErrorMessage.NO_SUCH_WORLD);
             };
         } else {
             id = ResourceLocation.tryParse(args.checkString(index));
         }
         ServerLevel level = id == null ? null : server().getLevel(ResourceKey.create(Registries.DIMENSION, id));
         if (level == null) {
-            throw new IllegalArgumentException("no such world");
+            throw new IllegalArgumentException(ErrorMessage.NO_SUCH_WORLD);
         }
         return level;
     }
@@ -290,7 +291,7 @@ public class DebugCard extends ManagedEnvironment implements DebugNetwork.DebugN
         BlockPos pos = new BlockPos(args.checkInteger(0), args.checkInteger(1), args.checkInteger(2));
         Node other = findNode(pos);
         if (other == null) {
-            return new Object[] { null, "no node found at this position" };
+            return new Object[] { null, ErrorMessage.NO_NODE_FOUND };
         }
         if (remoteNode != null) {
             node().disconnect(remoteNode);

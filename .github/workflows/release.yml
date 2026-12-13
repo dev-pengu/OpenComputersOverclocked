@@ -1,0 +1,78 @@
+# A full release, started by hand (Actions → Release → Run workflow): builds the version in gradle.properties,
+# publishes it to maven.pengudev.io, Modrinth and CurseForge, and tags the commit <minecraft>-<version>.
+# Before running: bump mod_version (and api_version if the API changed) and add the version's changelog.json entry.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: Release channel on Modrinth and CurseForge
+        type: choice
+        options: [release, beta, alpha]
+        default: release
+      dry_run:
+        description: Dry run (build and log what would be uploaded, publish nothing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Version
+        id: version
+        run: |
+          minecraft=$(sed -n 's/^minecraft *= *"\(.*\)"/\1/p' gradle/libs.versions.toml)
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          tag="$minecraft-$version"
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            echo "::error::$tag is already released (the tag exists). Bump mod_version in gradle.properties."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag from ${{ github.ref_name }}"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build and test
+        run: ./gradlew test assemble
+
+      - name: Publish to maven.pengudev.io
+        if: ${{ !inputs.dry_run }}
+        env:
+          ORG_GRADLE_PROJECT_pengudevMavenKey: ${{ secrets.PENGUDEV_MAVEN_KEY }}
+          ORG_GRADLE_PROJECT_pengudevMavenSecret: ${{ secrets.PENGUDEV_MAVEN_SECRET }}
+          S3_ENDPOINT: ${{ secrets.PENGUDEV_MAVEN_S3_ENDPOINT }}
+        run: ./gradlew publishAllPublicationsToPengudevRepository "-Dorg.gradle.s3.endpoint=$S3_ENDPOINT"
+
+      - name: Publish to Modrinth and CurseForge
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          RELEASE_TYPE: ${{ inputs.release_type }}
+          RELEASE_DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: ./gradlew publishMods
+
+      - name: Tag
+        if: ${{ !inputs.dry_run }}
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"

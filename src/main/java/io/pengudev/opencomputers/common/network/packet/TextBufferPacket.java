@@ -1,13 +1,9 @@
 package io.pengudev.opencomputers.common.network.packet;
 
-import io.pengudev.opencomputers.client.ClientPacketHandler;
 import io.pengudev.opencomputers.common.network.NetworkService;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
 /** Changes to a text buffer, recorded on the server during a tick: of a screen, or of a terminal server (slot). */
 public record TextBufferPacket(BlockPos pos, int slot, byte[] operations) implements NetworkService.NetPacket {
@@ -26,10 +22,5 @@ public record TextBufferPacket(BlockPos pos, int slot, byte[] operations) implem
         buffer.writeBlockPos(pos);
         buffer.writeVarInt(slot);
         buffer.writeByteArray(operations);
-    }
-
-    @Override
-    public void execute(NetworkEvent.Context context) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.onTextBuffer(this));
     }
 }

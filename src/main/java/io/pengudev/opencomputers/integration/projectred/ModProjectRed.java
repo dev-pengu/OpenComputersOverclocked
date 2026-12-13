@@ -3,6 +3,8 @@ package io.pengudev.opencomputers.integration.projectred;
 import io.pengudev.opencomputers.common.redstone.BundledRedstone;
 import io.pengudev.opencomputers.common.redstone.RedstoneSides;
 import io.pengudev.opencomputers.common.tool.Wrenches;
+import io.pengudev.opencomputers.integration.ContentIntegration;
+import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,6 +13,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import mrtjp.projectred.api.IBundledTileInteraction;
 import mrtjp.projectred.api.IScrewdriver;
 import mrtjp.projectred.api.ITransmissionAPI;
@@ -24,13 +28,22 @@ import org.jetbrains.annotations.Nullable;
  * sent as 255 and stays 15 for 17 blocks. Any signal stays on, both ways. Bundled cables need Project Red
  * Transmission; the screwdriver is in Project Red Core.
  */
-public final class ModProjectRed {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModProjectRed implements ContentIntegration<ModProjectRed> {
 
     private static final int PROJECT_RED_MAX = 255;
 
-    private ModProjectRed() {}
+    private static ModProjectRed INSTANCE;
 
-    public static void register() {
+    public static ModProjectRed instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModProjectRed();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         Wrenches.addType(new Screwdriver());
         ITransmissionAPI transmission = ProjectRedAPI.transmissionAPI;
         if (transmission != null) {

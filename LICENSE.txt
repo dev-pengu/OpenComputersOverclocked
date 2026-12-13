@@ -20,3 +20,35 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Images, textures, sounds and localization strings (resources) taken from the
+original OpenComputers are in the public domain, as they were there, unless
+excluded below. More specifically, see CC0 1.0 Universal:
+
+        http://creativecommons.org/publicdomain/zero/1.0/
+
+Contributions to the original's resources:
+  PixelToast - Capacitor textures.
+  asie - Disk drive inject/eject and floppy disk access sound samples.
+
+-------------------------------------------------------------------------------
+
+The font used for screens and for monospace text in the manual is unscii, made
+by viznut, and was further expanded by asie. For more information, please see:
+
+        https://github.com/asiekierka/unscii-asie
+
+-------------------------------------------------------------------------------
+
+Assets from other sources:
+  HDD access samples based on this sample from freesound.org:
+    https://freesound.org/people/artykris/sounds/117401/
+
+-------------------------------------------------------------------------------
+
+The programs on the loot disks (OpenOS, Plan9k, OPPM and the others) were
+contributed to the original OpenComputers and are under its license above.
+Bundled libraries have their own licenses, included next to this file in the
+mod jar: LICENSE-jnlua, LICENSE-luaj and LICENSE-wcwidth.

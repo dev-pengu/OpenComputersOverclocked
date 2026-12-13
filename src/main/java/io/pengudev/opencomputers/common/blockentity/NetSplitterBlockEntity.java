@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -166,7 +167,7 @@ public class NetSplitterBlockEntity extends BlockEntityEnvironment implements Si
     private Object[] setSide(Arguments args, boolean open) {
         int side = args.checkInteger(0);
         if (side < 0 || side > 5) {
-            return new Object[] { null, "invalid direction" };
+            return new Object[] { null, ErrorMessage.INVALID_DIRECTION };
         }
         return new Object[] { setSide(Direction.from3DDataValue(side), open) };
     }

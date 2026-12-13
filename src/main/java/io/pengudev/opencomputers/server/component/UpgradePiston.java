@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Rotatable;
 import io.pengudev.opencomputers.api.internal.Tablet;
@@ -74,7 +75,7 @@ public class UpgradePiston extends ManagedEnvironment implements DeviceInfo {
     public Object[] push(Context context, Arguments args) {
         int localSide = args.optInteger(0, Direction.SOUTH.get3DDataValue());
         if (localSide < 0 || localSide > 5) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         Direction side = rotatable.toGlobal(Direction.from3DDataValue(localSide));
         Level level = host.level();

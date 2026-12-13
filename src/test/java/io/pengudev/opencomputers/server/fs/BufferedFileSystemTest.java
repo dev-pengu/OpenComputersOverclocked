@@ -5,6 +5,8 @@ import io.pengudev.opencomputers.api.fs.FileSystem;
 import net.minecraft.nbt.CompoundTag;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnOs;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
@@ -112,6 +114,7 @@ class BufferedFileSystemTest extends WritableFileSystemContract {
     }
 
     @Test
+    @DisabledOnOs(value = OS.WINDOWS, disabledReason = "Windows cannot create a file named bad?name")
     void filesWithInvalidNamesOnDiskAreIgnored() throws IOException {
         Path root = saveFolder.resolve("drive");
         Files.createDirectories(root);

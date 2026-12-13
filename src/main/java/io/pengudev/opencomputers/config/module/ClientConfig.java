@@ -20,6 +20,26 @@ public class ClientConfig {
     public double soundVolume = 1.0;
 
     @Configurable
+    @Configurable.Comment({
+            "The loudness of computers' speaker beeps, from 0 (muted, not even generated) to 127 (full amplitude)."
+    })
+    @Configurable.Range(min = 0, max = 127)
+    public int beepVolume = 32;
+
+    @Configurable
+    @Configurable.Comment("The distance in blocks within which computer beeps can be heard.")
+    @Configurable.DecimalRange(min = 0, max = 64)
+    public double beepRadius = 16;
+
+    @Configurable
+    @Configurable.Comment({
+            "The color of monochrome text, i.e. on tier one screens and GPUs, or higher tiers set to 1-bit color",
+            "depth. Defaults to white."
+    })
+    @Configurable.Gui.ColorValue
+    public int monochromeColor = 0xFFFFFF;
+
+    @Configurable
     @Configurable.Comment("Whether to show robots' names above them.")
     public boolean robotLabels = true;
 
@@ -33,39 +53,4 @@ public class ClientConfig {
             "facades creative tab still has them all. Takes effect when the recipe viewer reloads, e.g. on rejoining."
     })
     public boolean condenseFacades = false;
-
-    @Configurable
-    @Configurable.Comment({
-            "Where the Data Pad's bug reports are sent: the bug report relay, which opens them as issues on the mod's",
-            "GitHub. Modpacks may point it at their own relay, which gets the report as JSON (see ReportSender).",
-            "Empty: reports can be written and previewed but not sent."
-    })
-    // TODO Once the bug report relay (~/git/mod-utils/bug-report-relay) is deployed:
-    // - Set this default to
-    // "https://bug-report-relay.<subdomain>.workers.dev/v1/projects/oc_overclocked/reports"
-    // so players don't have to configure anything.
-    // - Check the "oc_overclocked" entry in the relay's src/projects.json names the real GitHub repo, and
-    // that its minecraftAuth still matches DataPadText.REPORT_EXPLAIN (which tells players their account is
-    // checked with Mojang).
-    // - Send a test report from a client signed in with a real Minecraft account: the issue opens with the right
-    // labels, the Data Pad shows "View issue", and the issue says the account was verified.
-    public String bugReportUrl = "";
-
-    @Configurable
-    @Configurable.Comment("The Discord invite the Data Pad's bug report app links to. Empty: no link.")
-    public String discordInvite = "https://discord.gg/bRBsXf74Rx";
-
-    /** {@link #bugReportUrl}, or empty if unset (the config library saves an empty string as "{}"). */
-    public String bugReportUrl() {
-        return unset(bugReportUrl);
-    }
-
-    /** {@link #discordInvite}, or empty if unset. */
-    public String discordInvite() {
-        return unset(discordInvite);
-    }
-
-    private static String unset(String value) {
-        return value == null || value.isBlank() || value.strip().equals("{}") ? "" : value.strip();
-    }
 }

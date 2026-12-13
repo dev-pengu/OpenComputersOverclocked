@@ -12,9 +12,11 @@ plugins {
 }
 
 group = property("maven_group") as String
-// Formats the mod version to include the loader, Minecraft version, and '-SNAPSHOT-<timestamp>' if enabled.
+// The mod version, plus '-SNAPSHOT' if enabled, plus VERSION_SUFFIX if set (nightly builds use
+// '-nightly.<date>.<commit>', see .github/workflows/nightly.yml).
 val isSnapshot = !System.getenv("SNAPSHOT").isNullOrEmpty()
-version = (property("mod_version") as String) + (if (isSnapshot) "-SNAPSHOT" else "")
+version = (property("mod_version") as String) + (if (isSnapshot) "-SNAPSHOT" else "") +
+    System.getenv("VERSION_SUFFIX").orEmpty()
 val isCI = System.getenv("CI") != null
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -122,6 +124,7 @@ apply(plugin = "oco.repositories")
 apply(from = "$rootDir/dependencies.gradle.kts")
 apply(plugin = "oco.resources")
 apply(plugin = "oco.publishing")
+apply(plugin = "oco.release")
 apply(plugin = "oco.spotless")
 
 tasks.withType<JavaCompile>().configureEach {

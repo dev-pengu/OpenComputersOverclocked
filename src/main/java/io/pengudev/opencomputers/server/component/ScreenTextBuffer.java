@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -121,6 +122,11 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
                 .create());
     }
 
+    /** What the buffer is part of: a screen block, robot, tablet or the like. */
+    public EnvironmentHost host() {
+        return host;
+    }
+
     public int tier() {
         return tier;
     }
@@ -214,6 +220,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
                 default -> throw new IllegalStateException("unknown text buffer operation");
             }
         }
+        data.markChanged();
     }
 
     /** Records the characters and colors of an area, after changes that are easier to send than to replay. */
@@ -588,7 +595,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
     @Override
     public synchronized boolean setResolution(int w, int h) {
         if (w < 1 || h < 1 || w > maxWidth || h > maxHeight || w * h > maxWidth * maxHeight) {
-            throw new IllegalArgumentException("unsupported resolution");
+            throw new IllegalArgumentException(ErrorMessage.UNSUPPORTED_RESOLUTION);
         }
         FriendlyByteBuf buffer = record(OP_RESOLUTION);
         if (buffer != null) {
@@ -804,6 +811,7 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
             }
         }
         loadSettings(nbt);
+        data.markChanged();
     }
 
     @Override

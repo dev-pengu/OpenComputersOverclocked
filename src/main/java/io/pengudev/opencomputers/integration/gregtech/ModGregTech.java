@@ -2,13 +2,17 @@ package io.pengudev.opencomputers.integration.gregtech;
 
 import io.pengudev.opencomputers.api.event.RobotUsedToolEvent;
 import io.pengudev.opencomputers.common.manual.MachineRecipes;
+import io.pengudev.opencomputers.integration.ContentIntegration;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.IElectricItem;
 
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * GregTech CEu Modern integration: adapters next to its machines read their energy, recipe progress and large
@@ -16,11 +20,20 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  * electric tools use less EU, at the robots' tool damage rate. The manual shows its assembler recipes.
  * Its recipe set is {@code RecipeSet.GREGTECH}. Only loaded with GregTech present.
  */
-public final class ModGregTech {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModGregTech implements ContentIntegration<ModGregTech> {
 
-    private ModGregTech() {}
+    private static ModGregTech INSTANCE;
 
-    public static void register(DriverRegistry drivers) {
+    public static ModGregTech instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModGregTech();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         GregTechComponentDocs.register();
         MachineRecipes.add(GregTechMachineRecipes::view);
         drivers.add(new DriverEnergyContainer());
@@ -30,7 +43,11 @@ public final class ModGregTech {
         drivers.add(new DriverTurbine());
         drivers.add(new ConverterElectricItem());
         drivers.add(new ConverterDataStick());
-        MinecraftForge.EVENT_BUS.register(ModGregTech.class);
+    }
+
+    @Override
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
+        forgeBus.register(ModGregTech.class);
     }
 
     @SubscribeEvent

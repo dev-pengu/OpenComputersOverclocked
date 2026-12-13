@@ -3,6 +3,7 @@ package io.pengudev.opencomputers.server.component;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
+import io.pengudev.opencomputers.common.agent.AgentInventory;
 import io.pengudev.opencomputers.common.robot.Robot;
 
 import net.minecraft.core.Direction;
@@ -24,14 +25,15 @@ public class RobotInventoryController extends AgentInventoryController {
 
     @Callback(doc = "function():boolean -- Swaps the equipped tool with the content of the currently selected inventory slot.")
     public Object[] equip(Context context, Arguments args) {
-        if (robot.inventorySize() == 0) {
+        AgentInventory inventory = robot.inventory();
+        if (inventory.inventorySize() == 0) {
             return new Object[] { false };
         }
-        int slot = Robot.EQUIPMENT_SLOTS + robot.selectedSlot();
-        ItemStack equipped = robot.getItem(0);
-        ItemStack selected = robot.getItem(slot);
-        robot.setItem(0, selected);
-        robot.setItem(slot, equipped);
+        int slot = inventory.selectedSlot();
+        ItemStack equipped = inventory.tool();
+        ItemStack selected = inventory.inventoryItem(slot);
+        inventory.setTool(selected);
+        inventory.setInventoryItem(slot, equipped);
         return new Object[] { true };
     }
 }

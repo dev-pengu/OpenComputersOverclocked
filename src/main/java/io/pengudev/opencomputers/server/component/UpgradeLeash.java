@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -60,7 +61,7 @@ public class UpgradeLeash extends WorldAware implements DeviceInfo {
     @Callback(doc = "function(side:number):boolean -- Tries to put an entity on the specified side of the device onto a leash.")
     public Object[] leash(Context context, Arguments args) throws Exception {
         if (leashed.size() >= MAX_LEASHED_ENTITIES) {
-            return new Object[] { null, "too many leashed entities" };
+            return new Object[] { null, ErrorMessage.TOO_MANY_LEASHED_ENTITIES };
         }
         Direction side = checkSide(args, 0);
         AABB near = new AABB(position());
@@ -69,7 +70,7 @@ public class UpgradeLeash extends WorldAware implements DeviceInfo {
         Optional<Mob> mob = level().getEntitiesOfClass(Mob.class, bounds,
                 entity -> !entity.isLeashed() && entity.canBeLeashed(player)).stream().findFirst();
         if (mob.isEmpty()) {
-            return new Object[] { null, "no unleashed entity" };
+            return new Object[] { null, ErrorMessage.NO_UNLEASHED_ENTITY };
         }
         mob.get().setLeashedTo(holder, true);
         leashed.add(mob.get().getUUID());

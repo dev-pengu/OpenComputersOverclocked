@@ -28,16 +28,6 @@
           "type": "minecraft:item",
           "functions": [
             {
-              "disk": "oc_overclocked:irc",
-              "function": "oc_overclocked:set_loot_disk"
-            }
-          ],
-          "name": "oc_overclocked:floppy_disk"
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
               "disk": "oc_overclocked:openloader",
               "function": "oc_overclocked:set_loot_disk"
             }

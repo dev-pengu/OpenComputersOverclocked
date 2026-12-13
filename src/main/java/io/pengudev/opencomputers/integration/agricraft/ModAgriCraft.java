@@ -1,18 +1,35 @@
 package io.pengudev.opencomputers.integration.agricraft;
 
+import io.pengudev.opencomputers.integration.ContentIntegration;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * AgriCraft integration: item tables of seeds and the geolyzer's analysis of crops show the plant and its stats.
  */
-public final class ModAgriCraft {
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ModAgriCraft implements ContentIntegration<ModAgriCraft> {
 
-    private ModAgriCraft() {}
+    private static ModAgriCraft INSTANCE;
 
-    public static void register(DriverRegistry drivers) {
+    public static ModAgriCraft instance() {
+        if (INSTANCE == null) {
+            INSTANCE = new ModAgriCraft();
+        }
+        return INSTANCE;
+    }
+
+    @Override
+    public void registerDrivers(DriverRegistry drivers) {
         drivers.add(new ConverterSeeds());
-        MinecraftForge.EVENT_BUS.register(GeolyzerHandlerAgriCraft.class);
+    }
+
+    @Override
+    public void registerEvents(IEventBus modBus, IEventBus forgeBus) {
+        forgeBus.register(GeolyzerHandlerAgriCraft.class);
     }
 }

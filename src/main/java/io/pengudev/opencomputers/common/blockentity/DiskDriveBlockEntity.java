@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.blockentity;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.driver.Item;
 import io.pengudev.opencomputers.api.driver.item.Slot;
@@ -10,6 +11,7 @@ import io.pengudev.opencomputers.api.machine.Context;
 import io.pengudev.opencomputers.api.network.Component;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.api.network.Visibility;
+import io.pengudev.opencomputers.common.item.ClientItemData;
 import io.pengudev.opencomputers.common.menu.DiskDriveMenu;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.registry.OCSounds;
@@ -99,7 +101,7 @@ public class DiskDriveBlockEntity extends ComponentInventoryBlockEntity implemen
     public Object[] media(Context context, Arguments args) {
         ManagedEnvironment component = component(0);
         if (component == null || component.node() == null) {
-            return new Object[] { null, "drive is empty" };
+            return new Object[] { null, ErrorMessage.DRIVE_IS_EMPTY };
         }
         return new Object[] { component.node().address() };
     }
@@ -151,7 +153,7 @@ public class DiskDriveBlockEntity extends ComponentInventoryBlockEntity implemen
         CompoundTag tag = super.getUpdateTag();
         ItemStack disk = disk();
         if (!disk.isEmpty()) {
-            tag.put(TAG_DISK, disk.save(new CompoundTag()));
+            tag.put(TAG_DISK, ClientItemData.save(disk));
         }
         return tag;
     }

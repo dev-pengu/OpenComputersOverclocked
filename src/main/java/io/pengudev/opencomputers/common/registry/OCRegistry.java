@@ -1,9 +1,7 @@
 package io.pengudev.opencomputers.common.registry;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
 import io.pengudev.opencomputers.api.OpenComputersAPI;
-import lombok.Getter;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
@@ -11,6 +9,10 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.ModLoadingContext;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnmodifiableView;
@@ -28,6 +30,8 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
     @Getter
     // Open for registration during mod loading, frozen once loading completes (see CommonProxy#loadComplete).
     protected boolean frozen = false;
+    @Getter
+    protected int version = 0;
 
     public OCRegistry(ResourceLocation registryName) {
         this.entries = new HashMap<>();
@@ -37,9 +41,13 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         REGISTERED.put(registryName, this);
     }
 
-    public boolean containKey(K key) { return entries.containsKey(key); }
+    public boolean containKey(K key) {
+        return entries.containsKey(key);
+    }
 
-    public boolean containValue(V value) { return entries.containsValue(value); }
+    public boolean containValue(V value) {
+        return entries.containsValue(value);
+    }
 
     public void freeze() {
         if (frozen) {
@@ -67,7 +75,8 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
 
     public <T extends V> T register(K key, T value) {
         if (entries.containsKey(key)) {
-            throw new IllegalStateException("[register] Attempted to register a duplicate key: %s to %s".formatted(key, registryName));
+            throw new IllegalStateException(
+                    "[register] Attempted to register a duplicate key: %s to %s".formatted(key, registryName));
         }
         return registerOrOverride(key, value);
     }
@@ -82,6 +91,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         }
         V newValue = entries.get(newKey);
         entries.put(oldKey, newValue);
+        version++;
     }
 
     @Nullable
@@ -95,9 +105,9 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         }
         entries.put(key, value);
         reversed.put(value, key);
+        version++;
         return value;
     }
-
 
     @NotNull
     @Override
@@ -127,6 +137,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         }
         entries.clear();
         reversed.clear();
+        version++;
     }
 
     @Nullable
@@ -160,6 +171,7 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
         var value = entries.remove(name);
         if (value != null) {
             reversed.remove(value);
+            version++;
             return true;
         }
         return false;
@@ -183,10 +195,11 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
                 !modId.equals("minecraft");
     }
 
-
     public static class StringKeyed<V> extends OCRegistry<String, V> {
 
-        public StringKeyed(ResourceLocation registryName) { super(registryName); }
+        public StringKeyed(ResourceLocation registryName) {
+            super(registryName);
+        }
 
         @Override
         public void writeBuf(V value, FriendlyByteBuf buf) {
@@ -222,19 +235,18 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
             return Codec.STRING.flatXmap(
                     key -> Optional.ofNullable(this.get(key)).map(DataResult::success)
                             .orElseGet(() -> DataResult.error(
-                                    () -> "Unknown registry key in %s: %s".formatted(this.registryName, key)
-                            )),
+                                    () -> "Unknown registry key in %s: %s".formatted(this.registryName, key))),
                     val -> Optional.ofNullable(this.getKey(val)).map(DataResult::success)
                             .orElseGet(() -> DataResult.error(
-                                    () -> "Unknown registry value in %s: %s".formatted(this.registryName, val)
-                            ))
-            );
+                                    () -> "Unknown registry value in %s: %s".formatted(this.registryName, val))));
         }
     }
 
     public static class RLKeyed<V> extends OCRegistry<ResourceLocation, V> {
 
-        public RLKeyed(ResourceLocation registryName) { super(registryName); }
+        public RLKeyed(ResourceLocation registryName) {
+            super(registryName);
+        }
 
         @Override
         public void writeBuf(V value, FriendlyByteBuf buf) {
@@ -270,13 +282,10 @@ public abstract class OCRegistry<K, V> implements Iterable<V> {
             return ResourceLocation.CODEC.flatXmap(
                     key -> Optional.ofNullable(this.get(key)).map(DataResult::success)
                             .orElseGet(() -> DataResult.error(
-                                    () -> "Unknown registry key in %s: %s".formatted(this.registryName, key)
-                            )),
+                                    () -> "Unknown registry key in %s: %s".formatted(this.registryName, key))),
                     val -> Optional.ofNullable(this.getKey(val)).map(DataResult::success)
                             .orElseGet(() -> DataResult.error(
-                                    () -> "Unknown registry value in %s: %s".formatted(this.registryName, val)
-                            ))
-            );
+                                    () -> "Unknown registry value in %s: %s".formatted(this.registryName, val))));
         }
     }
 }

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.network;
 
+import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.network.WirelessEndpoint;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.WirelessNetworkDebugPacket;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +23,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Shows players who asked for it ({@code /oc_renderWirelessNetwork}) the wireless endpoints registered around them, by
  * sending them the endpoints' positions once a second. This shows what's in it instead, on any server.
  */
+@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class WirelessNetworkDebug {
 
     private static final int INTERVAL_TICKS = 20;
