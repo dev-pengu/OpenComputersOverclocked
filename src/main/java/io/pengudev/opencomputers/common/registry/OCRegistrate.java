@@ -7,7 +7,6 @@ import io.pengudev.opencomputers.common.manual.RegisteredManual;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import com.tterrag.registrate.AbstractRegistrate;
 
@@ -33,8 +32,7 @@ public class OCRegistrate extends AbstractRegistrate<OCRegistrate> {
         return new OCRegistrate(modId);
     }
 
-    public void registerRegistrate() {
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+    public void registerRegistrate(IEventBus bus) {
         registerEventListeners(bus);
         bus.addListener(this::loadManuals);
     }

@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.recipe;
 
 import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.data.NavigationUpgradeData;
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
 
@@ -55,7 +56,7 @@ public class NavigationUpgradeMapRecipe extends CustomRecipe implements ExampleR
             return ItemStack.EMPTY;
         }
         ItemStack result = parts[0].copyWithCount(1);
-        NavigationUpgradeItem.setMap(result, parts[1]);
+        NavigationUpgradeData.setMap(result, parts[1]);
         return result;
     }
 

@@ -1,15 +1,11 @@
 package io.pengudev.opencomputers.common.network.packet;
 
-import io.pengudev.opencomputers.client.ClientPacketHandler;
 import io.pengudev.opencomputers.common.network.NetworkService.NetPacket;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -42,10 +38,5 @@ public record FileSystemActivityPacket(ResourceLocation sound, CompoundTag data,
         buffer.writeDouble(x);
         buffer.writeDouble(y);
         buffer.writeDouble(z);
-    }
-
-    @Override
-    public void execute(NetworkEvent.Context context) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.onFileSystemActivity(this));
     }
 }

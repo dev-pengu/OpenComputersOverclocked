@@ -2,6 +2,8 @@ package io.pengudev.opencomputers.util;
 
 import io.pengudev.opencomputers.api.driver.Item;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -11,9 +13,8 @@ import java.util.List;
  * Helpers for the lists machines keep their parts in. Checks that run every tick for every running computer, like
  * {@link #anyWorksWith}, are indexed loops that allocate nothing.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ItemStacks {
-
-    private ItemStacks() {}
 
     /** Whether any of the stacks works with the driver, e.g. whether a redstone card is installed. */
     public static boolean anyWorksWith(List<ItemStack> stacks, Item driver) {

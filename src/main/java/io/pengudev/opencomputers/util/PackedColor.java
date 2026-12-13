@@ -3,18 +3,19 @@ package io.pengudev.opencomputers.util;
 import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.TextBuffer.ColorDepth;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import net.minecraft.nbt.CompoundTag;
 
 /**
  * Colors of text buffers, packed into a short per character: the foreground in the high byte, the background in the
  * low byte. What a byte means depends on the {@link ColorFormat} of the color depth.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class PackedColor {
 
     public static final int FOREGROUND_SHIFT = 8;
     public static final int BACKGROUND_MASK = 0x000000FF;
-
-    private PackedColor() {}
 
     /** A color: an RGB value, or an index into the palette. */
     public record Color(int value, boolean isPalette) {
@@ -239,7 +240,6 @@ public final class PackedColor {
         }
 
         public HybridFormat() {
-            // Gray scale, excluding black and white, since those are in the color cube.
             for (int i = 0; i < palette.length; i++) {
                 int shade = 0xFF * (i + 1) / (palette.length + 1);
                 palette[i] = (shade << 16) | (shade << 8) | shade;
@@ -253,7 +253,6 @@ public final class PackedColor {
 
         @Override
         public int inflate(int value) {
-            // Packed values are unsigned bytes; mask in case a signed byte gets passed.
             int unsigned = value & 0xFF;
             if (isFromPalette(unsigned)) {
                 return super.inflate(unsigned);

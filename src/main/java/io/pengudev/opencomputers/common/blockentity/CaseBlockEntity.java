@@ -34,10 +34,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -205,10 +203,7 @@ public class CaseBlockEntity extends ComponentInventoryBlockEntity
     public void clientTick() {
         if (isRunning()) {
             boolean justLoaded = !clientTicked;
-            DistExecutor.unsafeRunWhenOn(
-                    Dist.CLIENT,
-                    () -> () -> RunningSounds.keepAlive(
-                            worldPosition.immutable(), Vec3.atCenterOf(worldPosition), justLoaded));
+            RunningSounds.keepAlive(worldPosition.immutable(), Vec3.atCenterOf(worldPosition), justLoaded);
         }
         clientTicked = true;
     }

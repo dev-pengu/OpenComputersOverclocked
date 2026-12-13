@@ -24,6 +24,7 @@ public final class TabletData implements IDisassembleable {
     public static final String TAG_TIER = "oc:tier";
     public static final String TAG_CONTAINER = "oc:container";
     public static final String TAG_CONTAINER_CONTENT = "oc:containerContent";
+    private static final String TAG_COMPONENT = "oc:component";
 
     public final List<ItemStack> items = new ArrayList<>();
     public ItemStack container = ItemStack.EMPTY;
@@ -91,6 +92,26 @@ public final class TabletData implements IDisassembleable {
 
     public void save(ItemStack stack) {
         save(stack.getOrCreateTag());
+    }
+
+    public void saveStatus(ItemStack stack) {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putBoolean(TAG_RUNNING, isRunning);
+        tag.putDouble(TAG_ENERGY, energy);
+        tag.putDouble(TAG_MAX_ENERGY, maxEnergy);
+    }
+
+    public static CompoundTag machineTag(ItemStack stack) {
+        return stack.getOrCreateTag();
+    }
+
+    public static CompoundTag componentState(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? new CompoundTag() : tag.getCompound(TAG_COMPONENT);
+    }
+
+    public static void setComponentState(ItemStack stack, CompoundTag state) {
+        stack.getOrCreateTag().put(TAG_COMPONENT, state);
     }
 
     @Override

@@ -4,11 +4,12 @@ import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.Database;
 import io.pengudev.opencomputers.api.network.Component;
 import io.pengudev.opencomputers.api.network.Node;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /** Finds database components by address, for the components that use them, like geolyzers. */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class DatabaseAccess {
-
-    private DatabaseAccess() {}
 
     public static Database database(Node node, String address) {
         Node other = node.network() == null ? null : node.network().node(address);

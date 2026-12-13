@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.common.block;
 
+import io.pengudev.opencomputers.client.gui.WaypointScreen;
 import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.common.tool.Wrenches;
@@ -28,8 +29,6 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -112,8 +111,7 @@ public class WaypointBlock extends BaseEntityBlock implements NetworkBlock, Tool
             return InteractionResult.PASS;
         }
         if (level.isClientSide() && level.getBlockEntity(pos) instanceof WaypointBlockEntity waypoint) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                    () -> () -> io.pengudev.opencomputers.client.gui.WaypointScreen.open(waypoint));
+            WaypointScreen.open(waypoint);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

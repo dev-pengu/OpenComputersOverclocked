@@ -7,7 +7,7 @@ import io.pengudev.opencomputers.config.ConfigModules;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.MinecraftServer;
-import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -25,13 +25,15 @@ public class OpenComputers {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(OpenComputers.class);
 
-    public OpenComputers() {
+    public OpenComputers(FMLJavaModLoadingContext context) {
         log().info("{} is initializing...", Constants.MOD_NAME);
         OpenComputersAPIImpl.install();
         ConfigModules.registerAll();
-        var bus = FMLJavaModLoadingContext.get().getModEventBus();
-        bus.register(this);
-        DistExecutor.unsafeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
+        IEventBus bus = context.getModEventBus();
+        new CommonProxy(bus);
+        if (FMLEnvironment.dist.isClient()) {
+            new ClientProxy(bus);
+        }
     }
 
     public static Logger log() {

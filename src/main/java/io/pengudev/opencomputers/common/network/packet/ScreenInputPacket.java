@@ -15,13 +15,11 @@ import io.pengudev.opencomputers.util.Reach;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 /** Input of a player looking at a screen: keys, the clipboard and the mouse. */
 public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character, int code, double x, double y,
                                 int button, String text)
-        implements NetworkService.NetPacket {
-
+        implements NetworkService.ServerboundPacket {
 
     private static final int MAX_CLIPBOARD_LENGTH = 32 * 1024;
 
@@ -73,23 +71,22 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
     }
 
     @Override
-    public void execute(NetworkEvent.Context context) {
-        ServerPlayer player = context.getSender();
-        if (player != null && slot == RobotScreens.SCREEN_SLOT) {
+    public void handle(ServerPlayer player) {
+        if (slot == RobotScreens.SCREEN_SLOT) {
             if (player.containerMenu instanceof RobotMenu menu &&
                     menu.stillValid(player) && menu.robot() != null && menu.robot().screen() != null) {
                 apply(menu.robot().screen(), player);
             }
             return;
         }
-        if (player != null && slot == TabletItem.SCREEN_SLOT) {
+        if (slot == TabletItem.SCREEN_SLOT) {
             TabletWrapper tablet = Tablets.viewed(player);
             if (tablet != null && tablet.buffer() != null) {
                 apply(tablet.buffer(), player);
             }
             return;
         }
-        if (player != null && slot >= 0) {
+        if (slot >= 0) {
             if (player.level().isLoaded(pos) &&
                     player.level().getBlockEntity(
                             pos) instanceof RackBlockEntity rack &&
@@ -98,7 +95,7 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
             }
             return;
         }
-        if (player == null || !player.level().isLoaded(pos) ||
+        if (!player.level().isLoaded(pos) ||
                 !(player.level().getBlockEntity(pos) instanceof ScreenBlockEntity screen) ||
                 !Reach.canReach(player, screen.bounds())) {
             return;

@@ -11,7 +11,7 @@ import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
-import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.data.NavigationUpgradeData;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
@@ -151,8 +151,8 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
     @Override
     public void load(CompoundTag nbt) {
         super.load(nbt);
-        map = nbt.contains(NavigationUpgradeItem.TAG_MAP) ?
-                ItemStack.of(nbt.getCompound(NavigationUpgradeItem.TAG_MAP)) :
+        map = nbt.contains(NavigationUpgradeData.TAG_MAP) ?
+                ItemStack.of(nbt.getCompound(NavigationUpgradeData.TAG_MAP)) :
                 ItemStack.EMPTY;
     }
 
@@ -160,7 +160,7 @@ public class UpgradeNavigation extends ManagedEnvironment implements DeviceInfo 
     public void save(CompoundTag nbt) {
         super.save(nbt);
         if (!map.isEmpty()) {
-            nbt.put(NavigationUpgradeItem.TAG_MAP, map.save(new CompoundTag()));
+            nbt.put(NavigationUpgradeData.TAG_MAP, map.save(new CompoundTag()));
         }
     }
 }

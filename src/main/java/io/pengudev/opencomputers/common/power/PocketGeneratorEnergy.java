@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.power;
 
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
+import io.pengudev.opencomputers.common.item.data.PocketGeneratorData;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 
@@ -43,7 +44,7 @@ public final class PocketGeneratorEnergy implements IEnergyStorage, ICapabilityP
         int received = Math.max(0,
                 Math.min(maxReceive, Math.min(config().pocketGeneratorReceiveRate, getMaxEnergyStored() - energy)));
         if (!simulate && received > 0) {
-            PocketGeneratorItem.setEnergy(stack, energy + received);
+            PocketGeneratorData.setEnergy(stack, energy + received);
         }
         return received;
     }
@@ -53,14 +54,14 @@ public final class PocketGeneratorEnergy implements IEnergyStorage, ICapabilityP
         int energy = getEnergyStored();
         int extracted = Math.max(0, Math.min(maxExtract, Math.min(config().pocketGeneratorTransferRate, energy)));
         if (!simulate && extracted > 0) {
-            PocketGeneratorItem.setEnergy(stack, energy - extracted);
+            PocketGeneratorData.setEnergy(stack, energy - extracted);
         }
         return extracted;
     }
 
     @Override
     public int getEnergyStored() {
-        return Math.min(PocketGeneratorItem.energy(stack), getMaxEnergyStored());
+        return Math.min(PocketGeneratorData.energy(stack), getMaxEnergyStored());
     }
 
     @Override

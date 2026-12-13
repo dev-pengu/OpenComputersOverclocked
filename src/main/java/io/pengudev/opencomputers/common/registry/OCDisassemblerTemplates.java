@@ -2,9 +2,9 @@ package io.pengudev.opencomputers.common.registry;
 
 import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.inventory.ServerItemInventory;
-import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
 import io.pengudev.opencomputers.common.item.data.DroneData;
 import io.pengudev.opencomputers.common.item.data.MicrocontrollerData;
+import io.pengudev.opencomputers.common.item.data.NavigationUpgradeData;
 import io.pengudev.opencomputers.common.item.data.RobotData;
 import io.pengudev.opencomputers.common.item.data.TabletData;
 import io.pengudev.opencomputers.common.template.DisassemblerTemplate;
@@ -66,7 +66,7 @@ public class OCDisassemblerTemplates {
     public static final DisassemblerTemplate NAVIGATION_UPGRADE = DISASSEMBLER_TEMPLATES.register(
             Constants.resource("navigation_upgrade"),
             new DisassemblerTemplate(stack -> stack.is(OCItems.NAVIGATION_UPGRADE.asItem()), (stack, ingredients) -> {
-                ItemStack map = NavigationUpgradeItem.map(stack);
+                ItemStack map = NavigationUpgradeData.map(stack);
                 return DisassemblerTemplate.Result.of(ingredients.stream()
                         .map(part -> part.is(Items.FILLED_MAP) && !map.isEmpty() ? map.copy() : part)
                         .toList());

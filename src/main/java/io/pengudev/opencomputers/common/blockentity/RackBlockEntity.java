@@ -12,6 +12,7 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Packet;
 import io.pengudev.opencomputers.api.network.Visibility;
+import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.common.item.ClientItemData;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
@@ -407,10 +408,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         }
         if (running) {
             boolean justLoaded = !clientTicked;
-            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
-                    () -> () -> io.pengudev.opencomputers.client.audio.RunningSounds.keepAlive(
-                            worldPosition.immutable(), net.minecraft.world.phys.Vec3.atCenterOf(worldPosition),
-                            justLoaded));
+            RunningSounds.keepAlive(worldPosition.immutable(), Vec3.atCenterOf(worldPosition), justLoaded);
         }
         clientTicked = true;
     }

@@ -11,6 +11,7 @@ import io.pengudev.opencomputers.api.network.Connector;
 import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
+import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.common.agent.AgentHost;
 import io.pengudev.opencomputers.common.agent.AgentInventory;
 import io.pengudev.opencomputers.common.agent.AgentPlayer;
@@ -288,9 +289,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
             }
             net.minecraft.world.phys.Vec3 position = at;
             boolean justLoaded = !clientTicked;
-            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
-                    () -> () -> io.pengudev.opencomputers.client.audio.RunningSounds.keepAlive(id, position,
-                            justLoaded));
+            RunningSounds.keepAlive(id, position, justLoaded);
         }
         clientTicked = true;
     }

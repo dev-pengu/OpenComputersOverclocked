@@ -32,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class TabletWrapper implements Tablet {
 
-    private static final String TAG_COMPONENT = "oc:component";
     private static final String TAG_MACHINE = "oc:data";
 
     final String id;
@@ -64,11 +63,10 @@ public final class TabletWrapper implements Tablet {
         }
         components.items().set(containerIndex(), data.containerContent);
         this.machine = support.create();
-        CompoundTag tag = stack.getOrCreateTag();
         if (tablet.node() != null) {
-            tablet.load(tag.getCompound(TAG_COMPONENT));
+            tablet.load(TabletData.componentState(stack));
         }
-        support.load(tag);
+        support.load(TabletData.machineTag(stack));
         support.joinNetwork();
         if (tablet.node() instanceof Connector connector) {
             connector.changeBuffer(Math.max(0, data.energy - connector.globalBuffer()));
@@ -166,10 +164,7 @@ public final class TabletWrapper implements Tablet {
 
     private void syncToStack() {
         ticksSinceSync = 0;
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putBoolean(TabletData.TAG_RUNNING, data.isRunning);
-        tag.putDouble(TabletData.TAG_ENERGY, data.energy);
-        tag.putDouble(TabletData.TAG_MAX_ENERGY, data.maxEnergy);
+        data.saveStatus(stack);
     }
 
     private void saveComponents() {
@@ -179,16 +174,15 @@ public final class TabletWrapper implements Tablet {
             data.energy = connector.globalBuffer();
             data.maxEnergy = connector.globalBufferSize();
         }
-        CompoundTag tag = stack.getOrCreateTag();
-        data.save(tag);
+        data.save(stack);
         CompoundTag tabletTag = new CompoundTag();
         tablet.save(tabletTag);
-        tag.put(TAG_COMPONENT, tabletTag);
+        TabletData.setComponentState(stack, tabletTag);
     }
 
     void writeToStack() {
         saveComponents();
-        CompoundTag tag = stack.getOrCreateTag();
+        CompoundTag tag = TabletData.machineTag(stack);
         support.save(tag);
         tag.getCompound(TAG_MACHINE).remove("state");
     }

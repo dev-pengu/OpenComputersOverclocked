@@ -13,6 +13,7 @@ import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.common.blockentity.RackBlockEntity;
 import io.pengudev.opencomputers.common.item.TerminalItem;
+import io.pengudev.opencomputers.common.item.data.TerminalData;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalOpenPacket;
@@ -107,7 +108,7 @@ public class TerminalServer implements RackMountable, EnvironmentHost, Analyzabl
 
     /** Binds the terminal to this server, with a new key. */
     public void bind(ItemStack terminal) {
-        String old = TerminalItem.key(terminal);
+        String old = TerminalData.key(terminal);
         if (old != null) {
             keys.remove(old);
         }
@@ -116,14 +117,14 @@ public class TerminalServer implements RackMountable, EnvironmentHost, Analyzabl
         }
         String key = UUID.randomUUID().toString();
         keys.add(key);
-        TerminalItem.bind(terminal, key, node.address());
+        TerminalData.bind(terminal, key, node.address());
         rack.markChanged(slot);
         rack.setChanged();
     }
 
     private boolean isBound(ItemStack stack) {
-        return stack.getItem() instanceof TerminalItem && keys.contains(TerminalItem.key(stack)) &&
-                node.address() != null && node.address().equals(TerminalItem.server(stack));
+        return stack.getItem() instanceof TerminalItem && keys.contains(TerminalData.key(stack)) &&
+                node.address() != null && node.address().equals(TerminalData.server(stack));
     }
 
     private boolean holdsBoundTerminal(Player player) {

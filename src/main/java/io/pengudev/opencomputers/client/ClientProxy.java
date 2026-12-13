@@ -8,7 +8,6 @@ import io.pengudev.opencomputers.client.model.FacadedCableModel;
 import io.pengudev.opencomputers.client.model.PrintModel;
 import io.pengudev.opencomputers.client.render.GlyphAtlas;
 import io.pengudev.opencomputers.client.render.HoverBootsLayer;
-import io.pengudev.opencomputers.common.CommonProxy;
 import io.pengudev.opencomputers.common.block.CableBlock;
 import io.pengudev.opencomputers.common.block.CaseBlock;
 import io.pengudev.opencomputers.common.block.ChameliumBlock;
@@ -19,6 +18,8 @@ import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
 import io.pengudev.opencomputers.common.item.TabletItem;
 import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.item.TexturePickerItem;
+import io.pengudev.opencomputers.common.item.data.PocketGeneratorData;
+import io.pengudev.opencomputers.common.item.data.TerminalData;
 import io.pengudev.opencomputers.common.manual.ManualAPIImpl;
 import io.pengudev.opencomputers.common.recipe.RecipeSet;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
@@ -32,12 +33,18 @@ import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 import java.util.stream.Stream;
 
-public class ClientProxy extends CommonProxy {
+/** Client setup, on the mod bus; constructed only on a client. */
+public class ClientProxy {
+
+    public ClientProxy(IEventBus eventBus) {
+        eventBus.register(this);
+    }
 
     @SubscribeEvent
     public void registerKeys(RegisterKeyMappingsEvent e) {
@@ -56,6 +63,7 @@ public class ClientProxy extends CommonProxy {
         // Until a server says otherwise, so the manual's pages for it have their flags from the start.
         e.enqueueWork(() -> ManualAPIImpl.INSTANCE.setRecipeSet(RecipeSet.DEFAULT));
         GlyphAtlas.preload();
+        ClientPacketHandler.checkHandlers();
     }
 
     @SubscribeEvent
@@ -130,9 +138,9 @@ public class ClientProxy extends CommonProxy {
         ItemProperties.register(OCItems.TABLET.get(), Constants.resource(TabletItem.RUNNING_PROPERTY),
                 (stack, level, entity, seed) -> TabletItem.isRunning(stack) ? 1 : 0);
         ItemProperties.register(OCItems.POCKET_GENERATOR.get(), Constants.resource(PocketGeneratorItem.LIT_PROPERTY),
-                (stack, level, entity, seed) -> PocketGeneratorItem.isLit(stack) ? 1 : 0);
+                (stack, level, entity, seed) -> PocketGeneratorData.isLit(stack) ? 1 : 0);
         ItemProperties.register(OCItems.TERMINAL.get(), Constants.resource(TerminalItem.BOUND_PROPERTY),
-                (stack, level, entity, seed) -> TerminalItem.isBound(stack) ? 1 : 0);
+                (stack, level, entity, seed) -> TerminalData.isBound(stack) ? 1 : 0);
         ItemProperties.register(
                 OCItems.FLOPPY_DISK.get(),
                 Constants.resource(FloppyDiskItem.COLOR_PROPERTY),
