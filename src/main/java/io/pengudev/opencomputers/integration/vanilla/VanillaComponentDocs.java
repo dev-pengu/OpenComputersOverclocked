@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.vanilla;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.manual.ComponentGroups;
 
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.add;
@@ -38,7 +39,7 @@ final class VanillaComponentDocs {
                 .obtain(ADAPTER + "a command block. Only works where the server allows it.")
                 .summary("A command block: read and set its command, and run it. $(code)executeCommand$() " +
                         "returns how many times the command succeeded, and its output.")
-                .fails("executeCommand", "command blocks are disabled",
+                .fails("executeCommand", ErrorMessage.COMMAND_BLOCKS_DISABLED,
                         "the server has command blocks turned off.")
                 .example(
                         "local block = require(\"component\").command_block\n" +
@@ -103,11 +104,13 @@ final class VanillaComponentDocs {
                 .summary("Any block with an inventory: its slots and what's in them, comparing them, and moving " +
                         "items between slots. Slots are numbered from 1. To move items into other inventories, " +
                         "use a $(l:api:transposer)transposer$(/l).")
-                .raises(null, "slot index out of bounds", "the slot isn't one of the inventory's.")
-                .fails(null, "permission denied", "the block is protected, e.g. by a claim, or locked.")
-                .fails(null, "inventory is gone", "the block was removed or no longer has an inventory.")
-                .fails("getStackInSlot", "not enabled in config", "the server turned off looking into inventories.")
-                .fails("getAllStacks", "not enabled in config", "the server turned off looking into inventories.")
+                .raises(null, ErrorMessage.SLOT_INDEX_OUT_OF_BOUNDS, "the slot isn't one of the inventory's.")
+                .fails(null, ErrorMessage.PERMISSION_DENIED, "the block is protected, e.g. by a claim, or locked.")
+                .fails(null, ErrorMessage.INVENTORY_IS_GONE, "the block was removed or no longer has an inventory.")
+                .fails("getStackInSlot", ErrorMessage.NOT_ENABLED_IN_CONFIG,
+                        "the server turned off looking into inventories.")
+                .fails("getAllStacks", ErrorMessage.NOT_ENABLED_IN_CONFIG,
+                        "the server turned off looking into inventories.")
                 .example(
                         "local chest = require(\"component\").inventory\n" +
                                 "print(chest.getInventoryName() .. \", \" .. chest.getInventorySize() .. \" slots\")\n" +
@@ -145,9 +148,9 @@ final class VanillaComponentDocs {
                 .obtain(ADAPTER + "a note block.")
                 .summary("A note block: read and set its pitch, 1 to 25, and play it. $(code)trigger$() returns " +
                         "false when a block above it muffles it.")
-                .raises("setPitch", "invalid pitch", "the pitch isn't 1 to 25.")
-                .raises("trigger", "invalid pitch", "the pitch isn't 1 to 25.")
-                .fails(null, "note block is gone", "the note block was removed.")
+                .raises("setPitch", ErrorMessage.INVALID_PITCH, "the pitch isn't 1 to 25.")
+                .raises("trigger", ErrorMessage.INVALID_PITCH, "the pitch isn't 1 to 25.")
+                .fails(null, ErrorMessage.NOTE_BLOCK_IS_GONE, "the note block was removed.")
                 .example(
                         "local note = require(\"component\").note_block\n" +
                                 "-- A rising scale.\n" +

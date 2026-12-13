@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.extendedae;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -55,7 +56,7 @@ public final class DriverFilterBus extends PartEnvironment.Driver {
             if (part instanceof PartTagStorageBus bus) {
                 return new Object[] { bus.getTagFilter(whitelist) };
             }
-            throw new IllegalArgumentException("no tag bus on that side");
+            throw new IllegalArgumentException(ErrorMessage.NO_TAG_BUS);
         }
 
         @Callback(doc = "function(side:number, expression:string[, blacklist:boolean]):boolean -- Set the tag expression of the tag bus on the specified side (the whitelist, or the blacklist).")
@@ -68,7 +69,7 @@ public final class DriverFilterBus extends PartEnvironment.Driver {
             } else if (part instanceof PartTagStorageBus bus) {
                 bus.setTagFilter(expression, whitelist);
             } else {
-                throw new IllegalArgumentException("no tag bus on that side");
+                throw new IllegalArgumentException(ErrorMessage.NO_TAG_BUS);
             }
             context.pause(0.5);
             return new Object[] { true };
@@ -83,7 +84,7 @@ public final class DriverFilterBus extends PartEnvironment.Driver {
             if (part instanceof PartModStorageBus bus) {
                 return new Object[] { bus.getModNameFilter() };
             }
-            throw new IllegalArgumentException("no mod bus on that side");
+            throw new IllegalArgumentException(ErrorMessage.NO_MOD_BUS);
         }
 
         @Callback(doc = "function(side:number, expression:string):boolean -- Set the mod expression of the mod bus on the specified side.")
@@ -95,7 +96,7 @@ public final class DriverFilterBus extends PartEnvironment.Driver {
             } else if (part instanceof PartModStorageBus bus) {
                 bus.setModNameFilter(expression);
             } else {
-                throw new IllegalArgumentException("no mod bus on that side");
+                throw new IllegalArgumentException(ErrorMessage.NO_MOD_BUS);
             }
             context.pause(0.5);
             return new Object[] { true };

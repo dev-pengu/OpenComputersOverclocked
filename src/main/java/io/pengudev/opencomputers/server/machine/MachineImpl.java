@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.machine;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.driver.item.CallBudget;
@@ -48,6 +49,10 @@ import net.minecraftforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedDeque;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * A computer: runs an {@link Architecture} (e.g. Lua) on worker threads and connects it to the component network.
@@ -72,14 +77,14 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
     private final Deque<MachineState> state = new ArrayDeque<>(List.of(MachineState.Stopped));
 
     // Address to name of the components this machine can see.
-    private final Map<String, String> components = new LinkedHashMap<>();
+    private final Map<String, String> components = new ConcurrentHashMap<>();
 
     // Components connected since the last update; added to the list once visible. See update().
-    private final Set<Component> addedComponents = new LinkedHashSet<>();
+    private final Set<Component> addedComponents = new CopyOnWriteArraySet<>();
 
-    private final Set<String> users = new LinkedHashSet<>();
+    private final Set<String> users = new CopyOnWriteArraySet<>();
 
-    private final Deque<MachineSignal> signals = new ArrayDeque<>();
+    private final Deque<MachineSignal> signals = new ConcurrentLinkedDeque<>();
 
     private int maxComponents;
     private double maxCallBudget = 1.0;
@@ -96,7 +101,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
     private int remainIdle; // Ticks left to sleep before resuming.
     private int remainingPause; // Ticks left to wait before resuming.
     private long ticks; // Updates since construction, for periodic work.
-    private boolean usersChanged;
+    private final AtomicBoolean usersChanged = new AtomicBoolean();
     private @Nullable String message; // Error message of the last crash.
     private double cost;
 
@@ -256,19 +261,15 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
     @Override
     public Map<String, String> components() {
-        synchronized (components) {
-            return Map.copyOf(components);
-        }
+        return Map.copyOf(components);
     }
 
     /** Components count as one each, file systems as a quarter, and the machine itself not at all. */
     @Override
     public int componentCount() {
         double count = 0;
-        synchronized (components) {
-            for (String name : components.values()) {
-                count += name.equals("filesystem") ? 0.25 : 1;
-            }
+        for (String name : components.values()) {
+            count += name.equals("filesystem") ? 0.25 : 1;
         }
         for (Component component : addedComponents) {
             count += component.name().equals("filesystem") ? 0.25 : 1;
@@ -337,10 +338,8 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         if (!ConfigModules.get(ComputerConfig.class).canComputersBeOwned) {
             return true;
         }
-        synchronized (users) {
-            if (users.isEmpty() || users.contains(player)) {
-                return true;
-            }
+        if (users.isEmpty() || users.contains(player)) {
+            return true;
         }
         MinecraftServer server = OpenComputers.getMinecraftServer();
         if (server == null) {
@@ -536,14 +535,13 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             if (top == MachineState.Stopped || top == MachineState.Stopping) {
                 return false;
             }
-            synchronized (signals) {
-                if (signals.size() >= ConfigModules.get(ComputerConfig.class).maxSignalQueueSize) {
-                    return false;
-                }
-                Object[] converted = args == null ? new Object[0] :
-                        Arrays.stream(args).map(MachineImpl::convertSignalArg).toArray();
-                signals.add(new MachineSignal(name, converted));
+            // The state lock serializes all adds, so the size check and add are atomic together.
+            if (signals.size() >= ConfigModules.get(ComputerConfig.class).maxSignalQueueSize) {
+                return false;
             }
+            Object[] converted = args == null ? new Object[0] :
+                    Arrays.stream(args).map(MachineImpl::convertSignalArg).toArray();
+            signals.add(new MachineSignal(name, converted));
         }
         Architecture current = architecture;
         if (current != null) {
@@ -588,9 +586,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
     @Override
     public @Nullable Signal popSignal() {
         MachineSignal signal;
-        synchronized (signals) {
-            signal = signals.poll();
-        }
+        signal = signals.poll();
         return signal == null ? null : new MachineSignal(signal.name(), DriverRegistry.INSTANCE.convert(signal.args()));
     }
 
@@ -621,7 +617,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             }
             return component.invoke(method, this, args);
         }
-        throw new IllegalArgumentException("no such component");
+        throw new IllegalArgumentException(ErrorMessage.NO_SUCH_COMPONENT);
     }
 
     @Override
@@ -641,9 +637,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
     @Override
     public String[] users() {
-        synchronized (users) {
-            return users.toArray(String[]::new);
-        }
+        return users.toArray(String[]::new);
     }
 
     @Override
@@ -664,19 +658,17 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 throw new Exception("player must be online");
             }
             users.add(name);
-            usersChanged = true;
+            usersChanged.set(true);
         }
     }
 
     @Override
     public boolean removeUser(String name) {
-        synchronized (users) {
-            boolean removed = users.remove(name);
-            if (removed) {
-                usersChanged = true;
-            }
-            return removed;
+        boolean removed = users.remove(name);
+        if (removed) {
+            usersChanged.set(true);
         }
+        return removed;
     }
 
     // ----------------------------------------------------------------------- //
@@ -704,7 +696,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         } else {
             int frequency = args.optInteger(0, 440);
             if (frequency < 20 || frequency > 2000) {
-                throw new IllegalArgumentException("invalid frequency, must be in [20, 2000]");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_BEEP_FREQUENCY);
             }
             double duration = args.optDouble(1, 0.1);
             int durationInMilliseconds = Math.max(50, Math.min(5000, (int) (duration * 1000)));
@@ -792,10 +784,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 switch (state.peek()) {
                     case Paused, Restarting, Stopping, Stopped -> {} // No power consumption.
                     case Sleeping -> {
-                        boolean idle;
-                        synchronized (signals) {
-                            idle = remainIdle > 0 && signals.isEmpty();
-                        }
+                        boolean idle = remainIdle > 0 && signals.isEmpty();
                         if (!node.tryChangeBuffer(-cost * (idle ? power.sleepCostFactor : 1))) {
                             crash("gui.Error.NoEnergy");
                         }
@@ -810,10 +799,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         }
 
         // Avoid spamming the user list across the network.
-        if (ticks % 20 == 0 && usersChanged) {
-            synchronized (users) {
-                usersChanged = false;
-            }
+        if (ticks % 20 == 0 && usersChanged.getAndSet(false)) {
             if (host instanceof ComputerUsers.Host aware) {
                 aware.onUsersChanged();
             }
@@ -834,10 +820,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 start();
             }
             case Sleeping -> {
-                boolean wake;
-                synchronized (signals) {
-                    wake = remainIdle <= 0 || !signals.isEmpty();
-                }
+                boolean wake = remainIdle <= 0 || !signals.isEmpty();
                 if (wake) {
                     switchTo(MachineState.Yielded);
                 }
@@ -897,7 +880,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 }
             }
         } catch (Throwable t) {
-            if (t instanceof Error && "not enough memory".equals(t.getMessage())) {
+            if (t instanceof Error && ErrorMessage.NOT_ENOUGH_MEMORY.equals(t.getMessage())) {
                 crash("gui.Error.OutOfMemory");
             } else {
                 OpenComputers.log().warn("Faulty architecture implementation for synchronized calls.", t);
@@ -940,9 +923,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
     @Override
     public void onConnect(Node node) {
         if (node == this.node) {
-            synchronized (components) {
-                components.put(this.node.address(), this.node.name());
-            }
+            components.put(this.node.address(), this.node.name());
             if (tmp != null && tmp.node() != null) {
                 node.connect(tmp.node());
             }
@@ -973,22 +954,14 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
     @Override
     public void addComponent(Component component) {
-        boolean known;
-        synchronized (components) {
-            known = components.containsKey(component.address());
-        }
-        if (!known) {
+        if (!components.containsKey(component.address())) {
             addedComponents.add(component);
         }
     }
 
     @Override
     public void removeComponent(Component component) {
-        boolean removed;
-        synchronized (components) {
-            removed = components.remove(component.address()) != null;
-        }
-        if (removed) {
+        if (components.remove(component.address()) != null) {
             signal("component_removed", component.address(), component.name());
         }
         addedComponents.remove(component);
@@ -998,11 +971,12 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         if (addedComponents.isEmpty()) {
             return;
         }
-        for (Component component : new ArrayList<>(addedComponents)) {
+        // Iterates a snapshot. Each component is removed on its own instead of clearing afterwards, so one added
+        // meanwhile stays queued for the next update instead of being lost.
+        for (Component component : addedComponents) {
+            addedComponents.remove(component);
             if (component.canBeSeenFrom(node)) {
-                synchronized (components) {
-                    components.put(component.address(), component.name());
-                }
+                components.put(component.address(), component.name());
                 // Skip the signal while not initialized yet, the startup script would see a duplicate otherwise.
                 Architecture current = architecture;
                 if (current != null && current.isInitialized()) {
@@ -1010,7 +984,6 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 }
             }
         }
-        addedComponents.clear();
     }
 
     /** Removes components that disappeared, e.g. because they didn't save their address. */
@@ -1019,16 +992,15 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             return;
         }
         List<Map.Entry<String, String>> invalid = new ArrayList<>();
-        synchronized (components) {
-            for (Map.Entry<String, String> entry : components.entrySet()) {
-                if (!(node.network().node(entry.getKey()) instanceof Component component) ||
-                        !component.name().equals(entry.getValue())) {
-                    invalid.add(Map.entry(entry.getKey(), entry.getValue()));
-                }
+        for (Map.Entry<String, String> entry : components.entrySet()) {
+            if (!(node.network().node(entry.getKey()) instanceof Component component) ||
+                    !component.name().equals(entry.getValue())) {
+                invalid.add(Map.entry(entry.getKey(), entry.getValue()));
             }
-            for (Map.Entry<String, String> entry : invalid) {
-                components.remove(entry.getKey());
-            }
+        }
+        for (Map.Entry<String, String> entry : invalid) {
+            // Only if unchanged, in case the address was re-added with another name meanwhile.
+            components.remove(entry.getKey(), entry.getValue());
         }
         for (Map.Entry<String, String> entry : invalid) {
             if (entry.getValue().equals("filesystem")) {
@@ -1063,20 +1035,19 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                     state.push(MachineState.Stopped);
                 }
                 ListTag usersNbt = nbt.getList("users", Tag.TAG_STRING);
-                synchronized (users) {
-                    users.clear();
-                    for (int i = 0; i < usersNbt.size(); i++) {
-                        users.add(usersNbt.getString(i));
-                    }
+                List<String> loadedUsers = new ArrayList<>(usersNbt.size());
+                for (int i = 0; i < usersNbt.size(); i++) {
+                    loadedUsers.add(usersNbt.getString(i));
                 }
+                // One copy instead of one per add.
+                users.clear();
+                users.addAll(loadedUsers);
                 message = nbt.contains("message") ? nbt.getString("message") : null;
 
                 ListTag componentsNbt = nbt.getList("components", Tag.TAG_COMPOUND);
-                synchronized (components) {
-                    for (int i = 0; i < componentsNbt.size(); i++) {
-                        CompoundTag componentNbt = componentsNbt.getCompound(i);
-                        components.put(componentNbt.getString("address"), componentNbt.getString("name"));
-                    }
+                for (int i = 0; i < componentsNbt.size(); i++) {
+                    CompoundTag componentNbt = componentsNbt.getCompound(i);
+                    components.put(componentNbt.getString("address"), componentNbt.getString("name"));
                 }
 
                 // /tmp is stored in a file of its own, keeping the chunk's NBT small. Loaded after the node, whose
@@ -1139,7 +1110,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
                 nbt.putIntArray("state", state.stream().mapToInt(Enum::ordinal).toArray());
                 ListTag usersNbt = new ListTag();
-                for (String user : users()) {
+                for (String user : users) {
                     usersNbt.add(StringTag.valueOf(user));
                 }
                 nbt.put("users", usersNbt);
@@ -1189,18 +1160,16 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
 
     private ListTag saveSignals() {
         ListTag signalsNbt = new ListTag();
-        synchronized (signals) {
-            for (MachineSignal signal : signals) {
-                CompoundTag signalNbt = new CompoundTag();
-                signalNbt.putString("name", signal.name());
-                CompoundTag argsNbt = new CompoundTag();
-                argsNbt.putInt("length", signal.args().length);
-                for (int i = 0; i < signal.args().length; i++) {
-                    argsNbt.put("arg" + i, signalArgToTag(signal.args()[i]));
-                }
-                signalNbt.put("args", argsNbt);
-                signalsNbt.add(signalNbt);
+        for (MachineSignal signal : signals) {
+            CompoundTag signalNbt = new CompoundTag();
+            signalNbt.putString("name", signal.name());
+            CompoundTag argsNbt = new CompoundTag();
+            argsNbt.putInt("length", signal.args().length);
+            for (int i = 0; i < signal.args().length; i++) {
+                argsNbt.put("arg" + i, signalArgToTag(signal.args()[i]));
             }
+            signalNbt.put("args", argsNbt);
+            signalsNbt.add(signalNbt);
         }
         return signalsNbt;
     }
@@ -1226,16 +1195,14 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
     }
 
     private void loadSignals(ListTag signalsNbt) {
-        synchronized (signals) {
-            for (int i = 0; i < signalsNbt.size(); i++) {
-                CompoundTag signalNbt = signalsNbt.getCompound(i);
-                CompoundTag argsNbt = signalNbt.getCompound("args");
-                Object[] args = new Object[argsNbt.getInt("length")];
-                for (int j = 0; j < args.length; j++) {
-                    args[j] = signalArgFromTag(argsNbt.get("arg" + j));
-                }
-                signals.add(new MachineSignal(signalNbt.getString("name"), args));
+        for (int i = 0; i < signalsNbt.size(); i++) {
+            CompoundTag signalNbt = signalsNbt.getCompound(i);
+            CompoundTag argsNbt = signalNbt.getCompound("args");
+            Object[] args = new Object[argsNbt.getInt("length")];
+            for (int j = 0; j < args.length; j++) {
+                args[j] = signalArgFromTag(argsNbt.get("arg" + j));
             }
+            signals.add(new MachineSignal(signalNbt.getString("name"), args));
         }
     }
 
@@ -1267,9 +1234,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         }
         // Reset the error state and clear left-over signals from a previous run.
         message = null;
-        synchronized (signals) {
-            signals.clear();
-        }
+        signals.clear();
         // Connect /tmp. We're not in a network yet when loading, which is why this is checked here.
         if (node.network() != null && tmp != null && tmp.node() != null) {
             node.connect(tmp.node());
@@ -1322,9 +1287,7 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
                 if (current != null) {
                     current.close();
                 }
-                synchronized (signals) {
-                    signals.clear();
-                }
+                signals.clear();
                 uptime = 0;
                 cpuTotal = 0;
                 cpuStart = 0;
@@ -1398,14 +1361,13 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
             switch (state.peek()) {
                 case Running -> {
                     if (result instanceof ExecutionResult.Sleep sleep) {
-                        synchronized (signals) {
-                            // Check for signals right away, to allow processing more than one signal per tick.
-                            if (signals.isEmpty() && sleep.ticks > 0) {
-                                switchTo(MachineState.Sleeping);
-                                remainIdle = sleep.ticks;
-                            } else {
-                                switchTo(MachineState.Yielded);
-                            }
+                        // Check for signals right away, to allow processing more than one signal per tick. Safe
+                        // without a lock on signals: signal() only adds while holding the state lock held here.
+                        if (signals.isEmpty() && sleep.ticks > 0) {
+                            switchTo(MachineState.Sleeping);
+                            remainIdle = sleep.ticks;
+                        } else {
+                            switchTo(MachineState.Yielded);
                         }
                     } else if (result instanceof ExecutionResult.SynchronizedCall) {
                         switchTo(MachineState.SynchronizedCall);

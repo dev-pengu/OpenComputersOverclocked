@@ -398,6 +398,7 @@ public final class ComponentNetwork implements Network {
 
     /** A queued notification: each target's host gets {@code onConnect(node)}. */
     private record Connect(NodeImpl node, NodeImpl[] targets) {}
+
     private static final List<NodeImpl> JOINED_DURING_CONNECT = new ArrayList<>();
     private static int connectDepth;
 

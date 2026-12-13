@@ -29,8 +29,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -120,7 +118,7 @@ public class KeyboardBlock extends BaseEntityBlock implements NetworkBlock {
             return InteractionResult.PASS;
         }
         if (level.isClientSide()) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.openScreen(screen));
+            ClientScreens.openScreen(screen);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

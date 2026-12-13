@@ -38,7 +38,7 @@ public final class DriverBrewingStand extends DriverSidedBlockEntity {
 
         @Callback(doc = "function():number -- Get the number of ticks remaining of the current brewing operation.")
         public Object[] getBrewTime(Context context, Arguments args) {
-            return new Object[] { ContainerDataAccess.get(target, BrewingStandBlockEntity.class, 0) };
+            return new Object[] { target.dataAccess.get(0) };
         }
     }
 }

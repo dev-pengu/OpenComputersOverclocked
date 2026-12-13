@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -166,7 +167,7 @@ public class UpgradeChunkloader extends ManagedEnvironment implements DeviceInfo
             }
             if (!isDimensionAllowed(level)) {
                 if (throwIfBlocked) {
-                    throw new IllegalStateException("this dimension is blacklisted");
+                    throw new IllegalStateException(ErrorMessage.DIMENSION_BLACKLISTED);
                 }
                 return false;
             }

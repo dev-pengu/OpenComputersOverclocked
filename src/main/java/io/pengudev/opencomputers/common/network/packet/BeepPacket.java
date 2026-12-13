@@ -1,13 +1,9 @@
 package io.pengudev.opencomputers.common.network.packet;
 
-import io.pengudev.opencomputers.client.ClientPacketHandler;
 import io.pengudev.opencomputers.common.network.NetworkService;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
 
 /**
  * A computer's speaker beeping at a position: a pattern of short ({@code .}) and long (any other character) tones of
@@ -39,10 +35,5 @@ public record BeepPacket(Vec3 position, String pattern, short frequency, short d
         buffer.writeUtf(pattern, MAX_PATTERN_LENGTH);
         buffer.writeShort(frequency);
         buffer.writeShort(duration);
-    }
-
-    @Override
-    public void execute(NetworkEvent.Context context) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandler.onBeep(this));
     }
 }

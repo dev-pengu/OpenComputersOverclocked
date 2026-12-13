@@ -3,6 +3,8 @@ package io.pengudev.opencomputers.util;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.IntegrationConfig;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -34,9 +36,8 @@ import java.util.Objects;
  * Inventories and tanks in the world, through Forge's capabilities: of block entities, and of entities like chest
  * minecarts in the block's space. Used by components that move items and fluids, like the transposer.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class WorldInventories {
-
-    private WorldInventories() {}
 
     public record Source(IItemHandler inventory, BlockPos pos, @Nullable BlockEntity blockEntity,
                          @Nullable Entity entity) {}

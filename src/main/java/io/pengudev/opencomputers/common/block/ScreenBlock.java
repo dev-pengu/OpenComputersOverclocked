@@ -37,8 +37,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -225,7 +223,7 @@ public class ScreenBlock extends BaseEntityBlock implements NetworkBlock, ToolRo
                 tier == 0 && !sneaking;
         if (opens) {
             if (level.isClientSide()) {
-                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientScreens.openScreen(pos));
+                ClientScreens.openScreen(pos);
             }
             return InteractionResult.sidedSuccess(level.isClientSide());
         }

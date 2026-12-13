@@ -3,8 +3,8 @@ package io.pengudev.opencomputers.client;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.client.gui.ScreenGui;
 import io.pengudev.opencomputers.common.item.TabletItem;
-import io.pengudev.opencomputers.common.item.TerminalItem;
 import io.pengudev.opencomputers.common.item.data.TabletData;
+import io.pengudev.opencomputers.common.item.data.TerminalData;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.TerminalClosePacket;
 import io.pengudev.opencomputers.common.network.packet.TerminalOpenPacket;
@@ -39,7 +39,7 @@ public final class ClientTerminals {
 
         @Override
         public boolean isValid(Player player) {
-            return TerminalItem.isBound(player.getMainHandItem()) || TerminalItem.isBound(player.getOffhandItem());
+            return TerminalData.isBound(player.getMainHandItem()) || TerminalData.isBound(player.getOffhandItem());
         }
 
         @Override

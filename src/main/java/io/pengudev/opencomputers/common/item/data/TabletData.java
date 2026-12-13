@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.item.data;
 
 import io.pengudev.opencomputers.common.registry.OCItems;
 import io.pengudev.opencomputers.common.template.IDisassembleable;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -23,6 +24,7 @@ public final class TabletData implements IDisassembleable {
     public static final String TAG_TIER = "oc:tier";
     public static final String TAG_CONTAINER = "oc:container";
     public static final String TAG_CONTAINER_CONTENT = "oc:containerContent";
+    private static final String TAG_COMPONENT = "oc:component";
 
     public final List<ItemStack> items = new ArrayList<>();
     public ItemStack container = ItemStack.EMPTY;
@@ -92,15 +94,35 @@ public final class TabletData implements IDisassembleable {
         save(stack.getOrCreateTag());
     }
 
-  @Override
-  public List<ItemStack> getParts() {
-      List<ItemStack> parts = new ArrayList<>();
-     parts.add(new ItemStack(IDisassembleable.byTier(tier, OCItems.TABLET_CASE_0, OCItems.TABLET_CASE_1,
-          OCItems.TABLET_CASE_3, OCItems.TABLET_CASE_3)));
-     parts.add(container);
-     parts.add(containerContent);
-     parts.addAll(items.subList(Math.min(1, items.size()), items.size()));
-     parts.removeIf(ItemStack::isEmpty);
-     return parts;
-  }
+    public void saveStatus(ItemStack stack) {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putBoolean(TAG_RUNNING, isRunning);
+        tag.putDouble(TAG_ENERGY, energy);
+        tag.putDouble(TAG_MAX_ENERGY, maxEnergy);
+    }
+
+    public static CompoundTag machineTag(ItemStack stack) {
+        return stack.getOrCreateTag();
+    }
+
+    public static CompoundTag componentState(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        return tag == null ? new CompoundTag() : tag.getCompound(TAG_COMPONENT);
+    }
+
+    public static void setComponentState(ItemStack stack, CompoundTag state) {
+        stack.getOrCreateTag().put(TAG_COMPONENT, state);
+    }
+
+    @Override
+    public List<ItemStack> getParts() {
+        List<ItemStack> parts = new ArrayList<>();
+        parts.add(new ItemStack(IDisassembleable.byTier(tier, OCItems.TABLET_CASE_0, OCItems.TABLET_CASE_1,
+                OCItems.TABLET_CASE_3, OCItems.TABLET_CASE_3)));
+        parts.add(container);
+        parts.add(containerContent);
+        parts.addAll(items.subList(Math.min(1, items.size()), items.size()));
+        parts.removeIf(ItemStack::isEmpty);
+        return parts;
+    }
 }

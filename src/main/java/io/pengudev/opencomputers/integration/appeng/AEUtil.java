@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.appeng;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.Database;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.network.Node;
@@ -36,7 +37,7 @@ public final class AEUtil {
         IGridNode node = node(level, pos);
         IGrid grid = node == null ? null : node.getGrid();
         if (grid == null) {
-            throw new IllegalStateException("not connected to a network");
+            throw new IllegalStateException(ErrorMessage.NOT_CONNECTED_TO_NETWORK);
         }
         return grid;
     }
@@ -81,7 +82,7 @@ public final class AEUtil {
         Direction side = checkSide(args, index);
         IPart part = level.getBlockEntity(pos) instanceof IPartHost host ? host.getPart(side) : null;
         if (!type.isInstance(part)) {
-            throw new IllegalArgumentException("no matching part on that side");
+            throw new IllegalArgumentException(ErrorMessage.NO_MATCHING_PART);
         }
         return type.cast(part);
     }
@@ -89,7 +90,7 @@ public final class AEUtil {
     public static Direction checkSide(Arguments args, int index) {
         int side = args.checkInteger(index);
         if (side < 0 || side > 5) {
-            throw new IllegalArgumentException("invalid side");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
         }
         return Direction.from3DDataValue(side);
     }
@@ -153,7 +154,7 @@ public final class AEUtil {
         }
         int slot = args.checkInteger(index) - 1;
         if (slot < 0 || slot >= config.size()) {
-            throw new IllegalArgumentException("invalid slot");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
         }
         return slot;
     }
@@ -175,7 +176,7 @@ public final class AEUtil {
             Database database = DatabaseAccess.database(node, args.checkString(at));
             int entry = args.checkInteger(at + 1) - 1;
             if (entry < 0 || entry >= database.size()) {
-                throw new IllegalArgumentException("invalid database entry");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_DATABASE_ENTRY);
             }
             ItemStack item = database.getStackInSlot(entry);
             long size = args.optInteger(at + 2, 1);
@@ -184,7 +185,7 @@ public final class AEUtil {
             }
         }
         if (stack != null && !config.isAllowed(stack)) {
-            throw new IllegalArgumentException("not allowed in that slot");
+            throw new IllegalArgumentException(ErrorMessage.NOT_ALLOWED_IN_SLOT);
         }
         config.setStack(slot, stack);
         return new Object[] { true };

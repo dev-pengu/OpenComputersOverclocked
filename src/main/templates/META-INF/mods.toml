@@ -31,3 +31,158 @@ credits = "The original OpenComputers dev team"
     versionRange="[${configuration_version},)"
     ordering="AFTER"
     side="BOTH"
+
+# Optional: integrations that load only when these mods are present (see integration.ModIntegration).
+# Minimums are the versions each integration was built and tested against (dependencies.gradle.kts and the version
+# catalogs), without build suffixes, so every build of that version is accepted. Raise them when updating those.
+# Powah has no minimum: its integration is reflection-only and isn't part of the dev runtime.
+
+# Recipe viewers
+[[dependencies.${mod_id}]]
+    modId="jei"
+    mandatory=false
+    versionRange="[15.20.0.115,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="roughlyenoughitems"
+    mandatory=false
+    versionRange="[12.1.785,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="emi"
+    mandatory=false
+    versionRange="[1.1.13,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Block info overlays
+[[dependencies.${mod_id}]]
+    modId="jade"
+    mandatory=false
+    versionRange="[11.13.3,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="theoneprobe"
+    mandatory=false
+    versionRange="[1.20.1-10.0.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Mod integrations
+[[dependencies.${mod_id}]]
+    modId="ae2"
+    mandatory=false
+    versionRange="[15.0.18,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="expatternprovider"
+    mandatory=false
+    versionRange="[1.20-1.1.12,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="computercraft"
+    mandatory=false
+    versionRange="[1.122.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="create"
+    mandatory=false
+    versionRange="[6.0.8,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="gtceu"
+    mandatory=false
+    versionRange="[7.5.3,8)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="mekanism"
+    mandatory=false
+    versionRange="[10.4.16,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="cofh_core"
+    mandatory=false
+    versionRange="[11.0.2,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="tconstruct"
+    mandatory=false
+    versionRange="[3.12.1.246,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="bloodmagic"
+    mandatory=false
+    versionRange="[3.3.8,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="forestry"
+    mandatory=false
+    versionRange="[2.11.2,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="agricraft"
+    mandatory=false
+    versionRange="[4.0.6,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="ad_astra"
+    mandatory=false
+    versionRange="[1.15.21,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="enderstorage"
+    mandatory=false
+    versionRange="[2.11.0.188,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="projectred_core"
+    mandatory=false
+    versionRange="[4.21.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="morered"
+    mandatory=false
+    versionRange="[4.0.0.4,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="wirelessredstone"
+    mandatory=false
+    versionRange="[1.3.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="railcraft"
+    mandatory=false
+    versionRange="[1.1.11,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="tis3d"
+    mandatory=false
+    versionRange="[1.7.7,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="powah"
+    mandatory=false
+    versionRange="*"
+    ordering="NONE"
+    side="BOTH"

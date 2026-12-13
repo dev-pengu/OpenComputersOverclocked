@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.integration.create.computer;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
+
 import net.createmod.catnip.data.Glob;
 
 import com.simibubi.create.content.logistics.BigItemStack;
@@ -101,14 +103,14 @@ final class ItemFilters {
                 case "<=" -> a <= b;
                 case "==" -> a == b;
                 case "~=" -> a != b;
-                default -> throw new IllegalArgumentException("unknown operator: " + op);
+                default -> throw new IllegalArgumentException(ErrorMessage.UNKNOWN_OPERATOR.formatted(op));
             };
         }
         if (item instanceof String i && value instanceof String v) {
             return switch (op) {
                 case "glob" -> i.matches(Glob.toRegexPattern(v, ""));
                 case "regex" -> i.matches(v);
-                default -> throw new IllegalArgumentException("unknown operator: " + op);
+                default -> throw new IllegalArgumentException(ErrorMessage.UNKNOWN_OPERATOR.formatted(op));
             };
         }
         throw new IllegalArgumentException("operator " + op + " not supported for type " +
@@ -195,8 +197,7 @@ final class ItemFilters {
                 case "exact" -> EXACT;
                 case "contains" -> CONTAINS;
                 case "contained" -> CONTAINED;
-                default -> throw new IllegalArgumentException("invalid match mode: " + name +
-                        ", expected 'exact', 'contained' or 'contains'");
+                default -> throw new IllegalArgumentException(ErrorMessage.INVALID_MATCH_MODE.formatted(name));
             };
         }
     }

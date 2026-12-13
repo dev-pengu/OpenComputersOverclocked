@@ -10,7 +10,7 @@ import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.PowerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
-import io.pengudev.opencomputers.util.PowerBalancer;
+import io.pengudev.opencomputers.util.PowerUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -98,7 +98,7 @@ public class PowerDistributorBlockEntity extends BlockEntity implements SidedEnv
                 connectors.add(connector);
             }
         }
-        ratio = (float) PowerBalancer.balance(connectors).ratio();
+        ratio = (float) PowerUtils.balance(connectors).ratio();
         if (Math.abs(ratio - sentRatio) > 0.05 || ratio == 0 && sentRatio != 0 || ratio == 1 && sentRatio != 1) {
             sentRatio = ratio;
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -164,7 +165,7 @@ public final class DebugValues {
         private static Direction side(Arguments args, int index) {
             int side = args.checkInteger(index);
             if (side < 0 || side > 5) {
-                throw new IllegalArgumentException("invalid side");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_SIDE);
             }
             return Direction.from3DDataValue(side);
         }
@@ -375,7 +376,7 @@ public final class DebugValues {
             }
             IItemHandler inventory = capability(level, pos(args, 4), side(args, 7), ForgeCapabilities.ITEM_HANDLER);
             if (inventory == null) {
-                return new Object[] { null, "no inventory" };
+                return new Object[] { null, ErrorMessage.NO_INVENTORY };
             }
             ItemStack remainder = ItemHandlerHelper.insertItemStacked(inventory, stack, false);
             return new Object[] { remainder.getCount() < stack.getCount() };
@@ -386,11 +387,11 @@ public final class DebugValues {
             ServerLevel level = level();
             IItemHandler inventory = capability(level, pos(args, 0), null, ForgeCapabilities.ITEM_HANDLER);
             if (inventory == null) {
-                return new Object[] { null, "no inventory" };
+                return new Object[] { null, ErrorMessage.NO_INVENTORY };
             }
             int slot = args.checkInteger(3) - 1;
             if (slot < 0 || slot >= inventory.getSlots()) {
-                throw new IllegalArgumentException("invalid slot");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_SLOT);
             }
             int count = args.optInteger(4, inventory.getSlotLimit(slot));
             return new Object[] { inventory.extractItem(slot, count, false).getCount() };
@@ -406,7 +407,7 @@ public final class DebugValues {
             }
             IFluidHandler tank = capability(level, pos(args, 2), side(args, 5), ForgeCapabilities.FLUID_HANDLER);
             if (tank == null) {
-                return new Object[] { null, "no tank" };
+                return new Object[] { null, ErrorMessage.NO_TANK };
             }
             return new Object[] { tank.fill(new FluidStack(fluid, args.checkInteger(1)),
                     IFluidHandler.FluidAction.EXECUTE) };
@@ -417,7 +418,7 @@ public final class DebugValues {
             ServerLevel level = level();
             IFluidHandler tank = capability(level, pos(args, 1), side(args, 4), ForgeCapabilities.FLUID_HANDLER);
             if (tank == null) {
-                return new Object[] { null, "no tank" };
+                return new Object[] { null, ErrorMessage.NO_TANK };
             }
             return new Object[] { tank.drain(args.checkInteger(0), IFluidHandler.FluidAction.EXECUTE).getAmount() };
         }

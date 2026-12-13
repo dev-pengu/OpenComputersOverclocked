@@ -2,8 +2,8 @@ package io.pengudev.opencomputers.common.item.data;
 
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.common.registry.OCBlocks;
-
 import io.pengudev.opencomputers.common.template.IDisassembleable;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -135,12 +135,13 @@ public final class RobotData implements IDisassembleable {
         return stack;
     }
 
-  @Override
-  public List<ItemStack> getParts() {
-    List<ItemStack> parts = new ArrayList<>();
-    parts.add(new ItemStack(IDisassembleable.byTier(tier, OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2, OCBlocks.CASE_3)));
-    parts.addAll(containers);
-    parts.addAll(components);
-    return parts;
-  }
+    @Override
+    public List<ItemStack> getParts() {
+        List<ItemStack> parts = new ArrayList<>();
+        parts.add(new ItemStack(
+                IDisassembleable.byTier(tier, OCBlocks.CASE_0, OCBlocks.CASE_1, OCBlocks.CASE_2, OCBlocks.CASE_3)));
+        parts.addAll(containers);
+        parts.addAll(components);
+        return parts;
+    }
 }

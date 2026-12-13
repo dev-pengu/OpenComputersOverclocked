@@ -1,12 +1,9 @@
 package io.pengudev.opencomputers.common.blockentity;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.component.RackBusConnectable;
 import io.pengudev.opencomputers.api.component.RackMountable;
 import io.pengudev.opencomputers.api.driver.Item;
 import io.pengudev.opencomputers.api.driver.item.Slot;
-import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
-import io.pengudev.opencomputers.api.event.NetworkActivityEvent;
 import io.pengudev.opencomputers.api.internal.Rack;
 import io.pengudev.opencomputers.api.network.Analyzable;
 import io.pengudev.opencomputers.api.network.Connector;
@@ -15,6 +12,7 @@ import io.pengudev.opencomputers.api.network.Message;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Packet;
 import io.pengudev.opencomputers.api.network.Visibility;
+import io.pengudev.opencomputers.client.audio.RunningSounds;
 import io.pengudev.opencomputers.common.item.ClientItemData;
 import io.pengudev.opencomputers.common.menu.RackMenu;
 import io.pengudev.opencomputers.common.power.RfAcceptor;
@@ -23,9 +21,9 @@ import io.pengudev.opencomputers.common.registry.OCBlockEntities;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.NetworkConfig;
 import io.pengudev.opencomputers.config.module.PowerConfig;
-import io.pengudev.opencomputers.server.component.DiskDriveMountable;
 import io.pengudev.opencomputers.server.component.RackServer;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.PowerUtils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,13 +45,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * The rack: holds up to four mountables, like servers. Like a hub, it has a node on each side but its front, and
@@ -63,7 +60,6 @@ import java.util.Arrays;
  * <p>
  * Sides in the wiring are local: the front is south and never used.
  */
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class RackBlockEntity extends ComponentInventoryBlockEntity implements Rack, Analyzable, MenuProvider,
                              Hub.Owner, RedstoneSides.Holder {
 
@@ -412,10 +408,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         }
         if (running) {
             boolean justLoaded = !clientTicked;
-            net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
-                    () -> () -> io.pengudev.opencomputers.client.audio.RunningSounds.keepAlive(
-                            worldPosition.immutable(), net.minecraft.world.phys.Vec3.atCenterOf(worldPosition),
-                            justLoaded));
+            RunningSounds.keepAlive(worldPosition.immutable(), Vec3.atCenterOf(worldPosition), justLoaded);
         }
         clientTicked = true;
     }
@@ -456,7 +449,7 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         hub.tick(level.getGameTime());
         boolean synced = false;
         boolean redstoneOutput = false;
-        Connector[] connectors = connectors();
+        List<Connector> connectors = hub.connectors();
         double rate = ConfigModules.get(PowerConfig.class).serverRackRate;
         for (int slot = 0; slot < SLOTS; slot++) {
             RackMountable mountable = getMountable(slot);
@@ -477,16 +470,8 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
                 redstoneOutput = true;
             }
             if (mountable.node() instanceof Connector connector) {
-                double remaining = rate;
-                for (Connector outside : connectors) {
-                    if (remaining <= 0) {
-                        break;
-                    }
-                    double received = remaining + outside.changeBuffer(-remaining);
-                    double rejected = connector.changeBuffer(received);
-                    outside.changeBuffer(rejected);
-                    remaining -= received - rejected;
-                }
+
+                PowerUtils.pullFrom(connectors, connector, rate);
             }
         }
         redstone.setOutputEnabled(redstoneOutput);
@@ -497,15 +482,11 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
         }
     }
 
-    private Connector[] connectors() {
-        return hub.connectors().toArray(Connector[]::new);
-    }
-
-    private void balancePower(Connector[] connectors) {
+    private void balancePower(List<Connector> connectors) {
         if (level.getGameTime() % (long) ConfigModules.get(PowerConfig.class).tickFrequency != 0) {
             return;
         }
-        io.pengudev.opencomputers.util.PowerBalancer.balance(Arrays.asList(connectors));
+        PowerUtils.balance(connectors);
     }
 
     private void updatePresence(int slot, @Nullable RackMountable mountable) {
@@ -728,37 +709,5 @@ public class RackBlockEntity extends ComponentInventoryBlockEntity implements Ra
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new RackMenu(id, inventory, this);
-    }
-
-    // ----------------------------------------------------------------------- //
-    // Activity of servers' components, reported as the rack's, see FileSystemComponent and NetworkCard.
-
-    @SubscribeEvent
-    public static void onFileSystemAccess(FileSystemAccessEvent.Server e) {
-        if (e.getBlockEntity() instanceof RackBlockEntity rack && e.getNode() != null) {
-            for (int slot = 0; slot < SLOTS; slot++) {
-                if (rack.getMountable(slot) instanceof RackServer server &&
-                        server.componentSlot(e.getNode().address()) >= 0) {
-                    server.lastFileSystemAccess = System.currentTimeMillis();
-                    rack.markChanged(slot);
-                } else if (rack.getMountable(slot) instanceof DiskDriveMountable drive && drive.isFloppy(e.getNode())) {
-                    drive.lastAccess = System.currentTimeMillis();
-                    rack.markChanged(slot);
-                }
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onNetworkActivity(NetworkActivityEvent.Server e) {
-        if (e.getBlockEntity() instanceof RackBlockEntity rack && e.getNode() != null) {
-            for (int slot = 0; slot < SLOTS; slot++) {
-                if (rack.getMountable(slot) instanceof RackServer server &&
-                        server.componentSlot(e.getNode().address()) >= 0) {
-                    server.lastNetworkActivity = System.currentTimeMillis();
-                    rack.markChanged(slot);
-                }
-            }
-        }
     }
 }

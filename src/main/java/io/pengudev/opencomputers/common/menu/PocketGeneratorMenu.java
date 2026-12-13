@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.common.menu;
 
 import io.pengudev.opencomputers.common.item.PocketGeneratorItem;
+import io.pengudev.opencomputers.common.item.data.PocketGeneratorData;
 import io.pengudev.opencomputers.common.registry.OCMenus;
 
 import net.minecraft.nbt.CompoundTag;
@@ -113,7 +114,7 @@ public class PocketGeneratorMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (id == BUTTON_TOGGLE_CHARGING) {
-            PocketGeneratorItem.toggleCharging(stack);
+            PocketGeneratorData.toggleCharging(stack);
             return true;
         }
         return false;
@@ -161,13 +162,13 @@ public class PocketGeneratorMenu extends AbstractContainerMenu {
         @Override
         public int get(int index) {
             return switch (index) {
-                case DATA_ENERGY -> PocketGeneratorItem.energy(stack) & 0xFFFF;
-                case DATA_ENERGY + 1 -> PocketGeneratorItem.energy(stack) >>> 16;
+                case DATA_ENERGY -> PocketGeneratorData.energy(stack) & 0xFFFF;
+                case DATA_ENERGY + 1 -> PocketGeneratorData.energy(stack) >>> 16;
                 case DATA_CAPACITY -> PocketGeneratorItem.capacity() & 0xFFFF;
                 case DATA_CAPACITY + 1 -> PocketGeneratorItem.capacity() >>> 16;
-                case DATA_BURN -> Math.round(PocketGeneratorItem.burnProgress(stack) * 1000);
-                case DATA_FLAGS -> (PocketGeneratorItem.isCharging(stack) ? FLAG_CHARGING : 0) |
-                        (PocketGeneratorItem.isLit(stack) ? FLAG_LIT : 0);
+                case DATA_BURN -> Math.round(PocketGeneratorData.burnProgress(stack) * 1000);
+                case DATA_FLAGS -> (PocketGeneratorData.isCharging(stack) ? FLAG_CHARGING : 0) |
+                        (PocketGeneratorData.isLit(stack) ? FLAG_LIT : 0);
                 default -> 0;
             };
         }
@@ -189,12 +190,12 @@ public class PocketGeneratorMenu extends AbstractContainerMenu {
 
         FuelContainer(ItemStack generator) {
             this.generator = generator;
-            loaded = PocketGeneratorItem.fuelTag(generator);
-            fuel = PocketGeneratorItem.fuel(generator);
+            loaded = PocketGeneratorData.fuelTag(generator);
+            fuel = PocketGeneratorData.fuel(generator);
         }
 
         private ItemStack fuel() {
-            CompoundTag tag = PocketGeneratorItem.fuelTag(generator);
+            CompoundTag tag = PocketGeneratorData.fuelTag(generator);
             if (tag != loaded) {
                 loaded = tag;
                 fuel = tag == null ? ItemStack.EMPTY : ItemStack.of(tag);
@@ -240,7 +241,7 @@ public class PocketGeneratorMenu extends AbstractContainerMenu {
 
         @Override
         public void setChanged() {
-            loaded = PocketGeneratorItem.setFuel(generator, fuel);
+            loaded = PocketGeneratorData.setFuel(generator, fuel);
         }
 
         @Override

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.vanilla;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.SidedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -64,7 +65,7 @@ public final class DriverInventory implements SidedBlock {
         private IItemHandler inventory() throws Exception {
             IItemHandler handler = handler(level, target, side);
             if (handler == null) {
-                throw new Exception("inventory is gone");
+                throw new Exception(ErrorMessage.INVENTORY_IS_GONE);
             }
             return handler;
         }
@@ -84,13 +85,13 @@ public final class DriverInventory implements SidedBlock {
         }
 
         private static Object[] denied() {
-            return new Object[] { null, "permission denied" };
+            return new Object[] { null, ErrorMessage.PERMISSION_DENIED };
         }
 
         private int checkSlot(IItemHandler inventory, Arguments args, int index) {
             int slot = args.checkInteger(index) - 1;
             if (slot < 0 || slot >= inventory.getSlots()) {
-                throw new IllegalArgumentException("slot index out of bounds");
+                throw new IllegalArgumentException(ErrorMessage.SLOT_INDEX_OUT_OF_BOUNDS);
             }
             return slot;
         }
@@ -188,7 +189,7 @@ public final class DriverInventory implements SidedBlock {
         @Callback(doc = "function(slot:number):table -- Get a description of the item stack in the specified slot.")
         public Object[] getStackInSlot(Context context, Arguments args) throws Exception {
             if (!ConfigModules.get(IntegrationConfig.class).allowItemStackInspection) {
-                return new Object[] { null, "not enabled in config" };
+                return new Object[] { null, ErrorMessage.NOT_ENABLED_IN_CONFIG };
             }
             IItemHandler inventory = inventory();
             if (notPermitted()) {
@@ -201,7 +202,7 @@ public final class DriverInventory implements SidedBlock {
         @Callback(doc = "function():table -- Get a list of descriptions for all item stacks in this inventory.")
         public Object[] getAllStacks(Context context, Arguments args) throws Exception {
             if (!ConfigModules.get(IntegrationConfig.class).allowItemStackInspection) {
-                return new Object[] { null, "not enabled in config" };
+                return new Object[] { null, ErrorMessage.NOT_ENABLED_IN_CONFIG };
             }
             IItemHandler inventory = inventory();
             if (notPermitted()) {

@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -71,7 +72,7 @@ public class LinkedCard extends WakeMessageAware implements QuantumNetwork.Quant
         double cost = packet.size() / 32.0 +
                 ConfigModules.get(PowerConfig.class).wirelessCostPerRange(1) * network.maxWirelessRange(1) * 5;
         if (node() instanceof Connector connector && !connector.tryChangeBuffer(-cost)) {
-            return new Object[] { null, "not enough energy" };
+            return new Object[] { null, ErrorMessage.NOT_ENOUGH_ENERGY };
         }
         for (QuantumNetwork.QuantumNode endpoint : QuantumNetwork.endpoints(tunnel())) {
             if (endpoint != this) {

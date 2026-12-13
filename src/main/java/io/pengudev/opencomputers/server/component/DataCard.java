@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -77,7 +78,7 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
         byte[] data = args.checkByteArray(0);
         ComputerConfig config = ConfigModules.get(ComputerConfig.class);
         if (data.length > config.dataCardHardLimit) {
-            throw new IllegalArgumentException("data size limit exceeded");
+            throw new IllegalArgumentException(ErrorMessage.DATA_SIZE_LIMIT_EXCEEDED);
         }
         checkCost(baseCost + data.length * byteCost);
         if (data.length > config.dataCardSoftLimit) {
@@ -88,7 +89,7 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
 
     protected void checkCost(double cost) throws Exception {
         if (node() instanceof Connector connector && !connector.tryChangeBuffer(-cost)) {
-            throw new Exception("not enough energy");
+            throw new Exception(ErrorMessage.NOT_ENOUGH_ENERGY);
         }
     }
 
@@ -239,7 +240,7 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
         public Object[] random(Context context, Arguments args) throws Exception {
             int length = args.checkInteger(0);
             if (length <= 0 || length > 1024) {
-                throw new IllegalArgumentException("length must be in range [1..1024]");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_RANDOM_LENGTH);
             }
             PowerConfig power = ConfigModules.get(PowerConfig.class);
             checkCost(power.dataCardComplex + power.dataCardComplexByte * length);
@@ -252,7 +253,7 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
             byte[] data = simpleCost(context, args);
             byte[] key = args.checkByteArray(1);
             if (key.length != 16) {
-                throw new IllegalArgumentException("expected a 128-bit AES key");
+                throw new IllegalArgumentException(ErrorMessage.EXPECTED_AES_KEY);
             }
             byte[] iv = args.checkByteArray(2);
             if (iv.length != 16) {
@@ -287,7 +288,7 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
             checkCost(ConfigModules.get(PowerConfig.class).dataCardAsymmetric);
             int bits = args.optInteger(0, 384);
             if (bits != 256 && bits != 384) {
-                throw new IllegalArgumentException("invalid key length, must be 256 or 384");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_KEY_LENGTH);
             }
             KeyPairGenerator generator = KeyPairGenerator.getInstance("EC");
             generator.initialize(bits, RANDOM.get());
@@ -403,7 +404,7 @@ public abstract class DataCard extends ManagedEnvironment implements DeviceInfo 
             return switch (type) {
                 case PRIVATE_TYPE -> factory.generatePrivate(new PKCS8EncodedKeySpec(data));
                 case PUBLIC_TYPE -> factory.generatePublic(new X509EncodedKeySpec(data));
-                default -> throw new IllegalArgumentException("invalid key type, must be ec-public or ec-private");
+                default -> throw new IllegalArgumentException(ErrorMessage.INVALID_KEY_TYPE);
             };
         }
 

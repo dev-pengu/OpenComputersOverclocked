@@ -74,7 +74,7 @@ public class RobotMenu extends AbstractContainerMenu {
                             case 1 -> (int) (robot.globalBuffer() / ENERGY_FACTOR);
                             case 2 -> (int) (robot.globalBufferSize() / ENERGY_FACTOR);
                             case 3 -> robot.selectedSlot();
-                            default -> robot.inventorySize();
+                            default -> robot.inventory().inventorySize();
                         };
                     }
 
@@ -209,7 +209,7 @@ public class RobotMenu extends AbstractContainerMenu {
         if (!(container instanceof Robot r)) {
             return ItemStack.EMPTY;
         }
-        ItemStack rest = r.insert(stack.copy());
+        ItemStack rest = r.inventory().insert(stack);
         if (rest.getCount() == stack.getCount()) {
             return ItemStack.EMPTY;
         }
@@ -246,7 +246,7 @@ public class RobotMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return isActive() && (robot == null || robot.canPlace(getContainerSlot(), stack));
+            return isActive() && (robot == null || robot.canPlaceItem(getContainerSlot(), stack));
         }
 
         @Override

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.create.computer;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -81,8 +82,9 @@ final class LogisticsEnvironments {
             switch (configuration) {
                 case "send_recieve" -> target.acceptsPackages = true;
                 case "send" -> target.acceptsPackages = false;
-                default -> throw new IllegalArgumentException("unknown configuration: \"" + configuration +
-                        "\", possible configurations are \"send_recieve\" and \"send\"");
+                default -> throw new IllegalArgumentException(
+                        ErrorMessage.UNKNOWN_CONFIGURATION.formatted(configuration,
+                                "\"send_recieve\" and \"send\""));
             }
             target.filterChanged();
             target.notifyUpdate();
@@ -217,7 +219,7 @@ final class LogisticsEnvironments {
             int total = 0;
             for (int i = 1; i < args.count(); i++) {
                 if (!args.isTable(i)) {
-                    throw new IllegalArgumentException("filter must be a table");
+                    throw new IllegalArgumentException(ErrorMessage.FILTER_NOT_TABLE);
                 }
                 Map<Object, Object> filter = Tables.normalize(args.checkTable(i));
                 for (Object key : filter.keySet()) {
@@ -230,7 +232,7 @@ final class LogisticsEnvironments {
                     Object count = filter.remove("_requestCount");
                     if (!(count instanceof Number number) || number.intValue() < 1) {
                         throw new IllegalArgumentException(
-                                "_requestCount must be a positive number or nil for no limit");
+                                ErrorMessage.INVALID_REQUEST_COUNT);
                     }
                     wanted = number.intValue();
                 }
@@ -322,8 +324,9 @@ final class LogisticsEnvironments {
             switch (configuration) {
                 case "allow_partial" -> target.allowPartialRequests = true;
                 case "strict" -> target.allowPartialRequests = false;
-                default -> throw new IllegalArgumentException("unknown configuration: \"" + configuration +
-                        "\", possible configurations are \"allow_partial\" and \"strict\"");
+                default -> throw new IllegalArgumentException(
+                        ErrorMessage.UNKNOWN_CONFIGURATION.formatted(configuration,
+                                "\"allow_partial\" and \"strict\""));
             }
             target.notifyUpdate();
             return null;
@@ -366,7 +369,7 @@ final class LogisticsEnvironments {
 
         private void checkShop() {
             if (!target.isShop()) {
-                throw new IllegalStateException("table cloth is not a shop");
+                throw new IllegalStateException(ErrorMessage.NOT_A_SHOP);
             }
         }
 
@@ -430,7 +433,7 @@ final class LogisticsEnvironments {
                 "count), on a table cloth without items on it.")
         public Object[] setWares(Context context, Arguments args) {
             if (!target.manuallyAddedItems.isEmpty()) {
-                throw new IllegalStateException("table cloth isn't empty");
+                throw new IllegalStateException(ErrorMessage.TABLE_CLOTH_NOT_EMPTY);
             }
             List<BigItemStack> wares = new ArrayList<>();
             for (int i = 0; i < 9 && i < args.count(); i++) {
@@ -439,11 +442,11 @@ final class LogisticsEnvironments {
                     continue;
                 }
                 if (!(arg instanceof Map<?, ?> table)) {
-                    throw new IllegalArgumentException("table or nil expected for each item entry");
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_WARE_ENTRY);
                 }
                 BigItemStack stack = stack(table);
                 if (stack.stack.isEmpty()) {
-                    throw new IllegalArgumentException("invalid item at index: " + (i + 1));
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_ITEM_AT_INDEX.formatted(i + 1));
                 }
                 wares.add(stack);
             }
@@ -463,7 +466,7 @@ final class LogisticsEnvironments {
         String name = table.get("name") instanceof String s ? s : "minecraft:air";
         int count = table.get("count") instanceof Number n ? n.intValue() : 1;
         if (count > 256) {
-            throw new IllegalArgumentException("count for item " + name + " exceeds 256");
+            throw new IllegalArgumentException(ErrorMessage.COUNT_EXCEEDS_LIMIT.formatted(name));
         }
         return new BigItemStack(new ItemStack(item(name)), count);
     }

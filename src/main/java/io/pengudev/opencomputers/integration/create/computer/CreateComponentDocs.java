@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.create.computer;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.common.apidoc.ComponentDoc;
 
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.add;
@@ -107,11 +108,14 @@ final class CreateComponentDocs {
                 .obtain(ADAPTER + "a nixie tube.")
                 .summary("A nixie tube: set the text and colour of its row of tubes, or make it show a signal " +
                         "light. Colours are dye names, e.g. $(code)light_blue$()." + CONTROLLED)
-                .raises("setText", "unknown color: <name>", "the colour isn't a dye's name.")
-                .raises("setTextColor", "unknown color: <name>", "the colour isn't a dye's name.")
-                .raises("setTextColour", "unknown color: <name>", "the colour isn't a dye's name.")
-                .raises("setSignal", "bad field <field> (number expected)", "a field of the table isn't a number.")
-                .raises("setSignal", "field <field> must be in range <min>-<max>",
+                .raises("setText", ErrorMessage.UNKNOWN_COLOR.formatted("<name>"), "the colour isn't a dye's name.")
+                .raises("setTextColor", ErrorMessage.UNKNOWN_COLOR.formatted("<name>"),
+                        "the colour isn't a dye's name.")
+                .raises("setTextColour", ErrorMessage.UNKNOWN_COLOR.formatted("<name>"),
+                        "the colour isn't a dye's name.")
+                .raises("setSignal", ErrorMessage.BAD_NUMBER_FIELD.formatted("<field>"),
+                        "a field of the table isn't a number.")
+                .raises("setSignal", ErrorMessage.FIELD_OUT_OF_RANGE.formatted("<field>", "<min>", "<max>"),
                         "a field is out of its range, e.g. r above 255.")
                 .example(
                         "local tube = require(\"component\").create_nixie_tube\n" +
@@ -126,7 +130,7 @@ final class CreateComponentDocs {
                 .summary("A display link: write lines of text, which it shows on its target, like a terminal: " +
                         "move the cursor, write, clear, then update. The cursor starts at 1, 1; nothing shows " +
                         "until $(code)update$() is called. $(code)getSize$() is 0, 0 when it has no target.")
-                .raises("writeBytes", "bad argument #1 (list of bytes expected)",
+                .raises("writeBytes", ErrorMessage.BAD_BYTE_LIST,
                         "the table isn't a list of numbers.")
                 .example(
                         "local link = require(\"component\").create_display_link\n" +
@@ -146,9 +150,9 @@ final class CreateComponentDocs {
                 .summary("A train signal: its state, forcing it red, its type, and the trains blocking it.")
                 .signal("train_signal_state_change", "address, state", "The signal's state changed, e.g. to " +
                         "RED.")
-                .fails("listBlockingTrainNames", "no signal", "the signal isn't placed on a track yet.")
-                .fails("getSignalType", "no signal", "the signal isn't placed on a track yet.")
-                .fails("cycleSignalType", "no signal", "the signal isn't placed on a track yet.")
+                .fails("listBlockingTrainNames", ErrorMessage.NO_SIGNAL, "the signal isn't placed on a track yet.")
+                .fails("getSignalType", ErrorMessage.NO_SIGNAL, "the signal isn't placed on a track yet.")
+                .fails("cycleSignalType", ErrorMessage.NO_SIGNAL, "the signal isn't placed on a track yet.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local event = require(\"event\")\n" +
@@ -184,23 +188,24 @@ final class CreateComponentDocs {
                 .signal("train_imminent", "address, train", "A train is about to arrive.")
                 .signal("train_arrival", "address, train", "A train arrived.")
                 .signal("train_departure", "address, train", "A train left.")
-                .fails(null, "station is not connected to a track", "the station isn't on a track.")
-                .fails(null, "there is no train present",
+                .fails(null, ErrorMessage.STATION_NOT_ON_TRACK, "the station isn't on a track.")
+                .fails(null, ErrorMessage.NO_TRAIN_PRESENT,
                         "for the present train's methods, no train is at the station.")
-                .fails("assemble", "station must be in assembly mode", "the station isn't in assembly mode.")
-                .fails("assemble", "failed to assemble train", "the train couldn't be assembled, e.g. it has " +
+                .fails("assemble", ErrorMessage.NOT_IN_ASSEMBLY_MODE, "the station isn't in assembly mode.")
+                .fails("assemble", ErrorMessage.CANNOT_ASSEMBLE_TRAIN, "the train couldn't be assembled, e.g. it has " +
                         "no controls or bogeys.")
-                .fails("disassemble", "station must not be in assembly mode", "the station is in assembly mode.")
-                .fails("disassemble", "could not disassemble train", "the train can't be disassembled here.")
-                .fails("setAssemblyMode", "failed to enter assembly mode",
+                .fails("disassemble", ErrorMessage.IN_ASSEMBLY_MODE, "the station is in assembly mode.")
+                .fails("disassemble", ErrorMessage.CANNOT_DISASSEMBLE_TRAIN, "the train can't be disassembled here.")
+                .fails("setAssemblyMode", ErrorMessage.CANNOT_ENTER_ASSEMBLY_MODE,
                         "it can't, e.g. a train is at the station.")
-                .fails("setStationName", "could not set station name", "the name couldn't be set.")
-                .fails("getSchedule", "train doesn't have a schedule", "the train has no schedule.")
-                .raises("setSchedule", "schedule must have at least one entry", "the schedule has no entries.")
-                .failsWith("canTrainReach", "false", "no-target", "no station matches the name.")
-                .failsWith("canTrainReach", "false", "cannot-reach", "stations match but the train can't get there.")
-                .fails("distanceTo", "no-target", "no station matches the name.")
-                .fails("distanceTo", "cannot-reach", "stations match but the train can't get there.")
+                .fails("setStationName", ErrorMessage.CANNOT_SET_STATION_NAME, "the name couldn't be set.")
+                .fails("getSchedule", ErrorMessage.NO_SCHEDULE, "the train has no schedule.")
+                .raises("setSchedule", ErrorMessage.EMPTY_SCHEDULE, "the schedule has no entries.")
+                .failsWith("canTrainReach", "false", ErrorMessage.NO_TARGET, "no station matches the name.")
+                .failsWith("canTrainReach", "false", ErrorMessage.CANNOT_REACH,
+                        "stations match but the train can't get there.")
+                .fails("distanceTo", ErrorMessage.NO_TARGET, "no station matches the name.")
+                .fails("distanceTo", ErrorMessage.CANNOT_REACH, "stations match but the train can't get there.")
                 .example(
                         "local component = require(\"component\")\n" +
                                 "local event = require(\"event\")\n" +
@@ -266,12 +271,13 @@ final class CreateComponentDocs {
                         "are taken. $(code)list$() and $(code)getItemDetail$() are the payments it received.")
                 .raises("getStockItemDetail", SLOT, "the index isn't one of the stock's entries.")
                 .raises("getItemDetail", SLOT, "the slot isn't one of the payment slots.")
-                .raises("requestFiltered", "filter must be a table", "a filter isn't a table.")
-                .raises("requestFiltered", "_requestCount must be a positive number or nil for no limit",
+                .raises("requestFiltered", ErrorMessage.FILTER_NOT_TABLE, "a filter isn't a table.")
+                .raises("requestFiltered", ErrorMessage.INVALID_REQUEST_COUNT,
                         "_requestCount is below 1 or not a number.")
-                .raises("requestFiltered", "unknown operator: <op>", "a filter uses an unknown _op.")
-                .raises("requestFiltered", "invalid match mode: <mode>, expected 'exact', 'contained' or " +
-                        "'contains'", "a filter's _mode isn't one of them.")
+                .raises("requestFiltered", ErrorMessage.UNKNOWN_OPERATOR.formatted("<op>"),
+                        "a filter uses an unknown _op.")
+                .raises("requestFiltered", ErrorMessage.INVALID_MATCH_MODE.formatted("<mode>"),
+                        "a filter's _mode isn't one of them.")
                 .example(
                         "local ticker = require(\"component\").create_stock_ticker\n" +
                                 "for _, stack in ipairs(ticker.stock()) do\n" +
@@ -287,10 +293,12 @@ final class CreateComponentDocs {
                 .summary("A redstone requester: read and set its request and address, and request now. Items " +
                         "are ids, e.g. $(code)\"minecraft:iron_ingot\"$(), or tables with $(code)name$() and " +
                         "$(code)count$().")
-                .raises("setRequest", "count for item <name> exceeds 256", "an item's count is above 256.")
-                .raises("setCraftingRequest", "count for item <name> exceeds 256", "an item's count is above 256.")
-                .raises("setConfiguration", "unknown configuration: \"<name>\", possible configurations are " +
-                        "\"allow_partial\" and \"strict\"", "the configuration isn't one of them.")
+                .raises("setRequest", ErrorMessage.COUNT_EXCEEDS_LIMIT.formatted("<name>"),
+                        "an item's count is above 256.")
+                .raises("setCraftingRequest", ErrorMessage.COUNT_EXCEEDS_LIMIT.formatted("<name>"),
+                        "an item's count is above 256.")
+                .raises("setConfiguration", ErrorMessage.UNKNOWN_CONFIGURATION.formatted("<name>",
+                        "\"allow_partial\" and \"strict\""), "the configuration isn't one of them.")
                 .example(
                         "local requester = require(\"component\").create_redstone_requester\n" +
                                 "requester.setRequest({name = \"minecraft:iron_ingot\", count = 64}, " +
@@ -303,12 +311,14 @@ final class CreateComponentDocs {
                 .obtain(ADAPTER + "a table cloth.")
                 .summary("A table cloth shop: whether it's a shop, the address bought items are sent to, its " +
                         "price and wares.")
-                .fails(null, "table cloth is not a shop", "for all but isShop and setWares, the table cloth " +
+                .fails(null, ErrorMessage.NOT_A_SHOP, "for all but isShop and setWares, the table cloth " +
                         "isn't a shop.")
-                .fails("setWares", "table cloth isn't empty", "items are on the table cloth.")
-                .raises("setWares", "table or nil expected for each item entry", "an item isn't a table.")
-                .raises("setWares", "invalid item at index: <n>", "an item's name isn't an item.")
-                .raises("setWares", "count for item <name> exceeds 256", "an item's count is above 256.")
+                .fails("setWares", ErrorMessage.TABLE_CLOTH_NOT_EMPTY, "items are on the table cloth.")
+                .raises("setWares", ErrorMessage.INVALID_WARE_ENTRY, "an item isn't a table.")
+                .raises("setWares", ErrorMessage.INVALID_ITEM_AT_INDEX.formatted("<n>"),
+                        "an item's name isn't an item.")
+                .raises("setWares", ErrorMessage.COUNT_EXCEEDS_LIMIT.formatted("<name>"),
+                        "an item's count is above 256.")
                 .example(
                         "local shop = require(\"component\").create_table_cloth_shop\n" +
                                 "if shop.isShop() then\n" +
@@ -330,8 +340,8 @@ final class CreateComponentDocs {
                 .signal("package_received", "address, packageAddress", "A package arrived.")
                 .signal("package_sent", "address, packageAddress", "A package left.")
                 .raises("getItemDetail", SLOT, "the slot isn't one of its inventory's.")
-                .raises("setConfiguration", "unknown configuration: \"<name>\", possible configurations are " +
-                        "\"send_recieve\" and \"send\"", "the configuration isn't one of them.")
+                .raises("setConfiguration", ErrorMessage.UNKNOWN_CONFIGURATION.formatted("<name>",
+                        "\"send_recieve\" and \"send\""), "the configuration isn't one of them.")
                 .guide("extensions/adapter");
     }
 

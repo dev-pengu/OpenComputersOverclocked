@@ -5,10 +5,13 @@ import java.util.GregorianCalendar;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.function.Function;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
 /**
  * strftime-like formatting of game time for {@code os.date}. Always English: a locale would depend on the server's.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class GameTimeFormatter {
 
     private static final String[] WEEK_DAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
@@ -58,8 +61,6 @@ public final class GameTimeFormatter {
             Map.entry('y', t -> "%02d".formatted(t.year() % 100)),
             Map.entry('Y', t -> "%04d".formatted(t.year())),
             Map.entry('%', t -> "%"));
-
-    private GameTimeFormatter() {}
 
     /** Splits a timestamp in seconds (UTC) into its parts. */
     public static DateTime parse(double time) {

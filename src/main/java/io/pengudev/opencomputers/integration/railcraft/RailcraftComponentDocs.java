@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.integration.railcraft;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
+
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.add;
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.group;
 import static io.pengudev.opencomputers.common.apidoc.ComponentDocs.icon;
@@ -17,7 +19,7 @@ final class RailcraftComponentDocs {
                 .obtain(ADAPTER + "a steam boiler's firebox.")
                 .summary("A steam boiler, through its firebox: whether it's formed and burning, its fuel and its " +
                         "temperature.")
-                .fails(null, "boiler is not formed",
+                .fails(null, ErrorMessage.BOILER_NOT_FORMED,
                         "the boiler isn't a complete multiblock; only isFormed works then.")
                 .example(
                         "local boiler = require(\"component\").boiler_firebox\n" +
@@ -31,7 +33,7 @@ final class RailcraftComponentDocs {
         add("railcraft", "steam_turbine", doc -> doc.from(DriverSteamTurbine.Environment.class)
                 .obtain(ADAPTER + "a steam turbine.")
                 .summary("A steam turbine: whether it's formed, its output, and its rotor's state.")
-                .fails(null, "turbine is not formed",
+                .fails(null, ErrorMessage.TURBINE_NOT_FORMED,
                         "the turbine isn't a complete multiblock; only isFormed works then.")
                 .example(
                         "local turbine = require(\"component\").steam_turbine\n" +

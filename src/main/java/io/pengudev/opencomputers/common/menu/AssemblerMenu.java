@@ -3,9 +3,8 @@ package io.pengudev.opencomputers.common.menu;
 import io.pengudev.opencomputers.common.blockentity.AssemblerBlockEntity;
 import io.pengudev.opencomputers.common.registry.OCAssemblerTemplates;
 import io.pengudev.opencomputers.common.registry.OCMenus;
-import io.pengudev.opencomputers.common.registry.OCRegistries;
-
 import io.pengudev.opencomputers.common.template.Template;
+
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -194,7 +193,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
                 return false;
             }
             if (getContainerSlot() == 0) {
-              return OCAssemblerTemplates.get(stack) != null;
+                return OCAssemblerTemplates.get(stack) != null;
             }
             return spec().accepts(stack);
         }

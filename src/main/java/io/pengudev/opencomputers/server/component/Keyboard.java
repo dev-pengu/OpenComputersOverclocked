@@ -4,12 +4,16 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.network.EnvironmentHost;
 import io.pengudev.opencomputers.api.network.Message;
+import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.network.Visibility;
 import io.pengudev.opencomputers.api.prefab.ManagedEnvironment;
+import io.pengudev.opencomputers.common.blockentity.ScreenBlockEntity;
 import io.pengudev.opencomputers.config.ConfigModules;
 import io.pengudev.opencomputers.config.module.ComputerConfig;
 import io.pengudev.opencomputers.server.network.NetworkAPIImpl;
+import io.pengudev.opencomputers.util.Reach;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 
 import org.jetbrains.annotations.Nullable;
@@ -56,11 +60,18 @@ public class Keyboard extends ManagedEnvironment implements io.pengudev.opencomp
         return DEVICE_INFO;
     }
 
-    public boolean isUsableByPlayer(Player player) {
+    /**
+     * Whether the player may type on this keyboard, through the screen that sent the input. Players are in range of a
+     * keyboard attached to a screen block while they're in range of any part of that screen, so they can type
+     * anywhere in front of a large multiblock screen, not only near the keyboard.
+     */
+    private boolean isUsableByPlayer(Player player, Node source) {
         if (usableOverride != null) {
             return usableOverride.isUsableByPlayer(this, player);
         }
-        return player.distanceToSqr(host.xPosition(), host.yPosition(), host.zPosition()) <= 64;
+        return Reach.canReach(player, BlockPos.containing(host.xPosition(), host.yPosition(), host.zPosition())) ||
+                source.host() instanceof ScreenTextBuffer buffer && buffer.host() instanceof ScreenBlockEntity screen &&
+                        Reach.canReach(player, screen.bounds());
     }
 
     /** Releases all keys the player is holding, e.g. when they close the screen. */
@@ -83,7 +94,7 @@ public class Keyboard extends ManagedEnvironment implements io.pengudev.opencomp
         switch (message.name()) {
             case "keyboard.keyDown" -> {
                 if (data.length == 3 && data[1] instanceof Character character && data[2] instanceof Integer code &&
-                        isUsableByPlayer(player)) {
+                        isUsableByPlayer(player, message.source())) {
                     pressedKeys.computeIfAbsent(player, p -> new HashMap<>()).put(code, character);
                     signal(player, "key_down", character, code);
                 }
@@ -97,7 +108,7 @@ public class Keyboard extends ManagedEnvironment implements io.pengudev.opencomp
                 }
             }
             case "keyboard.clipboard" -> {
-                if (data[1] instanceof String value && isUsableByPlayer(player)) {
+                if (data[1] instanceof String value && isUsableByPlayer(player, message.source())) {
                     for (String line : linesWithSeparators(value)) {
                         signal(player, "clipboard", line);
                     }

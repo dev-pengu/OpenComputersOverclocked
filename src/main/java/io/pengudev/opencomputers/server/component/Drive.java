@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.fs.Label;
@@ -117,10 +118,10 @@ public class Drive extends ManagedEnvironment implements DeviceInfo {
     @Callback(doc = "function(value:string):string -- Sets the label of the drive. Returns the new value, which may be truncated.")
     public synchronized Object[] setLabel(Context context, Arguments args) throws Exception {
         if (locked) {
-            throw new Exception("drive is read only");
+            throw new Exception(ErrorMessage.READONLY_DRIVE);
         }
         if (label == null) {
-            throw new Exception("drive does not support labeling");
+            throw new Exception(ErrorMessage.DOES_NOT_SUPPORT_LABELING);
         }
         label.setLabel(args.checkAny(0) == null ? null : args.checkString(0));
         return new Object[] { label.getLabel() };
@@ -156,7 +157,7 @@ public class Drive extends ManagedEnvironment implements DeviceInfo {
               doc = "function(sector:number, value:string) -- Write the specified contents to the specified sector.")
     public synchronized Object[] writeSector(Context context, Arguments args) throws Exception {
         if (locked) {
-            throw new Exception("drive is read only");
+            throw new Exception(ErrorMessage.READONLY_DRIVE);
         }
         context.consumeCallBudget(WRITE_SECTOR_COSTS[speed]);
         byte[] sectorData = args.checkByteArray(1);
@@ -179,7 +180,7 @@ public class Drive extends ManagedEnvironment implements DeviceInfo {
               doc = "function(offset:number, value:number) -- Write a single byte to the specified offset.")
     public synchronized Object[] writeByte(Context context, Arguments args) throws Exception {
         if (locked) {
-            throw new Exception("drive is read only");
+            throw new Exception(ErrorMessage.READONLY_DRIVE);
         }
         context.consumeCallBudget(WRITE_BYTE_COSTS[speed]);
         int offset = args.checkInteger(0) - 1;
@@ -194,7 +195,7 @@ public class Drive extends ManagedEnvironment implements DeviceInfo {
 
     private int validateSector(int sector) {
         if (sector < 0 || sector >= sectorCount) {
-            throw new IllegalArgumentException("invalid offset, not in a usable sector");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_OFFSET);
         }
         return sector;
     }

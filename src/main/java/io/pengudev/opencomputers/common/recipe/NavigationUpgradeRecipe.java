@@ -1,6 +1,6 @@
 package io.pengudev.opencomputers.common.recipe;
 
-import io.pengudev.opencomputers.common.item.NavigationUpgradeItem;
+import io.pengudev.opencomputers.common.item.data.NavigationUpgradeData;
 import io.pengudev.opencomputers.common.registry.OCRecipes;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
@@ -28,7 +28,7 @@ public class NavigationUpgradeRecipe extends ShapedRecipe {
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
             if (stack.is(Items.FILLED_MAP)) {
-                NavigationUpgradeItem.setMap(result, stack);
+                NavigationUpgradeData.setMap(result, stack);
                 break;
             }
         }

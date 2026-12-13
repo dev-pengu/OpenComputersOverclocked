@@ -31,7 +31,7 @@ public final class NanomachineEnergy implements IEnergyStorage {
 
     private final NanomachineController controller;
 
-    private NanomachineEnergy(NanomachineController controller) {
+    NanomachineEnergy(NanomachineController controller) {
         this.controller = controller;
     }
 
@@ -56,7 +56,7 @@ public final class NanomachineEnergy implements IEnergyStorage {
                 }
                 NanomachineController controller = controllerOf(stack.getTag().getUUID(TAG_PLAYER));
                 return controller == null ? LazyOptional.empty() :
-                        LazyOptional.of(() -> new NanomachineEnergy(controller)).cast();
+                        ForgeCapabilities.ENERGY.orEmpty(capability, controller.energyCapability());
             }
         };
     }

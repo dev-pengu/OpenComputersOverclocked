@@ -21,17 +21,16 @@ import io.pengudev.opencomputers.server.driver.item.ItemDrivers;
 import io.pengudev.opencomputers.server.machine.lua.LuaArchitectures;
 
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 public class CommonProxy {
 
-    public CommonProxy() {
-        var eventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public CommonProxy(IEventBus eventBus) {
         eventBus.register(this);
         OCRegistries.init();
         NetworkService.init();
@@ -51,8 +50,8 @@ public class CommonProxy {
         eventBus.addListener(NanomachinesEvents::onRegisterCapabilities);
         OCMenus.init();
         OCManuals.init();
-        OCDatagen.init();
-        OCRegistration.REGISTRATE.registerRegistrate();
+        OCDatagen.init(eventBus);
+        OCRegistration.REGISTRATE.registerRegistrate(eventBus);
 
         MinecraftForge.EVENT_BUS.register(SaveHandler.INSTANCE);
     }

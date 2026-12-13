@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.OpenComputers;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.machine.Arguments;
@@ -98,13 +99,13 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
         checkOwner(context);
         String address = args.checkString(0);
         if (!InternetFilter.isAccessAllowed()) {
-            return new Object[] { null, "internet access is unavailable" };
+            return new Object[] { null, ErrorMessage.INTERNET_UNAVAILABLE };
         }
         if (!config().enableHttp) {
-            return new Object[] { null, "http requests are unavailable" };
+            return new Object[] { null, ErrorMessage.HTTP_UNAVAILABLE };
         }
         if (connections.size() >= config().maxTcpConnections) {
-            throw new IOException("too many open connections");
+            throw new IOException(ErrorMessage.TOO_MANY_OPEN_CONNECTIONS);
         }
         String post = args.isString(1) ? args.checkString(1) : null;
         Map<String, String> headers = new HashMap<>();
@@ -137,13 +138,13 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
         String address = args.checkString(0);
         int port = args.optInteger(1, -1);
         if (!InternetFilter.isAccessAllowed()) {
-            return new Object[] { null, "internet access is unavailable" };
+            return new Object[] { null, ErrorMessage.INTERNET_UNAVAILABLE };
         }
         if (!config().enableTcp) {
-            return new Object[] { null, "tcp connections are unavailable" };
+            return new Object[] { null, ErrorMessage.TCP_UNAVAILABLE };
         }
         if (connections.size() >= config().maxTcpConnections) {
-            throw new IOException("too many open connections");
+            throw new IOException(ErrorMessage.TOO_MANY_OPEN_CONNECTIONS);
         }
         TcpSocket socket = new TcpSocket(this, checkUri(address, port), port);
         connections.add(socket);
@@ -246,7 +247,7 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
         try {
             url = new URL(address);
         } catch (MalformedURLException e) {
-            throw new FileNotFoundException("invalid address");
+            throw new FileNotFoundException(ErrorMessage.INVALID_ADDRESS);
         }
         if (!url.getProtocol().matches("^https?$")) {
             throw new FileNotFoundException("unsupported protocol");
@@ -376,7 +377,7 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
 
         private boolean checkConnected() throws IOException {
             if (owner == null || channel == null || address == null) {
-                throw new IOException("connection lost");
+                throw new IOException(ErrorMessage.CONNECTION_LOST);
             }
             try {
                 if (isAddressResolved) {
@@ -538,7 +539,7 @@ public class InternetCard extends ManagedEnvironment implements DeviceInfo {
 
         private boolean checkResponse() throws IOException {
             if (owner == null || stream == null) {
-                throw new IOException("connection lost");
+                throw new IOException(ErrorMessage.CONNECTION_LOST);
             }
             if (!stream.isDone()) {
                 return false;

@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.server.component;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
 import io.pengudev.opencomputers.api.machine.Context;
@@ -31,7 +32,7 @@ public interface WorldTankAnalytics {
     private Object[] withTank(Arguments args, TankFunction f) throws Exception {
         Direction side = checkSide(args, 0);
         IFluidHandler handler = WorldInventories.fluidHandlerAt(level(), position().relative(side), side.getOpposite());
-        return handler == null ? new Object[] { null, "no tank" } : f.apply(handler);
+        return handler == null ? new Object[] { null, ErrorMessage.NO_TANK } : f.apply(handler);
     }
 
     private static int optTank(IFluidHandler handler, Arguments args, int index) {
@@ -40,7 +41,7 @@ public interface WorldTankAnalytics {
         }
         int tank = args.checkInteger(index) - 1;
         if (tank < 0 || tank >= handler.getTanks()) {
-            throw new IllegalArgumentException("invalid tank index");
+            throw new IllegalArgumentException(ErrorMessage.INVALID_TANK_INDEX);
         }
         return tank;
     }

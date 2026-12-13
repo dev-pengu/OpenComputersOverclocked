@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.internal.Agent;
 import io.pengudev.opencomputers.api.internal.Robot;
@@ -60,17 +61,17 @@ public class UpgradeGenerator extends ManagedEnvironment implements DeviceInfo {
         int slot = host.selectedSlot();
         ItemStack stack = inventory.getItem(slot);
         if (stack.isEmpty()) {
-            return new Object[] { null, "selected slot is empty" };
+            return new Object[] { null, ErrorMessage.SELECTED_SLOT_EMPTY };
         }
         if (burnTime(stack) <= 0) {
-            return new Object[] { null, "selected slot does not contain fuel" };
+            return new Object[] { null, ErrorMessage.NOT_FUEL };
         }
         if (!queue.isEmpty() && !ItemStack.isSameItemSameTags(queue, stack)) {
-            return new Object[] { null, "different fuel type already queued" };
+            return new Object[] { null, ErrorMessage.DIFFERENT_FUEL_QUEUED };
         }
         int space = queue.isEmpty() ? stack.getMaxStackSize() : queue.getMaxStackSize() - queue.getCount();
         if (space <= 0) {
-            return new Object[] { null, "queue is full" };
+            return new Object[] { null, ErrorMessage.QUEUE_FULL };
         }
         int limit = Math.min(stack.getCount(), Math.min(space, count));
         if (limit <= 0) {

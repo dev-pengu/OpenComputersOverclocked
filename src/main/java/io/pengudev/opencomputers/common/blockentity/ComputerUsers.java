@@ -1,6 +1,5 @@
 package io.pengudev.opencomputers.common.blockentity;
 
-import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.api.machine.Machine;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.ComputerUsersPacket;
@@ -15,9 +14,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -29,7 +25,6 @@ import java.util.List;
  * as the server, like whether a player may break the block. The server sends the initial list in the block
  * entity's update tag and changes in a {@link ComputerUsersPacket}.
  */
-@Mod.EventBusSubscriber(modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class ComputerUsers {
 
     private static final String TAG_USERS = "oc:users";
@@ -123,13 +118,5 @@ public final class ComputerUsers {
             return player.isCreative() && robot.canInteract(level, player);
         }
         return true;
-    }
-
-    @SubscribeEvent
-    public static void onBlockBreak(BlockEvent.BreakEvent e) {
-        if (e.getLevel() instanceof Level level &&
-                !canBreak(level, level.getBlockEntity(e.getPos()), e.getPlayer())) {
-            e.setCanceled(true);
-        }
     }
 }

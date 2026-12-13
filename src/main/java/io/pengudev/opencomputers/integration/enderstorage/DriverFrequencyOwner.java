@@ -1,5 +1,6 @@
 package io.pengudev.opencomputers.integration.enderstorage;
 
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.NamedBlock;
 import io.pengudev.opencomputers.api.machine.Arguments;
 import io.pengudev.opencomputers.api.machine.Callback;
@@ -64,7 +65,7 @@ public final class DriverFrequencyOwner extends DriverSidedBlockEntity {
         public Object[] setFrequency(Context context, Arguments args) {
             int frequency = args.checkInteger(0);
             if ((frequency & 0xFFF) != frequency) {
-                throw new IllegalArgumentException("invalid frequency");
+                throw new IllegalArgumentException(ErrorMessage.INVALID_FREQUENCY);
             }
             setColors(decode(frequency));
             return null;
@@ -83,7 +84,7 @@ public final class DriverFrequencyOwner extends DriverSidedBlockEntity {
             for (int i = 0; i < colors.length; i++) {
                 int color = args.checkInteger(i);
                 if ((color & 0xF) != color) {
-                    throw new IllegalArgumentException("invalid color");
+                    throw new IllegalArgumentException(ErrorMessage.INVALID_COLOR);
                 }
                 colors[i] = EnumColour.fromWoolMeta(color);
             }

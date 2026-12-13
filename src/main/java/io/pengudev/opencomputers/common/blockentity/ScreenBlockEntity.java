@@ -139,8 +139,15 @@ public class ScreenBlockEntity extends BlockEntityEnvironment implements SidedEn
         if (!layout.isOrigin(worldPosition) || (layout.width() == 1 && layout.height() == 1)) {
             return super.getRenderBoundingBox();
         }
-        BlockPos corner = layout.frame().offset(worldPosition, layout.width() - 1, layout.height() - 1);
-        return new AABB(worldPosition).minmax(new AABB(corner));
+        return bounds();
+    }
+
+    /** The blocks of the whole multiblock screen this one is part of. */
+    public AABB bounds() {
+        ScreenMultiBlock.Layout layout = layout();
+        BlockPos origin = layout.origin();
+        BlockPos corner = layout.frame().offset(origin, layout.width() - 1, layout.height() - 1);
+        return new AABB(origin).minmax(new AABB(corner));
     }
 
     private boolean isKeyboard(Direction side) {

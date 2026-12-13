@@ -1,5 +1,7 @@
 package io.pengudev.opencomputers.util;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import net.minecraft.nbt.ByteArrayTag;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
@@ -26,9 +28,8 @@ import java.util.Map;
  * NBT as Lua tables that keep the tag types: every tag is a table {@code {type=id, value=...}}, with compounds'
  * values tables of such tables by key, and lists' values sequences of them.
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class TypedNbt {
-
-    private TypedNbt() {}
 
     public static Map<String, Object> toTypedMap(Tag tag) {
         Object value;

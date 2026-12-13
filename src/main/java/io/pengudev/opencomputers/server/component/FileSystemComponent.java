@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.server.component;
 
 import io.pengudev.opencomputers.Constants;
+import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.driver.DeviceInfo;
 import io.pengudev.opencomputers.api.event.FileSystemAccessEvent;
 import io.pengudev.opencomputers.api.fs.FileSystem;
@@ -139,7 +140,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
     public Object[] setLabel(Context context, Arguments args) throws Exception {
         synchronized (fileSystem) {
             if (label == null) {
-                throw new Exception("drive does not support labeling");
+                throw new Exception(ErrorMessage.DOES_NOT_SUPPORT_LABELING);
             }
             label.setLabel(args.checkAny(0) == null ? null : args.checkString(0));
             return new Object[] { label.getLabel() };
@@ -302,7 +303,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             String owner = context.node().address();
             Set<Integer> handles = owners.get(owner);
             if (handles != null && handles.size() >= ConfigModules.get(FileSystemConfig.class).maxHandles) {
-                throw new IOException("too many open handles");
+                throw new IOException(ErrorMessage.TOO_MANY_OPEN_HANDLES);
             }
             String path = args.checkString(0);
             Mode mode = parseMode(args.optString(1, "r"));
@@ -330,7 +331,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             checkOwner(context.node().address(), handle);
             Handle file = fileSystem.getHandle(handle);
             if (file == null) {
-                throw new IOException("bad file descriptor");
+                throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
             }
             byte[] buffer = new byte[count];
             int read = file.read(buffer);
@@ -340,7 +341,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             byte[] bytes = read == buffer.length ? buffer : Arrays.copyOf(buffer, read);
             if (!tryConsumeEnergy(
                     ConfigModules.get(PowerConfig.class).hddReadCost / 1024 * bytes.length)) {
-                throw new IOException("not enough energy");
+                throw new IOException(ErrorMessage.NOT_ENOUGH_ENERGY);
             }
             diskActivity();
             return new Object[] { bytes };
@@ -359,13 +360,13 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             checkOwner(context.node().address(), handle);
             Handle file = fileSystem.getHandle(handle);
             if (file == null) {
-                throw new IOException("bad file descriptor");
+                throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
             }
             switch (whence) {
                 case "cur" -> file.seek(file.position() + offset);
                 case "set" -> file.seek(offset);
                 case "end" -> file.seek(file.length() + offset);
-                default -> throw new IllegalArgumentException("invalid mode");
+                default -> throw new IllegalArgumentException(ErrorMessage.INVALID_MODE);
             }
             return new Object[] { file.position() };
         }
@@ -381,12 +382,12 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             byte[] value = args.checkByteArray(1);
             if (!tryConsumeEnergy(
                     ConfigModules.get(PowerConfig.class).hddWriteCost / 1024 * value.length)) {
-                throw new IOException("not enough energy");
+                throw new IOException(ErrorMessage.NOT_ENOUGH_ENERGY);
             }
             checkOwner(context.node().address(), handle);
             Handle file = fileSystem.getHandle(handle);
             if (file == null) {
-                throw new IOException("bad file descriptor");
+                throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
             }
             file.write(value);
             diskActivity();
@@ -411,12 +412,12 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             if (args.checkTable(index).get("handle") instanceof Number handle) {
                 return handle.intValue();
             }
-            throw new IOException("bad file descriptor");
+            throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
         }
         if (args.checkAny(index) instanceof HandleValue handle) {
             return handle.handle();
         }
-        throw new IOException("bad file descriptor");
+        throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
     }
 
     /** Closes a handle opened by the context's computer. */
@@ -425,7 +426,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             Handle file = fileSystem.getHandle(handle);
             Set<Integer> handles = owners.get(context.node().address());
             if (file == null || handles == null || !handles.remove(handle)) {
-                throw new IOException("bad file descriptor");
+                throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
             }
             file.close();
         }
@@ -434,7 +435,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
     private void checkOwner(String owner, int handle) throws IOException {
         Set<Integer> handles = owners.get(owner);
         if (handles == null || !handles.contains(handle)) {
-            throw new IOException("bad file descriptor");
+            throw new IOException(ErrorMessage.BAD_FILE_DESCRIPTOR);
         }
     }
 
@@ -471,7 +472,7 @@ public class FileSystemComponent extends ManagedEnvironment implements DeviceInf
             case "r", "rb" -> Mode.Read;
             case "w", "wb" -> Mode.Write;
             case "a", "ab" -> Mode.Append;
-            default -> throw new IllegalArgumentException("unsupported mode");
+            default -> throw new IllegalArgumentException(ErrorMessage.UNSUPPORTED_MODE);
         };
     }
 

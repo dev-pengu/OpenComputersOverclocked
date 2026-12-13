@@ -5,10 +5,9 @@ import io.pengudev.opencomputers.common.network.NetworkService;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkEvent;
 
 /** Turns relay mode of the rack the player has open on or off. */
-public record RackRelayPacket(boolean enabled) implements NetworkService.NetPacket {
+public record RackRelayPacket(boolean enabled) implements NetworkService.ServerboundPacket {
 
     public static RackRelayPacket decode(FriendlyByteBuf buffer) {
         return new RackRelayPacket(buffer.readBoolean());
@@ -20,9 +19,8 @@ public record RackRelayPacket(boolean enabled) implements NetworkService.NetPack
     }
 
     @Override
-    public void execute(NetworkEvent.Context context) {
-        ServerPlayer player = context.getSender();
-        if (player != null && player.containerMenu instanceof RackMenu menu && menu.stillValid(player)) {
+    public void handle(ServerPlayer player) {
+        if (player.containerMenu instanceof RackMenu menu && menu.stillValid(player)) {
             menu.rack().setRelayEnabled(enabled);
         }
     }
