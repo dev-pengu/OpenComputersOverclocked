@@ -1,7 +1,2 @@
-local filesystem = require("filesystem")
-local shell = require("shell")
-
-local args = {...}
-shell.setPath(shell.getPath() .. ":/mnt/"..args[1].address:sub(1,3).."/")
---shell.execute("installNetwork")
-
+-- The network stack needs its boot driver, so its programs only work once installed.
+print("Network disk found: run `install` and pick it to set up the network stack.")

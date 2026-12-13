@@ -729,11 +729,13 @@ public class MachineImpl extends io.pengudev.opencomputers.api.prefab.ManagedEnv
         return new Object[] { result };
     }
 
-    @Callback(doc = "function():table -- Returns a map of program name to disk label for known programs.")
+    @Callback(doc = "function():table -- Returns a list of {program, disk label} pairs for known programs.")
     public Object[] getProgramLocations(Context context, Arguments args) {
         Architecture current = architecture;
         String name = current == null ? "" : MachineAPIImpl.INSTANCE.getArchitectureName(current.getClass());
-        return new Object[] { ProgramLocations.getMappings(name) };
+        return new Object[] { ProgramLocations.getMappings(name).entrySet().stream()
+                .map(entry -> new Object[] { entry.getKey(), entry.getValue() })
+                .toArray(Object[][]::new) };
     }
 
     // ----------------------------------------------------------------------- //

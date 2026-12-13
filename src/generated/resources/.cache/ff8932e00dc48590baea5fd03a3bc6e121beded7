@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-05T14:48:45.741558	Registrate Provider for oc_overclocked [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
+// 1.20.1	2026-12-12T21:17:36.96308	Registrate Provider for oc_overclocked [Recipes, Advancements, Loot Tables, Tags (blocks), Tags (items), Tags (fluids), Tags (entity_types), generic_server_provider, Blockstates, Item models, Lang (en_us/en_ud), generic_client_provider]
 e872d1ecf4d5157d7c6667755fa14b7b593abba5 assets/oc_overclocked/blockstates/adapter.json
 ed09f609b02e9accfd363ddaae2ecd8754ab30ac assets/oc_overclocked/blockstates/assembler.json
 e941119e70484dfdf650cc618b5f5e229f9e0563 assets/oc_overclocked/blockstates/beacon_print.json
@@ -51,8 +51,8 @@ e6c58b46f33ae6ec465d3262eb7a053424cb5130 assets/oc_overclocked/blockstates/trans
 9609b902a14dfbd86dc1913c273ebbb7ab4da9db assets/oc_overclocked/blockstates/waypoint.json
 39de8c2093e3de8c6a82a9451ad416c271051f14 assets/oc_overclocked/blockstates/white_chamelium_block.json
 39de8c2093e3de8c6a82a9451ad416c271051f14 assets/oc_overclocked/blockstates/yellow_chamelium_block.json
-66147c70a1b46c22f98ba460f6f895e71df8ef19 assets/oc_overclocked/lang/en_ud.json
-35c1a8049dc674ec56740edd7c121dce025db83c assets/oc_overclocked/lang/en_us.json
+fec9ea37cb485b25af1ac3127127b68b4b5e226b assets/oc_overclocked/lang/en_ud.json
+faaa4a8457de3ebfb6de50f0072a8e4559704856 assets/oc_overclocked/lang/en_us.json
 6e0de6e57c464f9dcfa5f7fc5c87c1a99ee9946f assets/oc_overclocked/models/block/adapter.json
 754cf055f4a673fc788536a98d00da3aaf1ba137 assets/oc_overclocked/models/block/adapter_open_down.json
 94a6bab7bf96a22db13dde6d42d7d6462c51df72 assets/oc_overclocked/models/block/adapter_open_east.json
@@ -369,6 +369,6 @@ a981a128a0dc4b4c8a80412a74b8bc01f7971313 data/oc_overclocked/loot_tables/blocks/
 2d4d056b03cd8704af661e03d7085a4f85ef0c31 data/oc_overclocked/loot_tables/blocks/waypoint.json
 3767b97dfb5dc27c131a4110b37f2c81d5aff37d data/oc_overclocked/loot_tables/blocks/white_chamelium_block.json
 487ba4646cf662c8fcf2a01447108bd97ad3730e data/oc_overclocked/loot_tables/blocks/yellow_chamelium_block.json
-81502ffdfa25c021d996850f9475fba2ab437b18 data/oc_overclocked/loot_tables/chests/loot_disks.json
+ba8bba3d011ebc0a2ab9843307f4c7dc1f06af82 data/oc_overclocked/loot_tables/chests/loot_disks.json
 10fadd0deb2ab7836b65f741cba1abfa43de1ae1 data/oc_overclocked/tags/blocks/chamelium_blocks.json
 10fadd0deb2ab7836b65f741cba1abfa43de1ae1 data/oc_overclocked/tags/items/chamelium_blocks.json

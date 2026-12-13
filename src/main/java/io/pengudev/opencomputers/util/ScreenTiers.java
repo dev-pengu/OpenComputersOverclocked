@@ -1,6 +1,7 @@
 package io.pengudev.opencomputers.util;
 
 import io.pengudev.opencomputers.api.internal.TextBuffer.ColorDepth;
+
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 

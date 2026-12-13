@@ -2,14 +2,15 @@ package io.pengudev.opencomputers.util;
 
 import io.pengudev.opencomputers.OpenComputers;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.BitSet;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
 
 /**
  * Character widths for text on screens: whether a character takes one or two columns. Based on musl's wcwidth,

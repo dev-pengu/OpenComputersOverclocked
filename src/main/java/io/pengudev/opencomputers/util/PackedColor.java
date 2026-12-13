@@ -3,9 +3,10 @@ package io.pengudev.opencomputers.util;
 import io.pengudev.opencomputers.Constants.ErrorMessage;
 import io.pengudev.opencomputers.api.internal.TextBuffer.ColorDepth;
 
+import net.minecraft.nbt.CompoundTag;
+
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import net.minecraft.nbt.CompoundTag;
 
 /**
  * Colors of text buffers, packed into a short per character: the foreground in the high byte, the background in the

@@ -93,7 +93,7 @@ local function stat(path)
   st.path = path
   st.name = fs.name(path) or "/"
   st.sortName = st.name:gsub("^%.","")
-  st.time = fs.lastModified(path)
+  st.time = fs.lastModified(path) / 1000
   st.isLink = fs.isLink(path)
   st.isDirectory = fs.isDirectory(path)
   st.size = st.isLink and 0 or fs.size(path)

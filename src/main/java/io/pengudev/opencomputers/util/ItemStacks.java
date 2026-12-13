@@ -2,9 +2,10 @@ package io.pengudev.opencomputers.util;
 
 import io.pengudev.opencomputers.api.driver.Item;
 
+import net.minecraft.world.item.ItemStack;
+
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;

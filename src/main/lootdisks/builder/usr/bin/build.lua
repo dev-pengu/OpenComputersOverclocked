@@ -1,7 +1,6 @@
 local computer = require("computer")
 local event = require("event")
 local fs = require("filesystem")
-local process = require("process")
 local robot = require("robot")
 local shell = require("shell")
 
@@ -66,9 +65,11 @@ for z = offset + 1, offset + count do
   cost = cost + (counts[z] or 0)
 end
 
+-- In /home rather than next to the program, which may be on the read-only loot disk.
+local STATE_FILE = "/home/.build.state"
+
 do
-  local path = fs.path(process.running())
-  local stateFile = io.open(fs.concat(path, ".state"))
+  local stateFile = io.open(STATE_FILE)
   if stateFile then
     print("State file found, loading...")
     file:seek("set", tonumber(stateFile:read()))
@@ -96,8 +97,7 @@ print("Starting in 3 seconds...")
 os.sleep(3)
 
 local function save()
-  local path = fs.path(process.running())
-  local stateFile, reason = io.open(fs.concat(path, ".state"), "w")
+  local stateFile, reason = io.open(STATE_FILE, "w")
   if not stateFile then
     io.stderr:write("Failed saving state: " .. tostring(reason))
     return
@@ -270,5 +270,5 @@ while true do
 end
 
 file:close()
-fs.remove(fs.concat(fs.path(process.running()), ".state"))
+fs.remove(STATE_FILE)
 print("Done!")

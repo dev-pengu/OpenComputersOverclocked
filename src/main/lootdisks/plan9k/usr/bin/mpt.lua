@@ -135,7 +135,7 @@ ocBackend = {
             ocBackend.prompt = function()return true end
         end
         
-        core.reboot = optionsr or options.reboot
+        core.reboot = options.r or options.reboot
         core.doWork()
     end,
     
@@ -242,7 +242,7 @@ ocBackend = {
             error("User stopped")
         end
     end,
-    reboot = function()computer.shutdown(true) end
+    reboot = function()(computer or require("computer")).shutdown(true) end
 }
 
 local mptFrontend

@@ -91,7 +91,8 @@ do
 end
 
 kernel.io.println(_OSVERSION .. " Starting")
-if computer.setArchitecture then
+-- Needs Lua 5.3 or newer (string.pack, integer operators).
+if computer.setArchitecture and _VERSION ~= "Lua 5.3" and _VERSION ~= "Lua 5.4" then
     computer.setArchitecture("Lua 5.3")
 end
 
