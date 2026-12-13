@@ -55,7 +55,6 @@ public final class LootDiskData {
             // General purpose.
             new Disk("network", "Network (Network Stack)", DyeColor.LIME, 1),
             new Disk("plan9k", "Plan9k (Operating System)", DyeColor.RED, 1),
-            new Disk("irc", "OpenIRC (IRC Client)", DyeColor.LIGHT_BLUE, 1),
             new Disk("openloader", "OpenLoader (Boot Loader)", DyeColor.MAGENTA, 1),
             new Disk("openos", "OpenOS (Operating System)", DyeColor.GREEN, 0),
             new Disk("oppm", "OPPM (Package Manager)", DyeColor.CYAN, 0),

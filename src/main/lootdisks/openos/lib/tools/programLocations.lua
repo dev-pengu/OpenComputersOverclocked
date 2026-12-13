@@ -20,7 +20,7 @@ function lib.reportNotFound(path, reason)
   local loot = lib.locate(path)
   if loot then
     io.stderr:write("The program '" .. path .. "' is currently not installed.  To install it:\n" ..
-      "1. Craft the '" .. loot .. "' floppy disk and insert it into this computer.\n" ..
+      "1. Find the '" .. loot .. "' floppy disk and insert it into this computer.\n" ..
       "2. Run `install " .. loot  .. "`")
   elseif type(reason) == "string" then
     io.stderr:write(path .. ": " .. reason .. "\n")

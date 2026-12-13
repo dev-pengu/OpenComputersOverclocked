@@ -879,7 +879,9 @@ sandbox = {
       return coroutine.yield(nil, ...)
     end,
     -- Lua 5.3.
-    isyieldable = coroutine.isyieldable
+    isyieldable = coroutine.isyieldable,
+    -- Lua 5.4. Only suspended or dead coroutines can be closed, so sysyields can't be cut short.
+    close = coroutine.close
   },
 
   string = {
@@ -922,12 +924,28 @@ sandbox = {
     atan2 = math.atan2 or math.atan, -- Deprecated in Lua 5.3
     ceil = math.ceil,
     cos = math.cos,
-    cosh = math.cosh, -- Deprecated in Lua 5.3
+    cosh = math.cosh or function(x) -- Deprecated in Lua 5.3
+      return (math.exp(x) + math.exp(-x)) / 2
+    end,
     deg = math.deg,
     exp = math.exp,
     floor = math.floor,
     fmod = math.fmod,
-    frexp = math.frexp, -- Deprecated in Lua 5.3
+    frexp = math.frexp or function(x) -- Deprecated in Lua 5.3
+      if x == 0 or x ~= x or x == math.huge or x == -math.huge then
+        return x, 0
+      end
+      local e = math.floor(math.log(math.abs(x), 2)) + 1
+      -- Two steps, as 2^e alone overflows for subnormals and the largest numbers.
+      local half = math.floor(e / 2)
+      local m = x / 2.0^half / 2.0^(e - half)
+      if math.abs(m) >= 1 then -- log rounding
+        m, e = m / 2, e + 1
+      elseif math.abs(m) < 0.5 then
+        m, e = m * 2, e - 1
+      end
+      return m, e
+    end,
     huge = math.huge,
     ldexp = math.ldexp or function(a, e) -- Deprecated in Lua 5.3
         return a*(2.0^e)
@@ -949,10 +967,20 @@ sandbox = {
       spcall(math.randomseed, math.floor(seed))
     end,
     sin = math.sin,
-    sinh = math.sinh, -- Deprecated in Lua 5.3
+    sinh = math.sinh or function(x) -- Deprecated in Lua 5.3
+      return (math.exp(x) - math.exp(-x)) / 2
+    end,
     sqrt = math.sqrt,
     tan = math.tan,
-    tanh = math.tanh, -- Deprecated in Lua 5.3
+    tanh = math.tanh or function(x) -- Deprecated in Lua 5.3
+      if x > 20 then
+        return 1.0
+      elseif x < -20 then
+        return -1.0
+      end
+      local e2 = math.exp(2 * x)
+      return (e2 - 1) / (e2 + 1)
+    end,
     -- Lua 5.3.
     maxinteger = math.maxinteger,
     mininteger = math.mininteger,

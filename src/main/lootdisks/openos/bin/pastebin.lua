@@ -27,7 +27,7 @@ local function get(pasteId, filename)
     io.write("success.\n")
     for chunk in response do
       if not options.k then
-        string.gsub(chunk, "\r\n", "\n")
+        chunk = string.gsub(chunk, "\r\n", "\n")
       end
       f:write(chunk)
     end

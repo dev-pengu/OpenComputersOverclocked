@@ -1,12 +1,13 @@
 package io.pengudev.opencomputers.util;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.function.Function;
-import lombok.AccessLevel;
-import lombok.NoArgsConstructor;
 
 /**
  * strftime-like formatting of game time for {@code os.date}. Always English: a locale would depend on the server's.

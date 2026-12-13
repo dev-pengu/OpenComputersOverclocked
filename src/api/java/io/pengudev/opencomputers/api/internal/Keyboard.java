@@ -15,7 +15,8 @@ import net.minecraft.world.entity.player.Player;
  * <pre>
  * 
  * final ItemStack stack = io.pengudev.opencomputers.api.Items.get("keyboard").createItemStack(1);
- * final Keyboard keyboard = (Keyboard) io.pengudev.opencomputers.api.Driver.driverFor(stack).createEnvironment(stack, this);
+ * final Keyboard keyboard = (Keyboard) io.pengudev.opencomputers.api.Driver.driverFor(stack).createEnvironment(stack,
+ *         this);
  * </pre>
  */
 public interface Keyboard extends Environment, Persistable {
