@@ -10,6 +10,7 @@ import io.pengudev.opencomputers.server.component.ScreenTextBuffer;
 import io.pengudev.opencomputers.server.component.TerminalServer;
 import io.pengudev.opencomputers.server.tablet.TabletWrapper;
 import io.pengudev.opencomputers.server.tablet.Tablets;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -21,10 +22,6 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
                                 int button, String text)
         implements NetworkService.NetPacket {
 
-    /**
-     * The maximum distance from which players may use a screen, squared. Generous, to allow for lag.
-     */
-    private static final double MAX_DISTANCE_SQUARED = 16 * 16;
 
     private static final int MAX_CLIPBOARD_LENGTH = 32 * 1024;
 
@@ -102,8 +99,8 @@ public record ScreenInputPacket(BlockPos pos, int slot, Type type, int character
             return;
         }
         if (player == null || !player.level().isLoaded(pos) ||
-                player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > MAX_DISTANCE_SQUARED ||
-                !(player.level().getBlockEntity(pos) instanceof ScreenBlockEntity screen)) {
+                !(player.level().getBlockEntity(pos) instanceof ScreenBlockEntity screen) ||
+                !Reach.canReach(player, screen.bounds())) {
             return;
         }
         apply(screen.buffer(), player);

@@ -2,6 +2,7 @@ package io.pengudev.opencomputers.common.network.packet;
 
 import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
 import io.pengudev.opencomputers.common.network.NetworkService;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -25,7 +26,7 @@ public record WaypointLabelPacket(BlockPos pos, String label) implements Network
     public void execute(NetworkEvent.Context context) {
         ServerPlayer player = context.getSender();
         if (player != null && player.level().isLoaded(pos) &&
-                player.distanceToSqr(pos.getCenter()) <= 64 &&
+                Reach.canReach(player, pos) &&
                 player.level().getBlockEntity(pos) instanceof WaypointBlockEntity waypoint) {
             waypoint.setLabel(label);
         }

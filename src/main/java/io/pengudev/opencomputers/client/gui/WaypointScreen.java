@@ -4,6 +4,7 @@ import io.pengudev.opencomputers.Constants;
 import io.pengudev.opencomputers.common.blockentity.WaypointBlockEntity;
 import io.pengudev.opencomputers.common.network.NetworkService;
 import io.pengudev.opencomputers.common.network.packet.WaypointLabelPacket;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -48,8 +49,8 @@ public class WaypointScreen extends Screen {
     @Override
     public void tick() {
         textField.tick();
-        if (minecraft != null && minecraft.player != null && (waypoint.isRemoved() || minecraft.player
-                .distanceToSqr(waypoint.getBlockPos().getCenter()) > 64)) {
+        if (minecraft != null && minecraft.player != null && (waypoint.isRemoved() ||
+                !Reach.canReach(minecraft.player, waypoint.getBlockPos()))) {
             onClose();
         }
     }

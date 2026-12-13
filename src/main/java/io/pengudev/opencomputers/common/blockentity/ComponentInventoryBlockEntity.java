@@ -9,6 +9,7 @@ import io.pengudev.opencomputers.api.network.ManagedEnvironment;
 import io.pengudev.opencomputers.api.network.Node;
 import io.pengudev.opencomputers.api.prefab.BlockEntityEnvironment;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -367,8 +368,7 @@ public abstract class ComponentInventoryBlockEntity extends BlockEntityEnvironme
 
     @Override
     public boolean stillValid(Player player) {
-        return level != null && level.getBlockEntity(worldPosition) == this &&
-                player.distanceToSqr(xPosition(), yPosition(), zPosition()) <= 64;
+        return level != null && level.getBlockEntity(worldPosition) == this && Reach.canReach(player, worldPosition);
     }
 
     @Override

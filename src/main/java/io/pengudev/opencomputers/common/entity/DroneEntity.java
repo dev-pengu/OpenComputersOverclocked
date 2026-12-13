@@ -24,6 +24,7 @@ import io.pengudev.opencomputers.server.component.DroneComponent;
 import io.pengudev.opencomputers.server.driver.DriverRegistry;
 import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.util.ItemStacks;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -874,7 +875,7 @@ public class DroneEntity extends Entity implements Drone, AgentHost, Analyzable 
 
         @Override
         public boolean stillValid(Player player) {
-            return isAlive() && player.distanceToSqr(DroneEntity.this) < 64 &&
+            return isAlive() && Reach.canReach(player, DroneEntity.this) &&
                     (machine == null || machine.canInteract(player.getName().getString()));
         }
 

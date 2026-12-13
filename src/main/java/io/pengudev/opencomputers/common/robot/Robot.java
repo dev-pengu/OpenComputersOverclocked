@@ -35,6 +35,7 @@ import io.pengudev.opencomputers.server.driver.item.DriverRedstoneCard;
 import io.pengudev.opencomputers.server.driver.item.DriverScreen;
 import io.pengudev.opencomputers.server.machine.MachineSupport;
 import io.pengudev.opencomputers.util.ItemStacks;
+import io.pengudev.opencomputers.util.Reach;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -846,7 +847,7 @@ public final class Robot implements io.pengudev.opencomputers.api.internal.Robot
 
     @Override
     public boolean stillValid(@NotNull Player player) {
-        return !proxy.isRemoved() && player.distanceToSqr(xPosition(), yPosition(), zPosition()) <= 64 &&
+        return !proxy.isRemoved() && Reach.canReach(player, pos()) &&
                 (!isCreative() || player.isCreative()) &&
                 (support.machine() == null || support.machine().canInteract(player.getName().getString()));
     }

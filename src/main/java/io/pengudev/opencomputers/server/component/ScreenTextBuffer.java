@@ -122,6 +122,11 @@ public class ScreenTextBuffer extends ManagedEnvironment implements TextBufferPr
                 .create());
     }
 
+    /** What the buffer is part of: a screen block, robot, tablet or the like. */
+    public EnvironmentHost host() {
+        return host;
+    }
+
     public int tier() {
         return tier;
     }

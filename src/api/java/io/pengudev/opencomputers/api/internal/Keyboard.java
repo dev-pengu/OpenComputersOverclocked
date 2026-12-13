@@ -18,8 +18,9 @@ import net.minecraft.world.entity.player.Player;
 public interface Keyboard extends Environment, Persistable {
 
   /**
-   * Sets a custom usability override. Instead of the default check, which is based on the component's
-   * owner's position, the specified callback will be queried for usability checks instead.
+   * Sets a custom usability override. Instead of the default check, which is based on the player's reach to the
+   * component's owner or to the screen block the input came through, the specified callback will be queried for
+   * usability checks instead.
    * <br>
    * Pass <tt>null</tt> to unset a previously set override
    */
