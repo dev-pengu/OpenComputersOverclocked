@@ -1,8 +1,9 @@
 // Uploads the mod jar to Modrinth and CurseForge: `./gradlew publishMods`. Run by .github/workflows/release.yml.
 //
 // Needs the MODRINTH_TOKEN and CURSEFORGE_TOKEN environment variables and modrinth_project_id /
-// curseforge_project_id in gradle.properties. RELEASE_TYPE (release, beta or alpha) defaults to release. The
-// changelog is this version's entry in changelog.json (the Forge update file), which must exist.
+// curseforge_project_id in gradle.properties; Modrinth is skipped while its id is blank. RELEASE_TYPE (release, beta
+// or alpha) defaults to release. The changelog is this version's entry in changelog.json (the Forge update file),
+// which must exist.
 // Set RELEASE_DRY_RUN to log what would be uploaded without uploading.
 import groovy.json.JsonSlurper
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
@@ -52,12 +53,16 @@ modrinth {
     debugMode = dryRun
 }
 
+// Skipped while modrinth_project_id is blank, so a CurseForge-only release still goes through.
+val modrinthProjectId = providers.gradleProperty("modrinth_project_id").getOrElse("")
+
 tasks.named("modrinth") {
     dependsOn(modJar)
-    doFirst {
-        requireProperty("modrinth_project_id")
-        requireEnv("MODRINTH_TOKEN")
+    onlyIf("modrinth_project_id is set in gradle.properties") {
+        if (modrinthProjectId.isBlank()) logger.lifecycle("Skipping Modrinth: modrinth_project_id is blank.")
+        modrinthProjectId.isNotBlank()
     }
+    doFirst { requireEnv("MODRINTH_TOKEN") }
 }
 
 val publishCurseForge = tasks.register<TaskPublishCurseForge>("publishCurseForge") {
