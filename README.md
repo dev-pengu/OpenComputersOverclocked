@@ -146,6 +146,6 @@ another run doesn't load.
 [ingame wiki]: https://github.com/dev-pengu/OpenComputersOverclocked/tree/main/src/main/java/io/pengudev/opencomputers/common/manual/content
 [ingame api]: https://github.com/dev-pengu/OpenComputersOverclocked/tree/main/src/main/java/io/pengudev/opencomputers/common/apidoc 
 [oppm]: https://github.com/OpenProgramsModern/openprogramsmodern.github.io
-[releases]: https://github.com
+[releases]: https://github.com/dev-pengu/OpenComputersOverclocked/releases
 [robot names]: https://github.com/dev-pengu/OpenComputersOverclocked/tree/main/src/main/resources/assets/oc_overclocked/robot.names
 [integration]: https://github.com/dev-pengu/OpenComputersOverclocked/tree/main/src/main/java/io/pengudev/opencomputers/integration
